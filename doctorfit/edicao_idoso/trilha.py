@@ -49,7 +49,7 @@ with wave.open("assets/trilha.wav", "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((y * 0.8 * 32767).astype(np.int16).tobytes())
 # trilha na frente; som original da academia (voz do professor) bem baixinho por baixo
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ent, "-i", "assets/trilha.wav", "-i", "assets/ambiente.wav", "-filter_complex",
-                "[1:a]loudnorm=I=-16:TP=-2[m];[2:a]loudnorm=I=-16,volume=0.28,apad[o];[m][o]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ent, "-i", "assets/trilha.wav", "-filter_complex",
+                "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]",   # só a trilha: a cliente pediu para tirar o som de fundo original
                 "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.2f}", sai], check=True)
 print("ok", sai)
