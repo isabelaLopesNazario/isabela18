@@ -94,8 +94,8 @@ def clip(id_, ini, dur, inner, cls="", track=3):
 # Cena 1 (tela cheia): só as siglas, cada uma quando é falada, riscadas em "acabar"
 trib = ["ICMS", "ISS", "PIS", "COFINS"]
 inner = '<div class="big b1">' + frase("f1", [[("ICMS", "icms", 1), ("ISS", "iss", 1)], [("PIS", "pis", 1), ("COFINS", "cofins", 1)]],
-                                       ouro=set(trib), riscar=set(trib)) + '</div>' \
-        + '<div class="big b1b">' + frase("f1b", [["VÃO", "ACABAR"]], "vão", ouro={"ACABAR"}) + '</div>'
+                                       ouro=set(trib), riscar=set(trib)) + '</div>'
+
 clip("c1", 0, 3.62, inner, "topo")
 # Cena 2: pergunta curta
 clip("c2", 3.62, 5.89 - 3.62, '<div class="big b2">' + frase("f2", [[("SUA", "sua", 1), ("EMPRESA", "empresa", 1)], [("ESTÁ", "está", 1), ("PRONTA?", "pronta", 1)]],
@@ -185,24 +185,15 @@ for cid, ini, fim in CLIPS:
         continue
     sai = 0.45
     a(f'tl.to("#{cid} > *", {{opacity:0, y:-18, duration:{sai}, stagger:.03, ease:"power2.in"}}, {fim - sai - (0.8 if fim == CARD_FIM else 0.08):.2f});')
-# vai e vem contínuo (ela "respira" para frente e para trás)
-for alvo, ini, fim in [("#cheia1mov", 0, CARD_INI), ("#cardmov", CARD_INI, CARD_FIM), ("#cheia2mov", CARD_FIM, LOGO_INI + 0.7)]:
-    a(f'tl.fromTo("{alvo}", {{scale:1, y:0}}, {{scale:1.04, y:-10, duration:1.6, ease:"sine.inOut", repeat:{int((fim - ini) / 1.6)}, yoyo:true}}, {ini});')
-# mini zoom (bem leve) nas palavras importantes
-IMPORTANTES = [("acabar", 1), ("pronta", 1), ("mudam", 1), ("mais", 1), ("menos", 1), ("ano", 1), ("plano", 1), ("concorrente", 1), ("primeiro", 1)]
-tz = [t(p_, n_) for p_, n_ in IMPORTANTES]
-for i, q in enumerate(tz):
+# mini zoom bem leve, só nos pontos mais importantes: aproxima devagar e fica (sem ir e voltar); volta ao normal no próximo corte
+IMPORTANTES = [("acabar", 1), ("mudam", 1), ("plano", 1), ("primeiro", 1)]
+for p_, n_ in IMPORTANTES:
+    q = t(p_, n_)
     alvo = "#cardzoom" if CARD_INI <= q < CARD_FIM else ("#cheia1zoom" if q < CARD_INI else "#cheia2zoom")
-    volta = min(q + 1.0, (tz[i + 1] - 0.15) if i + 1 < len(tz) else q + 1.0)
-    for c in CORTES:
-        if q < c < volta + 0.5: volta = min(volta, c - 0.55)
-    a(f'tl.fromTo("{alvo}", {{scale:1}}, {{scale:1.05, duration:.45, ease:"sine.out"}}, {q - 0.08:.2f});')
-    a(f'tl.to("{alvo}", {{scale:1, duration:.5, ease:"sine.inOut"}}, {max(q + 0.4, volta):.2f});')
-for c in CORTES:
-    if c in (CARD_INI, CARD_FIM):
-        continue
-    alvo = "#cardin" if CARD_INI <= c < CARD_FIM else ("#cheia1in" if c < CARD_INI else "#cheia2in")
-    a(f'tl.fromTo("{alvo}", {{scale:1.06}}, {{scale:1, duration:.7, ease:"sine.out"}}, {c});')
+    prox = min([c for c in CORTES + [CARD_INI, CARD_FIM] if c > q] + [FIM_FALA])
+    a(f'tl.fromTo("{alvo}", {{scale:1}}, {{scale:1.045, duration:{min(1.2, prox - q):.2f}, ease:"sine.out"}}, {q - 0.1:.2f});')
+    a(f'tl.set("{alvo}", {{scale:1}}, {prox:.2f});')
+# (sem zoom nos cortes: a cliente quer zoom só nos pontos importantes)
 # palavras grandes: cada uma entra no instante em que é falada
 for wid, quando in PALAVRA_A_PALAVRA:
     a(f'tl.fromTo("#{wid} .l", {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"{EN}"}}, {max(0, quando - 0.08):.2f});')
