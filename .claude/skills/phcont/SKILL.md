@@ -191,6 +191,9 @@ Fontes: Oswald (títulos), Poppins (legenda e cartões).
 12. **Sem rótulos pequenos** ("— PONTO 1 —", letrinhas espaçadas com tracinho dos lados, subtítulos miúdos nas caixas): só as palavras principais (vídeo 3).
 13. **Frases grandes em tela cheia entram palavra por palavra**, cada uma no instante em que ela fala (vídeo 3).
 14. **O sombreado azul-marinho atrás do texto só aparece junto com as palavras**; sem texto em cima, sem sombreado (vídeo 3).
+15. **Toda palavra escrita na tela entra quando ela fala**, com animação letra por letra (nada parado esperando); títulos só com palavras que ela diz.
+16. **Texto equilibrado:** títulos curtos (2–4 palavras), nem muito nem pouco. Siglas sozinhas, sem "e".
+17. **Positivo em dourado, negativo em vermelho** (ex.: "paga mais" dourado, "paga menos" vermelho); setas apontando do centro para o que muda.
 11. **Mapa grande e centralizado** na tela cheia (no centro um desenho do tema, como o prédio "SUA EMPRESA"; o rosto dela no círculo foi recusado, temas em círculos de ~220 px), com a legenda **mais baixa** (y ≈ 1640) para não cobrir o mapa. As anotações ficam para fora, onde as linhas não passam.
 8. **Nunca a mesma coisa sempre:** varie o estilo e traga elementos novos a cada vídeo (veja "Variar o estilo").
 6. **Vibe leve, gráficos subindo devagar, final calmo e sem travadas nos cortes**: veja as boas práticas da `edicao-video`.
