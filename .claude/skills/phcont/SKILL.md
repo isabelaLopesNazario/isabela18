@@ -194,6 +194,9 @@ Fontes: Oswald (títulos), Poppins (legenda e cartões).
 15. **Toda palavra escrita na tela entra quando ela fala**, com animação letra por letra (nada parado esperando); títulos só com palavras que ela diz.
 16. **Texto equilibrado:** títulos curtos (2–4 palavras), nem muito nem pouco. Siglas sozinhas, sem "e".
 17. **Positivo em dourado, negativo em vermelho** (ex.: "paga mais" dourado, "paga menos" vermelho); setas apontando do centro para o que muda.
+18. **Ela sempre em movimento leve** (vai e vem: escala 1→1,04 e sobe 10 px em ~1,6 s, ida e volta), como na ref. 9 (`phcont/estilo/referencias/ref9_movimento_vai_e_vem_quadros.jpg`).
+19. **Trocas de tela sincronizadas:** a tela cheia encolhe para dentro do cartão (e no fim o cartão cresce de volta), e os textos da tela que sai sobem e somem juntos enquanto os da próxima entram. Modelo: `phcont/edicao_video3/gerar.py` (cartão por x/y + largura/altura; **não usar clip-path em cima de vídeo**, que some no render).
+20. **Mini zoom bem leve (1,05) nas palavras importantes**, voltando suave em ~1 s.
 11. **Mapa grande e centralizado** na tela cheia (no centro um desenho do tema, como o prédio "SUA EMPRESA"; o rosto dela no círculo foi recusado, temas em círculos de ~220 px), com a legenda **mais baixa** (y ≈ 1640) para não cobrir o mapa. As anotações ficam para fora, onde as linhas não passam.
 8. **Nunca a mesma coisa sempre:** varie o estilo e traga elementos novos a cada vídeo (veja "Variar o estilo").
 6. **Vibe leve, gráficos subindo devagar, final calmo e sem travadas nos cortes**: veja as boas práticas da `edicao-video`.

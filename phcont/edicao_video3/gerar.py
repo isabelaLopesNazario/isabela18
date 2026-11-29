@@ -86,7 +86,9 @@ for gi, g in enumerate(grupos):
 
 # ---------------------------------------------------------------- HTML
 L = []
+CLIPS = []
 def clip(id_, ini, dur, inner, cls="", track=3):
+    CLIPS.append((id_, ini, ini + dur))
     L.append(f'<div id="{id_}" class="clip {cls}" data-start="{ini}" data-duration="{round(dur, 2)}" data-track-index="{track}">{inner}</div>')
 
 # Cena 1 (tela cheia): só as siglas, cada uma quando é falada, riscadas em "acabar"
@@ -99,7 +101,7 @@ clip("c1", 0, 3.62, inner, "topo")
 clip("c2", 3.62, 5.89 - 3.62, '<div class="big b2">' + frase("f2", [[("SUA", "sua", 1), ("EMPRESA", "empresa", 1)], [("ESTÁ", "está", 1), ("PRONTA?", "pronta", 1)]],
                                                              ouro={"EMPRESA", "PRONTA?"}) + '</div>', "topo")
 # Cena 3 (cartão): IBS + CBS no alto; no círculo, "MUDAM"; setas apontando o que muda
-inner = ('<div class="tit">' + frase("f3", [[("IBS", "ibs", 1), ("+", "e", 1), ("CBS", "cbs", 1)]], ouro={"IBS", "CBS"}) + '</div>'
+inner = ('<div class="tit">' + frase("f3", [[("IBS", "ibs", 1), ("+", "e", 2), ("CBS", "cbs", 1)]], ouro={"IBS", "CBS"}) + '</div>'
          + '<svg class="ligas" viewBox="0 0 1080 700">'
          + '<path id="lg0" d="M440 410 L 318 410"/><path id="lg1" d="M540 510 L 540 560"/><path id="lg2" d="M640 410 L 762 410"/>'
          + '<polygon id="pt0" points="300,410 324,396 324,424"/><polygon id="pt1" points="540,578 526,554 554,554"/><polygon id="pt2" points="780,410 756,396 756,424"/></svg>'
@@ -169,8 +171,36 @@ a(f'tl.to("#cp1", {{borderColor:"#C2414F", duration:.35}}, {t("concorrente"):.2f
 # cena 8: ela desfoca e a chamada entra no meio
 a(f'tl.fromTo("#cheia2", {{filter:"blur(0px) brightness(1)"}}, {{filter:"blur(22px) brightness(.55)", duration:.6, ease:"sine.out"}}, 26.17);')
 # entrada do cartão (no quadro do corte) e "socos" leves nas outras emendas
-a(f'tl.fromTo("#cardbox", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {CARD_INI});')
+# troca de tela sincronizada: a tela cheia "encolhe" para dentro do cartão e, no fim, o cartão cresce de volta
+# (posição por transform x/y; só largura/altura mudam de tamanho)
+a(f'tl.fromTo("#cardbox", {{x:0, y:0, width:1080, height:1920, borderRadius:0}}, {{x:170, y:800, width:740, height:1040, borderRadius:40, duration:.75, ease:"power3.inOut"}}, {CARD_INI});')
+a(f'tl.fromTo("#cardpos", {{x:0, y:0}}, {{x:-170, y:-380, duration:.75, ease:"power3.inOut"}}, {CARD_INI});')
+a(f'tl.fromTo("#cardborda", {{opacity:0}}, {{opacity:1, duration:.3}}, {CARD_INI + 0.55:.2f});')
+a(f'tl.to("#cardborda", {{opacity:0, duration:.15}}, {CARD_FIM - 0.5:.2f});')
+a(f'tl.to("#cardbox", {{x:0, y:0, width:1080, height:1920, borderRadius:0, duration:.5, ease:"power3.inOut"}}, {CARD_FIM - 0.5:.2f});')
+a(f'tl.to("#cardpos", {{x:0, y:0, duration:.5, ease:"power3.inOut"}}, {CARD_FIM - 0.5:.2f});')
+# saída sincronizada dos textos: tudo da tela que está saindo sobe e some junto, enquanto a próxima entra
+for cid, ini, fim in CLIPS:
+    if cid == "c8":
+        continue
+    sai = 0.5 if fim == CARD_FIM else 0.3
+    a(f'tl.to("#{cid} > *", {{opacity:0, y:-18, duration:{sai}, stagger:.04, ease:"power2.in"}}, {fim - sai - 0.06:.2f});')
+# vai e vem contínuo (ela "respira" para frente e para trás)
+for alvo, ini, fim in [("#cheia1mov", 0, CARD_INI), ("#cardmov", CARD_INI, CARD_FIM), ("#cheia2mov", CARD_FIM, LOGO_INI + 0.7)]:
+    a(f'tl.fromTo("{alvo}", {{scale:1, y:0}}, {{scale:1.04, y:-10, duration:1.6, ease:"sine.inOut", repeat:{int((fim - ini) / 1.6)}, yoyo:true}}, {ini});')
+# mini zoom (bem leve) nas palavras importantes
+IMPORTANTES = [("acabar", 1), ("pronta", 1), ("mudam", 1), ("mais", 1), ("menos", 1), ("ano", 1), ("plano", 1), ("concorrente", 1), ("primeiro", 1)]
+tz = [t(p_, n_) for p_, n_ in IMPORTANTES]
+for i, q in enumerate(tz):
+    alvo = "#cardzoom" if CARD_INI <= q < CARD_FIM else ("#cheia1zoom" if q < CARD_INI else "#cheia2zoom")
+    volta = min(q + 1.0, (tz[i + 1] - 0.15) if i + 1 < len(tz) else q + 1.0)
+    for c in CORTES:
+        if q < c < volta + 0.5: volta = min(volta, c - 0.55)
+    a(f'tl.fromTo("{alvo}", {{scale:1}}, {{scale:1.05, duration:.45, ease:"sine.out"}}, {q - 0.08:.2f});')
+    a(f'tl.to("{alvo}", {{scale:1, duration:.5, ease:"sine.inOut"}}, {max(q + 0.4, volta):.2f});')
 for c in CORTES:
+    if c in (CARD_INI, CARD_FIM):
+        continue
     alvo = "#cardin" if CARD_INI <= c < CARD_FIM else ("#cheia1in" if c < CARD_INI else "#cheia2in")
     a(f'tl.fromTo("{alvo}", {{scale:1.06}}, {{scale:1, duration:.7, ease:"sine.out"}}, {c});')
 # palavras grandes: cada uma entra no instante em que é falada
@@ -182,11 +212,15 @@ a(f'tl.fromTo("#sombra2", {{opacity:0}}, {{opacity:1, duration:.4, ease:"sine.ou
 a(f'tl.to("#sombra2", {{opacity:0, duration:.4, ease:"sine.out"}}, 26.17);')
 # quem aparece (os vídeos ficam em camadas; troca exatamente no quadro do corte)
 a('tl.set("#cardbox", {autoAlpha:0}, 0); tl.set("#cheia2", {autoAlpha:0}, 0);')
-a(f'tl.set("#cheia1", {{autoAlpha:0}}, {CARD_INI}); tl.set("#cardbox", {{visibility:"visible"}}, {CARD_INI});')
+a(f'tl.set("#cheia1", {{autoAlpha:0}}, {CARD_INI}); tl.set("#cardbox", {{autoAlpha:1}}, {CARD_INI});')
 a(f'tl.set("#cardbox", {{autoAlpha:0}}, {CARD_FIM}); tl.set("#cheia2", {{autoAlpha:1}}, {CARD_FIM});')
 # legendas
 for i, (s, d, h, c) in enumerate(legs):
-    a(f'tl.fromTo("#lg{i}", {{opacity:0, y:6}}, {{opacity:1, y:0, duration:.18, ease:"{EN}"}}, {s});')
+    # enquanto o cartão encolhe/cresce, a legenda espera (para não passar por cima do rosto)
+    ent = max(s, CARD_INI + 0.6) if CARD_INI <= s < CARD_INI + 0.6 else s
+    a(f'tl.fromTo("#lg{i}", {{opacity:0, y:6}}, {{opacity:1, y:0, duration:.18, ease:"{EN}"}}, {ent:.2f});')
+    if c and s + d > CARD_FIM - 0.5:
+        a(f'tl.to("#lg{i}", {{opacity:0, duration:.2}}, {CARD_FIM - 0.5:.2f});')
 # final: dissolve para a logo
 a(f'tl.fromTo("#logo-final", {{opacity:0}}, {{opacity:1, duration:.6, ease:"sine.inOut"}}, {LOGO_INI});')
 
@@ -214,10 +248,13 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 .sombra {{ position:absolute; left:0; right:0; top:0; height:760px; opacity:0;
    background:linear-gradient(180deg, rgba(7,13,28,.78) 0%, rgba(7,13,28,.45) 45%, rgba(7,13,28,0) 100%); }}
 /* ela no cartão */
-#cardbox {{ position:absolute; left:170px; top:800px; width:740px; height:1040px; border-radius:40px; overflow:hidden; z-index:2;
+#cardborda {{ position:absolute; left:170px; top:800px; width:740px; height:1040px; border-radius:40px; z-index:3; opacity:0; pointer-events:none;
    border:2px solid rgba(201,173,110,.45); box-shadow:0 30px 80px rgba(0,0,0,.55); }}
+#cardbox {{ position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; z-index:2; }}
 #cardin {{ position:absolute; inset:0; }}
-#cardin video {{ position:absolute; left:-170px; top:-380px; width:1080px; height:1920px; object-fit:cover; }}
+.cam {{ position:absolute; inset:0; }} #cheia1mov, #cheia2mov, #cheia1zoom, #cheia2zoom {{ transform-origin:50% 30%; }} #cardmov, #cardzoom {{ transform-origin:50% 50%; }}
+#cardpos {{ position:absolute; left:0; top:0; width:1080px; height:1920px; }}
+#cardpos video {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
 /* textos */
 .topo, .info, .meio {{ position:absolute; inset:0; z-index:5; }}
 .rot {{ position:absolute; left:0; right:0; top:150px; text-align:center; font-weight:600; font-size:28px; letter-spacing:.34em; color:#C9AD6E; }}
@@ -274,12 +311,13 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
   <audio id="voz" class="clip" src="assets/fala.mp4" data-start="0" data-duration="{FIM_FALA}" data-track-index="5" data-volume="1"></audio>
   <div id="fundo"></div>
-  <div id="cheia1" class="cheia"><div id="cheia1in" class="cheiain">
-    <video id="v1" class="clip" src="assets/fala.mp4" data-start="0" data-duration="{CARD_INI}" data-media-start="0" data-track-index="1" muted playsinline></video></div><div class="sombra" id="sombra1"></div></div>
-  <div id="cardbox"><div id="cardin">
-    <video id="v2" class="clip" src="assets/fala.mp4" data-start="{CARD_INI}" data-duration="{round(CARD_FIM - CARD_INI, 2)}" data-media-start="{CARD_INI}" data-track-index="1" muted playsinline></video></div></div>
-  <div id="cheia2" class="cheia"><div id="cheia2in" class="cheiain">
-    <video id="v3" class="clip" src="assets/fala.mp4" data-start="{CARD_FIM}" data-duration="{round(LOGO_INI + 0.7 - CARD_FIM, 2)}" data-media-start="{CARD_FIM}" data-track-index="1" muted playsinline></video></div><div class="sombra" id="sombra2"></div></div>
+  <div id="cheia1" class="cheia"><div id="cheia1in" class="cheiain"><div id="cheia1zoom" class="cam"><div id="cheia1mov" class="cam">
+    <video id="v1" class="clip" src="assets/fala.mp4" data-start="0" data-duration="{CARD_INI}" data-media-start="0" data-track-index="1" muted playsinline></video></div></div></div><div class="sombra" id="sombra1"></div></div>
+  <div id="cardbox"><div id="cardin"><div id="cardzoom" class="cam"><div id="cardmov" class="cam"><div id="cardpos">
+    <video id="v2" class="clip" src="assets/fala.mp4" data-start="{CARD_INI}" data-duration="{round(CARD_FIM - CARD_INI, 2)}" data-media-start="{CARD_INI}" data-track-index="1" muted playsinline></video></div></div></div></div></div>
+  <div id="cardborda"></div>
+  <div id="cheia2" class="cheia"><div id="cheia2in" class="cheiain"><div id="cheia2zoom" class="cam"><div id="cheia2mov" class="cam">
+    <video id="v3" class="clip" src="assets/fala.mp4" data-start="{CARD_FIM}" data-duration="{round(LOGO_INI + 0.7 - CARD_FIM, 2)}" data-media-start="{CARD_FIM}" data-track-index="1" muted playsinline></video></div></div></div><div class="sombra" id="sombra2"></div></div>
   {chr(10).join("  " + x for x in L)}
 {leg_html}
   <video id="logo-final" class="clip" src="assets/logo_final_lento.mp4" data-start="{LOGO_INI}" data-duration="{LOGO_DUR}" data-track-index="6" muted playsinline></video>
