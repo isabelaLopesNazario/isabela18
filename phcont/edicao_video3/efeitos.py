@@ -76,12 +76,9 @@ def negativo():
     y = corpo + 0.5 * clique / np.abs(clique).max()
     return reverb(y / np.abs(y).max() * 0.42, 0.12)
 
-# poucos sons, só nos momentos que importam
+# só os whooshes nas trocas de tela (pedido da cliente)
 ev = [
-    (t("vão") - 0.02, risco()),                 # siglas sendo riscadas
     (5.89 - 0.45, whoosh()),                    # a tela cheia encolhe para o cartão
-    (t("plano") - 0.02, sino()),                # "com um plano" (positivo, dourado)
-    (t("concorrente") - 0.02, negativo()),      # "concorrente" (negativo, vermelho)
     (24.2 - 0.8 - 0.35, whoosh(0.7, 2400, 350, 0.8)),   # o cartão cresce de volta (varre de agudo para grave)
     (27.0 - 0.4, whoosh(0.9, 250, 1800, 0.7)),          # entrada da logo
 ]
