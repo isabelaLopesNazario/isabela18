@@ -186,7 +186,7 @@ for cid, ini, fim in CLIPS:
     sai = 0.45
     a(f'tl.to("#{cid} > *", {{opacity:0, y:-18, duration:{sai}, stagger:.03, ease:"power2.in"}}, {fim - sai - (0.8 if fim == CARD_FIM else 0.08):.2f});')
 # mini zoom bem leve, só nos pontos mais importantes: aproxima devagar e fica (sem ir e voltar); volta ao normal no próximo corte
-IMPORTANTES = [("acabar", 1), ("mudam", 1), ("plano", 1), ("primeiro", 1)]
+IMPORTANTES = []  # a cliente não quer zoom nenhum
 for p_, n_ in IMPORTANTES:
     q = t(p_, n_)
     alvo = "#cardzoom" if CARD_INI <= q < CARD_FIM else ("#cheia1zoom" if q < CARD_INI else "#cheia2zoom")
