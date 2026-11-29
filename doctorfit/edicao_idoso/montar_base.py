@@ -12,13 +12,17 @@ FPS = 60
 TRECHOS = [(7.5, 13.5, 1), (23.5, 30.5, 1), (38.0, 44.0, 1), (60.0, 66.0, 1), (73.0, 79.0, 1),
            (84.0, 90.0, 1), (91.5, 97.0, 1), (101.55, 103.25, 1 / 3)]
 DEDUP = "mpdecimate=hi=256:lo=64:frac=0.5"
+INTERPOLAR = {0, 1}   # trechos que o celular gravou com metade dos quadros: cria os quadros que faltam
+REFAZER = {0, 1}       # ex.: {0, 1} para refazer só esses trechos (os outros já prontos em assets/trechos)
 X = 0.5   # dissolvência entre exercícios (s)
 T = Path("assets/trechos"); T.mkdir(parents=True, exist_ok=True)
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 durs = []
 for i, (a, b, v) in enumerate(TRECHOS):     # um trecho por vez (pouca memória)
     d = (b - a) / v; durs.append(d)
-    if v < 0.5:
+    if REFAZER is not None and i not in REFAZER and (T / f"t{i}.mp4").exists():
+        continue
+    if v < 0.5 or i in INTERPOLAR:
         vf = f"{DEDUP},scale=1080:1920:flags=lanczos,setpts=PTS/{v},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
     else:
         vf = f"{DEDUP},setpts=PTS/{v},scale=1080:1920:flags=lanczos,fps={FPS}"
