@@ -29,6 +29,30 @@ def t(palavra, n=1):
                 return round(w["start"], 2)
     raise KeyError(palavra)
 
+def idx(palavra, n=1):
+    k = 0
+    for i, w in enumerate(W):
+        if re.sub(r"[^\wç]", "", w["text"].lower()) == palavra:
+            k += 1
+            if k == n:
+                return i
+    raise KeyError(palavra)
+
+PALAVRA_A_PALAVRA = []   # (id, instante) de cada palavra grande que entra junto com a fala
+def frase(pid, linhas, primeira, n=1, ouro=(), riscar=()):
+    """linhas: lista de listas de palavras (como escritas na tela); cada uma entra no instante da palavra falada correspondente"""
+    i0 = idx(primeira, n); html = []; k = 0
+    for li, linha in enumerate(linhas):
+        partes = []
+        for pal in linha:
+            wid = f"{pid}w{k}"; quando = round(W[i0 + k]["start"], 2)
+            PALAVRA_A_PALAVRA.append((wid, quando))
+            cls = "pw ouro" if pal in ouro else "pw"
+            extra = '<i class="risco"></i>' if pal in riscar else ""
+            partes.append(f'<span class="{cls}" id="{wid}">{pal}{extra}</span>'); k += 1
+        html.append(" ".join(partes))
+    return "<br>".join(html)
+
 # ---------------------------------------------------------------- legenda (1–3 palavras, minúsculas como falado)
 # grupos escolhidos à mão (até 3 palavras, quebrando onde a frase respira e nas trocas de cena)
 FRASES = ["ICMS", "ISS", "PIS e COFINS", "vão acabar", "A sua empresa", "está pronta", "para o que", "vem no lugar?",
@@ -60,39 +84,38 @@ def clip(id_, ini, dur, inner, cls="", track=3):
 
 # Cena 1 (tela cheia): os 4 tributos grandes, riscados em "acabar"
 trib = ["ICMS", "ISS", "PIS", "COFINS"]
-inner = '<div class="rot">— REFORMA TRIBUTÁRIA —</div><div class="tribs">' + "".join(
-    f'<span class="trib" id="tr{i}">{n}<i class="risco" id="rk{i}"></i></span>' for i, n in enumerate(trib)) + "</div>"
+inner = '<div class="big b1">' + frase("f1", [["ICMS", "ISS", "PIS"], ["E", "COFINS"]], "icms", ouro=set(trib), riscar=set(trib)) + '</div>' \
+        + '<div class="big b1b">' + frase("f1b", [["VÃO", "ACABAR"]], "vão", ouro={"ACABAR"}) + '</div>'
 clip("c1", 0, 3.62, inner, "topo")
-# Cena 2: pergunta
-clip("c2", 3.62, 5.89 - 3.62, '<div class="rot" id="c2r">— A SUA EMPRESA ESTÁ PRONTA? —</div><div class="big" id="c2t">O QUE VEM<br>NO <em>LUGAR?</em></div>', "topo")
+# Cena 2: a pergunta inteira, palavra por palavra
+clip("c2", 3.62, 5.89 - 3.62, '<div class="big b2">' + frase("f2", [["A", "SUA", "EMPRESA"], ["ESTÁ", "PRONTA", "PARA"], ["O", "QUE", "VEM", "NO", "LUGAR?"]], "a", 1, ouro={"EMPRESA", "LUGAR?"}) + '</div>', "topo")
 # Cena 3 (cartão): mapa IBS + CBS
-inner = '''<div class="rot">— O QUE MUDA —</div><div class="tit" id="c3t">IBS + CBS <em>MUDAM</em></div>
+inner = '''<div class="tit" id="c3t">IBS + CBS <em>MUDAM</em></div>
 <svg class="ligas" viewBox="0 0 1080 640"><path id="lg0" d="M450 440 C 410 440, 390 440, 350 440"/><path id="lg1" d="M540 520 C 540 535, 540 545, 540 560"/><path id="lg2" d="M630 440 C 670 440, 690 440, 730 440"/></svg>
 <div class="nucleo" id="nuc"><div class="raios"></div><span>IBS<br>+ CBS</span></div>
-<div class="no" id="no0" style="left:110px;top:395px"><small>IMPACTO</small>PREÇO</div>
-<div class="no" id="no1" style="left:420px;top:560px"><small>IMPACTO</small>MARGEM</div>
-<div class="no" id="no2" style="left:730px;top:395px"><small>IMPACTO</small>CRÉDITO</div>'''
+<div class="no" id="no0" style="left:110px;top:395px">PREÇO</div>
+<div class="no" id="no1" style="left:420px;top:560px">MARGEM</div>
+<div class="no" id="no2" style="left:730px;top:395px">CRÉDITO</div>'''
 clip("c3", 5.89, 10.34 - 5.89, inner, "info")
 # Cena 4: paga mais x paga menos
-inner = '''<div class="rot">— QUEM PAGA —</div><div class="tit">MAIS <em>OU</em> MENOS?</div>
-<div class="linha neg" id="pm0"><b class="sinal">↑</b><div><strong>Paga mais</strong><small>tem gente que vai pagar mais</small></div></div>
-<div class="linha pos" id="pm1"><b class="sinal">↓</b><div><strong>Paga menos</strong><small>e tem gente que vai pagar menos</small></div></div>'''
+inner = '''<div class="tit">MAIS <em>OU</em> MENOS?</div>
+<div class="linha neg" id="pm0"><b class="sinal">↑</b><div><strong>Paga mais</strong></div></div>
+<div class="linha pos" id="pm1"><b class="sinal">↓</b><div><strong>Paga menos</strong></div></div>'''
 clip("c4", 10.34, 13.10 - 10.34, inner, "info")
 # Cena 5: linha do tempo
-inner = '''<div class="rot">— TRANSIÇÃO —</div><div class="tit">A MUDANÇA DURA <em>1 ANO</em></div>
+inner = '''<div class="tit">A MUDANÇA DURA <em>1 ANO</em></div>
 <div class="regua"><div class="trilho"></div><div class="barra" id="barra"></div>''' + "".join(
-    f'<div class="marco" id="mc{i}" style="left:{40 + i * 266}px"><i></i><span>ETAPA {i + 1}</span></div>' for i in range(4)) + '''</div>
-<div class="sub" id="c5s">regras diferentes a cada etapa</div>'''
+    f'<div class="marco" id="mc{i}" style="left:{40 + i * 266}px"><i></i><span>ETAPA {i + 1}</span></div>' for i in range(4)) + '''</div>'''
 clip("c5", 13.10, 17.04 - 13.10, inner, "info")
 # Cena 6: com plano x sem plano
-inner = '''<div class="rot">— QUEM SE PREPARA —</div><div class="tit">COM PLANO <em>× SEM PLANO</em></div>
-<div class="linha pos" id="cp0"><b class="sinal">✓</b><div><strong>Você</strong><small>atravessa a mudança com um plano na mão</small></div></div>
-<div class="linha neg" id="cp1"><b class="sinal">−</b><div><strong>Concorrente</strong><small>ainda está tentando entender</small></div><span class="pilula" id="pil">plano: ?</span></div>'''
+inner = '''<div class="tit">COM PLANO <em>× SEM PLANO</em></div>
+<div class="linha pos" id="cp0"><b class="sinal">✓</b><div><strong>Você</strong></div></div>
+<div class="linha neg" id="cp1"><b class="sinal">−</b><div><strong>Concorrente</strong></div><span class="pilula" id="pil">plano: ?</span></div>'''
 clip("c6", 17.04, 23.01 - 17.04, inner, "info")
 # Cena 7 (tela cheia): desde o 1º dia
-clip("c7", 23.01, 26.17 - 23.01, '<div class="rot" id="c7r">— ESTUDANDO A MUDANÇA —</div><div class="big" id="c7t" style="font-size:132px">DESDE O <em>1º DIA</em></div>', "topo")
+clip("c7", 23.01, 26.17 - 23.01, '<div class="big b7">' + frase("f7", [["DESDE", "O", "1º", "DIA"]], "desde", ouro={"1º", "DIA"}) + '</div>', "topo")
 # Cena 8: ela desfocada + chamada
-clip("c8", 26.17, FIM_FALA - 26.17, '<div class="centro" id="c8t">CHAME A GENTE<br>NO <em>WHATSAPP</em></div>', "meio", track=7)
+clip("c8", 26.17, FIM_FALA - 26.17, '<div class="centro">' + frase("f8", [["CHAME", "A", "GENTE"], ["NO", "WHATSAPP"]], "chame", ouro={"WHATSAPP"}) + '</div>', "meio", track=7)
 
 leg_html = "\n".join(f'<div id="lg{i}" class="clip leg {"leg-card" if c else "leg-cheia"}" data-start="{s}" data-duration="{d}" data-track-index="8">{h}</div>'
                      for i, (s, d, h, c) in enumerate(legs))
@@ -101,16 +124,13 @@ A = []  # animações (gsap)
 def a(js): A.append("      " + js)
 EN = "power2.out"
 # cena 1
-a(f'tl.fromTo("#c1 .rot", {{opacity:0, y:10}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, 0.05);')
 for i, n in enumerate(trib):
-    a(f'tl.fromTo("#tr{i}", {{opacity:0, y:16}}, {{opacity:1, y:0, duration:.6, ease:"{EN}"}}, {max(0.05, t(n.lower()) - 0.05)});')
-    a(f'tl.fromTo("#rk{i}", {{scaleX:0}}, {{scaleX:1, duration:.45, ease:"power2.inOut"}}, {t("acabar") + i * 0.09:.2f});')
-    a(f'tl.to("#tr{i}", {{color:"rgba(247,245,246,.45)", duration:.4}}, {t("acabar") + i * 0.09:.2f});')
+    wid = ["f1w0", "f1w1", "f1w2", "f1w4"][i]
+    a(f'tl.fromTo("#{wid} .risco", {{scaleX:0}}, {{scaleX:1, duration:.45, ease:"power2.inOut"}}, {t("acabar") + i * 0.09:.2f});')
+    a(f'tl.to("#{wid}", {{color:"rgba(247,245,246,.45)", duration:.4}}, {t("acabar") + i * 0.09:.2f});')
 # cena 2
-a(f'tl.fromTo("#c2r", {{opacity:0, y:10}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, 3.7);')
-a(f'tl.fromTo("#c2t", {{opacity:0, y:18}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("que", 1) - 0.1});')
 # cena 3
-a(f'tl.fromTo("#c3 .rot, #c3t", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 5.95);')
+a(f'tl.fromTo("#c3t", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 5.95);')
 a(f'tl.fromTo("#nuc", {{opacity:0, scale:.85}}, {{opacity:1, scale:1, duration:.9, ease:"{EN}"}}, {t("ibs")});')
 a(f'tl.fromTo("#nuc .raios", {{rotation:0}}, {{rotation:40, duration:4.5, ease:"none"}}, {t("ibs")});')
 for i, p in enumerate(["preço", "margem", "crédito"]):
@@ -120,37 +140,40 @@ for i, p in enumerate(["preço", "margem", "crédito"]):
     if i:
         a(f'tl.to("#no{i - 1}", {{borderColor:"rgba(201,173,110,.35)", boxShadow:"0 0 0 rgba(0,0,0,0)", duration:.4}}, {t(p):.2f});')
 # cena 4
-a(f'tl.fromTo("#c4 .rot, #c4 .tit", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 10.4);')
+a(f'tl.fromTo("#c4 .tit", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 10.4);')
 a(f'tl.fromTo("#pm0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {t("mais") - 0.3:.2f});')
 a(f'tl.to("#pm0", {{borderColor:"#A33A46", duration:.4}}, {t("mais"):.2f});')
 a(f'tl.fromTo("#pm1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {t("menos") - 0.3:.2f});')
 a(f'tl.to("#pm1", {{borderColor:"#C9AD6E", duration:.4}}, {t("menos"):.2f});')
 a(f'tl.to("#pm0", {{borderColor:"rgba(163,58,70,.45)", duration:.4}}, {t("menos"):.2f});')
 # cena 5
-a(f'tl.fromTo("#c5 .rot, #c5 .tit", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 13.15);')
+a(f'tl.fromTo("#c5 .tit", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 13.15);')
 a(f'tl.fromTo("#c5 .regua", {{opacity:0}}, {{opacity:1, duration:.6}}, 13.5);')
 a(f'tl.fromTo("#barra", {{width:0}}, {{width:838, duration:{t("etapa") + 0.3 - t("ano"):.2f}, ease:"sine.inOut"}}, {t("ano"):.2f});')
 for i, quando in enumerate([t("ano"), t("regras"), t("cada"), t("etapa")]):
     a(f'tl.to("#mc{i} i", {{borderColor:"#C9AD6E", backgroundColor:"#C9AD6E", boxShadow:"0 0 18px rgba(201,173,110,.6)", duration:.35}}, {quando + 0.1:.2f});')
     a(f'tl.to("#mc{i} span", {{color:"#C9AD6E", duration:.35}}, {quando + 0.1:.2f});')
-a(f'tl.fromTo("#c5s", {{opacity:0, y:10}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {t("regras"):.2f});')
 # cena 6
-a(f'tl.fromTo("#c6 .rot, #c6 .tit", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 17.1);')
+a(f'tl.fromTo("#c6 .tit", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:.7, stagger:.12, ease:"{EN}"}}, 17.1);')
 a(f'tl.fromTo("#cp0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {t("atravessar"):.2f});')
 a(f'tl.to("#cp0", {{borderColor:"#C9AD6E", boxShadow:"0 0 26px rgba(201,173,110,.25)", duration:.4}}, {t("plano"):.2f});')
 a(f'tl.fromTo("#cp1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {t("concorrente") - 0.2:.2f});')
 a(f'tl.fromTo("#pil", {{opacity:0, scale:.8, rotation:-8}}, {{opacity:1, scale:1, rotation:-6, duration:.6, ease:"{EN}"}}, {t("entender") - 0.1:.2f});')
 # cena 7
-a(f'tl.fromTo("#c7r", {{opacity:0, y:10}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {t("estudando") - 0.3:.2f});')
-a(f'tl.fromTo("#c7t", {{opacity:0, y:18}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("desde") - 0.1:.2f});')
 # cena 8: ela desfoca e a chamada entra no meio
 a(f'tl.fromTo("#cheia2", {{filter:"blur(0px) brightness(1)"}}, {{filter:"blur(22px) brightness(.55)", duration:.6, ease:"sine.out"}}, 26.17);')
-a(f'tl.fromTo("#c8t", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.6, ease:"{EN}"}}, 26.25);')
 # entrada do cartão (no quadro do corte) e "socos" leves nas outras emendas
 a(f'tl.fromTo("#cardbox", {{opacity:0, y:30}}, {{opacity:1, y:0, duration:.7, ease:"{EN}"}}, {CARD_INI});')
 for c in CORTES:
     alvo = "#cardin" if CARD_INI <= c < CARD_FIM else ("#cheia1in" if c < CARD_INI else "#cheia2in")
     a(f'tl.fromTo("{alvo}", {{scale:1.06}}, {{scale:1, duration:.7, ease:"sine.out"}}, {c});')
+# palavras grandes: cada uma entra no instante em que é falada
+for wid, quando in PALAVRA_A_PALAVRA:
+    a(f'tl.fromTo("#{wid}", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.35, ease:"{EN}"}}, {max(0, quando - 0.04):.2f});')
+# sombreado azul-marinho no alto: só aparece junto com as palavras
+a(f'tl.fromTo("#sombra1", {{opacity:0}}, {{opacity:1, duration:.4, ease:"sine.out"}}, 0);')
+a(f'tl.fromTo("#sombra2", {{opacity:0}}, {{opacity:1, duration:.4, ease:"sine.out"}}, {t("desde") - 0.04:.2f});')
+a(f'tl.to("#sombra2", {{opacity:0, duration:.4, ease:"sine.out"}}, 26.17);')
 # quem aparece (os vídeos ficam em camadas; troca exatamente no quadro do corte)
 a('tl.set("#cardbox", {autoAlpha:0}, 0); tl.set("#cheia2", {autoAlpha:0}, 0);')
 a(f'tl.set("#cheia1", {{autoAlpha:0}}, {CARD_INI}); tl.set("#cardbox", {{visibility:"visible"}}, {CARD_INI});')
@@ -182,7 +205,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 .cheia {{ position:absolute; inset:0; overflow:hidden; z-index:2; }}
 .cheiain {{ position:absolute; inset:0; }}
 .cheia video {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
-.cheia::after {{ content:""; position:absolute; left:0; right:0; top:0; height:760px;
+.sombra {{ position:absolute; left:0; right:0; top:0; height:760px; opacity:0;
    background:linear-gradient(180deg, rgba(7,13,28,.78) 0%, rgba(7,13,28,.45) 45%, rgba(7,13,28,0) 100%); }}
 /* ela no cartão */
 #cardbox {{ position:absolute; left:170px; top:800px; width:740px; height:1040px; border-radius:40px; overflow:hidden; z-index:2;
@@ -192,12 +215,14 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 /* textos */
 .topo, .info, .meio {{ position:absolute; inset:0; z-index:5; }}
 .rot {{ position:absolute; left:0; right:0; top:150px; text-align:center; font-weight:600; font-size:28px; letter-spacing:.34em; color:#C9AD6E; }}
+.pw {{ display:inline-block; position:relative; }} .pw.ouro {{ color:#C9AD6E; }}
+.big.b1 {{ top:105px; font-size:118px; line-height:1.08; }} .big.b1b {{ top:362px; font-size:92px; }} .big.b2 {{ top:100px; font-size:98px; line-height:1.14; }} .big.b7 {{ top:190px; font-size:132px; }}
 .tribs {{ position:absolute; left:60px; right:60px; top:200px; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 34px; }}
 .trib {{ position:relative; font-family:Oswald, sans-serif; font-weight:700; font-size:120px; line-height:1.02; color:#C9AD6E; }}
 .risco {{ position:absolute; left:-8px; right:-8px; top:52%; height:12px; background:#A33A46; transform-origin:left center; border-radius:3px; }}
 .big {{ position:absolute; left:0; right:0; top:210px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:150px; line-height:1.0; }}
 .big em, .tit em, .centro em {{ font-style:normal; color:#C9AD6E; }}
-.tit {{ position:absolute; left:40px; right:40px; top:205px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:84px; line-height:1.05; }}
+.tit {{ position:absolute; left:40px; right:40px; top:170px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:84px; line-height:1.05; }}
 .centro {{ position:absolute; left:0; right:0; top:760px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:132px; line-height:1.02; }}
 /* mapa */
 .ligas {{ position:absolute; left:0; top:0; width:1080px; height:640px; }}
@@ -244,11 +269,11 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
   <audio id="voz" class="clip" src="assets/fala.mp4" data-start="0" data-duration="{FIM_FALA}" data-track-index="5" data-volume="1"></audio>
   <div id="fundo"></div>
   <div id="cheia1" class="cheia"><div id="cheia1in" class="cheiain">
-    <video id="v1" class="clip" src="assets/fala.mp4" data-start="0" data-duration="{CARD_INI}" data-media-start="0" data-track-index="1" muted playsinline></video></div></div>
+    <video id="v1" class="clip" src="assets/fala.mp4" data-start="0" data-duration="{CARD_INI}" data-media-start="0" data-track-index="1" muted playsinline></video></div><div class="sombra" id="sombra1"></div></div>
   <div id="cardbox"><div id="cardin">
     <video id="v2" class="clip" src="assets/fala.mp4" data-start="{CARD_INI}" data-duration="{round(CARD_FIM - CARD_INI, 2)}" data-media-start="{CARD_INI}" data-track-index="1" muted playsinline></video></div></div>
   <div id="cheia2" class="cheia"><div id="cheia2in" class="cheiain">
-    <video id="v3" class="clip" src="assets/fala.mp4" data-start="{CARD_FIM}" data-duration="{round(LOGO_INI + 0.7 - CARD_FIM, 2)}" data-media-start="{CARD_FIM}" data-track-index="1" muted playsinline></video></div></div>
+    <video id="v3" class="clip" src="assets/fala.mp4" data-start="{CARD_FIM}" data-duration="{round(LOGO_INI + 0.7 - CARD_FIM, 2)}" data-media-start="{CARD_FIM}" data-track-index="1" muted playsinline></video></div><div class="sombra" id="sombra2"></div></div>
   {chr(10).join("  " + x for x in L)}
 {leg_html}
   <video id="logo-final" class="clip" src="assets/logo_final_lento.mp4" data-start="{LOGO_INI}" data-duration="{LOGO_DUR}" data-track-index="6" muted playsinline></video>

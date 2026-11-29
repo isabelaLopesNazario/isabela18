@@ -188,6 +188,9 @@ Fontes: Oswald (títulos), Poppins (legenda e cartões).
 5. **Mostrar mais dela** na tela dividida, não só o rosto. A partir do vídeo 2: faixa animada menor e mais alta (`SPLIT_TOP = 700`).
 9. **Sem barra de progresso** (a barra dourada de tempo no topo foi recusada).
 10. **Divisão entre as metades só com sombreado suave**, sem linha dourada e sem sombra forte.
+12. **Sem rótulos pequenos** ("— PONTO 1 —", letrinhas espaçadas com tracinho dos lados, subtítulos miúdos nas caixas): só as palavras principais (vídeo 3).
+13. **Frases grandes em tela cheia entram palavra por palavra**, cada uma no instante em que ela fala (vídeo 3).
+14. **O sombreado azul-marinho atrás do texto só aparece junto com as palavras**; sem texto em cima, sem sombreado (vídeo 3).
 11. **Mapa grande e centralizado** na tela cheia (no centro um desenho do tema, como o prédio "SUA EMPRESA"; o rosto dela no círculo foi recusado, temas em círculos de ~220 px), com a legenda **mais baixa** (y ≈ 1640) para não cobrir o mapa. As anotações ficam para fora, onde as linhas não passam.
 8. **Nunca a mesma coisa sempre:** varie o estilo e traga elementos novos a cada vídeo (veja "Variar o estilo").
 6. **Vibe leve, gráficos subindo devagar, final calmo e sem travadas nos cortes**: veja as boas práticas da `edicao-video`.
