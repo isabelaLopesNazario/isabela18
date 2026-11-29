@@ -34,9 +34,9 @@ a(f'tl.to("#abre .abre, #abre-s", {{opacity:0, y:-10, duration:.7, ease:"power2.
 for i, (nome, ben) in CARTOES.items():
     ini, fim = INI[i] + 0.5, INI[i] + DUR[i] - 0.5
     H.append(f'<div id="ex{i}" class="clip" data-start="{ini:.2f}" data-duration="{fim - ini:.2f}" data-track-index="3">'
-             f'<div class="cartao" id="cx{i}"><div class="num">{i:02d}</div><div><div class="nome">{nome}</div><div class="ben">{dest(ben)}</div></div></div></div>')
-    a(f'tl.fromTo("#cx{i}", {{opacity:0, x:-18}}, {{opacity:1, x:0, duration:.9, ease:"power2.out"}}, {ini + 0.1:.2f});')
-    a(f'tl.to("#cx{i}", {{opacity:0, x:-12, duration:.6, ease:"power2.in"}}, {fim - 0.62:.2f});')
+             f'<div class="faixa"><div class="cartao" id="cx{i}"><div class="num">{i:02d}</div><div><div class="nome">{nome}</div><div class="ben">{dest(ben)}</div></div></div></div></div>')
+    a(f'tl.fromTo("#cx{i}", {{opacity:0, y:16}}, {{opacity:1, y:0, duration:.9, ease:"power2.out"}}, {ini + 0.1:.2f});')
+    a(f'tl.to("#cx{i}", {{opacity:0, y:10, duration:.6, ease:"power2.in"}}, {fim - 0.62:.2f});')
 # abraço
 ih = INI[-1]
 H.append(f'<div id="fim" class="clip" data-start="{ih:.2f}" data-duration="{BASE - ih:.2f}" data-track-index="3">'
@@ -66,7 +66,8 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; 
 .abre-t.ser {{ font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:118px; color:#CCF200; margin-top:4px; }}
 .traco {{ width:120px; height:6px; background:#CCF200; margin:26px auto 0; border-radius:3px; }}
 .abre-sub {{ font-size:36px; font-weight:500; margin-top:22px; color:rgba(248,248,248,.92); }}
-.cartao {{ position:absolute; left:64px; top:290px; display:flex; align-items:center; gap:26px; padding:24px 34px 24px 26px; border-radius:24px;
+.faixa {{ position:absolute; left:0; right:0; top:1230px; text-align:center; }}
+.cartao {{ display:inline-flex; text-align:left; align-items:center; gap:26px; padding:24px 34px 24px 26px; border-radius:24px;
    background:rgba(12,12,12,.86); border:1.5px solid rgba(204,242,0,.55); box-shadow:0 12px 40px rgba(0,0,0,.35); }}
 .num {{ font-family:Oswald, sans-serif; font-weight:700; font-size:58px; color:#CCF200; line-height:1; }}
 .nome {{ font-family:Oswald, sans-serif; font-weight:700; font-size:48px; letter-spacing:.02em; line-height:1.05; }}
