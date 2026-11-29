@@ -96,9 +96,9 @@ trib = ["ICMS", "ISS", "PIS", "COFINS"]
 inner = '<div class="big b1">' + frase("f1", [[("ICMS", "icms", 1), ("ISS", "iss", 1)], [("PIS", "pis", 1), ("COFINS", "cofins", 1)]],
                                        ouro=set(trib), riscar=set(trib)) + '</div>'
 
-clip("c1", 0, 4.35, inner, "topo")   # as siglas riscadas ficam na tela até "está" (mais tempo para ler)
+clip("c1", 0, 4.25, inner, "topo")   # as siglas riscadas ficam na tela até "está" (mais tempo para ler)
 # Cena 2: pergunta curta
-clip("c2", 4.15, 5.89 - 4.15, '<div class="big b2">' + frase("f2", [[("ESTÁ", "está", 1), ("PRONTA?", "pronta", 1)]],
+clip("c2", 4.10, 5.89 - 4.10, '<div class="big b2">' + frase("f2", [[("ESTÁ", "está", 1), ("PRONTA?", "pronta", 1)]],
                                                              ouro={"EMPRESA", "PRONTA?"}) + '</div>', "topo")
 # Cena 3 (cartão): IBS + CBS no alto; no círculo, "MUDAM"; setas apontando o que muda
 inner = ('<div class="tit">' + frase("f3", [[("IBS", "ibs", 1), ("+", "e", 2), ("CBS", "cbs", 1)]], ouro={"IBS", "CBS"}) + '</div>'
@@ -143,8 +143,8 @@ EN = "power2.out"
 # cena 1: riscos
 for i, n in enumerate(trib):
     wid = ["f1w0", "f1w1", "f1w2", "f1w3"][i]
-    a(f'tl.fromTo("#{wid} .risco", {{scaleX:0}}, {{scaleX:1, duration:.4, ease:"power2.inOut"}}, {t("vão") + i * 0.1:.2f});')
-    a(f'tl.to("#{wid}", {{color:"rgba(247,245,246,.45)", duration:.4}}, {t("vão") + i * 0.1:.2f});')
+    a(f'tl.fromTo("#{wid} .risco", {{scaleX:0}}, {{scaleX:1, duration:.32, ease:"power2.out"}}, {t("vão") + i * 0.07:.2f});')
+    a(f'tl.to("#{wid}", {{color:"rgba(247,245,246,.45)", duration:.32}}, {t("vão") + i * 0.07:.2f});')
 # cena 3: círculo surge com "mudam"; setas se desenham e apontam cada item na hora em que é falado
 a(f'tl.fromTo("#nuc", {{opacity:0, scale:.8}}, {{opacity:1, scale:1, duration:.8, ease:"{EN}"}}, {t("mudam") - 0.25:.2f});')
 a(f'tl.fromTo("#nuc .raios", {{rotation:0}}, {{rotation:40, duration:3.5, ease:"none"}}, {t("mudam") - 0.25:.2f});')
