@@ -12,12 +12,12 @@ for w in W:
 
 FIM_FALA = 27.30
 CORTES = [3.62, 5.89, 10.34, 13.10, 13.88, 23.01, 26.17]           # emendas da fala (troca de layout ou "soco" leve)
-CARD_INI, CARD_FIM = 5.89, 23.01                                    # trecho com ela no cartão
+CARD_INI, CARD_FIM = 5.89, 24.20                                    # trecho com ela no cartão
 LOGO_INI, LOGO_DUR = FIM_FALA - 0.3, 4.7
 TOTAL = round(LOGO_INI + LOGO_DUR, 2)
 DEST = {"icms", "iss", "pis", "cofins", "acabar", "empresa", "lugar", "ibs", "cbs", "preço", "margem", "crédito", "mais",
         "menos", "ano", "etapa", "plano", "concorrente", "entender", "estudando", "primeiro", "dia", "whatsapp"}
-CENAS = [0, 3.62, 5.89, 10.34, 13.10, 17.04, 23.01, 26.17, FIM_FALA]
+CENAS = [0, 3.62, 5.89, 11.20, 14.22, 18.90, 24.20, 26.17, FIM_FALA]
 
 def t(palavra, n=1):
     """instante em que a n-ésima ocorrência da palavra começa"""
@@ -81,7 +81,7 @@ for gi, g in enumerate(grupos):
         return f"<b>{txt}</b>" if chave in DEST else txt
     html = " ".join(fmt(w) for w in g)
     html = html[0].upper() + html[1:] if gi == 0 else html
-    cartao = CARD_INI <= ini < CARD_FIM
+    cartao = CARD_INI <= ini < CARD_FIM - 0.8
     legs.append((round(ini, 2), round(min(fim, CENAS[[c for c in range(len(CENAS)) if CENAS[c] <= ini][-1] + 1]) - ini, 2), html, cartao))
 
 # ---------------------------------------------------------------- HTML
@@ -109,22 +109,22 @@ inner = ('<div class="tit">' + frase("f3", [[("IBS", "ibs", 1), ("+", "e", 2), (
          + '<div class="no" id="no0" style="left:50px;top:375px">' + frase("f3a", [[("PREÇO", "preço", 1)]]) + '</div>'
          + '<div class="no" id="no1" style="left:420px;top:582px">' + frase("f3b", [[("MARGEM", "margem", 1)]]) + '</div>'
          + '<div class="no" id="no2" style="left:790px;top:375px">' + frase("f3c", [[("CRÉDITO", "crédito", 1)]]) + '</div>')
-clip("c3", 5.89, 10.34 - 5.89, inner, "info")
+clip("c3", 5.89, 11.20 - 5.89, inner, "info")
 # Cena 4: paga mais (dourado) x paga menos (vermelho, negativo)
 inner = ('<div class="linha pos" id="pm0"><b class="sinal">↑</b><strong>' + frase("f4a", [[("PAGA", "pagar", 1), ("MAIS", "mais", 1)]]) + '</strong></div>'
          + '<div class="linha neg" id="pm1"><b class="sinal">↓</b><strong>' + frase("f4b", [[("PAGA", "pagar", 2), ("MENOS", "menos", 1)]]) + '</strong></div>')
-clip("c4", 10.34, 13.10 - 10.34, inner, "info")
+clip("c4", 11.20, 14.22 - 11.20, inner, "info")
 # Cena 5: dura 1 ano + linha do tempo com as etapas entrando na fala
 inner = ('<div class="tit">' + frase("f5", [[("DURA", "dura", 1), ("1", "um", 1), ("ANO", "ano", 1)]], ouro={"1", "ANO"}) + '</div>'
          + '<div class="regua"><div class="trilho"></div><div class="barra" id="barra"></div>'
          + "".join(f'<div class="marco" id="mc{i}" style="left:{40 + i * 266}px"><i></i><span>ETAPA {i + 1}</span></div>' for i in range(4)) + '</div>')
-clip("c5", 13.10, 17.04 - 13.10, inner, "info")
+clip("c5", 14.22, 18.90 - 14.22, inner, "info")
 # Cena 6: com um plano (dourado) x concorrente tentando entender (vermelho)
 inner = ('<div class="linha pos" id="cp0"><b class="sinal">✓</b><strong>' + frase("f6a", [[("COM", "com", 2), ("UM", "um", 2), ("PLANO", "plano", 1)]]) + '</strong></div>'
          + '<div class="linha neg" id="cp1"><b class="sinal">−</b><strong>' + frase("f6b", [[("CONCORRENTE", "concorrente", 1)]]) + '</strong></div>')
-clip("c6", 17.04, 23.01 - 17.04, inner, "info")
+clip("c6", 18.90, CARD_FIM - 18.90, inner, "info")
 # Cena 7 (tela cheia): desde o 1º dia
-clip("c7", 23.01, 26.17 - 23.01, '<div class="big b7">' + frase("f7", [[("DESDE", "desde", 1), ("O", "desde", 1), ("1º", "primeiro", 1), ("DIA", "dia", 1)]], ouro={"1º", "DIA"}) + '</div>', "topo")
+clip("c7", CARD_FIM, 26.17 - CARD_FIM, '<div class="big b7">' + frase("f7", [[("DESDE", "desde", 1), ("O", "desde", 1), ("1º", "primeiro", 1), ("DIA", "dia", 1)]], ouro={"1º", "DIA"}) + '</div>', "topo")
 # Cena 8: ela desfocada + chamada
 clip("c8", 26.17, FIM_FALA - 26.17, '<div class="centro">' + frase("f8", [["CHAME", "A", "GENTE"], ["NO", "WHATSAPP"]], "chame", ouro={"WHATSAPP"}) + '</div>', "meio", track=7)
 
@@ -145,14 +145,14 @@ a(f'tl.fromTo("#nuc .raios", {{rotation:0}}, {{rotation:40, duration:3.5, ease:"
 for i, pal in enumerate(["preço", "margem", "crédito"]):
     a(f'tl.fromTo("#lg{i}", {{strokeDashoffset:140}}, {{strokeDashoffset:0, duration:.45, ease:"sine.inOut"}}, {t(pal) - 0.45:.2f});')
     a(f'tl.fromTo("#pt{i}", {{opacity:0}}, {{opacity:1, duration:.15}}, {t(pal) - 0.05:.2f});')
-    a(f'tl.fromTo("#no{i}", {{opacity:0, scale:.9}}, {{opacity:1, scale:1, duration:.5, ease:"{EN}"}}, {t(pal) - 0.08:.2f});')
+    a(f'tl.fromTo("#no{i}", {{opacity:0, scale:.9}}, {{opacity:1, scale:1, duration:.8, ease:"{EN}"}}, {t(pal) - 0.08:.2f});')
     a(f'tl.to("#no{i}", {{borderColor:"#C9AD6E", boxShadow:"0 0 26px rgba(201,173,110,.35)", duration:.35}}, {t(pal):.2f});')
     if i:
         a(f'tl.to("#no{i - 1}", {{borderColor:"rgba(201,173,110,.35)", boxShadow:"0 0 0 rgba(0,0,0,0)", duration:.35}}, {t(pal):.2f});')
 # cena 4: as caixas aparecem com a primeira palavra; mais = dourado, menos = vermelho
-a(f'tl.fromTo("#pm0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.5, ease:"{EN}"}}, {t("pagar") - 0.1:.2f});')
+a(f'tl.fromTo("#pm0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("pagar") - 0.1:.2f});')
 a(f'tl.to("#pm0", {{borderColor:"#C9AD6E", boxShadow:"0 0 26px rgba(201,173,110,.3)", duration:.35}}, {t("mais"):.2f});')
-a(f'tl.fromTo("#pm1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.5, ease:"{EN}"}}, {t("pagar", 2) - 0.1:.2f});')
+a(f'tl.fromTo("#pm1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("pagar", 2) - 0.1:.2f});')
 a(f'tl.to("#pm1", {{borderColor:"#C2414F", boxShadow:"0 0 26px rgba(194,65,79,.3)", duration:.35}}, {t("menos"):.2f});')
 a(f'tl.to("#pm0", {{boxShadow:"0 0 0 rgba(0,0,0,0)", duration:.35}}, {t("menos"):.2f});')
 # cena 5: régua entra com "ano"; cada etapa surge numa palavra
@@ -163,9 +163,9 @@ for i, quando in enumerate([t("ano"), t("regras"), t("cada"), t("etapa")]):
     a(f'tl.to("#mc{i} i", {{borderColor:"#C9AD6E", backgroundColor:"#C9AD6E", boxShadow:"0 0 18px rgba(201,173,110,.6)", duration:.35}}, {quando + 0.1:.2f});')
     a(f'tl.to("#mc{i} span", {{color:"#C9AD6E", duration:.35}}, {quando + 0.1:.2f});')
 # cena 6
-a(f'tl.fromTo("#cp0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.5, ease:"{EN}"}}, {t("com", 2) - 0.1:.2f});')
+a(f'tl.fromTo("#cp0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("com", 2) - 0.1:.2f});')
 a(f'tl.to("#cp0", {{borderColor:"#C9AD6E", boxShadow:"0 0 26px rgba(201,173,110,.3)", duration:.35}}, {t("plano"):.2f});')
-a(f'tl.fromTo("#cp1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.5, ease:"{EN}"}}, {t("concorrente") - 0.1:.2f});')
+a(f'tl.fromTo("#cp1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("concorrente") - 0.1:.2f});')
 a(f'tl.to("#cp1", {{borderColor:"#C2414F", duration:.35}}, {t("concorrente"):.2f});')
 # cena 7
 # cena 8: ela desfoca e a chamada entra no meio
@@ -173,18 +173,18 @@ a(f'tl.fromTo("#cheia2", {{filter:"blur(0px) brightness(1)"}}, {{filter:"blur(22
 # entrada do cartão (no quadro do corte) e "socos" leves nas outras emendas
 # troca de tela sincronizada: a tela cheia "encolhe" para dentro do cartão e, no fim, o cartão cresce de volta
 # (posição por transform x/y; só largura/altura mudam de tamanho)
-a(f'tl.fromTo("#cardbox", {{x:0, y:0, width:1080, height:1920, borderRadius:0}}, {{x:170, y:800, width:740, height:1040, borderRadius:40, duration:.75, ease:"power3.inOut"}}, {CARD_INI});')
-a(f'tl.fromTo("#cardpos", {{x:0, y:0}}, {{x:-170, y:-380, duration:.75, ease:"power3.inOut"}}, {CARD_INI});')
-a(f'tl.fromTo("#cardborda", {{opacity:0}}, {{opacity:1, duration:.3}}, {CARD_INI + 0.55:.2f});')
-a(f'tl.to("#cardborda", {{opacity:0, duration:.15}}, {CARD_FIM - 0.5:.2f});')
-a(f'tl.to("#cardbox", {{x:0, y:0, width:1080, height:1920, borderRadius:0, duration:.5, ease:"power3.inOut"}}, {CARD_FIM - 0.5:.2f});')
-a(f'tl.to("#cardpos", {{x:0, y:0, duration:.5, ease:"power3.inOut"}}, {CARD_FIM - 0.5:.2f});')
+a(f'tl.fromTo("#cardbox", {{x:0, y:0, width:1080, height:1920, borderRadius:0}}, {{x:170, y:800, width:740, height:1040, borderRadius:40, duration:1.0, ease:"power3.inOut"}}, {CARD_INI});')
+a(f'tl.fromTo("#cardpos", {{x:0, y:0}}, {{x:-170, y:-380, duration:1.0, ease:"power3.inOut"}}, {CARD_INI});')
+a(f'tl.fromTo("#cardborda", {{opacity:0}}, {{opacity:1, duration:.3}}, {CARD_INI + 0.8:.2f});')
+a(f'tl.to("#cardborda", {{opacity:0, duration:.2}}, {CARD_FIM - 0.8:.2f});')
+a(f'tl.to("#cardbox", {{x:0, y:0, width:1080, height:1920, borderRadius:0, duration:.8, ease:"power3.inOut"}}, {CARD_FIM - 0.8:.2f});')
+a(f'tl.to("#cardpos", {{x:0, y:0, duration:.8, ease:"power3.inOut"}}, {CARD_FIM - 0.8:.2f});')
 # saída sincronizada dos textos: tudo da tela que está saindo sobe e some junto, enquanto a próxima entra
 for cid, ini, fim in CLIPS:
     if cid == "c8":
         continue
-    sai = 0.5 if fim == CARD_FIM else 0.3
-    a(f'tl.to("#{cid} > *", {{opacity:0, y:-18, duration:{sai}, stagger:.04, ease:"power2.in"}}, {fim - sai - 0.06:.2f});')
+    sai = 0.45
+    a(f'tl.to("#{cid} > *", {{opacity:0, y:-18, duration:{sai}, stagger:.03, ease:"power2.in"}}, {fim - sai - (0.8 if fim == CARD_FIM else 0.08):.2f});')
 # vai e vem contínuo (ela "respira" para frente e para trás)
 for alvo, ini, fim in [("#cheia1mov", 0, CARD_INI), ("#cardmov", CARD_INI, CARD_FIM), ("#cheia2mov", CARD_FIM, LOGO_INI + 0.7)]:
     a(f'tl.fromTo("{alvo}", {{scale:1, y:0}}, {{scale:1.04, y:-10, duration:1.6, ease:"sine.inOut", repeat:{int((fim - ini) / 1.6)}, yoyo:true}}, {ini});')
@@ -205,7 +205,7 @@ for c in CORTES:
     a(f'tl.fromTo("{alvo}", {{scale:1.06}}, {{scale:1, duration:.7, ease:"sine.out"}}, {c});')
 # palavras grandes: cada uma entra no instante em que é falada
 for wid, quando in PALAVRA_A_PALAVRA:
-    a(f'tl.fromTo("#{wid} .l", {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.32, stagger:.035, ease:"{EN}"}}, {max(0, quando - 0.04):.2f});')
+    a(f'tl.fromTo("#{wid} .l", {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"{EN}"}}, {max(0, quando - 0.08):.2f});')
 # sombreado azul-marinho no alto: só aparece junto com as palavras
 a(f'tl.fromTo("#sombra1", {{opacity:0}}, {{opacity:1, duration:.4, ease:"sine.out"}}, 0);')
 a(f'tl.fromTo("#sombra2", {{opacity:0}}, {{opacity:1, duration:.4, ease:"sine.out"}}, {t("desde") - 0.04:.2f});')
@@ -217,10 +217,10 @@ a(f'tl.set("#cardbox", {{autoAlpha:0}}, {CARD_FIM}); tl.set("#cheia2", {{autoAlp
 # legendas
 for i, (s, d, h, c) in enumerate(legs):
     # enquanto o cartão encolhe/cresce, a legenda espera (para não passar por cima do rosto)
-    ent = max(s, CARD_INI + 0.6) if CARD_INI <= s < CARD_INI + 0.6 else s
+    ent = max(s, CARD_INI + 0.85) if CARD_INI <= s < CARD_INI + 0.85 else s
     a(f'tl.fromTo("#lg{i}", {{opacity:0, y:6}}, {{opacity:1, y:0, duration:.18, ease:"{EN}"}}, {ent:.2f});')
-    if c and s + d > CARD_FIM - 0.5:
-        a(f'tl.to("#lg{i}", {{opacity:0, duration:.2}}, {CARD_FIM - 0.5:.2f});')
+    if c and s + d > CARD_FIM - 0.8:
+        a(f'tl.to("#lg{i}", {{opacity:0, duration:.2}}, {CARD_FIM - 0.8:.2f});')
 # final: dissolve para a logo
 a(f'tl.fromTo("#logo-final", {{opacity:0}}, {{opacity:1, duration:.6, ease:"sine.inOut"}}, {LOGO_INI});')
 
