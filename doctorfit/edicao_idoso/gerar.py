@@ -15,7 +15,7 @@ CARTOES = {1: ("AGACHAMENTO NA CAIXA", "sentar e levantar com *segurança*"),
            3: ("OMBROS E EQUILÍBRIO", "movimento com *controle*"),
            4: ("COSTAS E RESPIRAÇÃO", "mais *fôlego* no dia a dia"),
            5: ("EQUILÍBRIO", "passos mais *firmes*"),
-           6: ("FORÇA NO DIA A DIA", "autonomia nas *tarefas*")}
+           6: ("HIDRATAÇÃO", "cuidado em cada *pausa*")}
 dest = lambda s: __import__("re").sub(r"\*(.+?)\*", r"<em>\1</em>", s)
 
 H, A = [], []
@@ -66,7 +66,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; 
 .abre-t.ser {{ font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:118px; color:#CCF200; margin-top:4px; }}
 .traco {{ width:120px; height:6px; background:#CCF200; margin:26px auto 0; border-radius:3px; }}
 .abre-sub {{ font-size:36px; font-weight:500; margin-top:22px; color:rgba(248,248,248,.92); }}
-.faixa {{ position:absolute; left:0; right:0; top:290px; text-align:center; }}
+.faixa {{ position:absolute; left:0; right:0; top:1230px; text-align:center; }}
 .cartao {{ display:inline-flex; text-align:left; align-items:center; gap:26px; padding:24px 34px 24px 26px; border-radius:24px;
    background:rgba(12,12,12,.86); border:1.5px solid rgba(204,242,0,.55); box-shadow:0 12px 40px rgba(0,0,0,.35); }}
 .num {{ font-family:Oswald, sans-serif; font-weight:700; font-size:58px; color:#CCF200; line-height:1; }}
