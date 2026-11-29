@@ -164,7 +164,9 @@ a(f'tl.to("#pm0", {{boxShadow:"0 0 0 rgba(0,0,0,0)", duration:.35}}, {t("menos")
 # cena 5: régua entra com "ano"; cada etapa surge numa palavra
 a(f'tl.fromTo("#c5 .base", {{scaleX:0}}, {{scaleX:1, duration:.7, ease:"power2.inOut"}}, {t("ano") - 0.3:.2f});')
 for i, quando in enumerate([t("ano"), t("regras"), t("cada"), t("etapa")]):
-    a(f'tl.fromTo("#bg{i}", {{scaleY:0}}, {{scaleY:1, duration:.9, ease:"power2.out"}}, {quando - 0.05:.2f});')
+    # cada barra começa na palavra e continua subindo devagar até a tela sair (não para no meio)
+    fim_c5 = 18.90 - 0.45 - 0.08
+    a(f'tl.fromTo("#bg{i}", {{scaleY:0}}, {{scaleY:1, duration:{fim_c5 - quando + 0.05:.2f}, ease:"sine.out"}}, {quando - 0.05:.2f});')
     a(f'tl.fromTo("#eg{i}", {{opacity:0, y:8}}, {{opacity:1, y:0, duration:.5, ease:"{EN}"}}, {quando + 0.1:.2f});')
 # cena 6
 a(f'tl.fromTo("#cp0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("com", 2) - 0.1:.2f});')
