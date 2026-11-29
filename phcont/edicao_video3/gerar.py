@@ -116,8 +116,8 @@ inner = ('<div class="linha pos" id="pm0"><b class="sinal">↑</b><strong>' + fr
 clip("c4", 11.20, 14.22 - 11.20, inner, "info")
 # Cena 5: dura 1 ano + linha do tempo com as etapas entrando na fala
 inner = ('<div class="tit">' + frase("f5", [[("DURA", "dura", 1), ("1", "um", 1), ("ANO", "ano", 1)]], ouro={"1", "ANO"}) + '</div>'
-         + '<div class="regua"><div class="trilho"></div><div class="barra" id="barra"></div>'
-         + "".join(f'<div class="marco" id="mc{i}" style="left:{40 + i * 266}px"><i></i><span>ETAPA {i + 1}</span></div>' for i in range(4)) + '</div>')
+         + '<div class="grafico"><div class="base"></div>'
+         + "".join(f'<div class="col" style="left:{i * 205}px"><div class="barra-g" id="bg{i}" style="height:{100 + i * 78}px"></div><span id="eg{i}">ETAPA {i + 1}</span></div>' for i in range(4)) + '</div>')
 clip("c5", 14.22, 18.90 - 14.22, inner, "info")
 # Cena 6: com um plano (dourado) x concorrente tentando entender (vermelho)
 inner = ('<div class="linha pos" id="cp0"><b class="sinal">✓</b><strong>' + frase("f6a", [[("COM", "com", 2), ("UM", "um", 2), ("PLANO", "plano", 1)]]) + '</strong></div>'
@@ -126,10 +126,16 @@ clip("c6", 18.90, CARD_FIM - 18.90, inner, "info")
 # Cena 7 (tela cheia): desde o 1º dia
 clip("c7", CARD_FIM, 26.17 - CARD_FIM, '<div class="big b7">' + frase("f7", [[("DESDE", "desde", 1), ("O", "desde", 1), ("1º", "primeiro", 1), ("DIA", "dia", 1)]], ouro={"1º", "DIA"}) + '</div>', "topo")
 # Cena 8: ela desfocada + chamada
-clip("c8", 26.17, FIM_FALA - 26.17, '<div class="centro">' + frase("f8", [["CHAME", "A", "GENTE"], ["NO", "WHATSAPP"]], "chame", ouro={"WHATSAPP"}) + '</div>', "meio", track=7)
+# (final: sem desfoque e sem texto grande; só a legenda dourada com uma sombra leve atrás)
 
-leg_html = "\n".join(f'<div id="lg{i}" class="clip leg {"leg-card" if c else "leg-cheia"}" data-start="{s}" data-duration="{d}" data-track-index="8">{h}</div>'
-                     for i, (s, d, h, c) in enumerate(legs))
+FINAL = 26.17
+def leg_div(i, s, d, h, c):
+    if s >= FINAL:   # chamada final: dourada, com sombra leve só atrás do texto
+        if i == len(legs) - 1:
+            d = round(LOGO_INI + 0.3 - s, 2)
+        return f'<div id="lg{i}" class="clip leg leg-cheia leg-final" data-start="{s}" data-duration="{d}" data-track-index="8"><span class="fundo">{re.sub("</?b>", "", h)}</span></div>'
+    return f'<div id="lg{i}" class="clip leg {"leg-card" if c else "leg-cheia"}" data-start="{s}" data-duration="{d}" data-track-index="8">{h}</div>'
+leg_html = "\n".join(leg_div(i, *x) for i, x in enumerate(legs))
 
 A = []  # animações (gsap)
 def a(js): A.append("      " + js)
@@ -156,12 +162,10 @@ a(f'tl.fromTo("#pm1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"
 a(f'tl.to("#pm1", {{borderColor:"#C2414F", boxShadow:"0 0 26px rgba(194,65,79,.3)", duration:.35}}, {t("menos"):.2f});')
 a(f'tl.to("#pm0", {{boxShadow:"0 0 0 rgba(0,0,0,0)", duration:.35}}, {t("menos"):.2f});')
 # cena 5: régua entra com "ano"; cada etapa surge numa palavra
-a(f'tl.fromTo("#c5 .regua .trilho", {{opacity:0}}, {{opacity:1, duration:.5}}, {t("ano") - 0.2:.2f});')
-a(f'tl.fromTo("#barra", {{width:0}}, {{width:838, duration:{t("etapa") + 0.3 - t("ano"):.2f}, ease:"sine.inOut"}}, {t("ano"):.2f});')
+a(f'tl.fromTo("#c5 .base", {{scaleX:0}}, {{scaleX:1, duration:.7, ease:"power2.inOut"}}, {t("ano") - 0.3:.2f});')
 for i, quando in enumerate([t("ano"), t("regras"), t("cada"), t("etapa")]):
-    a(f'tl.fromTo("#mc{i}", {{opacity:0, y:10}}, {{opacity:1, y:0, duration:.4, ease:"{EN}"}}, {quando:.2f});')
-    a(f'tl.to("#mc{i} i", {{borderColor:"#C9AD6E", backgroundColor:"#C9AD6E", boxShadow:"0 0 18px rgba(201,173,110,.6)", duration:.35}}, {quando + 0.1:.2f});')
-    a(f'tl.to("#mc{i} span", {{color:"#C9AD6E", duration:.35}}, {quando + 0.1:.2f});')
+    a(f'tl.fromTo("#bg{i}", {{scaleY:0}}, {{scaleY:1, duration:.9, ease:"power2.out"}}, {quando - 0.05:.2f});')
+    a(f'tl.fromTo("#eg{i}", {{opacity:0, y:8}}, {{opacity:1, y:0, duration:.5, ease:"{EN}"}}, {quando + 0.1:.2f});')
 # cena 6
 a(f'tl.fromTo("#cp0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"{EN}"}}, {t("com", 2) - 0.1:.2f});')
 a(f'tl.to("#cp0", {{borderColor:"#C9AD6E", boxShadow:"0 0 26px rgba(201,173,110,.3)", duration:.35}}, {t("plano"):.2f});')
@@ -169,7 +173,7 @@ a(f'tl.fromTo("#cp1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.8, ease:"
 a(f'tl.to("#cp1", {{borderColor:"#C2414F", duration:.35}}, {t("concorrente"):.2f});')
 # cena 7
 # cena 8: ela desfoca e a chamada entra no meio
-a(f'tl.fromTo("#cheia2", {{filter:"blur(0px) brightness(1)"}}, {{filter:"blur(22px) brightness(.55)", duration:.6, ease:"sine.out"}}, 26.17);')
+
 # entrada do cartão (no quadro do corte) e "socos" leves nas outras emendas
 # troca de tela sincronizada: a tela cheia "encolhe" para dentro do cartão e, no fim, o cartão cresce de volta
 # (posição por transform x/y; só largura/altura mudam de tamanho)
@@ -295,6 +299,15 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
    text-shadow:0 3px 14px rgba(0,0,0,.6); }}
 .leg b {{ color:#C9AD6E; font-weight:700; }}
 .leg-card {{ top:700px; }} .leg-cheia {{ top:1530px; }}
+.leg-final {{ color:#C9AD6E; font-size:60px; }}
+.leg-final .fundo {{ display:inline-block; padding:22px 60px; border-radius:60px;
+   background:radial-gradient(ellipse at center, rgba(7,13,28,.62) 0%, rgba(7,13,28,.35) 55%, rgba(7,13,28,0) 75%); }}
+.grafico {{ position:absolute; left:155px; width:770px; top:280px; height:340px; }}
+.grafico .base {{ position:absolute; left:-20px; right:-20px; top:340px; height:3px; background:rgba(201,173,110,.5); transform-origin:left center; }}
+.col {{ position:absolute; bottom:0; width:150px; height:340px; }}
+.barra-g {{ position:absolute; left:0; right:0; bottom:0; border-radius:14px 14px 4px 4px; transform-origin:bottom center;
+   background:linear-gradient(180deg, #E2C98C 0%, #BBA372 100%); box-shadow:0 0 24px rgba(201,173,110,.35); }}
+.col span {{ position:absolute; left:-20px; right:-20px; top:352px; text-align:center; font-weight:700; font-size:26px; letter-spacing:.1em; color:#C9AD6E; }}
 #logo-final {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:20; opacity:0; }}
 </style>
 </head>

@@ -198,6 +198,8 @@ Fontes: Oswald (títulos), Poppins (legenda e cartões).
 19. **Trocas de tela sincronizadas:** a tela cheia encolhe para dentro do cartão (e no fim o cartão cresce de volta), e os textos da tela que sai sobem e somem juntos enquanto os da próxima entram. Modelo: `phcont/edicao_video3/gerar.py` (cartão por x/y + largura/altura; **não usar clip-path em cima de vídeo**, que some no render).
 20. **Sem zoom nenhum nela** (nem leve, nem nos cortes, nem nas palavras importantes): pedido da cliente no vídeo 3.
 21. **Tempo para ler:** cada tela de infográfico fica até perto da próxima coisa que entra (não corta junto com a emenda da fala); letras entram em ~0,5 s, caixas em ~0,8 s, o cartão encolhe em 1 s e cresce em 0,8 s; nada some logo depois de aparecer.
+22. **Etapas viram gráfico de barras douradas subindo** (uma barra por etapa, na palavra), em vez de linha do tempo.
+23. **Final sem desfoque e sem texto grande:** a chamada ("Chame a gente no WhatsApp") fica só na legenda, **dourada**, com uma **sombra leve só atrás do texto** (não na tela toda).
 11. **Mapa grande e centralizado** na tela cheia (no centro um desenho do tema, como o prédio "SUA EMPRESA"; o rosto dela no círculo foi recusado, temas em círculos de ~220 px), com a legenda **mais baixa** (y ≈ 1640) para não cobrir o mapa. As anotações ficam para fora, onde as linhas não passam.
 8. **Nunca a mesma coisa sempre:** varie o estilo e traga elementos novos a cada vídeo (veja "Variar o estilo").
 6. **Vibe leve, gráficos subindo devagar, final calmo e sem travadas nos cortes**: veja as boas práticas da `edicao-video`.
