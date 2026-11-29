@@ -9,16 +9,19 @@ from pathlib import Path
 B = "../bruto/video_idoso.mov"
 FPS = 60
 # (início, fim, velocidade) no bruto
-TRECHOS = [(7.5, 13.5, 1), (23.5, 30.5, 1), (38.0, 44.0, 1), (60.0, 66.0, 1), (73.0, 79.0, 1),
+# começo mais curto (alongamento) e o agachamento trocado pelo vídeo novo, só com ela agachando de verdade
+AG = "../bruto/agacha_a.mov"   # gravado em câmera lenta (240 quadros/s), câmera parada
+TRECHOS = [(9.0, 13.0, 1), (0.0, 6.2, 1, AG), (38.0, 44.0, 1), (60.0, 66.0, 1), (73.0, 79.0, 1),
            (84.0, 90.0, 1), (91.5, 97.0, 1), (101.55, 103.25, 1 / 3)]
 DEDUP = "mpdecimate=hi=256:lo=64:frac=0.5"
-INTERPOLAR = {0, 1}   # trechos que o celular gravou com metade dos quadros: cria os quadros que faltam
+INTERPOLAR = {0}      # trechos que o celular gravou com metade dos quadros: cria os quadros que faltam
 REFAZER = {0, 1}       # ex.: {0, 1} para refazer só esses trechos (os outros já prontos em assets/trechos)
 X = 0.5   # dissolvência entre exercícios (s)
 T = Path("assets/trechos"); T.mkdir(parents=True, exist_ok=True)
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 durs = []
-for i, (a, b, v) in enumerate(TRECHOS):     # um trecho por vez (pouca memória)
+for i, (a, b, v, *src) in enumerate(TRECHOS):
+    fonte = src[0] if src else B     # um trecho por vez (pouca memória)
     d = (b - a) / v; durs.append(d)
     if REFAZER is not None and i not in REFAZER and (T / f"t{i}.mp4").exists():
         continue
@@ -26,7 +29,7 @@ for i, (a, b, v) in enumerate(TRECHOS):     # um trecho por vez (pouca memória)
         vf = f"{DEDUP},scale=1080:1920:flags=lanczos,setpts=PTS/{v},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
     else:
         vf = f"{DEDUP},setpts=PTS/{v},scale=1080:1920:flags=lanczos,fps={FPS}"
-    run("-ss", str(a), "-t", str(b - a), "-i", B, "-vf", vf + ",format=yuv420p", "-an",
+    run("-ss", str(a), "-t", str(b - a), "-i", fonte, "-vf", vf + ",format=yuv420p", "-an",
         "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-g", str(FPS), str(T / f"cru{i}.mp4"))
     # estabilização leve: mede a tremida e suaviza (recorte fixo de 4%, sem zoom que muda)
     run("-i", str(T / f"cru{i}.mp4"), "-vf", f"vidstabdetect=shakiness=4:accuracy=12:result={T}/t{i}.trf", "-f", "null", "-")
