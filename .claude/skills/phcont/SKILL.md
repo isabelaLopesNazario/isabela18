@@ -152,6 +152,11 @@ modelos em `capas/` desta skill (põem a foto `foto_capa.jpg` ao lado do HTML e 
 - `capa_editorial.html` (**a escolhida pela cliente**, sem etiqueta pequena acima do título): degradê marinho embaixo, título **serifado** (Libre Caslon)
   branco com o final em **itálico dourado** e um traço bordô curto.
 
+**Estilo do feed (ref. `phcont/estilo/referencias/feed_instagram_2026-11.jpg`)**, pedido no vídeo 3: foto clara e **sem sombra/escurecimento**,
+título no **alto**, alinhado à esquerda, **Poppins 800 azul-marinho** e a parte-chave numa **caixa bordô com texto branco**
+(como "Café primeiro. / Depois, os números."). Modelo: `phcont/capas/video3/capa_feed.html`. **Não mexer na foto** (nem luz,
+nem cor, nem nitidez): usar a original no tamanho nativo (`foto_nativa.cjs` com escala = largura da foto / 1080), sem reduzir nem recomprimir.
+
 ## Telas animadas (estilo A, o primeiro aprovado)
 
 Estilo das referências 5 e 6 (`phcont/estilo/referencias/ref5_explicador_cartoes.mp4`, `ref6_explicador_lista.mp4`):
