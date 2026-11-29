@@ -13,7 +13,7 @@ TOTAL = round(LOGO_INI + LOGO_DUR, 2)
 CARTOES = {1: ("AGACHAMENTO NA CAIXA", "sentar e levantar com *segurança*"),
            2: ("FORÇA NOS BRAÇOS", "postura e *firmeza*"),
            3: ("OMBROS E EQUILÍBRIO", "movimento com *controle*"),
-           4: ("COSTAS E RESPIRAÇÃO", "mais *fôlego* no dia a dia"),
+           4: ("ESTABILIDADE DE COLUNA E RESPIRAÇÃO", ""),
            5: ("EQUILÍBRIO", "passos mais *firmes*"),
            6: ("HIDRATAÇÃO", "cuidado em cada *pausa*")}
 dest = lambda s: __import__("re").sub(r"\*(.+?)\*", r"<em>\1</em>", s)
@@ -34,7 +34,7 @@ a(f'tl.to("#abre .abre, #abre-s", {{opacity:0, y:-10, duration:.7, ease:"power2.
 for i, (nome, ben) in CARTOES.items():
     ini, fim = INI[i] + 0.5, INI[i] + DUR[i] - 0.5
     H.append(f'<div id="ex{i}" class="clip" data-start="{ini:.2f}" data-duration="{fim - ini:.2f}" data-track-index="3">'
-             f'<div class="faixa"><div class="cartao" id="cx{i}"><div class="num">{i:02d}</div><div><div class="nome">{nome}</div><div class="ben">{dest(ben)}</div></div></div></div></div>')
+             f'<div class="faixa"><div class="cartao" id="cx{i}"><div class="num">{i:02d}</div><div><div class="nome">{nome}</div>' + (f'<div class="ben">{dest(ben)}</div>' if ben else '') + '</div></div></div></div>')
     a(f'tl.fromTo("#cx{i}", {{opacity:0, y:16}}, {{opacity:1, y:0, duration:.9, ease:"power2.out"}}, {ini + 0.1:.2f});')
     a(f'tl.to("#cx{i}", {{opacity:0, y:10, duration:.6, ease:"power2.in"}}, {fim - 0.62:.2f});')
 # abraço
