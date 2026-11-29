@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Poppins, sans-serif; color:#f8f8f8; }
+#base { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.sombra-topo { position:absolute; left:0; right:0; top:0; height:1050px; background:linear-gradient(180deg, rgba(12,12,12,.9) 0%, rgba(12,12,12,.82) 50%, rgba(12,12,12,.4) 80%, rgba(12,12,12,0) 100%); }
+.sombra-baixo { position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(0deg, rgba(12,12,12,.8) 0%, rgba(12,12,12,.45) 50%, rgba(12,12,12,0) 100%); }
+.abre { position:absolute; left:0; right:0; top:300px; text-align:center; }
+.tag { font-weight:600; font-size:26px; letter-spacing:.3em; color:#f8f8f8; } .tag b { color:#CCF200; }
+.abre-t { font-family:Oswald, sans-serif; font-weight:700; font-size:110px; line-height:1; margin-top:22px; letter-spacing:.01em; }
+.abre-t.ser { font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:118px; color:#CCF200; margin-top:4px; }
+.traco { width:120px; height:6px; background:#CCF200; margin:26px auto 0; border-radius:3px; }
+.abre-sub { font-size:36px; font-weight:500; margin-top:22px; color:rgba(248,248,248,.92); }
+.cartao { position:absolute; left:64px; top:290px; display:flex; align-items:center; gap:26px; padding:24px 34px 24px 26px; border-radius:24px;
+   background:rgba(12,12,12,.86); border:1.5px solid rgba(204,242,0,.55); box-shadow:0 12px 40px rgba(0,0,0,.35); }
+.num { font-family:Oswald, sans-serif; font-weight:700; font-size:58px; color:#CCF200; line-height:1; }
+.nome { font-family:Oswald, sans-serif; font-weight:700; font-size:48px; letter-spacing:.02em; line-height:1.05; }
+.ben { font-size:34px; font-weight:500; color:rgba(248,248,248,.9); margin-top:4px; }
+.ben em, .fim-t em { font-family:'Playfair Display', serif; font-style:italic; font-weight:600; color:#CCF200; }
+.fim-t { position:absolute; left:0; right:0; top:1300px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:92px; line-height:1.08; }
+.fim-t em { font-size:100px; }
+#logo { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:20; opacity:0; }
+#cta { position:absolute; inset:0; z-index:21; }
+.cta { position:absolute; left:50%; top:1120px; width:820px; margin-left:-410px; text-align:center; background:#CCF200; color:#0c0c0c; font-family:Oswald, sans-serif;
+   font-weight:700; font-size:50px; letter-spacing:.02em; padding:20px 0 22px; border-radius:14px; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="45.0" data-width="1080" data-height="1920">
+  <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="42.4" data-track-index="1" muted playsinline></video>
+    <div id="abre" class="clip" data-start="0" data-duration="5.8" data-track-index="3"><div class="sombra-topo" id="abre-s"></div><div class="abre"><div class="tag" id="abre-tag"><b>//</b> DOCTORFIT</div><div class="abre-t" id="abre-t1">TREINO NA</div><div class="abre-t ser" id="abre-t2">melhor idade</div><div class="traco" id="abre-tr"></div><div class="abre-sub" id="abre-sub">força, equilíbrio e autonomia</div></div></div>
+  <div id="ex1" class="clip" data-start="6.00" data-duration="6.00" data-track-index="3"><div class="cartao" id="cx1"><div class="num">01</div><div><div class="nome">AGACHAMENTO NA CAIXA</div><div class="ben">sentar e levantar com <em>segurança</em></div></div></div></div>
+  <div id="ex2" class="clip" data-start="12.50" data-duration="5.00" data-track-index="3"><div class="cartao" id="cx2"><div class="num">02</div><div><div class="nome">FORÇA NOS BRAÇOS</div><div class="ben">postura e <em>firmeza</em></div></div></div></div>
+  <div id="ex3" class="clip" data-start="18.00" data-duration="5.00" data-track-index="3"><div class="cartao" id="cx3"><div class="num">03</div><div><div class="nome">OMBROS E EQUILÍBRIO</div><div class="ben">movimento com <em>controle</em></div></div></div></div>
+  <div id="ex4" class="clip" data-start="23.50" data-duration="5.00" data-track-index="3"><div class="cartao" id="cx4"><div class="num">04</div><div><div class="nome">COSTAS E RESPIRAÇÃO</div><div class="ben">mais <em>fôlego</em> no dia a dia</div></div></div></div>
+  <div id="ex5" class="clip" data-start="29.00" data-duration="5.00" data-track-index="3"><div class="cartao" id="cx5"><div class="num">05</div><div><div class="nome">EQUILÍBRIO</div><div class="ben">passos mais <em>firmes</em></div></div></div></div>
+  <div id="ex6" class="clip" data-start="34.50" data-duration="4.50" data-track-index="3"><div class="cartao" id="cx6"><div class="num">06</div><div><div class="nome">FORÇA NO DIA A DIA</div><div class="ben">autonomia nas <em>tarefas</em></div></div></div></div>
+  <div id="fim" class="clip" data-start="39.00" data-duration="3.40" data-track-index="3"><div class="sombra-baixo" id="fim-s"></div><div class="fim-t" id="fim-t">Nunca é tarde<br>para <em>começar.</em></div></div>
+  <video id="logo" class="clip" src="assets/logo_final.mp4" data-start="41.9" data-duration="3.1" data-track-index="6" muted playsinline></video>
+  <div id="cta" class="clip" data-start="41.9" data-duration="3.1" data-track-index="7"><div class="cta" id="cta-b">AGENDE SUA AULA EXPERIMENTAL!</div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#abre-s", {opacity:0}, {opacity:1, duration:1.0, ease:"sine.out"}, 0.2);
+  tl.fromTo("#abre-tag", {opacity:0, y:16}, {opacity:1, y:0, duration:1.0, ease:"power2.out"}, 0.4);
+  tl.fromTo("#abre-t1", {opacity:0, y:16}, {opacity:1, y:0, duration:1.0, ease:"power2.out"}, 0.7);
+  tl.fromTo("#abre-t2", {opacity:0, y:16}, {opacity:1, y:0, duration:1.0, ease:"power2.out"}, 1.1);
+  tl.fromTo("#abre-sub", {opacity:0, y:16}, {opacity:1, y:0, duration:1.0, ease:"power2.out"}, 1.7);
+  tl.fromTo("#abre-tr", {scaleX:0}, {scaleX:1, duration:1.0, ease:"power2.inOut"}, 1.5);
+  tl.to("#abre .abre, #abre-s", {opacity:0, y:-10, duration:.7, ease:"power2.in"}, 5.10);
+  tl.fromTo("#cx1", {opacity:0, x:-18}, {opacity:1, x:0, duration:.9, ease:"power2.out"}, 6.10);
+  tl.to("#cx1", {opacity:0, x:-12, duration:.6, ease:"power2.in"}, 11.38);
+  tl.fromTo("#cx2", {opacity:0, x:-18}, {opacity:1, x:0, duration:.9, ease:"power2.out"}, 12.60);
+  tl.to("#cx2", {opacity:0, x:-12, duration:.6, ease:"power2.in"}, 16.88);
+  tl.fromTo("#cx3", {opacity:0, x:-18}, {opacity:1, x:0, duration:.9, ease:"power2.out"}, 18.10);
+  tl.to("#cx3", {opacity:0, x:-12, duration:.6, ease:"power2.in"}, 22.38);
+  tl.fromTo("#cx4", {opacity:0, x:-18}, {opacity:1, x:0, duration:.9, ease:"power2.out"}, 23.60);
+  tl.to("#cx4", {opacity:0, x:-12, duration:.6, ease:"power2.in"}, 27.88);
+  tl.fromTo("#cx5", {opacity:0, x:-18}, {opacity:1, x:0, duration:.9, ease:"power2.out"}, 29.10);
+  tl.to("#cx5", {opacity:0, x:-12, duration:.6, ease:"power2.in"}, 33.38);
+  tl.fromTo("#cx6", {opacity:0, x:-18}, {opacity:1, x:0, duration:.9, ease:"power2.out"}, 34.60);
+  tl.to("#cx6", {opacity:0, x:-12, duration:.6, ease:"power2.in"}, 38.38);
+  tl.fromTo("#fim-s", {opacity:0}, {opacity:1, duration:1.0}, 39.30);
+  tl.fromTo("#fim-t", {opacity:0, y:16}, {opacity:1, y:0, duration:1.1, ease:"power2.out"}, 39.50);
+  tl.fromTo("#logo", {opacity:0}, {opacity:1, duration:.8, ease:"sine.inOut"}, 41.9);
+  tl.fromTo("#cta-b", {opacity:0, y:12}, {opacity:1, y:0, duration:.9, ease:"power2.out"}, 42.80);
+tl.set({}, {}, 45.0);
+window.__timelines["main"] = tl;
+</script></body></html>

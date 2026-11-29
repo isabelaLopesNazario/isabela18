@@ -1,0 +1,506 @@
+[
+  {
+    "text": "Apenas",
+    "start": 0,
+    "end": 0.36,
+    "id": "w0"
+  },
+  {
+    "text": "olhando.",
+    "start": 0.36,
+    "end": 1,
+    "id": "w1"
+  },
+  {
+    "text": "Vamos,",
+    "start": 1,
+    "end": 8.5,
+    "id": "w2"
+  },
+  {
+    "text": "até",
+    "start": 8.5,
+    "end": 16,
+    "id": "w3"
+  },
+  {
+    "text": "15.",
+    "start": 16,
+    "end": 17,
+    "id": "w4"
+  },
+  {
+    "text": "Dois,",
+    "start": 17,
+    "end": 18,
+    "id": "w5"
+  },
+  {
+    "text": "olha",
+    "start": 18,
+    "end": 18.48,
+    "id": "w6"
+  },
+  {
+    "text": "para",
+    "start": 18.48,
+    "end": 19.08,
+    "id": "w7"
+  },
+  {
+    "text": "frente.",
+    "start": 19.08,
+    "end": 20,
+    "id": "w8"
+  },
+  {
+    "text": "Agacha,",
+    "start": 21,
+    "end": 21.13,
+    "id": "w9"
+  },
+  {
+    "text": "agacha.",
+    "start": 21.13,
+    "end": 22,
+    "id": "w10"
+  },
+  {
+    "text": "Três,",
+    "start": 22,
+    "end": 23,
+    "id": "w11"
+  },
+  {
+    "text": "vamos.",
+    "start": 23,
+    "end": 24,
+    "id": "w12"
+  },
+  {
+    "text": "Quatro,",
+    "start": 24,
+    "end": 27,
+    "id": "w13"
+  },
+  {
+    "text": "agacha.",
+    "start": 27,
+    "end": 28,
+    "id": "w14"
+  },
+  {
+    "text": "Cacha",
+    "start": 28,
+    "end": 28.41,
+    "id": "w15"
+  },
+  {
+    "text": "na",
+    "start": 28.41,
+    "end": 28.57,
+    "id": "w16"
+  },
+  {
+    "text": "caixa.",
+    "start": 28.57,
+    "end": 29,
+    "id": "w17"
+  },
+  {
+    "text": "Aí,",
+    "start": 30,
+    "end": 30.32,
+    "id": "w18"
+  },
+  {
+    "text": "vamos.",
+    "start": 30.32,
+    "end": 31,
+    "id": "w19"
+  },
+  {
+    "text": "Sobe.",
+    "start": 33,
+    "end": 34,
+    "id": "w20"
+  },
+  {
+    "text": "Isso,",
+    "start": 34,
+    "end": 35,
+    "id": "w21"
+  },
+  {
+    "text": "mantém",
+    "start": 35,
+    "end": 35.22,
+    "id": "w22"
+  },
+  {
+    "text": "o",
+    "start": 35.22,
+    "end": 35.32,
+    "id": "w23"
+  },
+  {
+    "text": "braço",
+    "start": 35.32,
+    "end": 35.83,
+    "id": "w24"
+  },
+  {
+    "text": "esticado.",
+    "start": 35.83,
+    "end": 37,
+    "id": "w25"
+  },
+  {
+    "text": "Um,",
+    "start": 37,
+    "end": 38,
+    "id": "w26"
+  },
+  {
+    "text": "dois,",
+    "start": 38,
+    "end": 39,
+    "id": "w27"
+  },
+  {
+    "text": "continua,",
+    "start": 39,
+    "end": 39.46,
+    "id": "w28"
+  },
+  {
+    "text": "braço",
+    "start": 39.46,
+    "end": 40.07,
+    "id": "w29"
+  },
+  {
+    "text": "reto.",
+    "start": 40.07,
+    "end": 41,
+    "id": "w30"
+  },
+  {
+    "text": "Olhando",
+    "start": 41,
+    "end": 42,
+    "id": "w31"
+  },
+  {
+    "text": "para",
+    "start": 42,
+    "end": 42.09,
+    "id": "w32"
+  },
+  {
+    "text": "frente.",
+    "start": 42.09,
+    "end": 43,
+    "id": "w33"
+  },
+  {
+    "text": "Vai,",
+    "start": 43,
+    "end": 43.5,
+    "id": "w34"
+  },
+  {
+    "text": "um,",
+    "start": 43.5,
+    "end": 44,
+    "id": "w35"
+  },
+  {
+    "text": "dois,",
+    "start": 44,
+    "end": 44.28,
+    "id": "w36"
+  },
+  {
+    "text": "volta.",
+    "start": 44.28,
+    "end": 45,
+    "id": "w37"
+  },
+  {
+    "text": "Para",
+    "start": 45,
+    "end": 45.5,
+    "id": "w38"
+  },
+  {
+    "text": "frente,",
+    "start": 45.5,
+    "end": 46,
+    "id": "w39"
+  },
+  {
+    "text": "estica",
+    "start": 46,
+    "end": 46.31,
+    "id": "w40"
+  },
+  {
+    "text": "o",
+    "start": 46.31,
+    "end": 46.38,
+    "id": "w41"
+  },
+  {
+    "text": "braço.",
+    "start": 46.38,
+    "end": 47,
+    "id": "w42"
+  },
+  {
+    "text": "Um,",
+    "start": 47,
+    "end": 47.4,
+    "id": "w43"
+  },
+  {
+    "text": "dois,",
+    "start": 47.4,
+    "end": 47.8,
+    "id": "w44"
+  },
+  {
+    "text": "mantém",
+    "start": 47.8,
+    "end": 48.2,
+    "id": "w45"
+  },
+  {
+    "text": "o",
+    "start": 48.2,
+    "end": 48.6,
+    "id": "w46"
+  },
+  {
+    "text": "braço",
+    "start": 48.6,
+    "end": 49,
+    "id": "w47"
+  },
+  {
+    "text": "esticado.",
+    "start": 49,
+    "end": 50,
+    "id": "w48"
+  },
+  {
+    "text": "De",
+    "start": 50,
+    "end": 50.5,
+    "id": "w49"
+  },
+  {
+    "text": "novo,",
+    "start": 50.5,
+    "end": 51,
+    "id": "w50"
+  },
+  {
+    "text": "mais",
+    "start": 51,
+    "end": 51.4,
+    "id": "w51"
+  },
+  {
+    "text": "um.",
+    "start": 51.4,
+    "end": 52,
+    "id": "w52"
+  },
+  {
+    "text": "Aí.",
+    "start": 52,
+    "end": 53,
+    "id": "w53"
+  },
+  {
+    "text": "Vamos,",
+    "start": 53,
+    "end": 57,
+    "id": "w54"
+  },
+  {
+    "text": "vamos,",
+    "start": 57,
+    "end": 61,
+    "id": "w55"
+  },
+  {
+    "text": "vamos.",
+    "start": 61,
+    "end": 63,
+    "id": "w56"
+  },
+  {
+    "text": "Isso,",
+    "start": 64,
+    "end": 64.27,
+    "id": "w57"
+  },
+  {
+    "text": "volta.",
+    "start": 64.27,
+    "end": 66,
+    "id": "w58"
+  },
+  {
+    "text": "Volta.",
+    "start": 68,
+    "end": 69,
+    "id": "w59"
+  },
+  {
+    "text": "Fricha.",
+    "start": 72,
+    "end": 73,
+    "id": "w60"
+  },
+  {
+    "text": "Trabalha",
+    "start": 73,
+    "end": 73.5,
+    "id": "w61"
+  },
+  {
+    "text": "a",
+    "start": 73.5,
+    "end": 74,
+    "id": "w62"
+  },
+  {
+    "text": "respiração.",
+    "start": 74,
+    "end": 75,
+    "id": "w63"
+  },
+  {
+    "text": "Inspira,",
+    "start": 75,
+    "end": 75.92,
+    "id": "w64"
+  },
+  {
+    "text": "respira.",
+    "start": 75.96,
+    "end": 77,
+    "id": "w65"
+  },
+  {
+    "text": "Aí.",
+    "start": 78,
+    "end": 79,
+    "id": "w66"
+  },
+  {
+    "text": "Sobe",
+    "start": 79,
+    "end": 79.8,
+    "id": "w67"
+  },
+  {
+    "text": "bem",
+    "start": 79.8,
+    "end": 80.6,
+    "id": "w68"
+  },
+  {
+    "text": "na",
+    "start": 80.6,
+    "end": 81.4,
+    "id": "w69"
+  },
+  {
+    "text": "ponta",
+    "start": 81.4,
+    "end": 82.2,
+    "id": "w70"
+  },
+  {
+    "text": "do",
+    "start": 82.2,
+    "end": 83,
+    "id": "w71"
+  },
+  {
+    "text": "pé.",
+    "start": 83,
+    "end": 84,
+    "id": "w72"
+  },
+  {
+    "text": "Mais",
+    "start": 84,
+    "end": 85,
+    "id": "w73"
+  },
+  {
+    "text": "forte.",
+    "start": 85,
+    "end": 86,
+    "id": "w74"
+  },
+  {
+    "text": "Aí.",
+    "start": 91,
+    "end": 92,
+    "id": "w75"
+  },
+  {
+    "text": "Aí.",
+    "start": 93,
+    "end": 94,
+    "id": "w76"
+  },
+  {
+    "text": "Fechou",
+    "start": 94,
+    "end": 94.33,
+    "id": "w77"
+  },
+  {
+    "text": "ou",
+    "start": 94.33,
+    "end": 94.44,
+    "id": "w78"
+  },
+  {
+    "text": "guardou?",
+    "start": 94.44,
+    "end": 95,
+    "id": "w79"
+  },
+  {
+    "text": "Pode",
+    "start": 95,
+    "end": 96,
+    "id": "w80"
+  },
+  {
+    "text": "guardar",
+    "start": 96,
+    "end": 96.36,
+    "id": "w81"
+  },
+  {
+    "text": "lá.",
+    "start": 96.36,
+    "end": 97,
+    "id": "w82"
+  },
+  {
+    "text": "Aí.",
+    "start": 97,
+    "end": 98,
+    "id": "w83"
+  }
+]
