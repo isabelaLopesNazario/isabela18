@@ -119,8 +119,7 @@ inner = ('<div class="tit">' + frase("f5", [[("DURA", "dura", 1), ("1", "um", 1)
 clip("c5", 13.10, 17.04 - 13.10, inner, "info")
 # Cena 6: com um plano (dourado) x concorrente tentando entender (vermelho)
 inner = ('<div class="linha pos" id="cp0"><b class="sinal">✓</b><strong>' + frase("f6a", [[("COM", "com", 2), ("UM", "um", 2), ("PLANO", "plano", 1)]]) + '</strong></div>'
-         + '<div class="linha neg" id="cp1"><b class="sinal">−</b><strong>' + frase("f6b", [[("CONCORRENTE", "concorrente", 1)]]) + '</strong><span class="pilula" id="pil">'
-         + frase("f6c", [[("ENTENDENDO?", "entender", 1)]]) + '</span></div>')
+         + '<div class="linha neg" id="cp1"><b class="sinal">−</b><strong>' + frase("f6b", [[("CONCORRENTE", "concorrente", 1)]]) + '</strong></div>')
 clip("c6", 17.04, 23.01 - 17.04, inner, "info")
 # Cena 7 (tela cheia): desde o 1º dia
 clip("c7", 23.01, 26.17 - 23.01, '<div class="big b7">' + frase("f7", [[("DESDE", "desde", 1), ("O", "desde", 1), ("1º", "primeiro", 1), ("DIA", "dia", 1)]], ouro={"1º", "DIA"}) + '</div>', "topo")
@@ -166,7 +165,6 @@ a(f'tl.fromTo("#cp0", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.5, ease:"
 a(f'tl.to("#cp0", {{borderColor:"#C9AD6E", boxShadow:"0 0 26px rgba(201,173,110,.3)", duration:.35}}, {t("plano"):.2f});')
 a(f'tl.fromTo("#cp1", {{opacity:0, y:14}}, {{opacity:1, y:0, duration:.5, ease:"{EN}"}}, {t("concorrente") - 0.1:.2f});')
 a(f'tl.to("#cp1", {{borderColor:"#C2414F", duration:.35}}, {t("concorrente"):.2f});')
-a(f'tl.fromTo("#pil", {{opacity:0, scale:.8, rotation:-10}}, {{opacity:1, scale:1, rotation:-6, duration:.5, ease:"{EN}"}}, {t("entender") - 0.1:.2f});')
 # cena 7
 # cena 8: ela desfoca e a chamada entra no meio
 a(f'tl.fromTo("#cheia2", {{filter:"blur(0px) brightness(1)"}}, {{filter:"blur(22px) brightness(.55)", duration:.6, ease:"sine.out"}}, 26.17);')
