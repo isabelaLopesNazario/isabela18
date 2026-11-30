@@ -289,13 +289,14 @@ comp("vinheta", TOTAL - FALA_FIM, f"""
 ]), saida=False)
 
 # ---------------------------------------------------------------- legendas
-G = [("Imposto alto",0.16),("não é",0.96),("*destino,*",1.30),("muitas vezes",2.07),("é falta de",2.86),("*planejamento*",3.35),
-("Todo mês",4.38),("a gente vê",4.80),("uma empresa",5.47),("*boa,*",6.31),("que fatura",6.75),("bem,",7.44),("mas que *sobra*",7.79),("pouco no",8.52),("*caixa*",8.80),
-("Às vezes isso",9.20),("não é nem",10.02),("sobre",10.58),("*vendas,*",11.12),("é sobre como",11.66),("a empresa",12.26),("está",12.74),("*tributada*",12.97),
-("Imagina",13.72),("fechar o mês",14.12),("pagando",14.69),("*exatamente*",15.16),("o que deve,",15.84),("nem um *real*",16.60),("a mais.",17.19),
-("E *reinvestir*",17.55),("essa",18.25),("*diferença*",18.53),("no seu *negócio*",19.16),("*Agende*",20.24),("uma *análise*",20.73),("com a",21.54),("*PHcont,*",21.85),
+# legenda mais calma (pedido da cliente): frases de 2 a 5 palavras, cada uma ~1 a 2 s na tela
+G = [("Imposto alto não é *destino,*",0.16),("muitas vezes é falta de *planejamento*",2.07),
+("Todo mês a gente vê",4.38),("uma empresa *boa,*",5.47),("que fatura bem,",6.75),("mas que *sobra* pouco no *caixa*",7.79),
+("Às vezes isso não é nem",9.20),("sobre *vendas,*",10.58),("é sobre como a empresa",11.66),("está *tributada*",12.74),
+("Imagina fechar o mês",13.72),("pagando *exatamente*",14.69),("o que deve,",15.84),("nem um *real* a mais.",16.60),
+("E *reinvestir* essa",17.55),("*diferença* no seu *negócio*",18.53),("*Agende* uma *análise*",20.24),("com a *PHcont,*",21.54),
 ("link aqui *embaixo*",22.57)]
-ENDS = {"no seu *negócio*": 20.10, "a mais.": 17.55, "*planejamento*": 4.38, "*caixa*": 9.20, "link aqui *embaixo*": FALA_FIM}
+ENDS = {"*diferença* no seu *negócio*": 20.10, "muitas vezes é falta de *planejamento*": 4.38, "mas que *sobra* pouco no *caixa*": 9.20, "link aqui *embaixo*": FALA_FIM}
 divs, gjs = [], []
 for i, (txt, s) in enumerate(G):
     e = ENDS.get(txt, G[i+1][1] if i+1 < len(G) else FALA_FIM)
@@ -304,11 +305,11 @@ for i, (txt, s) in enumerate(G):
         f'<span class="w{" hl" if p.startswith("*") else ""}">{html.escape(p.strip("*").upper())}</span>' for p in parts)
     top = 1500 if (s < CHART[0] or s >= 20.24) else (1100 if s < CHART[1] else 762)
     divs.append(f'    <div id="lg{i}" class="grupo clip" data-start="{s:.2f}" data-duration="{e-s:.2f}" style="top:{top}px"><div id="lg{i}-i" class="gi">{inner}</div></div>')
-    gjs.append(f'    tl.fromTo("#lg{i}-i", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }}, {s:.2f});')
+    gjs.append(f'    tl.fromTo("#lg{i}-i", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }}, {s:.2f});')
 comp("legendas", FALA_FIM, f"""
     .grupo {{ position: absolute; left: 0; width: 1080px; height: 100px; text-align: center; overflow: visible; }}
-    .gi {{ display: inline-block; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 56px; line-height: 1.3; color: {BRANCO};
-      white-space: nowrap; letter-spacing: .01em; text-shadow: 0 4px 16px rgba(0,0,0,.7), 0 0 3px rgba(0,0,0,.6); }}
+    .gi {{ display: inline-block; max-width: 960px; font-family: "Poppins", sans-serif; font-weight: 800; font-size: 52px; line-height: 1.32; color: {BRANCO};
+      white-space: normal; letter-spacing: .01em; text-shadow: 0 4px 16px rgba(0,0,0,.7), 0 0 3px rgba(0,0,0,.6); }}
     .w {{ margin: 0 4px; }}
     .hl {{ background: {GOLD}; color: {NAVY_T}; padding: 0 16px; border-radius: 6px; text-shadow: none; }}
 """, "\n".join(divs), "\n".join(gjs), saida=False)
