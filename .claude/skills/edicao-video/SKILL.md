@@ -136,6 +136,12 @@ Boas práticas que valem para qualquer empresa (vieram dos ajustes da cliente):
   entrada por `SUAVIDADE = 1.8` (texto ~0,6–0,9 s, desenhos ~1,5–1,8 s), sem mudar o momento em que cada coisa começa.
   Se escrever cenas à mão, já use durações nesse ritmo.
 - Riscar palavra: **linha reta** vermelha/bordô, não em onda.
+- **Legenda calma:** frases de 2 a 5 palavras, cada uma ~1–2 s na tela (pode quebrar em 2 linhas), entrando em 0,3 s.
+  Grupos de 1–2 palavras trocando toda hora foram achados "muito rápidos" pela cliente.
+- **Sem travadas na fala cortada:** corte **por número de quadro** do bruto (`select='between(n,a,b)+…',setpts=N/30/TB`)
+  em vez de `trim` por segundos + `fps`, que repete/pula quadros (o vídeo 1 da PHcont tinha 3 s "engasgando" por isso).
+  Celular que grava 60 com quadros repetidos: `mpdecimate` antes de converter; câmera lenta: `minterpolate`.
+  Confira com o detector de quadros parados (diferença entre quadros < 35% da mediana em volta) antes de entregar.
 - Áreas seguras das redes: textos importantes entre x 120–888 e y 288–1248.
 
 ### Recorte da pessoa (texto atrás dela, figurinha, círculo)
