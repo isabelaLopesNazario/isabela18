@@ -60,7 +60,7 @@ S[2] = topo(2, "PERDA MUSCULAR") + '''<div class="tit">Com os anos, perdemos <em
 <div class="nota" style="top:500px">Isso reduz a força para as tarefas do dia a dia. O <b>treino de força</b>:</div>''' + \
     lista([("musculo", "Combate essa perda"), ("peso", "Preserva os músculos e a força"), ("alvo", "Mantém a capacidade funcional")], 650, 44) + rodape(2)
 # 3 — equilíbrio
-S[3] = topo(3, "EQUILÍBRIO") + '''<div class="tit">Mais equilíbrio, <em>mais segurança</em><div class="traco"></div></div>
+S[3] = '<img class="foto" src="fotos/conclusao_senhora.jpg" style="object-position:50% 34%;width:118%;height:118%;left:6%;top:-6%"><div class="veu"></div><div class="veu-lado"></div>' + topo(3, "EQUILÍBRIO") + '''<div class="tit">Mais equilíbrio, <em>mais segurança</em><div class="traco"></div></div>
 <div class="nota" style="top:450px">O treino trabalha:</div>''' + \
     lista([("equilibrio", "Estabilidade corporal"), ("mao", "Coordenação motora"), ("movimento", "Controle dos movimentos")], 520, 30) + \
     '<div class="destaque" style="top:1000px"><div class="dpre">Resultado:</div><div class="dtit">menos risco de <em>quedas.</em></div></div>' + rodape(3)
@@ -77,7 +77,7 @@ S[5] = topo(5, "AUTONOMIA") + '''<div class="tit">Fazer <em>sozinho</em> o que f
 S[6] = topo(6, "SAÚDE MENTAL") + '''<div class="tit">Cuidar do corpo é cuidar da <em>mente</em><div class="traco"></div></div>''' + \
     lista([("sorriso", "Melhora do humor"), ("calma", "Menos ansiedade"), ("coracao", "Bem-estar emocional"), ("lua", "Sono de qualidade"), ("sol", "Mais disposição")], 480, 22) + rodape(6)
 # 7 — conclusão (foto)
-S[7] = f'''<img class="foto" src="fotos/conclusao_senhora.jpg" style="object-position:62% 30%">
+S[7] = f'''<img class="foto" src="{EXT}" style="object-position:38% 40%;width:125%;height:125%;left:-12%;top:-8%">
 <div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 50%,rgba(8,9,8,.62) 64%,rgba(8,9,8,.9) 80%,rgba(8,9,8,.93) 100%)"></div>
 <div class="bloco-foto" style="top:850px"><div class="rot">CONCLUSÃO</div>
 <div class="tfoto" style="font-size:66px">Envelhecer é natural. <em>Perder a autonomia não precisa ser.</em></div><div class="traco"></div>
@@ -146,6 +146,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 .vinheta{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,8,.35) 0%,rgba(8,9,8,0) 14%),
   linear-gradient(90deg,rgba(8,9,8,.3) 0%,rgba(8,9,8,0) 16%,rgba(8,9,8,0) 84%,rgba(8,9,8,.3) 100%)}
 .baixo{position:absolute;inset:0}
+.veu-lado{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,8,.7) 0%,rgba(8,9,8,.45) 50%,rgba(8,9,8,0) 80%)}
+.veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,8,.72) 0%,rgba(8,9,8,.45) 40%,rgba(8,9,8,.55) 70%,rgba(8,9,8,.85) 100%)}
 .logo-capa{position:absolute;left:84px;top:80px;height:52px}
 .bloco-foto{position:absolute;left:84px;right:84px}
 .bloco-foto .rot{margin-bottom:18px}
