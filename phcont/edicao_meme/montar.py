@@ -3,11 +3,14 @@
 import json, subprocess
 B = "../bruto/meme/"
 FPS = 30
+# na ordem que a cliente mandou os links: 4340, 4341, 4344, 4343 (cada lugar uma vez só)
 TRECHOS = [("IMG_4340", 0.00, 2.46),   # "um, dois, três e vai" + lançamento
            ("IMG_4341", 0.30, 8.30),   # entra no escritório e passa pelo quadro da PH
-           ("IMG_4341", 11.00, 15.50), # equipe (uma vez só: os outros trechos de equipe eram repetidos)
+           ("IMG_4341", 11.00, 15.50), # equipe
+           ("IMG_4344", 4.00, 7.00),   # sala da mesa redonda com a logo no vidro (antes da mão aparecer)
+           ("IMG_4344", 10.50, 14.15), # parede verde e a logo do vidro de perto
            ("IMG_4343", 5.00, 8.60),   # moça passando e a copa
-           ("IMG_4344", 10.50, 14.15)] # parede verde e pousa na logo do vidro
+           ("IMG_4343", 34.50, 37.50)] # última sala: pouso
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 for i, (n, a, b) in enumerate(TRECHOS):
     fa, fb = round(a * FPS), round(b * FPS)
