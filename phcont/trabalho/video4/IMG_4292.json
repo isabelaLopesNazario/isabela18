@@ -1,0 +1,74 @@
+[
+  {
+    "text": "A",
+    "start": 0,
+    "end": 0.08,
+    "id": "w0"
+  },
+  {
+    "text": "Pergaconte",
+    "start": 0.08,
+    "end": 0.94,
+    "id": "w1"
+  },
+  {
+    "text": "simula",
+    "start": 0.94,
+    "end": 1.46,
+    "id": "w2"
+  },
+  {
+    "text": "o",
+    "start": 1.46,
+    "end": 1.54,
+    "id": "w3"
+  },
+  {
+    "text": "impacto",
+    "start": 1.54,
+    "end": 2.14,
+    "id": "w4"
+  },
+  {
+    "text": "da",
+    "start": 2.15,
+    "end": 2.32,
+    "id": "w5"
+  },
+  {
+    "text": "reforma",
+    "start": 2.32,
+    "end": 3,
+    "id": "w6"
+  },
+  {
+    "text": "na",
+    "start": 3,
+    "end": 3.15,
+    "id": "w7"
+  },
+  {
+    "text": "sua",
+    "start": 3.15,
+    "end": 3.38,
+    "id": "w8"
+  },
+  {
+    "text": "empresa",
+    "start": 3.38,
+    "end": 3.93,
+    "id": "w9"
+  },
+  {
+    "text": "Ana",
+    "start": 3.93,
+    "end": 4.16,
+    "id": "w10"
+  },
+  {
+    "text": "Ano.",
+    "start": 4.16,
+    "end": 4.65,
+    "id": "w11"
+  }
+]

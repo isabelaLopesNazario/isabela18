@@ -1,0 +1,110 @@
+[
+  {
+    "text": "Todo",
+    "start": 0,
+    "end": 0.5,
+    "id": "w0"
+  },
+  {
+    "text": "mundo",
+    "start": 0.5,
+    "end": 1.12,
+    "id": "w1"
+  },
+  {
+    "text": "fala",
+    "start": 1.12,
+    "end": 1.62,
+    "id": "w2"
+  },
+  {
+    "text": "de",
+    "start": 1.64,
+    "end": 1.87,
+    "id": "w3"
+  },
+  {
+    "text": "reforma,",
+    "start": 1.87,
+    "end": 3,
+    "id": "w4"
+  },
+  {
+    "text": "mas",
+    "start": 3,
+    "end": 3.18,
+    "id": "w5"
+  },
+  {
+    "text": "quase",
+    "start": 3.18,
+    "end": 3.49,
+    "id": "w6"
+  },
+  {
+    "text": "ninguém",
+    "start": 3.49,
+    "end": 3.92,
+    "id": "w7"
+  },
+  {
+    "text": "sabe",
+    "start": 3.92,
+    "end": 4.17,
+    "id": "w8"
+  },
+  {
+    "text": "dizer",
+    "start": 4.17,
+    "end": 4.5,
+    "id": "w9"
+  },
+  {
+    "text": "se",
+    "start": 4.5,
+    "end": 4.6,
+    "id": "w10"
+  },
+  {
+    "text": "a",
+    "start": 4.6,
+    "end": 4.65,
+    "id": "w11"
+  },
+  {
+    "text": "empresa",
+    "start": 4.65,
+    "end": 5.01,
+    "id": "w12"
+  },
+  {
+    "text": "vai",
+    "start": 5.01,
+    "end": 5.15,
+    "id": "w13"
+  },
+  {
+    "text": "pagar",
+    "start": 5.16,
+    "end": 5.42,
+    "id": "w14"
+  },
+  {
+    "text": "mais",
+    "start": 5.42,
+    "end": 5.62,
+    "id": "w15"
+  },
+  {
+    "text": "ou",
+    "start": 5.62,
+    "end": 5.76,
+    "id": "w16"
+  },
+  {
+    "text": "menos.",
+    "start": 5.76,
+    "end": 6.26,
+    "id": "w17"
+  }
+]

@@ -1,0 +1,230 @@
+[
+  {
+    "text": "Cinco",
+    "start": 0,
+    "end": 0.67,
+    "id": "w0"
+  },
+  {
+    "text": "tributos",
+    "start": 0.67,
+    "end": 1.74,
+    "id": "w1"
+  },
+  {
+    "text": "viram",
+    "start": 1.74,
+    "end": 2.41,
+    "id": "w2"
+  },
+  {
+    "text": "dois",
+    "start": 2.41,
+    "end": 3,
+    "id": "w3"
+  },
+  {
+    "text": "e",
+    "start": 3,
+    "end": 3.04,
+    "id": "w4"
+  },
+  {
+    "text": "a",
+    "start": 3.04,
+    "end": 3.08,
+    "id": "w5"
+  },
+  {
+    "text": "conta",
+    "start": 3.08,
+    "end": 3.31,
+    "id": "w6"
+  },
+  {
+    "text": "não",
+    "start": 3.31,
+    "end": 3.44,
+    "id": "w7"
+  },
+  {
+    "text": "sai",
+    "start": 3.44,
+    "end": 3.6,
+    "id": "w8"
+  },
+  {
+    "text": "igual",
+    "start": 3.6,
+    "end": 3.92,
+    "id": "w9"
+  },
+  {
+    "text": "para",
+    "start": 3.92,
+    "end": 4.17,
+    "id": "w10"
+  },
+  {
+    "text": "todos.",
+    "start": 4.17,
+    "end": 4.56,
+    "id": "w11"
+  },
+  {
+    "text": "Quem",
+    "start": 4.6,
+    "end": 4.73,
+    "id": "w12"
+  },
+  {
+    "text": "presta",
+    "start": 4.73,
+    "end": 5,
+    "id": "w13"
+  },
+  {
+    "text": "serviço",
+    "start": 5,
+    "end": 5.56,
+    "id": "w14"
+  },
+  {
+    "text": "com",
+    "start": 5.56,
+    "end": 5.76,
+    "id": "w15"
+  },
+  {
+    "text": "folha",
+    "start": 5.76,
+    "end": 6.47,
+    "id": "w16"
+  },
+  {
+    "text": "alta",
+    "start": 6.48,
+    "end": 7,
+    "id": "w17"
+  },
+  {
+    "text": "e",
+    "start": 7,
+    "end": 7.12,
+    "id": "w18"
+  },
+  {
+    "text": "pouco",
+    "start": 7.12,
+    "end": 7.47,
+    "id": "w19"
+  },
+  {
+    "text": "crédito",
+    "start": 7.48,
+    "end": 8,
+    "id": "w20"
+  },
+  {
+    "text": "acaba",
+    "start": 8,
+    "end": 8.25,
+    "id": "w21"
+  },
+  {
+    "text": "pagando",
+    "start": 8.25,
+    "end": 8.59,
+    "id": "w22"
+  },
+  {
+    "text": "mais.",
+    "start": 8.96,
+    "end": 9,
+    "id": "w23"
+  },
+  {
+    "text": "Indústria",
+    "start": 9,
+    "end": 9.68,
+    "id": "w24"
+  },
+  {
+    "text": "e",
+    "start": 9.68,
+    "end": 9.75,
+    "id": "w25"
+  },
+  {
+    "text": "comércio",
+    "start": 9.75,
+    "end": 10.36,
+    "id": "w26"
+  },
+  {
+    "text": "com",
+    "start": 10.36,
+    "end": 10.59,
+    "id": "w27"
+  },
+  {
+    "text": "muita",
+    "start": 10.59,
+    "end": 10.98,
+    "id": "w28"
+  },
+  {
+    "text": "compra",
+    "start": 10.98,
+    "end": 11.45,
+    "id": "w29"
+  },
+  {
+    "text": "acaba",
+    "start": 11.45,
+    "end": 11.84,
+    "id": "w30"
+  },
+  {
+    "text": "gerando",
+    "start": 11.84,
+    "end": 12.38,
+    "id": "w31"
+  },
+  {
+    "text": "mais",
+    "start": 12.38,
+    "end": 12.69,
+    "id": "w32"
+  },
+  {
+    "text": "crédito,",
+    "start": 12.69,
+    "end": 13.38,
+    "id": "w33"
+  },
+  {
+    "text": "pagando",
+    "start": 13.6,
+    "end": 13.92,
+    "id": "w34"
+  },
+  {
+    "text": "um",
+    "start": 13.92,
+    "end": 14.06,
+    "id": "w35"
+  },
+  {
+    "text": "pouco",
+    "start": 14.06,
+    "end": 14.46,
+    "id": "w36"
+  },
+  {
+    "text": "menos.",
+    "start": 14.46,
+    "end": 15,
+    "id": "w37"
+  }
+]
