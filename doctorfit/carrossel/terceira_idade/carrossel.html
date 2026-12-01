@@ -1,60 +1,89 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@1,700&family=Poppins:wght@500;600;700;800&display=swap');
-* { margin:0; padding:0; box-sizing:border-box; }
-html, body { width:1080px; height:1350px; overflow:hidden; background:#0c0c0c; }
-.s { position:absolute; inset:0; display:none; overflow:hidden; color:#f8f8f8; font-family:Poppins, sans-serif; }
-.s.on { display:block; }
-.foto { position:absolute; width:100%; height:100%; object-fit:cover; }
-.luz { position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,12,12,.45) 0%, rgba(12,12,12,0) 14%),
-   radial-gradient(ellipse 120% 90% at 50% 45%, rgba(12,12,12,0) 60%, rgba(12,12,12,.35) 100%); }
-.grafite { position:absolute; inset:0; background:radial-gradient(ellipse 90% 70% at 70% 35%, #262b20 0%, #141612 55%, #070807 100%); }
-.marca { position:absolute; left:-30px; right:-30px; top:50%; margin-top:-170px; text-align:center; font-family:Anton, sans-serif; font-size:330px;
-   line-height:1; color:transparent; -webkit-text-stroke:3px rgba(204,242,0,.16); transform:rotate(-8deg); white-space:nowrap; }
-.numgrande { position:absolute; right:40px; bottom:180px; font-family:'Playfair Display', serif; font-style:italic; font-size:300px; line-height:1;
-   color:rgba(248,248,248,.05); }
-.grao { position:absolute; inset:0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); pointer-events:none; }
-.curva { position:absolute; inset:0; pointer-events:none; }
-.topo { position:absolute; left:56px; right:56px; top:52px; display:flex; justify-content:space-between; align-items:center; }
-.topo img { height:42px; filter:drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
-.topo .num { font-size:22px; font-weight:700; letter-spacing:.14em; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.6); }
-.titulo { position:absolute; max-width:940px; }
-.rot { display:inline-block; font-size:20px; font-weight:700; letter-spacing:.24em; background:#0c0c0c; color:#fff; padding:8px 14px; margin-bottom:10px;
-   border-radius:6px; border:1px solid rgba(255,255,255,.15); }
-.rot b { color:#ccf200; }
-.grande .cx { font-size:110px; } .grande .ser { font-size:124px; } .grande .rot { font-size:26px; }
-.ln { margin:4px 0; }
-.cx { display:inline-block; font-family:Oswald, sans-serif; font-weight:700; text-transform:uppercase; font-size:64px; line-height:1.08;
-   background:#0c0c0c; color:#fff; padding:4px 18px 8px; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.08); }
-.cx.lima { background:#ccf200; color:#0c0c0c; border:none; }
-.ser { display:inline-block; font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:70px; line-height:1.05;
-   color:#ccf200; text-shadow:0 3px 0 #0c0c0c, 0 6px 22px rgba(0,0,0,.75); padding:0 6px; }
-.adesivo { position:absolute; max-width:520px; display:flex; align-items:flex-start; gap:14px; text-align:left;
-   background:rgba(12,12,12,.9); border:2px solid rgba(204,242,0,.6); border-radius:18px; padding:18px 22px; font-size:28px; font-weight:600; line-height:1.3;
-   box-shadow:0 10px 30px rgba(0,0,0,.35); }
-.adesivo i, .chip i { flex:none; width:32px; height:32px; border-radius:50%; background:#ccf200; display:grid; place-items:center; margin-top:1px; }
-.adesivo i svg, .chip i svg { width:20px; height:20px; }
-.chips { position:absolute; display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
-.chips[style*="right"] { align-items:flex-end; }
-.chip { display:inline-flex; align-items:center; gap:12px; background:rgba(12,12,12,.9); border:1px solid rgba(255,255,255,.12); border-radius:40px;
-   padding:10px 22px 10px 12px; font-size:28px; font-weight:600; box-shadow:0 8px 22px rgba(0,0,0,.3); }
-.canto { position:absolute; font-family:Oswald, sans-serif; font-weight:700; font-size:40px; letter-spacing:.04em; color:#0c0c0c; background:#ccf200;
-   padding:6px 18px 8px; border-radius:6px; }
-.canto:nth-of-type(even) { background:transparent; color:#ccf200; border:2px solid #ccf200; }
-.botao { position:absolute; left:50%; bottom:60px; width:760px; margin-left:-380px; text-align:center; background:#ccf200; color:#0c0c0c;
-   font-family:Oswald, sans-serif; font-weight:700; font-size:40px; padding:14px 0 16px; border-radius:14px; }
-.assina { position:absolute; left:0; right:0; bottom:22px; text-align:center; font-size:18px; font-weight:700; letter-spacing:.22em; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.7); }
-.arraste { position:absolute; right:56px; bottom:44px; font-size:22px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
-   background:#0c0c0c; padding:8px 14px; border-radius:6px; }
-.arraste b { color:#ccf200; }
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,700&family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
+:root{--lima:#CCF200;--preto:#0c0c0c;--branco:#F8F8F8}
+.s{position:absolute;inset:0;display:none;overflow:hidden;font-family:Poppins,sans-serif;color:var(--branco)}
+.s.on{display:block}
+.escuro{background:radial-gradient(120% 80% at 85% 0%,#262c1c 0%,#151713 40%,#070807 100%)}
+.claro{background:linear-gradient(180deg,#f6f6f1,#ecece4);color:var(--preto)}
+.escuro::after,.claro::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.moldura{position:absolute;inset:44px;border:1.5px solid rgba(204,242,0,.35);pointer-events:none}
+.claro .moldura{border-color:rgba(12,12,12,.16)}
+.topo{position:absolute;left:96px;right:96px;top:104px;display:flex;align-items:center;gap:26px}
+.num{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:78px;line-height:1;color:var(--lima)}
+.claro .num{color:var(--preto)}
+.fio{flex:1;height:1.5px;background:linear-gradient(90deg,var(--lima),rgba(204,242,0,0))}
+.claro .fio{background:linear-gradient(90deg,var(--preto),rgba(12,12,12,0))}
+.rot{font-weight:600;font-size:21px;letter-spacing:.28em;color:var(--lima)}
+.claro .rot{color:#4f6000}
+.tit{position:absolute;left:96px;right:96px;top:228px;font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:70px;line-height:1.06}
+.tit em,.tfoto em,.dtit em{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;text-transform:none;color:var(--lima)}
+.claro .tit em{color:var(--preto);background:linear-gradient(180deg,transparent 62%,var(--lima) 62%);padding:0 4px}
+.traco{width:90px;height:6px;background:var(--lima);margin-top:28px;border-radius:3px}
+.claro .traco{background:var(--preto)}
+.nota{position:absolute;left:96px;right:96px;font-size:33px;line-height:1.38;color:rgba(248,248,248,.86)}
+.nota b{color:var(--lima);font-weight:600}
+.lista{position:absolute;left:96px;right:96px;display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:30px;border-bottom:1px solid rgba(204,242,0,.2)}
+.item:last-child{border-bottom:none}
+.claro .item{border-bottom-color:rgba(12,12,12,.12)}
+.ic{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--lima)}
+.ic svg{width:32px;height:32px;stroke:var(--lima);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.claro .ic{background:var(--preto);border-color:var(--preto)}
+.txt{font-size:38px;font-weight:500;line-height:1.2}
+.destaque{position:absolute;left:96px;right:96px;border-left:4px solid var(--lima);padding:6px 0 6px 32px}
+.dpre{font-size:28px;color:rgba(248,248,248,.7)}
+.dtit{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:56px;line-height:1.1;margin-top:6px}
+.grade{position:absolute;left:96px;right:96px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{height:168px;border:1.5px solid rgba(204,242,0,.5);background:linear-gradient(160deg,rgba(204,242,0,.12),rgba(204,242,0,.03));border-radius:20px;
+  padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.card svg{width:44px;height:44px;stroke:var(--lima);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card span{font-size:31px;font-weight:600;line-height:1.15}
+.card.largo{position:absolute;left:96px;right:96px;height:120px;flex-direction:row;align-items:center;justify-content:flex-start;gap:26px}
+.rodape{position:absolute;left:96px;right:96px;bottom:92px;display:flex;align-items:center;justify-content:space-between}
+.rodape img{height:46px}
+.claro .rodape img{filter:brightness(0)}
+.pag{font-weight:500;font-size:20px;letter-spacing:.2em;color:rgba(248,248,248,.55);display:flex;align-items:center;gap:16px}
+.claro .pag{color:rgba(12,12,12,.55)}
+.claro .pag path{stroke:#0c0c0c}
+.pag svg{width:46px;height:14px}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vinheta{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,8,.35) 0%,rgba(8,9,8,0) 14%),
+  linear-gradient(90deg,rgba(8,9,8,.3) 0%,rgba(8,9,8,0) 16%,rgba(8,9,8,0) 84%,rgba(8,9,8,.3) 100%)}
+.baixo{position:absolute;inset:0}
+.logo-capa{position:absolute;left:84px;top:80px;height:52px}
+.bloco-foto{position:absolute;left:84px;right:84px}
+.bloco-foto .rot{margin-bottom:18px}
+.tfoto{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:78px;line-height:1.04}
+.tfoto em{font-size:1.04em}
+.sfoto{font-size:31px;line-height:1.35;color:rgba(248,248,248,.9);margin-top:4px}
+.botao{position:absolute;left:84px;right:84px;bottom:84px;text-align:center;background:var(--lima);color:var(--preto);font-family:Oswald,sans-serif;font-weight:700;
+  font-size:44px;padding:18px 0 20px;border-radius:14px}
 </style></head><body>
-<section class="s" id="s1"><img class="foto" src="fotos/capa_aluno.jpg" style="object-position:50% 30%;width:100.0%;height:100.0%;left:-0.0%;top:-0.0%"><div class="luz"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M1100 1130 C 1030 1170, 960 1250, 925 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">01/09</div></div><div class="titulo " style="left:56px;bottom:90px;transform:rotate(-2deg)"><div class="rot"><b>//</b> TERCEIRA IDADE</div><div class="ln"><span class="cx ">TREINAR NA</span></div><div class="ln"><span class="cx lima">TERCEIRA IDADE</span></div><div class="ln"><span class="ser">é viver melhor.</span></div></div><div class="arraste">arraste <b>→</b></div></section>
-<section class="s" id="s2"><div class="grafite"></div><div class="marca">IDADE</div><div class="numgrande">02</div><div class="grao"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M-20 1130 C 50 1170, 120 1250, 155 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">02/09</div></div><div class="titulo grande" style="left:0;right:0;top:430px;text-align:center;transform:rotate(-2deg)"><div class="rot"><b>//</b> TREINO DOCTORFIT</div><div class="ln"><span class="cx ">TREINO NA</span></div><div class="ln"><span class="ser">melhor idade</span></div></div></section>
-<section class="s" id="s3"><div class="grafite"></div><div class="marca">FORÇA</div><div class="numgrande">03</div><div class="grao"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M1100 1130 C 1030 1170, 960 1250, 925 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">03/09</div></div><div class="titulo grande" style="left:0;right:0;top:430px;text-align:center;transform:rotate(-1.5deg)"><div class="rot"><b>//</b> PERDA MUSCULAR</div><div class="ln"><span class="cx ">COM OS ANOS,</span></div><div class="ln"><span class="cx ">PERDEMOS</span></div><div class="ln"><span class="ser">massa muscular.</span></div></div><div class="adesivo" style="left:56px;bottom:90px"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0c0c0c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>O treino de força preserva os músculos.</span></div></section>
-<section class="s" id="s4"><div class="grafite"></div><div class="marca">EQUILÍBRIO</div><div class="numgrande">04</div><div class="grao"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M-20 1130 C 50 1170, 120 1250, 155 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">04/09</div></div><div class="titulo grande" style="left:0;right:0;top:430px;text-align:center;transform:rotate(1.5deg)"><div class="rot"><b>//</b> EQUILÍBRIO</div><div class="ln"><span class="cx ">MAIS EQUILÍBRIO,</span></div><div class="ln"><span class="cx lima">MAIS SEGURANÇA.</span></div></div><div class="adesivo" style="right:56px;bottom:90px;text-align:right"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0c0c0c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Menos risco de quedas.</span></div></section>
-<section class="s" id="s5"><div class="grafite"></div><div class="marca">SAÚDE</div><div class="numgrande">05</div><div class="grao"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M1100 1130 C 1030 1170, 960 1250, 925 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">05/09</div></div><div class="titulo grande" style="left:0;right:0;top:430px;text-align:center;transform:rotate(-1.5deg)"><div class="rot"><b>//</b> SAÚDE DO CORPO</div><div class="ln"><span class="cx ">VAI MUITO ALÉM</span></div><div class="ln"><span class="ser">dos músculos.</span></div></div><div class="adesivo" style="left:56px;bottom:90px"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0c0c0c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Coração, pressão e ossos agradecem.</span></div></section>
-<section class="s" id="s6"><div class="grafite"></div><div class="marca">AUTONOMIA</div><div class="numgrande">06</div><div class="grao"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M-20 1130 C 50 1170, 120 1250, 155 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">06/09</div></div><div class="titulo grande" style="left:0;right:0;top:430px;text-align:center;transform:rotate(-2deg)"><div class="rot"><b>//</b> AUTONOMIA</div><div class="ln"><span class="cx ">FAZER</span></div><div class="ln"><span class="cx lima">SOZINHO</span></div><div class="ln"><span class="ser">o que faz parte da vida.</span></div></div></section>
-<section class="s" id="s7"><div class="grafite"></div><div class="marca">MENTE</div><div class="numgrande">07</div><div class="grao"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M1100 1130 C 1030 1170, 960 1250, 925 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">07/09</div></div><div class="titulo grande" style="left:0;right:0;top:430px;text-align:center;transform:rotate(2deg)"><div class="rot"><b>//</b> SAÚDE MENTAL</div><div class="ln"><span class="cx ">CUIDAR DO CORPO</span></div><div class="ln"><span class="ser">é cuidar da mente.</span></div></div><div class="adesivo" style="right:56px;bottom:90px;text-align:right"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0c0c0c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Mais humor, sono e disposição.</span></div></section>
-<section class="s" id="s8"><img class="foto" src="fotos/capa_aluno.jpg" style="object-position:40% 34%;width:125.0%;height:125.0%;left:-12.5%;top:-10.0%"><div class="luz"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M-20 1130 C 50 1170, 120 1250, 155 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">08/09</div></div><div class="titulo " style="left:56px;bottom:90px;transform:rotate(-1.5deg)"><div class="rot"><b>//</b> CONCLUSÃO</div><div class="ln"><span class="cx ">ENVELHECER É NATURAL.</span></div><div class="ln"><span class="ser">Perder a autonomia,</span></div><div class="ln"><span class="cx lima">NÃO.</span></div></div></section>
-<section class="s" id="s9"><img class="foto" src="fotos/final_esteira.jpg" style="object-position:50% 38%;width:100.0%;height:100.0%;left:-0.0%;top:-0.0%"><div class="luz"></div><svg class="curva" viewBox="0 0 1080 1350"><path d="M1100 1130 C 1030 1170, 960 1250, 925 1380" stroke="#ccf200" stroke-width="14" fill="none" stroke-linecap="round"/></svg><div class="topo"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="num">09/09</div></div><div class="titulo " style="left:0;right:0;bottom:200px;text-align:center;transform:rotate(0deg)"><div class="rot"><b>//</b> DOCTORFIT</div><div class="ln"><span class="cx ">NUNCA É TARDE</span></div><div class="ln"><span class="ser">para começar.</span></div></div><div class="botao">AGENDE SUA AULA EXPERIMENTAL!</div><div class="assina">DOCTORFIT — MOVIMENTO PARA A VIDA TODA</div></section>
+<section class="s foto-s" id="s1"><img class="foto" src="fotos/capa_aluno.jpg" style="object-position:50% 34%">
+<div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 52%,rgba(8,9,8,.6) 66%,rgba(8,9,8,.88) 82%,rgba(8,9,8,.92) 100%)"></div>
+<img class="logo-capa" src="../../../.claude/skills/doctorfit/assets/logo_transparente.png">
+<div class="bloco-foto" style="top:880px"><div class="rot">TERCEIRA IDADE</div>
+<div class="tfoto">Treinar na terceira idade é <em>viver melhor.</em></div><div class="traco"></div>
+<div class="sfoto">Entenda como o exercício transforma o envelhecimento.</div></div></section>
+<section class="s escuro" id="s2"><div class="moldura"></div><div class="topo"><div class="num">02</div><div class="fio"></div><div class="rot">PERDA MUSCULAR</div></div><div class="tit">Com os anos, perdemos <em>massa muscular</em><div class="traco"></div></div>
+<div class="nota" style="top:500px">Isso reduz a força para as tarefas do dia a dia. O <b>treino de força</b>:</div><div class="lista" style="top:650px"><div class="item" style="padding:44px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 18c-2-3-2-7 1-10l3-3 2 2-2 3c3-1 6 1 6 5 0 3-3 4-6 3"/></svg></div><div class="txt">Combate essa perda</div></div><div class="item" style="padding:44px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9v6M18 9v6M3 10.5v3M21 10.5v3M6 12h12"/></svg></div><div class="txt">Preserva os músculos e a força</div></div><div class="item" style="padding:44px 0"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></div><div class="txt">Mantém a capacidade funcional</div></div></div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">2 / 8 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
+<section class="s escuro" id="s3"><div class="moldura"></div><div class="topo"><div class="num">03</div><div class="fio"></div><div class="rot">EQUILÍBRIO</div></div><div class="tit">Mais equilíbrio, <em>mais segurança</em><div class="traco"></div></div>
+<div class="nota" style="top:450px">O treino trabalha:</div><div class="lista" style="top:520px"><div class="item" style="padding:30px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/></svg></div><div class="txt">Estabilidade corporal</div></div><div class="item" style="padding:30px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L4 13.5a1.5 1.5 0 012.5-1.5L8 14"/></svg></div><div class="txt">Coordenação motora</div></div><div class="item" style="padding:30px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17c3-6 6-6 8 0s5 6 8 0"/></svg></div><div class="txt">Controle dos movimentos</div></div></div><div class="destaque" style="top:1000px"><div class="dpre">Resultado:</div><div class="dtit">menos risco de <em>quedas.</em></div></div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">3 / 8 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
+<section class="s escuro" id="s4"><div class="moldura"></div><div class="topo"><div class="num">04</div><div class="fio"></div><div class="rot">SAÚDE DO CORPO</div></div><div class="tit">Os benefícios vão muito além dos <em>músculos</em><div class="traco"></div></div>
+<div class="grade"><div class="card"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg><span>Saúde do coração</span></div><div class="card"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>Pressão controlada</span></div><div class="card"><svg viewBox="0 0 24 24"><path d="M8 8l8 8M6.5 9.5a2 2 0 11-2-3 2 2 0 113-3 2 2 0 01-1 6zM17.5 14.5a2 2 0 112 3 2 2 0 11-3 3 2 2 0 011-6z"/></svg><span>Ossos mais fortes</span></div><div class="card"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg><span>Sensibilidade à insulina</span></div></div><div class="card largo" style="top:962px"><svg viewBox="0 0 24 24"><path d="M12 4v8M12 12c-2-1-4 0-5 3s-2 6 1 6 4-2 4-5zM12 12c2-1 4 0 5 3s2 6-1 6-4-2-4-5z"/></svg><span>Capacidade respiratória</span></div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">4 / 8 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
+<section class="s claro" id="s5"><div class="moldura"></div><div class="topo"><div class="num">05</div><div class="fio"></div><div class="rot">AUTONOMIA</div></div><div class="tit">Fazer <em>sozinho</em> o que faz parte da vida<div class="traco"></div></div><div class="lista" style="top:480px"><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 4v9h10M7 13v7M17 13v7M7 9h9"/></svg></div><div class="txt">Levantar da cadeira</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg></div><div class="txt">Subir escadas</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M11 21l2-6-3-3 1-4 4 3h3M10 12l-3 3"/></svg></div><div class="txt">Caminhar</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 016 0v2"/></svg></div><div class="txt">Carregar objetos</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></div><div class="txt">Tarefas de casa</div></div></div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">5 / 8 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
+<section class="s escuro" id="s6"><div class="moldura"></div><div class="topo"><div class="num">06</div><div class="fio"></div><div class="rot">SAÚDE MENTAL</div></div><div class="tit">Cuidar do corpo é cuidar da <em>mente</em><div class="traco"></div></div><div class="lista" style="top:480px"><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.5 4.5 0 007 0M9 9.5h.01M15 9.5h.01"/></svg></div><div class="txt">Melhora do humor</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14c2-2 4-2 6 0s4 2 6 0 3-2 4-1M4 9c2-2 4-2 6 0s4 2 6 0 3-2 4-1"/></svg></div><div class="txt">Menos ansiedade</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></div><div class="txt">Bem-estar emocional</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a6.5 6.5 0 0010 10z"/></svg></div><div class="txt">Sono de qualidade</div></div><div class="item" style="padding:22px 0"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></div><div class="txt">Mais disposição</div></div></div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">6 / 8 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
+<section class="s foto-s" id="s7"><img class="foto" src="fotos/capa_aluno.jpg" style="object-position:38% 40%;width:125%;height:125%;left:-12%;top:-8%">
+<div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 50%,rgba(8,9,8,.62) 64%,rgba(8,9,8,.9) 80%,rgba(8,9,8,.93) 100%)"></div>
+<div class="bloco-foto" style="top:850px"><div class="rot">CONCLUSÃO</div>
+<div class="tfoto" style="font-size:66px">Envelhecer é natural. <em>Perder a autonomia não precisa ser.</em></div><div class="traco"></div>
+<div class="sfoto">Treino planejado para cada pessoa preserva saúde, força e independência.</div></div></section>
+<section class="s foto-s" id="s8"><img class="foto" src="fotos/final_esteira.jpg" style="object-position:50% 36%">
+<div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 50%,rgba(8,9,8,.6) 64%,rgba(8,9,8,.9) 80%,rgba(8,9,8,.93) 100%)"></div>
+<div class="bloco-foto" style="top:900px"><div class="tfoto">Nunca é tarde <em>para começar.</em></div><div class="traco"></div>
+<div class="rot" style="margin:6px 0 0">DOCTORFIT · MOVIMENTO PARA A VIDA TODA</div></div>
+<div class="botao">AGENDE SUA AULA EXPERIMENTAL!</div></section>
 <script>document.getElementById("s" + (new URLSearchParams(location.search).get("s") || "1")).classList.add("on");</script>
 </body></html>
