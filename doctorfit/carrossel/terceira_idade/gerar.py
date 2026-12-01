@@ -12,9 +12,10 @@ def txt(t):   # **palavra** = negrito limão
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(t))
 
 SLIDES = [
-    dict(tipo="capa", foto="capa.jpg", pos="50% 30%", rot="TERCEIRA IDADE",
+    dict(tipo="capa", foto="capa_aluno.jpg", pos="50% 56%", rot="TERCEIRA IDADE",
          t1="Treinar na terceira idade não é apenas uma questão de saúde.", t2="É uma necessidade para viver melhor!",
          sub="Entenda como o exercício físico transforma o envelhecimento e contribui para a qualidade de vida."),
+    dict(tipo="frase", foto="abertura.jpg", pos="50% 70%", l1="Treino na", l2="melhor idade", sub="força, equilíbrio e autonomia"),
     dict(foto="perda.jpg", pos="50% 42%", alt=700, zoom=1.0, rot="PREVENÇÃO DA PERDA MUSCULAR",
          t="Você sabia que perdemos *massa muscular* com o envelhecimento?",
          p=["Com o passar dos anos, ocorre uma redução natural da massa e da força muscular, processo que pode comprometer a capacidade de realizar atividades cotidianas.",
@@ -42,6 +43,7 @@ SLIDES = [
          p=["O treinamento físico, quando planejado de acordo com as necessidades e capacidades de cada pessoa, é uma ferramenta fundamental para preservar a **saúde**, a **força** e a **independência**.",
             "Na DoctorFit, acreditamos que movimento é qualidade de vida em todas as idades!"],
          assinatura="DOCTORFIT — MOVIMENTO PARA A VIDA TODA. 💚"),
+    dict(tipo="frase", foto="final_esteira.jpg", pos="50% 40%", l1="Nunca é tarde", l2="para começar.", sub="DOCTORFIT · AGENDE SUA AULA EXPERIMENTAL"),
 ]
 N = len(SLIDES)
 CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0c0c0c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -57,6 +59,10 @@ for i, S in enumerate(SLIDES, 1):
                  f'<div class="bloco-capa"><div class="rot">{S["rot"]}</div><div class="t1">{html.escape(S["t1"])}</div>'
                  f'<div class="t2">{html.escape(S["t2"])}</div><div class="traco"></div><div class="sub">{html.escape(S["sub"])}</div></div>'
                  f'<div class="arraste">arraste <span>→</span></div>')
+    elif S.get("tipo") == "frase":   # cena do vídeo, foto inteira e uma frase grande embaixo
+        corpo = (f'<img class="foto" src="fotos/{S["foto"]}" style="object-position:{S["pos"]}"><div class="esc-frase"></div><div class="sombra-topo"></div>{topo}'
+                 f'<div class="bloco-frase"><div class="f1">{html.escape(S["l1"])}</div><div class="f2">{html.escape(S["l2"])}</div>'
+                 f'<div class="traco"></div><div class="fsub">{html.escape(S["sub"])}</div></div>')
     else:
         alt = S["alt"]
         conteudo = "".join(f'<p class="par">{txt(x)}</p>' for x in S["p"])
@@ -87,6 +93,12 @@ html, body {{ width:1080px; height:1350px; overflow:hidden; background:#0c0c0c; 
 .esc {{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(180deg, rgba(12,12,12,0) 0px, rgba(12,12,12,.85) 200px, #0c0c0c 380px); }}
 .esc-capa {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,12,12,.55) 0%, rgba(12,12,12,0) 18%, rgba(12,12,12,0) 38%, rgba(12,12,12,.85) 58%, #0c0c0c 78%); }}
 .sombra-topo {{ position:absolute; left:0; right:0; top:0; height:200px; background:linear-gradient(180deg, rgba(12,12,12,.6), rgba(12,12,12,0)); }}
+.esc-frase {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(12,12,12,0) 45%, rgba(12,12,12,.75) 72%, rgba(12,12,12,.92) 100%); }}
+.bloco-frase {{ position:absolute; left:0; right:0; bottom:110px; text-align:center; }}
+.bloco-frase .traco {{ margin:24px auto 20px; }}
+.f1 {{ font-family:Oswald, sans-serif; font-weight:700; text-transform:uppercase; font-size:96px; line-height:1; }}
+.f2 {{ font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:104px; line-height:1.05; color:#ccf200; }}
+.fsub {{ font-size:27px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:rgba(248,248,248,.85); }}
 .grao {{ position:absolute; inset:0; background:{GRAO}; pointer-events:none; }}
 .curva {{ position:absolute; inset:0; pointer-events:none; }}
 .topo {{ position:absolute; left:64px; right:64px; top:56px; display:flex; justify-content:space-between; align-items:center; }}
