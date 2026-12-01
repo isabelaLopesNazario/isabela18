@@ -1,4 +1,4 @@
-"""Whoosh suave em cada corte do voo e na entrada da logo (só whoosh). Uso: python3 efeitos.py render.mp4 saida.mp4 (música de fundo em assets/musica.wav, som do escritório baixinho)"""
+"""Whoosh suave em cada corte do voo e na entrada da logo (só whoosh). Uso: python3 efeitos.py render.mp4 saida.mp4 (música de fundo em assets/musica.wav, sem o som do escritório)"""
 import json, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
@@ -21,7 +21,7 @@ for q, s in ev:
 with wave.open(str(AQUI / "assets/efeitos.wav"), "wb") as f:
     f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.stack([y, y], 1).clip(-1, 1) * 32767).astype(np.int16).tobytes())
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ent, "-i", str(AQUI / "assets/efeitos.wav"), "-i", str(AQUI / "assets/musica.wav"), "-filter_complex",
-                f"[0:a]volume=0.35[o];[1:a]volume=0.4[e];[2:a]atrim=0:{dur:.2f},afade=t=out:st={dur - 1.8:.2f}:d=1.8,loudnorm=I=-16:TP=-2[m];"
-                "[o][e][m]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+                f"[1:a]volume=0.4[e];[2:a]atrim=0:{dur:.2f},afade=t=out:st={dur - 1.8:.2f}:d=1.8,loudnorm=I=-16:TP=-2[m];"
+                "[e][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", sai], check=True)
 print(len(ev), "whooshes ->", sai)
