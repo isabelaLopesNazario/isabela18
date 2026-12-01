@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#EBCFCB;--rosa2:#D8A7A0;--bege:#F5ECE2;--areia:#E6D5C3;--caramelo:#B08B6E;--cafe:#4A3428}
+*{margin:0;box-sizing:border-box}
+body{width:2280px;height:1920px;background:#efe6dc;display:flex;gap:60px;padding:60px;font-family:Montserrat,sans-serif;color:var(--cafe)}
+.reel{width:1080px;height:1800px;border-radius:36px;overflow:hidden;position:relative;background:radial-gradient(ellipse 90% 60% at 50% 30%,#FBF5EF,#F3E8DC 60%,#E9DACA)}
+.reel:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .15  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.arco{position:absolute;border-radius:50%;background:var(--rosa);opacity:.55;filter:blur(2px)}
+.tag{position:absolute;top:230px;left:120px;font-size:24px;letter-spacing:.35em;color:var(--caramelo);font-weight:600}
+.tag b{color:var(--rosa2)}
+.tit{position:absolute;top:300px;left:120px;right:120px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:118px;line-height:.98}
+.tit i{color:var(--caramelo);font-weight:500}
+.linha{position:absolute;top:640px;left:120px;width:120px;height:4px;background:var(--rosa2);border-radius:2px}
+.card{position:absolute;left:120px;right:120px;padding:34px 40px;background:rgba(255,255,255,.55);border:2px solid rgba(176,139,110,.25);border-radius:24px;font-size:34px;line-height:1.35;backdrop-filter:blur(12px)}
+.card.on{border-color:var(--rosa2);box-shadow:0 10px 40px rgba(216,167,160,.35)}
+.card span{font-family:'Cormorant Garamond';font-style:italic;font-size:46px;color:var(--caramelo);margin-right:18px}
+.pessoa{position:absolute;bottom:0;left:0;right:0;height:640px;background:linear-gradient(#d9c4b2,#b89a82);display:flex;align-items:center;justify-content:center;color:#fff8;font-size:30px;letter-spacing:.2em}
+.leg{position:absolute;bottom:690px;left:50%;transform:translateX(-50%);background:var(--rosa);color:var(--cafe);font-weight:600;font-size:44px;padding:16px 34px;border-radius:16px;white-space:nowrap}
+.leg em{font-style:normal;color:#8a5a48}
+.lado{flex:1;display:flex;flex-direction:column;gap:50px}
+.logo{font-family:'Cormorant Garamond';font-size:150px;font-weight:500;line-height:1;text-align:center;padding:70px 0 40px;background:var(--bege);border-radius:36px}
+.logo i{color:var(--caramelo)} .logo small{display:block;font-family:Montserrat;font-size:24px;letter-spacing:.5em;margin-top:24px;color:var(--rosa2);font-weight:600}
+h2{font-family:'Cormorant Garamond';font-size:60px;font-weight:600}
+.cores{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cor{border-radius:24px;height:200px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;font-size:24px;font-weight:600}
+.cor small{font-weight:400;opacity:.8}
+.fontes{font-size:30px;line-height:1.6;background:#fffaf5;padding:36px;border-radius:24px}
+.fontes .s{font-family:'Cormorant Garamond';font-size:56px}
+</style></head><body>
+<div class="reel">
+  <div class="arco" style="width:620px;height:620px;right:-260px;top:-200px"></div>
+  <div class="arco" style="width:380px;height:380px;left:-200px;top:820px;opacity:.35"></div>
+  <div class="tag">ALÉM DE MIM <b>·</b> DISCIPLINA</div>
+  <div class="tit">Disciplina vence a <i>motivação</i></div>
+  <div class="linha"></div>
+  <div class="card" style="top:700px"><span>01</span>Faça mesmo sem vontade</div>
+  <div class="card on" style="top:830px"><span>02</span>Cumpra o que prometeu a si</div>
+  <div class="pessoa">VOCÊ AQUI</div>
+  <div class="leg">a constância <em>muda tudo</em></div>
+</div>
+<div class="lado">
+  <div class="logo">Além de <i>Mim</i><small>PRINCÍPIOS · MENTE · CORPO</small></div>
+  <h2>Paleta</h2>
+  <div class="cores">
+    <div class="cor" style="background:#EBCFCB">Rosa claro<small>#EBCFCB · legenda, detalhes</small></div>
+    <div class="cor" style="background:#D8A7A0">Rosa pó<small>#D8A7A0 · destaque</small></div>
+    <div class="cor" style="background:#F5ECE2;border:2px solid #e6d5c3">Bege<small>#F5ECE2 · fundo</small></div>
+    <div class="cor" style="background:#E6D5C3">Areia<small>#E6D5C3 · fundo/apoio</small></div>
+    <div class="cor" style="background:#B08B6E;color:#fff">Marrom claro<small>#B08B6E · palavra-chave</small></div>
+    <div class="cor" style="background:#4A3428;color:#fff">Café<small>#4A3428 · texto</small></div>
+  </div>
+  <h2>Letras</h2>
+  <div class="fontes"><div class="s">Cormorant Garamond — <i>títulos elegantes</i></div>Montserrat — textos, legenda e etiquetas, limpa e fácil de ler</div>
+</div>
+</body></html>

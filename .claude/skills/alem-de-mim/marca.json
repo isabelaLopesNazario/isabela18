@@ -1,0 +1,21 @@
+{
+  "nome": "Além de Mim",
+  "pilula": "ALÉM DE MIM",
+  "logo": "assets/logo_alem_de_mim.png",
+  "destaque": "#d8a7a0",
+  "texto_sobre_destaque": "#4a3428",
+  "negativo": "#8a4a3e",
+  "negativo_claro": "#b0675a",
+  "negativo_texto": "#9c5b4e",
+  "texto": "#4a3428",
+  "fundo_centro": "#fbf5ef",
+  "fundo_meio": "#f3e8dc",
+  "fundo_borda": "#e9daca",
+  "escuro": "#3e2d22",
+  "cartao": "#fbf6f1",
+  "pilula_fundo": "#f3e6dc",
+  "grade": "#cdb49c",
+  "estrela": "#ffffff",
+  "vidro": "#ffffff",
+  "css_extra": "#bg-grade, .st { display: none !important; } #bg-pill span { background: none !important; border: none !important; font-family: 'Montserrat', sans-serif !important; font-weight: 600 !important; font-size: 24px !important; letter-spacing: .35em !important; color: #b08b6e !important; } #bg-pill i { display: none !important; } .tit { font-family: 'Cormorant Garamond', serif !important; font-weight: 600 !important; text-transform: none !important; } .tit .ouro { font-style: italic; font-weight: 500; color: #b08b6e !important; } .card { background: rgba(255,255,255,.55); border: 2px solid rgba(176,139,110,.25); backdrop-filter: blur(12px); border-radius: 24px; } .card.on { border-color: #d8a7a0; box-shadow: 0 10px 40px rgba(216,167,160,.35); }"
+}
