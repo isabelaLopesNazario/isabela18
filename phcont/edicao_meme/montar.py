@@ -10,7 +10,7 @@ TRECHOS = [("IMG_4340", 0.00, 2.46),   # "um, dois, três e vai" + lançamento
            ("IMG_4344", 4.00, 7.00),   # sala da mesa redonda com a logo no vidro (antes da mão aparecer)
            ("IMG_4344", 10.50, 14.15), # parede verde e a logo do vidro de perto
            ("IMG_4343", 5.00, 8.60),   # moça passando e a copa
-           ("IMG_4343", 34.50, 37.50)] # última sala: pouso
+           ("IMG_4343", 25.00, 31.00)] # termina passando perto do pessoal (sem pouso, sem logo)
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 for i, (n, a, b) in enumerate(TRECHOS):
     fa, fb = round(a * FPS), round(b * FPS)

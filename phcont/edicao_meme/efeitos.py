@@ -1,4 +1,4 @@
-"""Whoosh suave em cada corte do voo e na entrada da logo (só whoosh). Uso: python3 efeitos.py render.mp4 saida.mp4 (música de fundo em assets/musica.wav, sem o som do escritório)"""
+"""Whoosh suave em cada corte do voo (só whoosh). Uso: python3 efeitos.py render.mp4 saida.mp4 (música de fundo em assets/musica.wav, sem o som do escritório)"""
 import json, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
@@ -12,7 +12,7 @@ def whoosh(dur=0.7, f0=300, f1=2400, forca=1.0):
     _, y = signal.istft(Z * np.exp(-0.5 * (np.log((f[:, None] + 1) / fc[None, :]) / 0.55) ** 2), SR, nperseg=1024); y = y[:n]
     u = np.arange(n) / n; y *= np.where(u < 0.65, (u / 0.65) ** 2, (1 - (u - 0.65) / 0.35) ** 1.5)
     return y / np.abs(y).max() * 0.5 * forca
-ev = [(t - 0.4, whoosh(forca=0.6)) for t in INI[1:]] + [(BASE - 0.4 - 0.35, whoosh(0.8, 250, 1700, 0.6))]
+ev = [(t - 0.4, whoosh(forca=0.6)) for t in INI[1:]]
 ent, sai = sys.argv[1:3]
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ent], capture_output=True, text=True).stdout)
 y = np.zeros(int((dur + 1) * SR))

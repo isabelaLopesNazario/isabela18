@@ -4,9 +4,7 @@ import json
 from pathlib import Path
 AQUI = Path(__file__).parent
 T = json.load(open(AQUI / "assets/tempos.json")); BASE, INI = T["total"], T["inicios"]
-LOGO_INI, LOGO_DUR = round(BASE - 0.4, 2), 4.0
-TOTAL = round(LOGO_INI + LOGO_DUR, 2)
-POUSO = round(INI[-1] + 1.4, 2)
+TOTAL = BASE   # a cliente quer terminar no voo perto do pessoal: sem legenda de pouso e sem tela da logo
 letras = lambda s: "".join(f'<span class="l">{c}</span>' if c != " " else " " for c in s)
 def linha(pid, partes):   # partes: (texto, classe)
     return " ".join(f'<span class="pw {c}" id="{pid}{k}">{letras(p)}</span>' for k, (p, c) in enumerate(partes))
@@ -37,8 +35,6 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
     <div class="topo"><div>{linha("a", [("POV:", "ouro")])}</div><div>{linha("b", [("VOCÊ", ""), ("É", ""), ("O", "")])}</div>
     <div>{linha("c", [("AVIÃOZINHO", "")])}</div><div>{linha("d", [("DA", ""), ("PHCONT", "ouro")])}</div></div>
   </div>
-  <div id="fim" class="clip" data-start="{POUSO}" data-duration="{LOGO_INI + 0.6 - POUSO:.2f}" data-track-index="3"><div class="leg" id="leg">Pousou no lugar certo.</div></div>
-  <video id="logo" class="clip" src="assets/logo_final_lento.mp4" data-start="{LOGO_INI}" data-duration="{LOGO_DUR}" data-track-index="6" muted playsinline></video>
 </div>
 <script>
 window.__timelines = window.__timelines || {{}};
@@ -47,10 +43,8 @@ tl.fromTo("#sb", {{opacity:0}}, {{opacity:1, duration:.5}}, 0.1);
 const linhas = [["#a0", 0.2], ["#b0, #b1, #b2", 0.7], ["#c0", 1.2], ["#d0, #d1", 1.8]];
 linhas.forEach(([s, q]) => tl.fromTo(s.split(", ").map(x => x + " .l").join(", "), {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}}, q));
 tl.to("#pov .topo, #sb", {{opacity:0, y:-18, duration:.5, ease:"power2.in"}}, {INI[2] - 0.55:.2f});
-tl.fromTo("#leg", {{opacity:0, y:8}}, {{opacity:1, y:0, duration:.5, ease:"power2.out"}}, {POUSO + 0.1:.2f});
-tl.fromTo("#logo", {{opacity:0}}, {{opacity:1, duration:.6, ease:"sine.inOut"}}, {LOGO_INI});
 tl.set({{}}, {{}}, {TOTAL});
 window.__timelines["main"] = tl;
 </script></body></html>"""
 (AQUI / "index.html").write_text(html)
-print("duração", TOTAL, "pouso", POUSO)
+print("duração", TOTAL)
