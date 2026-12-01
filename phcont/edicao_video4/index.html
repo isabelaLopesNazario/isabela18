@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#070d1c; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Poppins, sans-serif; color:#F7F5F6; }
+#fundo { position:absolute; inset:0; background:
+   radial-gradient(520px 360px at 540px 360px, rgba(201,173,110,.16), rgba(201,173,110,0) 70%),
+   radial-gradient(circle, rgba(247,245,246,.13) 1.6px, transparent 1.8px) 0 0/34px 34px,
+   linear-gradient(180deg, #0d1a36 0%, #070d1c 100%); }
+.cheia { position:absolute; inset:0; overflow:hidden; z-index:2; }
+.cheia video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.sombra { position:absolute; left:0; right:0; top:0; height:760px; opacity:0;
+   background:linear-gradient(180deg, rgba(7,13,28,.78) 0%, rgba(7,13,28,.45) 45%, rgba(7,13,28,0) 100%); }
+#cardborda { position:absolute; left:170px; top:800px; width:740px; height:1040px; border-radius:40px; z-index:3; opacity:0; pointer-events:none;
+   border:2px solid rgba(201,173,110,.45); box-shadow:0 30px 80px rgba(0,0,0,.55); }
+#cardbox { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; z-index:2; }
+#cardpos { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#cardpos video { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+.topo, .info { position:absolute; inset:0; z-index:5; }
+.pw { display:inline-block; } .l { display:inline-block; } .pw.ouro { color:#C9AD6E; } .pw.verm { color:#E0606E; }
+.big { position:absolute; left:0; right:0; text-align:center; font-family:Oswald, sans-serif; font-weight:700; line-height:1.06; }
+.big.b1 { top:150px; font-size:140px; } .big.b7 { top:160px; font-size:130px; }
+.tit { position:absolute; left:40px; right:40px; top:150px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:86px; line-height:1.05; }
+/* 5 viram 2 */
+.siglas { position:absolute; left:40px; right:40px; top:310px; display:flex; justify-content:center; gap:16px; }
+.sigla { font-family:Oswald, sans-serif; font-weight:700; font-size:44px; padding:12px 20px; border-radius:14px; border:2px solid rgba(201,173,110,.45); background:rgba(13,23,48,.92); }
+.novos { position:absolute; left:0; right:0; top:300px; display:flex; justify-content:center; align-items:center; gap:26px; opacity:0; }
+.novo { font-family:Oswald, sans-serif; font-weight:700; font-size:92px; padding:8px 40px 14px; border-radius:20px; background:#C9AD6E; color:#0B1426;
+   box-shadow:0 0 40px rgba(201,173,110,.4); }
+.novos .mais { font-family:Oswald, sans-serif; font-weight:700; font-size:80px; color:#C9AD6E; }
+.sub2 { position:absolute; left:0; right:0; top:500px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:70px; }
+/* balança */
+.balanca { position:absolute; left:0; right:0; top:120px; height:520px; }
+.pe { position:absolute; left:528px; top:150px; width:24px; height:330px; background:linear-gradient(180deg,#C9AD6E,#8f7a4a); border-radius:6px; }
+.eixo { position:absolute; left:510px; top:128px; width:60px; height:60px; border-radius:50%; background:#C9AD6E; box-shadow:0 0 30px rgba(201,173,110,.5); }
+.viga { position:absolute; left:110px; top:148px; width:860px; height:20px; background:#C9AD6E; border-radius:10px; transform-origin:50% 50%; }
+.prato { position:absolute; top:30px; width:330px; min-height:200px; padding:18px 18px 20px; border-radius:22px; text-align:center;
+   background:rgba(13,23,48,.94); border:2px solid rgba(201,173,110,.5); }
+.p-esq { left:-20px; } .p-dir { right:-20px; }
+.pnome { font-family:Oswald, sans-serif; font-weight:700; font-size:44px; line-height:1.02; }
+.ptag { display:inline-block; margin-top:10px; font-weight:700; font-size:24px; letter-spacing:.06em; padding:6px 14px; border-radius:30px; background:rgba(247,245,246,.1); }
+.selo { position:absolute; top:560px; width:330px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:50px; padding:6px 0 10px; border-radius:14px; }
+#se0 { left:90px; } #se1 { right:90px; }
+.selo.ouro { background:#C9AD6E; color:#0B1426; } .selo.verm { background:#C2414F; color:#fff; }
+/* contador */
+.ano { position:absolute; left:0; right:0; top:255px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:200px; line-height:1; color:#C9AD6E;
+   text-shadow:0 0 40px rgba(201,173,110,.35); }
+.trilho2 { position:absolute; left:160px; right:160px; top:485px; height:12px; border-radius:6px; background:rgba(247,245,246,.12); }
+.barra2 { position:absolute; inset:0; border-radius:6px; background:linear-gradient(90deg,#BBA372,#E2C98C); transform-origin:left center; }
+.ok { position:absolute; left:0; right:0; top:540px; text-align:center; font-family:Oswald, sans-serif; font-weight:700; font-size:66px; }
+.ok b { display:inline-grid; place-items:center; width:70px; height:70px; border-radius:18px; background:#C9AD6E; color:#0B1426; font-size:46px; margin-right:18px; vertical-align:6px; }
+/* impacto no caixa */
+.caixa { position:absolute; left:150px; right:150px; top:300px; height:330px; border-radius:26px; border:2px solid rgba(194,65,79,.6);
+   background:linear-gradient(160deg,rgba(194,65,79,.22),rgba(13,23,48,.9)); display:flex; align-items:center; justify-content:center; gap:30px; }
+.seta { font-family:Oswald, sans-serif; font-weight:700; font-size:150px; color:#E0606E; line-height:1; }
+.ctxt { font-family:Oswald, sans-serif; font-weight:700; font-size:84px; line-height:1.02; text-align:left; }
+/* barras ano a ano */
+.barras { position:absolute; left:130px; width:830px; top:300px; height:300px; }
+.bc { position:absolute; bottom:0; width:82px; height:300px; }
+.bb { position:absolute; left:0; right:0; bottom:0; border-radius:12px 12px 4px 4px; transform-origin:bottom center;
+   background:linear-gradient(180deg,#E2C98C,#BBA372); box-shadow:0 0 22px rgba(201,173,110,.3); }
+.bc span { position:absolute; left:-12px; right:-12px; top:312px; text-align:center; font-weight:700; font-size:22px; color:#C9AD6E; }
+/* legenda */
+.leg { position:absolute; left:0; right:0; text-align:center; font-weight:700; font-size:54px; color:#fff; z-index:8; text-shadow:0 3px 14px rgba(0,0,0,.6); }
+.leg b { color:#C9AD6E; font-weight:700; }
+.leg-card { top:700px; } .leg-cheia { top:1530px; }
+#logo-final { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:20; opacity:0; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="36.97" data-width="1080" data-height="1920">
+  <audio id="voz" class="clip" src="assets/fala.mp4" data-start="0" data-duration="31.67" data-track-index="5" data-volume="1"></audio>
+  <div id="fundo"></div>
+  <div id="cheia1" class="cheia"><video id="v1" class="clip" src="assets/fala.mp4" data-start="0" data-duration="4.7" data-media-start="0" data-track-index="1" muted playsinline></video><div class="sombra" id="sombra1"></div></div>
+  <div id="cardbox"><div id="cardpos"><video id="v2" class="clip" src="assets/fala.mp4" data-start="4.7" data-duration="26.07" data-media-start="4.7" data-track-index="1" muted playsinline></video></div></div>
+  <div id="cardborda"></div>
+  <div id="cheia2" class="cheia"><video id="v3" class="clip" src="assets/fala.mp4" data-start="30.77" data-duration="0.90" data-media-start="30.77" data-track-index="1" muted playsinline></video><div class="sombra" id="sombra2"></div></div>
+  <video id="congela" class="clip" src="assets/ultimo_quadro.mp4" data-start="31.67" data-duration="1.20" data-track-index="4" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:2"></video>
+    <div id="c1" class="clip topo" data-start="0.00" data-duration="4.70" data-track-index="3"><div class="big b1"><span class="pw " id="f1w0"><span class="l">R</span><span class="l">E</span><span class="l">F</span><span class="l">O</span><span class="l">R</span><span class="l">M</span><span class="l">A</span></span><br><span class="pw ouro" id="f1w1"><span class="l">M</span><span class="l">A</span><span class="l">I</span><span class="l">S</span></span> <span class="pw " id="f1w2"><span class="l">O</span><span class="l">U</span></span> <span class="pw verm" id="f1w3"><span class="l">M</span><span class="l">E</span><span class="l">N</span><span class="l">O</span><span class="l">S</span><span class="l">?</span></span></div></div>
+  <div id="c2" class="clip info" data-start="4.70" data-duration="3.40" data-track-index="3"><div class="tit"><span class="pw ouro" id="f2w0"><span class="l">5</span></span> <span class="pw " id="f2w1"><span class="l">T</span><span class="l">R</span><span class="l">I</span><span class="l">B</span><span class="l">U</span><span class="l">T</span><span class="l">O</span><span class="l">S</span></span> <span class="pw " id="f2w2"><span class="l">V</span><span class="l">I</span><span class="l">R</span><span class="l">A</span><span class="l">M</span></span> <span class="pw ouro" id="f2w3"><span class="l">2</span></span></div><div class="siglas"><div class="sigla" id="sg0">ICMS</div><div class="sigla" id="sg1">ISS</div><div class="sigla" id="sg2">PIS</div><div class="sigla" id="sg3">COFINS</div><div class="sigla" id="sg4">IPI</div></div><div class="novos"><div class="novo" id="nv0">IBS</div><div class="mais">+</div><div class="novo" id="nv1">CBS</div></div><div class="sub2"><span class="pw " id="f2bw0"><span class="l">N</span><span class="l">Ã</span><span class="l">O</span></span> <span class="pw " id="f2bw1"><span class="l">S</span><span class="l">A</span><span class="l">I</span></span> <span class="pw ouro" id="f2bw2"><span class="l">I</span><span class="l">G</span><span class="l">U</span><span class="l">A</span><span class="l">L</span></span></div></div>
+  <div id="c3" class="clip info" data-start="8.10" data-duration="9.43" data-track-index="3"><div class="balanca"><div class="pe"></div><div class="eixo"></div><div class="viga" id="viga"><div class="prato p-esq" id="pr0"><div class="pnome">SERVIÇOS</div><div class="ptag" id="tg0">FOLHA ALTA</div><div class="ptag" id="tg1">POUCO CRÉDITO</div></div><div class="prato p-dir" id="pr1"><div class="pnome">INDÚSTRIA<br>E COMÉRCIO</div><div class="ptag" id="tg2">MAIS CRÉDITO</div></div></div></div><div class="selo ouro" id="se0">PAGA MAIS</div><div class="selo verm" id="se1">PAGA MENOS</div></div>
+  <div id="c4" class="clip info" data-start="17.53" data-duration="5.70" data-track-index="3"><div class="tit"><span class="pw " id="f4w0"><span class="l">T</span><span class="l">R</span><span class="l">A</span><span class="l">N</span><span class="l">S</span><span class="l">I</span><span class="l">Ç</span><span class="l">Ã</span><span class="l">O</span></span> <span class="pw " id="f4w1"><span class="l">A</span><span class="l">T</span><span class="l">É</span></span></div><div class="ano" id="ano">2026</div><div class="trilho2"><div class="barra2" id="barra2"></div></div><div class="ok" id="ok0"><b>✓</b><span class="pw " id="f4bw0"><span class="l">S</span><span class="l">I</span><span class="l">M</span><span class="l">U</span><span class="l">L</span><span class="l">A</span></span> <span class="pw ouro" id="f4bw1"><span class="l">A</span><span class="l">G</span><span class="l">O</span><span class="l">R</span><span class="l">A</span></span></div></div>
+  <div id="c5" class="clip info" data-start="23.23" data-duration="3.27" data-track-index="3"><div class="tit"><span class="pw " id="f5w0"><span class="l">D</span><span class="l">E</span><span class="l">I</span><span class="l">X</span><span class="l">A</span><span class="l">R</span></span> <span class="pw " id="f5w1"><span class="l">P</span><span class="l">A</span><span class="l">R</span><span class="l">A</span></span> <span class="pw verm" id="f5w2"><span class="l">D</span><span class="l">E</span><span class="l">P</span><span class="l">O</span><span class="l">I</span><span class="l">S</span></span></div><div class="caixa" id="cx"><div class="seta" id="seta">↓</div><div class="ctxt"><span class="pw " id="f5bw0"><span class="l">I</span><span class="l">M</span><span class="l">P</span><span class="l">A</span><span class="l">C</span><span class="l">T</span><span class="l">O</span></span><br><span class="pw " id="f5bw1"><span class="l">N</span><span class="l">O</span></span> <span class="pw verm" id="f5bw2"><span class="l">C</span><span class="l">A</span><span class="l">I</span><span class="l">X</span><span class="l">A</span></span></div></div></div>
+  <div id="c6" class="clip info" data-start="26.50" data-duration="4.27" data-track-index="3"><div class="tit"><span class="pw ouro" id="f6w0"><span class="l">P</span><span class="l">H</span><span class="l">C</span><span class="l">O</span><span class="l">N</span><span class="l">T</span></span> <span class="pw " id="f6w1"><span class="l">S</span><span class="l">I</span><span class="l">M</span><span class="l">U</span><span class="l">L</span><span class="l">A</span></span></div><div class="barras"><div class="bc" style="left:0px"><div class="bb" id="bb0" style="height:70px"></div><span id="ba0">2026</span></div><div class="bc" style="left:104px"><div class="bb" id="bb1" style="height:96px"></div><span id="ba1">2027</span></div><div class="bc" style="left:208px"><div class="bb" id="bb2" style="height:122px"></div><span id="ba2">2028</span></div><div class="bc" style="left:312px"><div class="bb" id="bb3" style="height:148px"></div><span id="ba3">2029</span></div><div class="bc" style="left:416px"><div class="bb" id="bb4" style="height:174px"></div><span id="ba4">2030</span></div><div class="bc" style="left:520px"><div class="bb" id="bb5" style="height:200px"></div><span id="ba5">2031</span></div><div class="bc" style="left:624px"><div class="bb" id="bb6" style="height:226px"></div><span id="ba6">2032</span></div><div class="bc" style="left:728px"><div class="bb" id="bb7" style="height:252px"></div><span id="ba7">2033</span></div></div></div>
+  <div id="c7" class="clip topo" data-start="30.77" data-duration="2.10" data-track-index="3"><div class="big b7"><span class="pw " id="f7w0"><span class="l">F</span><span class="l">A</span><span class="l">L</span><span class="l">E</span></span> <span class="pw " id="f7w1"><span class="l">C</span><span class="l">O</span><span class="l">M</span></span> <span class="pw " id="f7w2"><span class="l">A</span></span><br><span class="pw ouro" id="f7w3"><span class="l">P</span><span class="l">H</span><span class="l">C</span><span class="l">O</span><span class="l">N</span><span class="l">T</span></span></div></div>
+<div id="lg0" class="clip leg leg-cheia" data-start="0.11" data-duration="1.48" data-track-index="8">Todo mundo fala de <b>reforma</b></div>
+<div id="lg1" class="clip leg leg-cheia" data-start="1.59" data-duration="1.06" data-track-index="8">mas quase ninguém sabe</div>
+<div id="lg2" class="clip leg leg-cheia" data-start="2.65" data-duration="0.75" data-track-index="8">dizer se a empresa</div>
+<div id="lg3" class="clip leg leg-cheia" data-start="3.4" data-duration="1.3" data-track-index="8">vai pagar <b>mais</b> ou <b>menos.</b></div>
+<div id="lg4" class="clip leg leg-card" data-start="4.87" data-duration="1.3" data-track-index="8"><b>Cinco</b> tributos viram <b>dois</b></div>
+<div id="lg5" class="clip leg leg-card" data-start="6.17" data-duration="0.82" data-track-index="8">e a conta não sai</div>
+<div id="lg6" class="clip leg leg-card" data-start="6.99" data-duration="1.11" data-track-index="8">igual para todos.</div>
+<div id="lg7" class="clip leg leg-card" data-start="8.15" data-duration="1.01" data-track-index="8">Quem presta <b>serviço</b></div>
+<div id="lg8" class="clip leg leg-card" data-start="9.16" data-duration="0.81" data-track-index="8">com folha alta</div>
+<div id="lg9" class="clip leg leg-card" data-start="9.97" data-duration="0.86" data-track-index="8">e pouco <b>crédito</b></div>
+<div id="lg10" class="clip leg leg-card" data-start="10.83" data-duration="1.44" data-track-index="8">acaba pagando <b>mais.</b></div>
+<div id="lg11" class="clip leg leg-card" data-start="12.27" data-duration="1.33" data-track-index="8"><b>Indústria</b> e <b>comércio</b></div>
+<div id="lg12" class="clip leg leg-card" data-start="13.6" data-duration="1.2" data-track-index="8">com muita compra</div>
+<div id="lg13" class="clip leg leg-card" data-start="14.8" data-duration="1.72" data-track-index="8">acabam gerando <b>mais</b> <b>crédito</b></div>
+<div id="lg14" class="clip leg leg-card" data-start="16.52" data-duration="1.01" data-track-index="8">pagando um pouco <b>menos.</b></div>
+<div id="lg15" class="clip leg leg-card" data-start="17.88" data-duration="1.12" data-track-index="8">A transição já está</div>
+<div id="lg16" class="clip leg leg-card" data-start="19" data-duration="1.91" data-track-index="8">em curso até <b>2033.</b></div>
+<div id="lg17" class="clip leg leg-card" data-start="20.91" data-duration="0.78" data-track-index="8">Quem <b>simula</b> <b>agora</b></div>
+<div id="lg18" class="clip leg leg-card" data-start="21.69" data-duration="1.54" data-track-index="8">tem tempo para se preparar.</div>
+<div id="lg19" class="clip leg leg-card" data-start="23.31" data-duration="1.22" data-track-index="8"><b>Agora</b> quem deixar para <b>depois</b></div>
+<div id="lg20" class="clip leg leg-card" data-start="24.53" data-duration="1.25" data-track-index="8">vai descobrir o verdadeiro</div>
+<div id="lg21" class="clip leg leg-card" data-start="25.78" data-duration="0.72" data-track-index="8">impacto no <b>caixa.</b></div>
+<div id="lg22" class="clip leg leg-card" data-start="26.72" data-duration="1.23" data-track-index="8">A <b>PHcont</b> <b>simula</b></div>
+<div id="lg23" class="clip leg leg-card" data-start="27.95" data-duration="1.27" data-track-index="8">o impacto da <b>reforma</b></div>
+<div id="lg24" class="clip leg leg-card" data-start="29.22" data-duration="1.04" data-track-index="8">na sua empresa</div>
+<div id="lg25" class="clip leg leg-cheia" data-start="30.26" data-duration="0.51" data-track-index="8"><b>ano</b> a ano.</div>
+<div id="lg26" class="clip leg leg-cheia" data-start="30.77" data-duration="0.9" data-track-index="8">Fale com a <b>PHcont.</b></div>
+  <video id="logo-final" class="clip" src="assets/logo_final_lento.mp4" data-start="32.27" data-duration="4.7" data-track-index="6" muted playsinline></video>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#sg0", {opacity:0, y:16}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 4.82);
+  tl.to("#sg0", {x:380, opacity:0, scale:.6, duration:.6, ease:"power2.in"}, 5.59);
+  tl.fromTo("#sg1", {opacity:0, y:16}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 4.90);
+  tl.to("#sg1", {x:190, opacity:0, scale:.6, duration:.6, ease:"power2.in"}, 5.59);
+  tl.fromTo("#sg2", {opacity:0, y:16}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 4.98);
+  tl.to("#sg2", {x:0, opacity:0, scale:.6, duration:.6, ease:"power2.in"}, 5.59);
+  tl.fromTo("#sg3", {opacity:0, y:16}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 5.06);
+  tl.to("#sg3", {x:-190, opacity:0, scale:.6, duration:.6, ease:"power2.in"}, 5.59);
+  tl.fromTo("#sg4", {opacity:0, y:16}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 5.14);
+  tl.to("#sg4", {x:-380, opacity:0, scale:.6, duration:.6, ease:"power2.in"}, 5.59);
+  tl.fromTo(".novos", {opacity:0, scale:.8}, {opacity:1, scale:1, duration:.7, ease:"back.out(1.4)"}, 5.86);
+  tl.fromTo(".balanca", {opacity:0, y:20}, {opacity:1, y:0, duration:.8, ease:"power2.out"}, 8.15);
+  tl.fromTo("#pr0", {opacity:0}, {opacity:1, duration:.5}, 8.66);
+  tl.fromTo("#tg0", {opacity:0, y:10}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 9.37);
+  tl.fromTo("#tg1", {opacity:0, y:10}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 10.36);
+  tl.fromTo("#viga", {rotation:0}, {rotation:-9, duration:1.1, ease:"power2.inOut"}, 11.42);
+  tl.fromTo("#se0", {opacity:0, scale:.85}, {opacity:1, scale:1, duration:.6, ease:"power2.out"}, 11.62);
+  tl.fromTo("#pr1", {opacity:0}, {opacity:1, duration:.5}, 12.22);
+  tl.fromTo("#tg2", {opacity:0, y:10}, {opacity:1, y:0, duration:.5, ease:"power2.out"}, 15.91);
+  tl.fromTo("#se1", {opacity:0, scale:.85}, {opacity:1, scale:1, duration:.6, ease:"power2.out"}, 17.36);
+  const ano = {v:2026}; tl.fromTo(ano, {v:2026}, {v:2033, duration:1.6, ease:"power1.inOut", onUpdate:() => { document.getElementById("ano").textContent = Math.round(ano.v); }}, 19.49);
+  tl.fromTo("#ano", {opacity:0, scale:.9}, {opacity:1, scale:1, duration:.5, ease:"power2.out"}, 17.99);
+  tl.fromTo("#barra2", {scaleX:0}, {scaleX:1, duration:1.6, ease:"power1.inOut"}, 19.49);
+  tl.fromTo("#ok0", {opacity:0, y:14}, {opacity:1, y:0, duration:.6, ease:"power2.out"}, 20.94);
+  tl.fromTo("#cx", {opacity:0, y:16}, {opacity:1, y:0, duration:.6, ease:"power2.out"}, 25.58);
+  tl.fromTo("#seta", {y:-20}, {y:12, duration:.9, ease:"power2.in", repeat:1, yoyo:true}, 26.22);
+  tl.fromTo("#bb0", {scaleY:0}, {scaleY:1, duration:2.36, ease:"sine.out"}, 27.51);
+  tl.fromTo("#ba0", {opacity:0}, {opacity:1, duration:.4}, 27.61);
+  tl.fromTo("#bb1", {scaleY:0}, {scaleY:1, duration:2.14, ease:"sine.out"}, 27.73);
+  tl.fromTo("#ba1", {opacity:0}, {opacity:1, duration:.4}, 27.83);
+  tl.fromTo("#bb2", {scaleY:0}, {scaleY:1, duration:1.92, ease:"sine.out"}, 27.95);
+  tl.fromTo("#ba2", {opacity:0}, {opacity:1, duration:.4}, 28.05);
+  tl.fromTo("#bb3", {scaleY:0}, {scaleY:1, duration:1.70, ease:"sine.out"}, 28.17);
+  tl.fromTo("#ba3", {opacity:0}, {opacity:1, duration:.4}, 28.27);
+  tl.fromTo("#bb4", {scaleY:0}, {scaleY:1, duration:1.48, ease:"sine.out"}, 28.39);
+  tl.fromTo("#ba4", {opacity:0}, {opacity:1, duration:.4}, 28.49);
+  tl.fromTo("#bb5", {scaleY:0}, {scaleY:1, duration:1.26, ease:"sine.out"}, 28.61);
+  tl.fromTo("#ba5", {opacity:0}, {opacity:1, duration:.4}, 28.71);
+  tl.fromTo("#bb6", {scaleY:0}, {scaleY:1, duration:1.04, ease:"sine.out"}, 28.83);
+  tl.fromTo("#ba6", {opacity:0}, {opacity:1, duration:.4}, 28.93);
+  tl.fromTo("#bb7", {scaleY:0}, {scaleY:1, duration:0.82, ease:"sine.out"}, 29.05);
+  tl.fromTo("#ba7", {opacity:0}, {opacity:1, duration:.4}, 29.15);
+  tl.fromTo("#f1w0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 0.90);
+  tl.fromTo("#f1w1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 3.84);
+  tl.fromTo("#f1w2 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 4.26);
+  tl.fromTo("#f1w3 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 4.48);
+  tl.fromTo("#f2w0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 4.79);
+  tl.fromTo("#f2w1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 5.00);
+  tl.fromTo("#f2w2 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 5.51);
+  tl.fromTo("#f2w3 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 5.83);
+  tl.fromTo("#f2bw0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 6.54);
+  tl.fromTo("#f2bw1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 6.73);
+  tl.fromTo("#f2bw2 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 6.91);
+  tl.fromTo("#f4w0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 17.91);
+  tl.fromTo("#f4w1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 19.41);
+  tl.fromTo("#f4bw0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 20.96);
+  tl.fromTo("#f4bw1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 21.31);
+  tl.fromTo("#f5w0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 23.60);
+  tl.fromTo("#f5w1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 23.92);
+  tl.fromTo("#f5w2 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 24.13);
+  tl.fromTo("#f5bw0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 25.70);
+  tl.fromTo("#f5bw1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 26.04);
+  tl.fromTo("#f5bw2 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 26.14);
+  tl.fromTo("#f6w0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 26.75);
+  tl.fromTo("#f6w1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 27.43);
+  tl.fromTo("#f7w0 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 30.69);
+  tl.fromTo("#f7w1 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 30.85);
+  tl.fromTo("#f7w2 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 31.01);
+  tl.fromTo("#f7w3 .l", {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, 31.06);
+  tl.fromTo("#sombra1", {opacity:0}, {opacity:1, duration:.4}, 0.90);
+  tl.fromTo("#sombra2", {opacity:0}, {opacity:1, duration:.4}, 30.69);
+  tl.fromTo("#cardbox", {x:0, y:0, width:1080, height:1920, borderRadius:0}, {x:170, y:800, width:740, height:1040, borderRadius:40, duration:1.0, ease:"power3.inOut"}, 4.7);
+  tl.fromTo("#cardpos", {x:0, y:0}, {x:-170, y:-270, duration:1.0, ease:"power3.inOut"}, 4.7);
+  tl.fromTo("#cardborda", {opacity:0}, {opacity:1, duration:.3}, 5.50);
+  tl.to("#cardborda", {opacity:0, duration:.2}, 29.97);
+  tl.to("#cardbox", {x:0, y:0, width:1080, height:1920, borderRadius:0, duration:.8, ease:"power3.inOut"}, 29.97);
+  tl.to("#cardpos", {x:0, y:0, duration:.8, ease:"power3.inOut"}, 29.97);
+  tl.to("#c1 > *", {opacity:0, y:-18, duration:.45, stagger:.03, ease:"power2.in"}, 4.17);
+  tl.to("#c2 > *", {opacity:0, y:-18, duration:.45, stagger:.03, ease:"power2.in"}, 7.57);
+  tl.to("#c3 > *", {opacity:0, y:-18, duration:.45, stagger:.03, ease:"power2.in"}, 17.00);
+  tl.to("#c4 > *", {opacity:0, y:-18, duration:.45, stagger:.03, ease:"power2.in"}, 22.70);
+  tl.to("#c5 > *", {opacity:0, y:-18, duration:.45, stagger:.03, ease:"power2.in"}, 25.97);
+  tl.to("#c6 > *", {opacity:0, y:-18, duration:.45, stagger:.03, ease:"power2.in"}, 29.52);
+  tl.set("#cardbox", {autoAlpha:0}, 0); tl.set("#cheia2", {autoAlpha:0}, 0);
+  tl.set("#cheia1", {autoAlpha:0}, 4.7); tl.set("#cardbox", {autoAlpha:1}, 4.7);
+  tl.set("#cardbox", {autoAlpha:0}, 30.77); tl.set("#cheia2", {autoAlpha:1}, 30.77);
+  tl.fromTo("#lg0", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 0.11);
+  tl.fromTo("#lg1", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 1.59);
+  tl.fromTo("#lg2", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 2.65);
+  tl.fromTo("#lg3", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 3.40);
+  tl.fromTo("#lg4", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 5.55);
+  tl.fromTo("#lg5", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 6.17);
+  tl.fromTo("#lg6", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 6.99);
+  tl.fromTo("#lg7", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 8.15);
+  tl.fromTo("#lg8", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 9.16);
+  tl.fromTo("#lg9", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 9.97);
+  tl.fromTo("#lg10", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 10.83);
+  tl.fromTo("#lg11", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 12.27);
+  tl.fromTo("#lg12", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 13.60);
+  tl.fromTo("#lg13", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 14.80);
+  tl.fromTo("#lg14", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 16.52);
+  tl.fromTo("#lg15", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 17.88);
+  tl.fromTo("#lg16", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 19.00);
+  tl.fromTo("#lg17", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 20.91);
+  tl.fromTo("#lg18", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 21.69);
+  tl.fromTo("#lg19", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 23.31);
+  tl.fromTo("#lg20", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 24.53);
+  tl.fromTo("#lg21", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 25.78);
+  tl.fromTo("#lg22", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 26.72);
+  tl.fromTo("#lg23", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 27.95);
+  tl.fromTo("#lg24", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 29.22);
+  tl.to("#lg24", {opacity:0, duration:.2}, 29.97);
+  tl.fromTo("#lg25", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 30.26);
+  tl.fromTo("#lg26", {opacity:0, y:6}, {opacity:1, y:0, duration:.3, ease:"power2.out"}, 30.77);
+  tl.fromTo("#logo-final", {opacity:0}, {opacity:1, duration:.6, ease:"sine.inOut"}, 32.27);
+  tl.set({}, {}, 36.97);
+  window.__timelines["main"] = tl;
+</script></body></html>

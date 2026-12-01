@@ -1,0 +1,602 @@
+[
+  {
+    "text": "Todo",
+    "start": 0.11,
+    "end": 0.26,
+    "id": "w0"
+  },
+  {
+    "text": "mundo",
+    "start": 0.26,
+    "end": 0.59,
+    "id": "w1"
+  },
+  {
+    "text": "fala",
+    "start": 0.59,
+    "end": 0.84,
+    "id": "w2"
+  },
+  {
+    "text": "de",
+    "start": 0.85,
+    "end": 0.98,
+    "id": "w3"
+  },
+  {
+    "text": "reforma,",
+    "start": 0.98,
+    "end": 1.59,
+    "id": "w4"
+  },
+  {
+    "text": "mas",
+    "start": 1.59,
+    "end": 1.75,
+    "id": "w5"
+  },
+  {
+    "text": "quase",
+    "start": 1.78,
+    "end": 2.04,
+    "id": "w6"
+  },
+  {
+    "text": "ninguém",
+    "start": 2.04,
+    "end": 2.43,
+    "id": "w7"
+  },
+  {
+    "text": "sabe",
+    "start": 2.43,
+    "end": 2.65,
+    "id": "w8"
+  },
+  {
+    "text": "dizer",
+    "start": 2.65,
+    "end": 2.96,
+    "id": "w9"
+  },
+  {
+    "text": "se",
+    "start": 2.96,
+    "end": 3.03,
+    "id": "w10"
+  },
+  {
+    "text": "a",
+    "start": 3.04,
+    "end": 3.08,
+    "id": "w11"
+  },
+  {
+    "text": "empresa",
+    "start": 3.08,
+    "end": 3.4,
+    "id": "w12"
+  },
+  {
+    "text": "vai",
+    "start": 3.4,
+    "end": 3.59,
+    "id": "w13"
+  },
+  {
+    "text": "pagar",
+    "start": 3.59,
+    "end": 3.92,
+    "id": "w14"
+  },
+  {
+    "text": "mais",
+    "start": 3.92,
+    "end": 4.34,
+    "id": "w15"
+  },
+  {
+    "text": "ou",
+    "start": 4.34,
+    "end": 4.56,
+    "id": "w16"
+  },
+  {
+    "text": "menos.",
+    "start": 4.56,
+    "end": 4.76,
+    "id": "w17"
+  },
+  {
+    "text": "Cinco",
+    "start": 4.87,
+    "end": 5.08,
+    "id": "w18"
+  },
+  {
+    "text": "tributos",
+    "start": 5.08,
+    "end": 5.59,
+    "id": "w19"
+  },
+  {
+    "text": "viram",
+    "start": 5.59,
+    "end": 5.9,
+    "id": "w20"
+  },
+  {
+    "text": "dois",
+    "start": 5.91,
+    "end": 6.17,
+    "id": "w21"
+  },
+  {
+    "text": "e",
+    "start": 6.17,
+    "end": 6.23,
+    "id": "w22"
+  },
+  {
+    "text": "a",
+    "start": 6.23,
+    "end": 6.27,
+    "id": "w23"
+  },
+  {
+    "text": "conta",
+    "start": 6.29,
+    "end": 6.62,
+    "id": "w24"
+  },
+  {
+    "text": "não",
+    "start": 6.62,
+    "end": 6.81,
+    "id": "w25"
+  },
+  {
+    "text": "sai",
+    "start": 6.81,
+    "end": 6.99,
+    "id": "w26"
+  },
+  {
+    "text": "igual",
+    "start": 6.99,
+    "end": 7.27,
+    "id": "w27"
+  },
+  {
+    "text": "para",
+    "start": 7.36,
+    "end": 7.59,
+    "id": "w28"
+  },
+  {
+    "text": "todos.",
+    "start": 7.59,
+    "end": 8.04,
+    "id": "w29"
+  },
+  {
+    "text": "Quem",
+    "start": 8.15,
+    "end": 8.31,
+    "id": "w30"
+  },
+  {
+    "text": "presta",
+    "start": 8.31,
+    "end": 8.71,
+    "id": "w31"
+  },
+  {
+    "text": "serviço",
+    "start": 8.71,
+    "end": 9.13,
+    "id": "w32"
+  },
+  {
+    "text": "com",
+    "start": 9.16,
+    "end": 9.37,
+    "id": "w33"
+  },
+  {
+    "text": "folha",
+    "start": 9.37,
+    "end": 9.7,
+    "id": "w34"
+  },
+  {
+    "text": "alta",
+    "start": 9.7,
+    "end": 9.97,
+    "id": "w35"
+  },
+  {
+    "text": "e",
+    "start": 9.97,
+    "end": 10.03,
+    "id": "w36"
+  },
+  {
+    "text": "pouco",
+    "start": 10.03,
+    "end": 10.36,
+    "id": "w37"
+  },
+  {
+    "text": "crédito",
+    "start": 10.36,
+    "end": 10.83,
+    "id": "w38"
+  },
+  {
+    "text": "acaba",
+    "start": 10.83,
+    "end": 11.16,
+    "id": "w39"
+  },
+  {
+    "text": "pagando",
+    "start": 11.16,
+    "end": 11.62,
+    "id": "w40"
+  },
+  {
+    "text": "mais.",
+    "start": 11.62,
+    "end": 12.16,
+    "id": "w41"
+  },
+  {
+    "text": "Indústria",
+    "start": 12.27,
+    "end": 12.88,
+    "id": "w42"
+  },
+  {
+    "text": "e",
+    "start": 12.88,
+    "end": 12.96,
+    "id": "w43"
+  },
+  {
+    "text": "comércio",
+    "start": 12.96,
+    "end": 13.6,
+    "id": "w44"
+  },
+  {
+    "text": "com",
+    "start": 13.6,
+    "end": 13.84,
+    "id": "w45"
+  },
+  {
+    "text": "muita",
+    "start": 13.84,
+    "end": 14.25,
+    "id": "w46"
+  },
+  {
+    "text": "compra",
+    "start": 14.25,
+    "end": 14.8,
+    "id": "w47"
+  },
+  {
+    "text": "acabam",
+    "start": 14.8,
+    "end": 15.16,
+    "id": "w48"
+  },
+  {
+    "text": "gerando",
+    "start": 15.2,
+    "end": 15.65,
+    "id": "w49"
+  },
+  {
+    "text": "mais",
+    "start": 15.65,
+    "end": 15.91,
+    "id": "w50"
+  },
+  {
+    "text": "crédito,",
+    "start": 15.91,
+    "end": 16.52,
+    "id": "w51"
+  },
+  {
+    "text": "pagando",
+    "start": 16.52,
+    "end": 16.91,
+    "id": "w52"
+  },
+  {
+    "text": "um",
+    "start": 16.95,
+    "end": 17.06,
+    "id": "w53"
+  },
+  {
+    "text": "pouco",
+    "start": 17.06,
+    "end": 17.36,
+    "id": "w54"
+  },
+  {
+    "text": "menos.",
+    "start": 17.36,
+    "end": 17.88,
+    "id": "w55"
+  },
+  {
+    "text": "A",
+    "start": 17.88,
+    "end": 17.99,
+    "id": "w56"
+  },
+  {
+    "text": "transição",
+    "start": 17.99,
+    "end": 18.58,
+    "id": "w57"
+  },
+  {
+    "text": "já",
+    "start": 18.58,
+    "end": 18.72,
+    "id": "w58"
+  },
+  {
+    "text": "está",
+    "start": 18.72,
+    "end": 18.97,
+    "id": "w59"
+  },
+  {
+    "text": "em",
+    "start": 19,
+    "end": 19.14,
+    "id": "w60"
+  },
+  {
+    "text": "curso",
+    "start": 19.14,
+    "end": 19.49,
+    "id": "w61"
+  },
+  {
+    "text": "até",
+    "start": 19.49,
+    "end": 19.7,
+    "id": "w62"
+  },
+  {
+    "text": "2033.",
+    "start": 19.7,
+    "end": 20.8,
+    "id": "w63"
+  },
+  {
+    "text": "Quem",
+    "start": 20.91,
+    "end": 21.04,
+    "id": "w64"
+  },
+  {
+    "text": "simula",
+    "start": 21.04,
+    "end": 21.39,
+    "id": "w65"
+  },
+  {
+    "text": "agora",
+    "start": 21.39,
+    "end": 21.69,
+    "id": "w66"
+  },
+  {
+    "text": "tem",
+    "start": 21.69,
+    "end": 21.87,
+    "id": "w67"
+  },
+  {
+    "text": "tempo",
+    "start": 21.87,
+    "end": 22.17,
+    "id": "w68"
+  },
+  {
+    "text": "para",
+    "start": 22.17,
+    "end": 22.41,
+    "id": "w69"
+  },
+  {
+    "text": "se",
+    "start": 22.41,
+    "end": 22.53,
+    "id": "w70"
+  },
+  {
+    "text": "preparar.",
+    "start": 22.53,
+    "end": 23.2,
+    "id": "w71"
+  },
+  {
+    "text": "Agora",
+    "start": 23.31,
+    "end": 23.47,
+    "id": "w72"
+  },
+  {
+    "text": "quem",
+    "start": 23.47,
+    "end": 23.68,
+    "id": "w73"
+  },
+  {
+    "text": "deixar",
+    "start": 23.68,
+    "end": 24,
+    "id": "w74"
+  },
+  {
+    "text": "para",
+    "start": 24,
+    "end": 24.21,
+    "id": "w75"
+  },
+  {
+    "text": "depois",
+    "start": 24.21,
+    "end": 24.53,
+    "id": "w76"
+  },
+  {
+    "text": "vai",
+    "start": 24.53,
+    "end": 24.69,
+    "id": "w77"
+  },
+  {
+    "text": "descobrir",
+    "start": 24.69,
+    "end": 25.17,
+    "id": "w78"
+  },
+  {
+    "text": "o",
+    "start": 25.17,
+    "end": 25.22,
+    "id": "w79"
+  },
+  {
+    "text": "verdadeiro",
+    "start": 25.22,
+    "end": 25.71,
+    "id": "w80"
+  },
+  {
+    "text": "impacto",
+    "start": 25.78,
+    "end": 26.12,
+    "id": "w81"
+  },
+  {
+    "text": "no",
+    "start": 26.12,
+    "end": 26.2,
+    "id": "w82"
+  },
+  {
+    "text": "caixa.",
+    "start": 26.22,
+    "end": 26.72,
+    "id": "w83"
+  },
+  {
+    "text": "A",
+    "start": 26.72,
+    "end": 26.83,
+    "id": "w84"
+  },
+  {
+    "text": "pergaconte",
+    "start": 26.83,
+    "end": 27.51,
+    "id": "w85"
+  },
+  {
+    "text": "simula",
+    "start": 27.51,
+    "end": 27.95,
+    "id": "w86"
+  },
+  {
+    "text": "o",
+    "start": 27.95,
+    "end": 28.02,
+    "id": "w87"
+  },
+  {
+    "text": "impacto",
+    "start": 28.02,
+    "end": 28.53,
+    "id": "w88"
+  },
+  {
+    "text": "da",
+    "start": 28.53,
+    "end": 28.67,
+    "id": "w89"
+  },
+  {
+    "text": "reforma",
+    "start": 28.67,
+    "end": 29.22,
+    "id": "w90"
+  },
+  {
+    "text": "na",
+    "start": 29.22,
+    "end": 29.34,
+    "id": "w91"
+  },
+  {
+    "text": "sua",
+    "start": 29.34,
+    "end": 29.53,
+    "id": "w92"
+  },
+  {
+    "text": "empresa,",
+    "start": 29.53,
+    "end": 30.26,
+    "id": "w93"
+  },
+  {
+    "text": "Ana",
+    "start": 30.26,
+    "end": 30.72,
+    "id": "w94"
+  },
+  {
+    "text": "Ana.",
+    "start": 30.72,
+    "end": 30.77,
+    "id": "w95"
+  },
+  {
+    "text": "Fale",
+    "start": 30.77,
+    "end": 30.93,
+    "id": "w96"
+  },
+  {
+    "text": "com",
+    "start": 30.93,
+    "end": 31.09,
+    "id": "w97"
+  },
+  {
+    "text": "a",
+    "start": 31.09,
+    "end": 31.14,
+    "id": "w98"
+  },
+  {
+    "text": "pergaconte.",
+    "start": 31.14,
+    "end": 31.72,
+    "id": "w99"
+  }
+]
