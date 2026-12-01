@@ -106,6 +106,8 @@ num histórico nesta seção (data, tema, estilo, o que foi novo).
 
 | Vídeo: Treino na melhor idade (v5, 47 s) | `doctorfit/final/doctorfit_treino_melhor_idade_v5.mp4`, projeto `doctorfit/edicao_idoso/` (`montar_base.py` corta os trechos, `gerar.py` monta, `trilha.py` põe a música) + capa `doctorfit_treino_melhor_idade_capa.png` + legenda | vídeo **sem fala** (montagem dos exercícios): trechos de ~6 s com dissolvência suave, título "TREINO NA *melhor idade*", **cartão por exercício centralizado no meio-baixo da tela** (número limão + nome + benefício), **final com o abraço em câmera lenta e parado no fim, "Nunca é tarde para *começar.*" por ~5 s** (a cliente adorou), logo do bruto + botão "AGENDE SUA AULA EXPERIMENTAL!". **Som: só trilha calma de piano gerada por código, sem o som de fundo original** (pedido da cliente). Tema delicado → tudo lento e limpo. |
 
+| Carrossel: Treino na terceira idade (8 slides) — **APROVADO** | `doctorfit/carrossel/terceira_idade/final/`, fonte `gerar.py` + `render.cjs` | **mesmo estilo editorial do carrossel aprovado da PH** nas cores DoctorFit: moldura fina limão, numeral itálico + fio + rótulo, título Oswald com parte em Playfair itálico limão, lista com ícones em círculo e linhas finas, cartões, 1 slide claro, rodapé logo + "2 / 8". **Foto só na capa, no slide do tema que combina (senhora no equilíbrio) e no último**; o resto com fundo preto. Recusados nesse carrossel: "foto em todo slide", "cara de artigo" com muito texto, frases soltas nos cantos, slides só com 1 frase. |
+
 ## Legenda do post (DoctorFit)
 
 A cliente prefere legenda **simples e curta**: 1 frase de abertura com emoji, 1 frase com a mensagem, 1 pergunta para
