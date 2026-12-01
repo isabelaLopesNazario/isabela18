@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 AQUI = Path(__file__).parent
 T = json.load(open(AQUI / "assets/tempos.json")); BASE, INI = T["total"], T["inicios"]
-TOTAL = BASE   # a cliente quer terminar no voo perto do pessoal: sem legenda de pouso e sem tela da logo
+TOTAL = BASE   # termina no voo perto do pessoal (sem tela da logo); o texto final fica ~3 s e o vídeo some num fade
+FIM_TXT = round(BASE - 3.2, 2)
 letras = lambda s: "".join(f'<span class="l">{c}</span>' if c != " " else " " for c in s)
 def linha(pid, partes):   # partes: (texto, classe)
     return " ".join(f'<span class="pw {c}" id="{pid}{k}">{letras(p)}</span>' for k, (p, c) in enumerate(partes))
@@ -30,6 +31,8 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
   <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="{BASE}" data-track-index="1" muted playsinline></video>
   <audio id="som" class="clip" src="assets/base.mp4" data-start="0" data-duration="{BASE}" data-track-index="5" data-volume="1"></audio>
+  <div id="fim" class="clip" data-start="{FIM_TXT}" data-duration="{BASE - FIM_TXT:.2f}" data-track-index="3"><div class="leg" id="leg">Pousou no lugar certo.</div></div>
+  <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>
   <div id="pov" class="clip" data-start="0" data-duration="{INI[2]:.2f}" data-track-index="3">
     <div class="sombra" id="sb"></div>
     <div class="topo"><div>{linha("a", [("POV:", "ouro")])}</div><div>{linha("b", [("VOCÊ", ""), ("É", ""), ("O", "")])}</div>
@@ -43,6 +46,8 @@ tl.fromTo("#sb", {{opacity:0}}, {{opacity:1, duration:.5}}, 0.1);
 const linhas = [["#a0", 0.2], ["#b0, #b1, #b2", 0.7], ["#c0", 1.2], ["#d0, #d1", 1.8]];
 linhas.forEach(([s, q]) => tl.fromTo(s.split(", ").map(x => x + " .l").join(", "), {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}}, q));
 tl.to("#pov .topo, #sb", {{opacity:0, y:-18, duration:.5, ease:"power2.in"}}, {INI[2] - 0.55:.2f});
+tl.fromTo("#leg", {{opacity:0, y:8}}, {{opacity:1, y:0, duration:.6, ease:"power2.out"}}, {FIM_TXT + 0.1:.2f});
+tl.fromTo("#escuro", {{opacity:0}}, {{opacity:1, duration:.9, ease:"sine.in"}}, {BASE - 0.9:.2f});
 tl.set({{}}, {{}}, {TOTAL});
 window.__timelines["main"] = tl;
 </script></body></html>"""

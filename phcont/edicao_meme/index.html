@@ -17,10 +17,12 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#070d1c; }
    background:radial-gradient(closest-side, rgba(7,13,28,.55), rgba(7,13,28,0)); }
 #logo { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:20; opacity:0; }
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="31.2" data-width="1080" data-height="1920">
-  <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="31.2" data-track-index="1" muted playsinline></video>
-  <audio id="som" class="clip" src="assets/base.mp4" data-start="0" data-duration="31.2" data-track-index="5" data-volume="1"></audio>
-  <div id="pov" class="clip" data-start="0" data-duration="10.47" data-track-index="3">
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.472" data-width="1080" data-height="1920">
+  <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="25.472" data-track-index="1" muted playsinline></video>
+  <audio id="som" class="clip" src="assets/base.mp4" data-start="0" data-duration="25.472" data-track-index="5" data-volume="1"></audio>
+  <div id="fim" class="clip" data-start="22.27" data-duration="3.20" data-track-index="3"><div class="leg" id="leg">Pousou no lugar certo.</div></div>
+  <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>
+  <div id="pov" class="clip" data-start="0" data-duration="7.47" data-track-index="3">
     <div class="sombra" id="sb"></div>
     <div class="topo"><div><span class="pw ouro" id="a0"><span class="l">P</span><span class="l">O</span><span class="l">V</span><span class="l">:</span></span></div><div><span class="pw " id="b0"><span class="l">V</span><span class="l">O</span><span class="l">C</span><span class="l">Ê</span></span> <span class="pw " id="b1"><span class="l">É</span></span> <span class="pw " id="b2"><span class="l">O</span></span></div>
     <div><span class="pw " id="c0"><span class="l">A</span><span class="l">V</span><span class="l">I</span><span class="l">Ã</span><span class="l">O</span><span class="l">Z</span><span class="l">I</span><span class="l">N</span><span class="l">H</span><span class="l">O</span></span></div><div><span class="pw " id="d0"><span class="l">D</span><span class="l">A</span></span> <span class="pw ouro" id="d1"><span class="l">P</span><span class="l">H</span><span class="l">C</span><span class="l">O</span><span class="l">N</span><span class="l">T</span></span></div></div>
@@ -32,7 +34,9 @@ const tl = gsap.timeline({ paused: true });
 tl.fromTo("#sb", {opacity:0}, {opacity:1, duration:.5}, 0.1);
 const linhas = [["#a0", 0.2], ["#b0, #b1, #b2", 0.7], ["#c0", 1.2], ["#d0, #d1", 1.8]];
 linhas.forEach(([s, q]) => tl.fromTo(s.split(", ").map(x => x + " .l").join(", "), {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, q));
-tl.to("#pov .topo, #sb", {opacity:0, y:-18, duration:.5, ease:"power2.in"}, 9.92);
-tl.set({}, {}, 31.2);
+tl.to("#pov .topo, #sb", {opacity:0, y:-18, duration:.5, ease:"power2.in"}, 6.92);
+tl.fromTo("#leg", {opacity:0, y:8}, {opacity:1, y:0, duration:.6, ease:"power2.out"}, 22.37);
+tl.fromTo("#escuro", {opacity:0}, {opacity:1, duration:.9, ease:"sine.in"}, 24.57);
+tl.set({}, {}, 25.472);
 window.__timelines["main"] = tl;
 </script></body></html>
