@@ -11,6 +11,22 @@ description: Identidade do Instagram pessoal da usuária, "Além de Mim" — Ree
 **Formato:** só **Reels** (vertical 1080x1920, 30 fps) para o Instagram. Entregue sempre **vídeo + capa + legenda**.
 Edição: siga a skill **`edicao-video`** (processo e gerador) com o `marca.json` desta skill.
 
+## Sem rosto (decisão da usuária, 01/12/2026)
+
+No começo ela **não vai mostrar o rosto**. Não use o layout de tela dividida com a pessoa falando embaixo nem capa
+com o rosto. Formatos que valem:
+
+| Formato | Como fica |
+|---|---|
+| **Narração + cenas** | voz dela (ou só texto) sobre cenas sem rosto: mãos escrevendo no caderno, café, livros, caminhada, treino de costas ou só as pernas, céu, cidade, rotina da casa. Cenas trocam a cada 2–4 s, filtro quente e suave |
+| **Tela animada** | fundo bege da marca com a tipografia animada (título, lista em cartões, número grande, gráfico simples), sem nenhuma filmagem |
+| **Frase única** | uma cena calma de fundo (5–8 s) escurecida/clareada, com uma frase forte no centro e música; bom para "Princípio da semana" |
+| **Lista** | "3 hábitos que…", cada item entra num cartão sobre as cenas |
+
+Quando ela mandar só cenas sem narração, o texto da tela conta a história (frases curtas, 1–2 s cada) e a legenda do
+post completa. Sobre as cenas, texto sempre numa caixa bege/rosa claro translúcida ou com um véu claro por cima da
+cena, para ler bem. Capa: cena bonita + título Cormorant grande, sem rosto.
+
 ## Identidade visual (escolhida pela usuária: rosa claro, marrom claro e bege, visual clean)
 
 Prévia aprovável: `alem-de-mim/estilo/previa_identidade.png` (fonte `previa.html`). Logo em texto (transparente):
@@ -65,8 +81,9 @@ texto atrás da pessoa). Anote cada entrega no histórico.
 
 | Entrega | Arquivo | Estilo |
 |---|---|---|
-| Identidade criada (01/12/2026) | `alem-de-mim/estilo/previa_identidade.png` | paleta, letras, logo em texto e prévia de Reels — aguardando aprovação |
+| Identidade criada (01/12/2026) | `alem-de-mim/estilo/previa_identidade.png` | paleta, letras, logo em texto e prévia de Reels — **APROVADA** pela usuária ("gostei dessas cores") |
 
 ## Preferências da usuária
 
-(Anote aqui cada ajuste pedido e o porquê.)
+- **Sem mostrar o rosto** no início (ver seção "Sem rosto").
+- Cores e letras da prévia aprovadas como estão.
