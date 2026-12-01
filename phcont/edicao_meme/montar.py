@@ -4,10 +4,9 @@ import json, subprocess
 B = "../bruto/meme/"
 FPS = 30
 TRECHOS = [("IMG_4340", 0.00, 2.46),   # "um, dois, três e vai" + lançamento
-           ("IMG_4341", 0.30, 7.50),   # entra no escritório e passa pelo quadro da PH
-           ("IMG_4341", 11.50, 15.30), # equipe
-           ("IMG_4343", 9.50, 13.00),  # mesas
-           ("IMG_4343", 23.50, 27.50), # equipe
+           ("IMG_4341", 0.30, 8.30),   # entra no escritório e passa pelo quadro da PH
+           ("IMG_4341", 11.00, 15.50), # equipe (uma vez só: os outros trechos de equipe eram repetidos)
+           ("IMG_4343", 5.00, 8.60),   # moça passando e a copa
            ("IMG_4344", 10.50, 14.15)] # parede verde e pousa na logo do vidro
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 for i, (n, a, b) in enumerate(TRECHOS):
