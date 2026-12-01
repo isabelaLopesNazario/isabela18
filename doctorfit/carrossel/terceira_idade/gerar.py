@@ -77,11 +77,9 @@ S[5] = topo(5, "AUTONOMIA") + '''<div class="tit">Fazer <em>sozinho</em> o que f
 S[6] = topo(6, "SAÚDE MENTAL") + '''<div class="tit">Cuidar do corpo é cuidar da <em>mente</em><div class="traco"></div></div>''' + \
     lista([("sorriso", "Melhora do humor"), ("calma", "Menos ansiedade"), ("coracao", "Bem-estar emocional"), ("lua", "Sono de qualidade"), ("sol", "Mais disposição")], 480, 22) + rodape(6)
 # 7 — conclusão (foto)
-S[7] = f'''<img class="foto" src="{EXT}" style="object-position:38% 40%;width:125%;height:125%;left:-12%;top:-8%">
-<div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 50%,rgba(8,9,8,.62) 64%,rgba(8,9,8,.9) 80%,rgba(8,9,8,.93) 100%)"></div>
-<div class="bloco-foto" style="top:850px"><div class="rot">CONCLUSÃO</div>
-<div class="tfoto" style="font-size:66px">Envelhecer é natural. <em>Perder a autonomia não precisa ser.</em></div><div class="traco"></div>
-<div class="sfoto">Treino planejado para cada pessoa preserva saúde, força e independência.</div></div>'''
+S[7] = topo(7, "CONCLUSÃO") + '''<div class="tit" style="font-size:76px">Envelhecer é natural. Perder a autonomia <em>não precisa ser.</em><div class="traco"></div></div>
+<div class="nota" style="top:640px">O treino físico, planejado de acordo com as necessidades e capacidades de cada pessoa, é fundamental para preservar a <b>saúde</b>, a <b>força</b> e a <b>independência</b>.</div>
+<div class="destaque" style="top:960px"><div class="dpre">Na DoctorFit, acreditamos que</div><div class="dtit">movimento é <em>qualidade de vida</em> em todas as idades.</div></div>''' + rodape(7)
 # 8 — final (foto)
 S[8] = f'''<img class="foto" src="{ESTEIRA}" style="object-position:50% 36%">
 <div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 50%,rgba(8,9,8,.6) 64%,rgba(8,9,8,.9) 80%,rgba(8,9,8,.93) 100%)"></div>
@@ -89,7 +87,7 @@ S[8] = f'''<img class="foto" src="{ESTEIRA}" style="object-position:50% 36%">
 <div class="rot" style="margin:6px 0 0">DOCTORFIT · MOVIMENTO PARA A VIDA TODA</div></div>
 <div class="botao">AGENDE SUA AULA EXPERIMENTAL!</div>'''
 
-CLASSE = {1: "foto-s", 7: "foto-s", 8: "foto-s", 5: "claro"}
+CLASSE = {1: "foto-s", 8: "foto-s", 5: "claro"}
 GRAO = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence "
         "type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")")
 CSS = """
