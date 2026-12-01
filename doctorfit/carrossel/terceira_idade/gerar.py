@@ -77,7 +77,7 @@ S[5] = topo(5, "AUTONOMIA") + '''<div class="tit">Fazer <em>sozinho</em> o que f
 S[6] = topo(6, "SAÚDE MENTAL") + '''<div class="tit">Cuidar do corpo é cuidar da <em>mente</em><div class="traco"></div></div>''' + \
     lista([("sorriso", "Melhora do humor"), ("calma", "Menos ansiedade"), ("coracao", "Bem-estar emocional"), ("lua", "Sono de qualidade"), ("sol", "Mais disposição")], 480, 22) + rodape(6)
 # 7 — conclusão (foto)
-S[7] = f'''<img class="foto" src="{EXT}" style="object-position:38% 40%;width:125%;height:125%;left:-12%;top:-8%">
+S[7] = f'''<img class="foto" src="fotos/conclusao_senhora.jpg" style="object-position:62% 30%">
 <div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 50%,rgba(8,9,8,.62) 64%,rgba(8,9,8,.9) 80%,rgba(8,9,8,.93) 100%)"></div>
 <div class="bloco-foto" style="top:850px"><div class="rot">CONCLUSÃO</div>
 <div class="tfoto" style="font-size:66px">Envelhecer é natural. <em>Perder a autonomia não precisa ser.</em></div><div class="traco"></div>
