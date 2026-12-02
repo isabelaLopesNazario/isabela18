@@ -22,6 +22,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
    background:linear-gradient(180deg, rgba(7,13,28,.72) 0%, rgba(7,13,28,.38) 50%, rgba(7,13,28,0) 100%); }}
 .topo {{ position:absolute; left:50px; right:50px; top:170px; text-align:center; font-family:Oswald, sans-serif; font-weight:700;
    font-size:96px; line-height:1.06; text-shadow:0 4px 18px rgba(0,0,0,.45); }}
+.emoji {{ font-size:84px; margin-top:6px; font-family:'Noto Color Emoji', sans-serif; }}
 .pw {{ display:inline-block; }} .l {{ display:inline-block; }} .ouro {{ color:#C9AD6E; }}
 .leg {{ position:absolute; left:0; right:0; top:1500px; text-align:center; font-weight:700; font-size:64px; color:#0C0C0C; opacity:0; text-shadow:0 0 18px rgba(255,255,255,.55); }}
 .leg::before {{ content:""; position:absolute; left:50%; top:50%; width:760px; height:200px; transform:translate(-50%,-50%); z-index:-1;
@@ -30,19 +31,20 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
   <video id="base" class="clip" src="assets/base_suave.mp4" data-start="0" data-duration="{BASE}" data-track-index="1" muted playsinline></video>
-  <div id="fim" class="clip" data-start="{FIM_TXT}" data-duration="{BASE - FIM_TXT:.2f}" data-track-index="3"><div class="leg" id="leg">Pousou no lugar certo.</div></div>
+  <div id="fim" class="clip" data-start="{FIM_TXT}" data-duration="{BASE - FIM_TXT:.2f}" data-track-index="3"><div class="leg" id="leg">Prazer, somos a PHcont.</div></div>
   <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>
   <div id="pov" class="clip" data-start="0" data-duration="{INI[2]:.2f}" data-track-index="3">
     <div class="sombra" id="sb"></div>
-    <div class="topo"><div>{linha("a", [("POV:", "ouro")])}</div><div>{linha("b", [("VOCÊ", ""), ("É", ""), ("O", "")])}</div>
-    <div>{linha("c", [("AVIÃOZINHO", "")])}</div><div>{linha("d", [("DA", ""), ("PHCONT", "ouro")])}</div></div>
+    <div class="topo"><div>{linha("a", [("CONHEÇA", ""), ("A", "")])}</div><div>{linha("b", [("PHCONT", "ouro")])}</div>
+    <div>{linha("c", [("DE", ""), ("AVIÃOZINHO", "")])}</div><div class="emoji" id="emo">✈️</div></div>
   </div>
 </div>
 <script>
 window.__timelines = window.__timelines || {{}};
 const tl = gsap.timeline({{ paused: true }});
 tl.fromTo("#sb", {{opacity:0}}, {{opacity:1, duration:.5}}, 0.1);
-const linhas = [["#a0", 0.2], ["#b0, #b1, #b2", 0.7], ["#c0", 1.2], ["#d0, #d1", 1.8]];
+const linhas = [["#a0, #a1", 0.2], ["#b0", 0.75], ["#c0, #c1", 1.3]];
+tl.fromTo("#emo", {{opacity:0, x:-60, y:20, rotation:-10}}, {{opacity:1, x:0, y:0, rotation:0, duration:.7, ease:"power2.out"}}, 1.95);
 linhas.forEach(([s, q]) => tl.fromTo(s.split(", ").map(x => x + " .l").join(", "), {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}}, q));
 tl.to("#pov .topo, #sb", {{opacity:0, y:-18, duration:.5, ease:"power2.in"}}, {INI[2] - 0.55:.2f});
 tl.fromTo("#leg", {{opacity:0, y:8}}, {{opacity:1, y:0, duration:.6, ease:"power2.out"}}, {FIM_TXT + 0.1:.2f});

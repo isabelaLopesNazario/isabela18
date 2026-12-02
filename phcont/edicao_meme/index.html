@@ -11,6 +11,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#070d1c; }
    background:linear-gradient(180deg, rgba(7,13,28,.72) 0%, rgba(7,13,28,.38) 50%, rgba(7,13,28,0) 100%); }
 .topo { position:absolute; left:50px; right:50px; top:170px; text-align:center; font-family:Oswald, sans-serif; font-weight:700;
    font-size:96px; line-height:1.06; text-shadow:0 4px 18px rgba(0,0,0,.45); }
+.emoji { font-size:84px; margin-top:6px; font-family:'Noto Color Emoji', sans-serif; }
 .pw { display:inline-block; } .l { display:inline-block; } .ouro { color:#C9AD6E; }
 .leg { position:absolute; left:0; right:0; top:1500px; text-align:center; font-weight:700; font-size:64px; color:#0C0C0C; opacity:0; text-shadow:0 0 18px rgba(255,255,255,.55); }
 .leg::before { content:""; position:absolute; left:50%; top:50%; width:760px; height:200px; transform:translate(-50%,-50%); z-index:-1;
@@ -19,19 +20,20 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#070d1c; }
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="22.367" data-width="1080" data-height="1920">
   <video id="base" class="clip" src="assets/base_suave.mp4" data-start="0" data-duration="22.367" data-track-index="1" muted playsinline></video>
-  <div id="fim" class="clip" data-start="19.17" data-duration="3.20" data-track-index="3"><div class="leg" id="leg">Pousou no lugar certo.</div></div>
+  <div id="fim" class="clip" data-start="19.17" data-duration="3.20" data-track-index="3"><div class="leg" id="leg">Prazer, somos a PHcont.</div></div>
   <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>
   <div id="pov" class="clip" data-start="0" data-duration="6.60" data-track-index="3">
     <div class="sombra" id="sb"></div>
-    <div class="topo"><div><span class="pw ouro" id="a0"><span class="l">P</span><span class="l">O</span><span class="l">V</span><span class="l">:</span></span></div><div><span class="pw " id="b0"><span class="l">V</span><span class="l">O</span><span class="l">C</span><span class="l">Ê</span></span> <span class="pw " id="b1"><span class="l">É</span></span> <span class="pw " id="b2"><span class="l">O</span></span></div>
-    <div><span class="pw " id="c0"><span class="l">A</span><span class="l">V</span><span class="l">I</span><span class="l">Ã</span><span class="l">O</span><span class="l">Z</span><span class="l">I</span><span class="l">N</span><span class="l">H</span><span class="l">O</span></span></div><div><span class="pw " id="d0"><span class="l">D</span><span class="l">A</span></span> <span class="pw ouro" id="d1"><span class="l">P</span><span class="l">H</span><span class="l">C</span><span class="l">O</span><span class="l">N</span><span class="l">T</span></span></div></div>
+    <div class="topo"><div><span class="pw " id="a0"><span class="l">C</span><span class="l">O</span><span class="l">N</span><span class="l">H</span><span class="l">E</span><span class="l">Ç</span><span class="l">A</span></span> <span class="pw " id="a1"><span class="l">A</span></span></div><div><span class="pw ouro" id="b0"><span class="l">P</span><span class="l">H</span><span class="l">C</span><span class="l">O</span><span class="l">N</span><span class="l">T</span></span></div>
+    <div><span class="pw " id="c0"><span class="l">D</span><span class="l">E</span></span> <span class="pw " id="c1"><span class="l">A</span><span class="l">V</span><span class="l">I</span><span class="l">Ã</span><span class="l">O</span><span class="l">Z</span><span class="l">I</span><span class="l">N</span><span class="l">H</span><span class="l">O</span></span></div><div class="emoji" id="emo">✈️</div></div>
   </div>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
 const tl = gsap.timeline({ paused: true });
 tl.fromTo("#sb", {opacity:0}, {opacity:1, duration:.5}, 0.1);
-const linhas = [["#a0", 0.2], ["#b0, #b1, #b2", 0.7], ["#c0", 1.2], ["#d0, #d1", 1.8]];
+const linhas = [["#a0, #a1", 0.2], ["#b0", 0.75], ["#c0, #c1", 1.3]];
+tl.fromTo("#emo", {opacity:0, x:-60, y:20, rotation:-10}, {opacity:1, x:0, y:0, rotation:0, duration:.7, ease:"power2.out"}, 1.95);
 linhas.forEach(([s, q]) => tl.fromTo(s.split(", ").map(x => x + " .l").join(", "), {opacity:0, y:22, scale:.85}, {opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}, q));
 tl.to("#pov .topo, #sb", {opacity:0, y:-18, duration:.5, ease:"power2.in"}, 6.05);
 tl.fromTo("#leg", {opacity:0, y:8}, {opacity:1, y:0, duration:.6, ease:"power2.out"}, 19.27);
