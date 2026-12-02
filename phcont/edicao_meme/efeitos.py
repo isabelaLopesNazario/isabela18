@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 SR = 48000; AQUI = Path(__file__).parent; rng = np.random.default_rng(7)
-T = json.load(open(AQUI / "assets/tempos.json")); INI, BASE = T["inicios"], T["total"]
+T = json.load(open(AQUI / "assets/tempos_suave.json")); INI, BASE = T["inicios"], T["total"]
 def whoosh(dur=0.7, f0=300, f1=2400, forca=1.0):
     n = int(dur * SR); x = rng.standard_normal(n)
     f, tt, Z = signal.stft(x, SR, nperseg=1024)

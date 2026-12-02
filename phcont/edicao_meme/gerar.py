@@ -3,7 +3,7 @@ pouso na logo do vidro com a legenda dourada e a tela da logo no final."""
 import json
 from pathlib import Path
 AQUI = Path(__file__).parent
-T = json.load(open(AQUI / "assets/tempos.json")); BASE, INI = T["total"], T["inicios"]
+T = json.load(open(AQUI / "assets/tempos_suave.json")); BASE, INI = T["total"], T["inicios"]
 TOTAL = BASE   # termina no voo perto do pessoal (sem tela da logo); o texto final fica ~3 s e o vídeo some num fade
 FIM_TXT = round(BASE - 3.2, 2)
 letras = lambda s: "".join(f'<span class="l">{c}</span>' if c != " " else " " for c in s)
@@ -29,7 +29,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 #logo {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:20; opacity:0; }}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
-  <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="{BASE}" data-track-index="1" muted playsinline></video>
+  <video id="base" class="clip" src="assets/base_suave.mp4" data-start="0" data-duration="{BASE}" data-track-index="1" muted playsinline></video>
   <div id="fim" class="clip" data-start="{FIM_TXT}" data-duration="{BASE - FIM_TXT:.2f}" data-track-index="3"><div class="leg" id="leg">Pousou no lugar certo.</div></div>
   <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>
   <div id="pov" class="clip" data-start="0" data-duration="{INI[2]:.2f}" data-track-index="3">
