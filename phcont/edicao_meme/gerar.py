@@ -31,12 +31,12 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
   <video id="base" class="clip" src="assets/base_suave.mp4" data-start="0" data-duration="{BASE}" data-track-index="1" muted playsinline></video>
-  <div id="fim" class="clip" data-start="{FIM_TXT}" data-duration="{BASE - FIM_TXT:.2f}" data-track-index="3"><div class="leg" id="leg">Prazer, somos a PHcont.</div></div>
+  <div id="fim" class="clip" data-start="{FIM_TXT}" data-duration="{BASE - FIM_TXT:.2f}" data-track-index="3"><div class="leg" id="leg">Seja bem-vindo<br>ao melhor lugar.</div></div>
   <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>
   <div id="pov" class="clip" data-start="0" data-duration="{INI[2]:.2f}" data-track-index="3">
     <div class="sombra" id="sb"></div>
     <div class="topo"><div>{linha("a", [("CONHEÇA", ""), ("A", "")])}</div><div>{linha("b", [("PHCONT", "ouro")])}</div>
-    <div>{linha("c", [("DE", ""), ("AVIÃOZINHO", "")])}</div><div class="emoji" id="emo">✈️</div></div>
+    <div>{linha("c", [("DE", ""), ("AVIÃOZINHO", "")])}</div></div>
   </div>
 </div>
 <script>
@@ -44,7 +44,6 @@ window.__timelines = window.__timelines || {{}};
 const tl = gsap.timeline({{ paused: true }});
 tl.fromTo("#sb", {{opacity:0}}, {{opacity:1, duration:.5}}, 0.1);
 const linhas = [["#a0, #a1", 0.2], ["#b0", 0.75], ["#c0, #c1", 1.3]];
-tl.fromTo("#emo", {{opacity:0, x:-60, y:20, rotation:-10}}, {{opacity:1, x:0, y:0, rotation:0, duration:.7, ease:"power2.out"}}, 1.95);
 linhas.forEach(([s, q]) => tl.fromTo(s.split(", ").map(x => x + " .l").join(", "), {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"power2.out"}}, q));
 tl.to("#pov .topo, #sb", {{opacity:0, y:-18, duration:.5, ease:"power2.in"}}, {INI[2] - 0.55:.2f});
 tl.fromTo("#leg", {{opacity:0, y:8}}, {{opacity:1, y:0, duration:.6, ease:"power2.out"}}, {FIM_TXT + 0.1:.2f});
