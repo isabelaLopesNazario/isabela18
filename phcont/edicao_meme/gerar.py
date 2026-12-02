@@ -30,7 +30,6 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
   <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="{BASE}" data-track-index="1" muted playsinline></video>
-  <audio id="som" class="clip" src="assets/base.mp4" data-start="0" data-duration="{BASE}" data-track-index="5" data-volume="1"></audio>
   <div id="fim" class="clip" data-start="{FIM_TXT}" data-duration="{BASE - FIM_TXT:.2f}" data-track-index="3"><div class="leg" id="leg">Pousou no lugar certo.</div></div>
   <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0;z-index:9"></div>
   <div id="pov" class="clip" data-start="0" data-duration="{INI[2]:.2f}" data-track-index="3">

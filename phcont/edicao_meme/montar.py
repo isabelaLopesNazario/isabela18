@@ -35,3 +35,20 @@ for n, a, b in TRECHOS:
     ini.append(round(t, 3)); t += (round(b * FPS) - round(a * FPS)) / FPS / VEL
 json.dump({"inicios": ini, "total": round(t, 3)}, open("assets/tempos.json", "w"))
 print("total", round(t, 2), ini)
+
+# 3) tira os quadros idênticos que o interpolador repete no começo/fim de cada trecho (davam um soquinho em cada corte)
+import numpy as np
+w, h = 108, 192
+r = subprocess.run(["ffmpeg", "-v", "error", "-i", "assets/base.mp4", "-vf", f"scale={w}:{h},format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+fr = np.frombuffer(r, np.uint8).reshape(-1, h, w).astype(float)
+dif = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))
+fora = [i + 1 for i, x in enumerate(dif) if x < 0.3]
+if fora:
+    expr = "+".join(f"eq(n,{k})" for k in fora)
+    run("-i", "assets/base.mp4", "-vf", f"select='not({expr})',setpts=N/{FPS}/TB", "-an", "-r", str(FPS), "-g", str(FPS),
+        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "assets/base_ok.mp4")
+    import os; os.replace("assets/base_ok.mp4", "assets/base.mp4")
+    ini = [round(s - sum(1 for k in fora if k <= round(s * FPS)) / FPS, 3) for s in ini]
+    t = len(fr) - len(fora); t = t / FPS
+    json.dump({"inicios": ini, "total": round(t, 3)}, open("assets/tempos.json", "w"))
+print("quadros repetidos tirados:", len(fora), "| total", round(t, 2))
