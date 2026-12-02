@@ -19,7 +19,7 @@ for i, (n, a, b) in enumerate(TRECHOS):   # um trecho por vez (pouca memória)
     # 1) corta por quadro, acelera e cria os quadros intermediários de verdade (sem imagem dupla)
     run("-i", B + n + ".MOV", "-filter_complex",
         f"[0:v]trim=start_frame={fa}:end_frame={fb},setpts=(PTS-STARTPTS)/{VEL},scale=1080:1920:flags=lanczos,"
-        f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,format=yuv420p[v];"
+        f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,format=yuv420p[v];"
         f"[0:a]atrim={fa / FPS}:{fb / FPS},asetpts=PTS-STARTPTS,atempo={VEL},aresample=48000,afade=t=in:d=0.02,afade=t=out:st={(fb - fa) / FPS / VEL - 0.03}:d=0.03[a]",
         "-map", "[v]", "-map", "[a]", "-r", str(FPS), "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-c:a", "pcm_s16le", f"assets/c{i}.mkv")
     # 2) estabilização leve: tira a tremida miúda e mantém o movimento do voo (recorte fixo de 4%, sem zoom que muda)
