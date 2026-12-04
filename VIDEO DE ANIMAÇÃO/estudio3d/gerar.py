@@ -291,7 +291,7 @@ def eventos_sonoros(cenas):
     ev = []
     for ci, c in enumerate(cenas):
         if ci > 0:
-            ev.append((c["t0"] - 0.35, "whoosh"))
+            ev.append((c["t0"] - 0.45, "whoosh"))
         if c.get("transicao") == "volta":
             ev.append((c["t0"] - 0.3, "rebobina"))
         if c.get("transicao") == "clarao":
