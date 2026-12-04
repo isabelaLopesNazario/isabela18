@@ -36,10 +36,10 @@
     {
      "tipo": "executivo",
      "pos": [
-      -1.2,
-      1.6
+      -4.0,
+      2.0
      ],
-     "rot": 0.3,
+     "rot": 1.57,
      "segura": {
       "tipo": "documento",
       "props": {
@@ -50,42 +50,31 @@
      "acoes": [
       {
        "em": "inicio",
-       "pose": "segura"
+       "pose": "assustado"
       },
       {
        "em": "imposto",
-       "pose": "confuso"
+       "pose": "assustado"
+      }
+     ],
+     "andar": [
+      {
+       "em": "inicio",
+       "de": [
+        -4.0,
+        2.0
+       ],
+       "para": [
+        4.5,
+        2.0
+       ],
+       "dur": 2.6,
+       "rotFinal": 0.6
       }
      ]
     }
    ],
    "objetos": [
-    {
-     "tipo": "documento",
-     "props": {
-      "titulo": "IMPOSTO",
-      "alerta": true
-     },
-     "pos": [
-      1.8,
-      4.6,
-      0.8
-     ],
-     "rot": [
-      0,
-      -0.3,
-      0.1
-     ],
-     "entra": {
-      "modo": "surge",
-      "em": "guia"
-     },
-     "anim": [
-      {
-       "tipo": "flutua"
-      }
-     ]
-    },
     {
      "tipo": "casa",
      "props": {
@@ -104,22 +93,54 @@
     {
      "tipo": "etiqueta",
      "props": {
-      "texto": "SÓ IMPOSTO?",
+      "texto": "LEÃO DO IMPOSTO",
       "cor": "#d9342b"
      },
      "pos": [
-      1.6,
-      3.2,
-      1.6
+      -7.0,
+      3.1,
+      1.8
      ],
      "entra": {
       "modo": "surge",
-      "em": "imposto"
+      "em": "guia"
      },
      "anim": [
       {
-       "tipo": "flutua",
-       "amp": 0.08
+       "tipo": "corre",
+       "em": "inicio",
+       "para": [
+        2.2,
+        3.1,
+        1.8
+       ],
+       "dur": 2.6
+      }
+     ]
+    },
+    {
+     "tipo": "leao",
+     "pos": [
+      -7.0,
+      0,
+      1.8
+     ],
+     "rot": [
+      0,
+      1.5708,
+      0
+     ],
+     "escala": 1.0,
+     "anim": [
+      {
+       "tipo": "corre",
+       "em": "inicio",
+       "para": [
+        2.2,
+        0,
+        1.8
+       ],
+       "dur": 2.6
       }
      ]
     }
@@ -132,10 +153,15 @@
    },
    "camera": {
     "planos": [
-     "geral",
-     "rosto"
+     "segue",
+     "segue"
     ],
-    "margem": 1.15
+    "desvio": [
+     -1.8,
+     0
+    ],
+    "altura": 15,
+    "alvoY": 1.7
    }
   },
   {

@@ -953,3 +953,48 @@ function multidao({ n = 36, colunas = 9, passo = 0.95, degrau = 0.55 } = {}) {
   return g;
 }
 registrarObjetos({ mesa_atendimento: (p) => mesaAtendimento(p), multidao: (p) => multidao(p) });
+
+// ---------------------------------------------------------------- leão (símbolo do imposto de renda)
+// leão de desenho em 3D: corpo arredondado, juba volumosa, focinho claro, boca aberta rugindo com dentes,
+// olhos bravos, orelhas, quatro patas que galopam ("corre") e rabo com pompom. Olha para +z.
+function leao({ cor = "#e5a443", juba = "#b9622a", claro = "#f6dca6" } = {}) {
+  const g = new THREE.Group(), corpo = new THREE.Group(); g.add(corpo);
+  const pele = new THREE.MeshPhysicalMaterial({ color: cor, roughness: 0.6, sheen: 0.5, sheenColor: new THREE.Color("#ffe2a8") });
+  const jubaM = new THREE.MeshPhysicalMaterial({ color: juba, roughness: 0.75, sheen: 0.6, sheenColor: new THREE.Color("#e8935a") });
+  const claroM = MAT(claro, 0.6), escuro = MAT("#2a1a10", 0.5), linha = "#3a2010";
+  const m = (geo, mat, x, y, z, pai = corpo, cont = false) => { const k = new THREE.Mesh(geo, mat); k.position.set(x, y, z); pai.add(k); if (cont) contornoDe(k, linha, 1.04); return k; };
+  const tronco = m(new THREE.CapsuleGeometry(0.55, 1.1, 8, 16), pele, 0, 1.15, 0, corpo, true); tronco.rotation.x = Math.PI / 2;
+  const barriga = m(new THREE.CapsuleGeometry(0.42, 0.8, 6, 12), claroM, 0, 0.95, 0.05); barriga.rotation.x = Math.PI / 2;
+  // cabeça com juba
+  const cab = new THREE.Group(); cab.position.set(0, 1.75, 1.05); corpo.add(cab);
+  m(new THREE.SphereGeometry(0.72, 20, 16), jubaM, 0, 0, -0.15, cab, true);
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; m(new THREE.SphereGeometry(0.26, 12, 10), jubaM, Math.cos(a) * 0.68, Math.sin(a) * 0.68, -0.05, cab); }
+  const rosto = m(new THREE.SphereGeometry(0.5, 20, 16), pele, 0, 0, 0.22, cab, true); rosto.scale.set(1, 0.95, 0.9);
+  const foc = m(new THREE.SphereGeometry(0.27, 16, 12), claroM, 0, -0.15, 0.6, cab); foc.scale.set(1.25, 0.85, 0.8);
+  m(new THREE.SphereGeometry(0.09, 12, 8), escuro, 0, -0.02, 0.8, cab).scale.set(1.3, 0.8, 0.8); // nariz
+  const boca = m(new THREE.SphereGeometry(0.17, 14, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), MAT("#7a1f1f", 0.5), 0, -0.3, 0.62, cab); boca.scale.set(1.2, 1, 0.6);
+  for (const sx of [-0.09, 0.09]) { const d = m(new THREE.ConeGeometry(0.035, 0.09, 6), MAT("#ffffff", 0.3), sx, -0.29, 0.7, cab); d.rotation.x = Math.PI; }
+  for (const sx of [-0.2, 0.2]) {
+    m(new THREE.SphereGeometry(0.1, 12, 10), MAT("#ffffff", 0.25), sx, 0.15, 0.6, cab);
+    m(new THREE.SphereGeometry(0.055, 10, 8), escuro, sx * 1.05, 0.14, 0.69, cab);
+    const sob = m(new THREE.CapsuleGeometry(0.03, 0.14, 4, 8), escuro, sx, 0.3, 0.62, cab); sob.rotation.z = Math.PI / 2 + (sx < 0 ? -0.45 : 0.45); // sobrancelha brava
+    m(new THREE.SphereGeometry(0.14, 12, 10), pele, sx * 2.0, 0.5, 0.05, cab, true); // orelha
+  }
+  // patas (pivô no quadril/ombro)
+  const pernas = [];
+  for (const [px, pz] of [[-0.32, 0.6], [0.32, 0.6], [-0.32, -0.6], [0.32, -0.6]]) {
+    const piv = new THREE.Group(); piv.position.set(px, 0.95, pz); corpo.add(piv);
+    m(new THREE.CapsuleGeometry(0.16, 0.55, 6, 10), pele, 0, -0.42, 0, piv, true);
+    m(new THREE.SphereGeometry(0.19, 12, 10), claroM, 0, -0.8, 0.06, piv).scale.set(1, 0.7, 1.2);
+    pernas.push(piv);
+  }
+  // rabo com pompom
+  const rabo = new THREE.Group(); rabo.position.set(0, 1.35, -1.05); rabo.rotation.x = 0.4; corpo.add(rabo);
+  const curva = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.25, -0.35), new THREE.Vector3(0, 0.6, -0.55)]);
+  m(new THREE.TubeGeometry(curva, 16, 0.06, 8), pele, 0, 0, 0, rabo);
+  m(new THREE.SphereGeometry(0.16, 12, 10), jubaM, 0, 0.62, -0.58, rabo);
+  g.userData.pernas = pernas; g.userData.corpo = corpo; g.userData.rabo = rabo;
+  g.traverse((k) => { if (k.isMesh && k.material.side !== THREE.BackSide) { k.castShadow = true; k.receiveShadow = true; } });
+  return g;
+}
+registrarObjetos({ leao: (p) => leao(p) });

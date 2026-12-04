@@ -111,23 +111,24 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   const { ant, atual, k, tAtual } = poseEm(acoes, t);
   const mix = (c, i) => lerp(ant[c][i], atual[c][i], k);
   // deslocamento (andar): [{t0, t1, de:[x,z], para:[x,z]}]
-  let x = base.x, z = base.z, rot = base.rot, andando = false;
+  let x = base.x, z = base.z, rot = base.rot, andando = false, correndo = false;
   for (const w of andar) {
     if (t >= w.t0) {
       const u = Math.min(1, (t - w.t0) / Math.max(0.01, w.t1 - w.t0));
       x = lerp(w.de[0], w.para[0], u); z = lerp(w.de[1], w.para[1], u);
-      if (u < 1) { andando = true; rot = Math.atan2(w.para[0] - w.de[0], w.para[1] - w.de[1]); }
+      if (u < 1) { andando = true; rot = Math.atan2(w.para[0] - w.de[0], w.para[1] - w.de[1]);
+        correndo = Math.hypot(w.para[0] - w.de[0], w.para[1] - w.de[1]) / Math.max(0.01, w.t1 - w.t0) > 2.5; } // rápido = corre
       else rot = w.rotFinal ?? base.rot;
     }
   }
   A.g.position.x = x; A.g.position.z = z; A.g.rotation.y = rot;
-  const passo = andando ? Math.sin(t * 9) : 0;
-  A.pernas[0].rotation.x = passo * 0.55; A.pernas[1].rotation.x = -passo * 0.55;
+  const passo = andando ? Math.sin(t * (correndo ? 16 : 9)) : 0, amp = correndo ? 0.95 : 0.55;
+  A.pernas[0].rotation.x = passo * amp; A.pernas[1].rotation.x = -passo * amp;
 
   const desdeAcao = t - tAtual;
   let salto = lerp(ant.salto, atual.salto, k) * Math.sin(Math.PI * Math.min(1, Math.max(0, desdeAcao / 0.45)));
   if (atual.pulo) salto = Math.abs(Math.sin(desdeAcao * 7)) * 0.45;
-  A.g.position.y = (base.y || 0) + salto + (andando ? Math.abs(passo) * 0.06 : 0);
+  A.g.position.y = (base.y || 0) + salto + (andando ? Math.abs(passo) * (correndo ? 0.16 : 0.06) : 0);
 
   A.bracos[0].rotation.x = mix("bE", 0) + (andando ? -passo * 0.5 : 0);
   A.bracos[0].rotation.z = mix("bE", 1);

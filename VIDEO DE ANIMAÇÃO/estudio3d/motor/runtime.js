@@ -301,6 +301,13 @@ function atualizarObjeto(O, t) {
       const v = ease((t - a.t) / (a.dur || 2)), [px = 0, py = 0, pz = 0] = a.para || [];
       dx += (px - O.base.x) * v; dy += (py - O.base.y) * v; O._dz = (pz - O.base.z) * v;
     }
+    if (a.tipo === "corre" && t >= a.t) { // corre em linha reta até "para" (velocidade constante), com galope
+      const u = Math.min(1, (t - a.t) / (a.dur || 2)), [px = 0, py = 0, pz = 0] = a.para || [];
+      dx += (px - O.base.x) * u; dy += (py - O.base.y) * u; O._dz = (pz - O.base.z) * u;
+      const ud = O.obj.userData;
+      if (u < 1 && ud.pernas) { const f = t * 15; ud.pernas.forEach((pp, j) => { pp.rotation.x = Math.sin(f + (j < 2 ? 0 : 1.6) + (j % 2) * 0.5) * 0.85; });
+        if (ud.corpo) ud.corpo.position.y = Math.abs(Math.sin(f)) * 0.18; if (ud.rabo) ud.rabo.rotation.x = 0.4 + Math.sin(f * 0.5) * 0.3; }
+    }
     if (a.tipo === "enche" && O.obj.userData.itens) { // os itens aparecem um a um (ex.: 97 de 100)
       const it = O.obj.userData.itens, v = Math.max(0, (t - a.t) / (a.dur || 2));
       it.forEach((m, j) => { const u = v * it.length - j; m.scale.setScalar(u <= 0 ? 0.0001 : Math.max(0.0001, back(Math.min(1, u / 3)))); });
@@ -339,6 +346,13 @@ function poseDoPlano(S, P, t, comSoco = true) {
     alvo = _v.clone(); alvo.y -= altQuadro * (P.tipo === "rosto" ? 0.17 : 0.24);
     alt = alvo.y + dist * 0.1;
     ang = a.A.g.rotation.y * 0.7 + P.lado * (0.28 + P.sorteio * 0.15);
+  } else if (P.tipo === "segue") { // acompanha quem corre, de frente, com um desvio para caber quem vem atrás
+    const a = S.atores[P.foco || 0], cc = S.C.camera || {};
+    const [ox = 0, oz = 0] = cc.desvio || [];
+    fov = 34; const altQuadro = (cc.altura || 10);
+    dist = altQuadro / 2 / Math.tan(THREE.MathUtils.degToRad(fov) / 2);
+    alvo = new THREE.Vector3(a.A.g.position.x + ox, cc.alvoY ?? 1.0, a.A.g.position.z + oz); // pessoas acima da legenda
+    alt = alvo.y + dist * 0.12; ang = P.lado * 0.12;
   } else if (P.tipo === "objeto") {
     const O = S.objetos[P.foco];
     const cx = O.caixa.clone();
