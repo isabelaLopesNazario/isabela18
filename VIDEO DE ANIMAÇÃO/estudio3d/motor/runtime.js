@@ -399,9 +399,8 @@ function atualizarCamera(S, t) {
 }
 
 // ------------------------------------------------------------------ quadro
-function renderAt(t) {
-  let S = CENAS[0];
-  for (const c of CENAS) if (t >= c.C.t0) S = c;
+// prepara uma cena no instante t (atores, objetos, câmera e giro do "voo"); devolve o plano e a força do giro
+function prepararCena(S, t) {
   for (const a of S.atores) {
     atualizarAtor(a.A, t, { acoes: a.def.acoes || [], andar: a.def.andar || [], olharPara: a.def.olhar || null, base: { x: a.def.pos?.[0] || 0, z: a.def.pos?.[1] || 0, rot: a.def.rot || 0, y: a.def.alt || 0 } });
     const d = a.def; // aparece / some com um "pop" (troca de pessoa)
@@ -414,25 +413,55 @@ function renderAt(t) {
   }
   for (const o of S.objetos) atualizarObjeto(o, t);
   const P = atualizarCamera(S, t);
-  // câmera que voa: no fim da cena gira rápido para o lado, a próxima chega girando do outro lado (sem corte seco)
+  // câmera que voa: no fim da cena gira para o lado, a próxima chega girando do outro lado (sem corte seco)
   let chicote = 0;
   if (VOO) {
     const prox = CENAS[S.ci + 1], dirDe = (i) => (i % 2 ? 1 : -1); // direção do giro na passagem i -> i+1
     const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 0.55)) / 0.55)) : 0;
-    const chega = S.ci > 0 && !S.C.corte ? Math.max(0, 1 - (t - S.C.t0) / 0.8) : 0;
+    const chega = S.ci > 0 && !S.C.corte ? Math.min(1, Math.max(0, 1 - (t - S.C.t0) / 0.8)) : 0;
     const giro = sai > 0 ? dirDe(S.ci) * sai * sai : chega > 0 ? -dirDe(S.ci - 1) * chega * chega : 0;
     if (giro) { S.cam.rotateY(giro * 0.55); chicote = Math.abs(giro) * 0.65; }
   }
-  if (chicote > 0.06) { // quadro inteiro borrado na direção do movimento
-    for (const m of S.fgMats) { m.colorWrite = true; m.depthWrite = true; }
-    S.fundo.visible = true; S.scene.background = S.ceu;
-    renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
-    const f = 1.5 + chicote * 9;
-    for (let i = 0; i < 3; i++) {
-      blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(f / BW, 0); passar(blurMat, rtB);
-      blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(f * 0.6 / BW, 0); passar(blurMat, rtA);
-    }
-    copiaMat.uniforms.tex.value = rtA.texture; passar(copiaMat, null);
+  return { P, chicote };
+}
+// quadro inteiro borrado na direção do movimento, em ra (usa rb de apoio)
+function chicoteEm(S, chicote, ra, rb) {
+  for (const m of S.fgMats) { m.colorWrite = true; m.depthWrite = true; }
+  S.fundo.visible = true; S.scene.background = S.ceu;
+  renderer.setRenderTarget(ra); renderer.clear(); renderer.render(S.scene, S.cam);
+  const f = 1.5 + chicote * 9;
+  for (let i = 0; i < 3; i++) {
+    blurMat.uniforms.tex.value = ra.texture; blurMat.uniforms.dir.value.set(f / BW, 0); passar(blurMat, rb);
+    blurMat.uniforms.tex.value = rb.texture; blurMat.uniforms.dir.value.set(f * 0.6 / BW, 0); passar(blurMat, ra);
+  }
+  return ra;
+}
+const rtC = new THREE.WebGLRenderTarget(BW, BH), rtD = new THREE.WebGLRenderTarget(BW, BH);
+const misturaMat = new THREE.ShaderMaterial({
+  uniforms: { a: { value: null }, b: { value: null }, k: { value: 0 } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+  fragmentShader: "uniform sampler2D a; uniform sampler2D b; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(a, vUv), texture2D(b, vUv), k);\n#include <colorspace_fragment>\n}",
+  depthTest: false, depthWrite: false,
+});
+const JUNTA = 0.13; // na troca de cena, as duas se misturam por ~8 quadros (sem salto)
+
+function renderAt(t) {
+  let S = CENAS[0];
+  for (const c of CENAS) if (t >= c.C.t0) S = c;
+  const { P, chicote } = prepararCena(S, t);
+  if (chicote > 0.06) {
+    // vizinha para misturar: a próxima (pouco antes da troca) ou a anterior (logo depois)
+    let N = null, w = 0;
+    const prox = CENAS[S.ci + 1];
+    if (VOO && prox && !prox.C.corte && t >= prox.C.t0 - JUNTA) { N = prox; w = 0.5 * (t - (prox.C.t0 - JUNTA)) / JUNTA; }
+    else if (VOO && S.ci > 0 && !S.C.corte && t < S.C.t0 + JUNTA) { N = CENAS[S.ci - 1]; w = 0.5 - 0.5 * (t - S.C.t0) / JUNTA; }
+    const ra = chicoteEm(S, chicote, rtA, rtB);
+    if (N && w > 0.001) {
+      const pn = prepararCena(N, t);
+      const rn = chicoteEm(N, Math.max(0.07, pn.chicote), rtC, rtD);
+      misturaMat.uniforms.a.value = ra.texture; misturaMat.uniforms.b.value = rn.texture; misturaMat.uniforms.k.value = Math.min(0.5, w);
+      passar(misturaMat, null);
+    } else { copiaMat.uniforms.tex.value = ra.texture; passar(copiaMat, null); }
     return;
   }
 
