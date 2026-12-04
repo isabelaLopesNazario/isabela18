@@ -19,7 +19,7 @@ const PALITO = ESTILO === "palito", PH = ESTILO === "ph", BRANCO = ESTILO === "b
 const MAX_PLANO = Math.min(2, R.max_plano || 1.9);
 const canvas = document.getElementById("cena");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.setPixelRatio(R.qualidade === "alta" ? 2 : 1); renderer.setSize(W, H, false); // "alta": desenha em 2x e reduz (bordas lisas, texto nítido)
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.autoClear = false;
@@ -146,8 +146,10 @@ function montarCena(C, ci) {
 
   const fgMats = new Set();
   const atores = (C.atores || []).map((a) => {
-    const A = MUNDO ? criarMundo(a.tipo, a.cores || {}) : BRANCO ? criarBranco(a.tipo, a.cores || {}) : PH ? criarPH(a.tipo, a.cores || {}) : PALITO ? criarPalito(a.tipo, a.cores || {}) : criarBoneco(a.tipo, a.cores || {});
-    const esc = (a.escala || 1) * (A.escalaBase || 1);
+    // "bonecos": "nossos" no roteiro: os bonecos feitos no editor (corpo arredondado, roupa de escritório) em qualquer estilo
+    const NOSSOS = MUNDO || R.bonecos === "nossos";
+    const A = NOSSOS ? criarMundo(a.tipo, a.cores || {}) : BRANCO ? criarBranco(a.tipo, a.cores || {}) : PH ? criarPH(a.tipo, a.cores || {}) : PALITO ? criarPalito(a.tipo, a.cores || {}) : criarBoneco(a.tipo, a.cores || {});
+    const esc = (a.escala || 1) * (A.escalaBase || 1) * (NOSSOS && !MUNDO ? 0.88 : 1); // na altura dos cenários do estilo ph
     A.g.scale.setScalar(esc);
     if (a.segura) {
       const o = criarObjeto(a.segura.tipo, a.segura.props || {});

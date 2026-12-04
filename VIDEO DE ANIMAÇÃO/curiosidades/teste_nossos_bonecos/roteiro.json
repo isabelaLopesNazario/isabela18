@@ -1,0 +1,22 @@
+{
+  "nome_saida": "teste.mp4", "estilo": "ph", "contorno": false, "bonecos": "nossos",
+  "narracao": { "velocidade": 0.95 }, "legenda": { "palavras": 2 }, "musica": false,
+  "cenas": [
+    { "fala": "Esses são os *nossos* *bonecos* na frente da *prefeitura.*", "cenario": "bairro",
+      "camera": { "planos": ["geral", "geral"], "margem": 1.0 },
+      "atores": [
+        { "tipo": "executiva", "pos": [-2.2, 1.8], "rot": 0.3, "acoes": [ { "em": "inicio", "pose": "acena" } ] },
+        { "tipo": "executivo", "pos": [0.2, 1.6], "rot": 0.0, "acoes": [ { "em": "inicio", "pose": "explica" } ] },
+        { "tipo": "analista", "pos": [2.6, 1.8], "rot": -0.3, "segura": { "tipo": "documento", "props": { "titulo": "NFS-e" }, "escala": 0.45 }, "acoes": [ { "em": "inicio", "pose": "segura" } ] }
+      ],
+      "objetos": [
+        { "tipo": "predio", "props": { "nome": ["PREFEITURA", "PALHOÇA"], "cor": "#3f7fc4", "telhado": "#2b5c93", "colunas": true, "bandeira": "#3f7fc4" }, "pos": [0, 0, -6], "escala": 2.4 },
+        { "tipo": "predio", "props": { "nome": ["PREFEITURA", "SÃO JOSÉ"], "cor": "#3aa35a", "telhado": "#2a7d44", "colunas": true, "bandeira": "#3aa35a" }, "pos": [11, 0, -11], "escala": 2.4, "fundo": true }
+      ] },
+    { "fala": "E aqui o *escritório* da *PH* *Contábil.*", "cenario": "bairro",
+      "camera": { "planos": ["geral", "medio"] },
+      "atores": [ { "tipo": "gerente", "pos": [1.2, 1.8], "rot": -0.2, "acoes": [ { "em": "inicio", "pose": "acena" } ] },
+                  { "tipo": "executiva", "pos": [-1.4, 1.8], "rot": 0.2, "acoes": [ { "em": "inicio", "pose": "explica" } ] } ],
+      "objetos": [ { "tipo": "escritorio_vidro", "props": { "nome": "PH CONTÁBIL" }, "pos": [0, 0, -3], "escala": 1.6 } ] }
+  ]
+}

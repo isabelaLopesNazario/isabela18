@@ -338,7 +338,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu") if k in R}}
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade") if k in R}}
     divs = "\n".join(f'      <div id="lg{i}" class="leg clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
     js = "\n".join(f'      tl.fromTo("#lg{i}", {{ scale: 0.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2)" }}, {s});' for i, (s, d, h) in enumerate(legs))
     # títulos (cartela grande no alto, com linha de apoio menor), como nos vídeos de curiosidade
@@ -367,7 +367,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
       #cena {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; }}
       .clip {{ visibility: hidden; }}
       .leg {{ position: absolute; left: 0; width: {W}px; top: {L.get('topo', 1330)}px; text-align: center; font-family: "Poppins", sans-serif;
-        font-weight: 800; font-size: {L.get('tamanho', 74)}px; color: #fff; letter-spacing: -.005em;
+        font-weight: 800; font-size: {L.get('tamanho', 74)}px; color: #fff; letter-spacing: -.005em; word-spacing: .28em;
         -webkit-text-stroke: {L.get('contorno', 10)}px #10131a; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.3); }}
       .leg b {{ color: {L.get('cor_destaque', '#ffd23f')}; font-weight: 800; }}
       .tit {{ position: absolute; left: 40px; width: {W - 80}px; text-align: center; font-family: "Poppins", sans-serif; transform-origin: 50% 50%; }}
@@ -467,7 +467,7 @@ def main():
     if card:
         sh(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(card), "-filter_complex",
             f"[0:v]fps=30,format=yuv420p[a];[1:v]fps=30,format=yuv420p[b];[a][b]xfade=transition=fade:duration=0.6:offset={D - 0.6:.3f}[v]",
-            "-map", "[v]", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", str(proj / "anim_final.mp4")])
+            "-map", "[v]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", str(proj / "anim_final.mp4")])
         video = proj / "anim_final.mp4"
     ent = ["-i", str(video), "-i", str(narr), "-i", str(proj / "assets" / "efeitos.wav")]
     mix = "[1:a]volume=1.0[v];[2:a]volume=1.0[f];"
