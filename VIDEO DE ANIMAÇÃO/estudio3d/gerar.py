@@ -185,6 +185,10 @@ def resolver(R, toks, D):
                 t0 = quando(w.get("em"), c["t0"]) + w.get("mais", 0)
                 novo.append({"t0": t0, "t1": t0 + w.get("dur", 1.5), "de": w.get("de", a.get("pos", [0, 0])), "para": w["para"], "rotFinal": w.get("rotFinal", a.get("rot", 0))})
             a["andar"] = novo
+            for chave in ("surge", "some"):  # ator que aparece/some (ex.: troca de pessoa no atendimento)
+                if chave in a:
+                    v = a[chave] if isinstance(a[chave], dict) else {"em": a[chave]}
+                    a[chave] = round(quando(v.get("em"), c["t0"]) + v.get("mais", 0), 3)
         for o in c.get("objetos", []):
             if "entra" in o:
                 e = o["entra"] if isinstance(o["entra"], dict) else {"modo": o["entra"]}
@@ -310,6 +314,10 @@ def eventos_sonoros(cenas):
             if s:
                 ev.append((s["t"], "puff" if s["modo"] == "some" else "baque"))
         for a in c.get("atores", []):
+            if isinstance(a.get("surge"), (int, float)):
+                ev.append((a["surge"], "pop"))
+            if isinstance(a.get("some"), (int, float)):
+                ev.append((a["some"], "puff"))
             for x in a.get("acoes", [])[1:]:
                 if x["pose"] in ("assustado",):
                     ev.append((x["t"], "baque"))

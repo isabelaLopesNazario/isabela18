@@ -359,8 +359,8 @@ function predioDetalhado(col, base, { w = 9, d = 8, andares = 4, cor = "#e7d3b8"
         const r = base.rot + F.rot;
         const P = (dz, dy = 0) => ponto(lv.x + Math.sin(F.rot + 0) * 0 + Math.sin(F.rot) * dz, lv.y + dy, lv.z + Math.cos(F.rot) * dz);
         col.add("moldura", P(0.06), r, new THREE.Vector3(PD.JL + 0.28, PD.JA + 0.28, 0.14));
-        col.add("vidro", P(0.1), r, new THREE.Vector3(PD.JL, PD.JA, 0.06));
-        col.add("moldura", P(0.14), r, new THREE.Vector3(0.08, PD.JA, 0.04)); // montante
+        col.add("vidro", P(0.16), r, new THREE.Vector3(PD.JL, PD.JA, 0.04)); // vidro à frente da moldura (sem disputa de profundidade)
+        col.add("moldura", P(0.21), r, new THREE.Vector3(0.08, PD.JA, 0.04)); // montante
         col.add("peitoril", P(0.2, -PD.JA / 2 - 0.2), r, new THREE.Vector3(PD.JL + 0.5, 0.14, 0.4));
         if (sacada && F.rot === 0 && a % 2 === 1) { // sacada com guarda-corpo
           col.add("peitoril", P(0.55, -PD.JA / 2 - 0.3), r, new THREE.Vector3(PD.JL + 0.9, 0.16, 1.1));
@@ -869,3 +869,85 @@ function quadroPro(p = {}) {
   return g;
 }
 registrarObjetos({ quadro_pro: (p) => quadroPro(p) });
+
+// ---------------------------------------------------------------- mesa de atendimento elaborada
+// tampo de madeira com borda arredondada e contorno, painel frontal com faixa colorida e rodapé, pés metálicos,
+// monitor com moldura fina e base, teclado, mouse, papéis, porta-canetas, plaquinha com nome e vasinho
+function mesaAtendimento({ cor = "#3f7fc4", tela = "ATENDIMENTO", larg = 3.6, placa = "ATENDIMENTO" } = {}) {
+  const g = new THREE.Group(), prof = 1.4, alt = 1.95, linha = "#1b2233";
+  g.add(sombraSuave(larg + 1.6, prof + 1.4, 0.32));
+  const mad = new THREE.MeshPhysicalMaterial({ map: texMadeiraEstante(), roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25 });
+  const branco = MAT("#f4f2ee", 0.5), metal = new THREE.MeshPhysicalMaterial({ color: "#b9bfc8", metalness: 0.8, roughness: 0.3 });
+  const p = (geo, m, x, y, z, cont = true) => { const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); g.add(k); if (cont) contornoDe(k, linha, 1.02); return k; };
+  // tampo arredondado
+  const sh = new THREE.Shape(); const w2 = larg / 2, d2 = prof / 2, r = 0.18;
+  sh.moveTo(-w2 + r, -d2); sh.lineTo(w2 - r, -d2); sh.quadraticCurveTo(w2, -d2, w2, -d2 + r); sh.lineTo(w2, d2 - r); sh.quadraticCurveTo(w2, d2, w2 - r, d2); sh.lineTo(-w2 + r, d2); sh.quadraticCurveTo(-w2, d2, -w2, d2 - r); sh.lineTo(-w2, -d2 + r); sh.quadraticCurveTo(-w2, -d2, -w2 + r, -d2);
+  const tg = new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 8 }); tg.rotateX(-Math.PI / 2);
+  p(tg, mad, 0, alt, 0);
+  // painel frontal (balcão) com faixa colorida e rodapé
+  p(new THREE.BoxGeometry(larg - 0.2, alt - 0.25, 0.12), branco, 0, (alt - 0.25) / 2 + 0.12, prof / 2 - 0.16);
+  p(new THREE.BoxGeometry(larg - 0.18, 0.22, 0.14), MAT(cor, 0.4), 0, alt - 0.45, prof / 2 - 0.15, false);
+  p(new THREE.BoxGeometry(larg - 0.16, 0.14, 0.16), MAT("#2a2f3a", 0.6), 0, 0.07, prof / 2 - 0.15, false);
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.36), new THREE.MeshStandardMaterial({ map: texturaTexto(placa, { w: 1024, h: 230, fs: 130, bg: null, fg: "#ffffff" }), transparent: true }));
+  pl.position.set(0, alt - 0.45, prof / 2 - 0.075); g.add(pl);
+  for (const sx of [-1, 1]) { p(new THREE.BoxGeometry(0.1, alt - 0.1, prof - 0.4), metal, sx * (w2 - 0.12), (alt - 0.1) / 2, -0.15); }
+  // monitor
+  const mon = new THREE.Group(); mon.position.set(-0.3, alt + 0.06, -0.25); mon.rotation.y = 0.35; g.add(mon);
+  const bs = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.05, 24), MAT("#2a2f3a", 0.4)); mon.add(bs);
+  const haste = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.5, 0.06), MAT("#2a2f3a", 0.4)); haste.position.y = 0.27; mon.add(haste);
+  const caixaM = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.82, 0.07), MAT("#1b1e26", 0.3)); caixaM.position.y = 0.82; mon.add(caixaM); contornoDe(caixaM, "#0d0f14", 1.03);
+  const tl = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.72), new THREE.MeshBasicMaterial({ map: texturaTexto([tela, { t: "▬▬▬▬▬", fs: 70, cor: "#9fb3d6" }, { t: "▬▬▬▬", fs: 70, cor: "#9fb3d6" }], { w: 1024, h: 614, bg: "#eef3fb", fg: "#2b5c93", fs: 110 }) }));
+  tl.position.set(0, 0.82, 0.04); mon.add(tl);
+  // teclado e mouse
+  const tec = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.3), MAT("#e9ebef", 0.5)); tec.position.set(-0.2, alt + 0.08, 0.25); tec.rotation.y = 0.2; g.add(tec); contornoDe(tec, linha, 1.03);
+  for (let i = 0; i < 3; i++) { const fl = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.02, 0.05), MAT("#c9cdd4")); fl.position.set(0, 0.03, -0.09 + i * 0.09); tec.add(fl); }
+  const ms = new THREE.Mesh(new THREE.SphereGeometry(0.08, 14, 10), MAT("#e9ebef", 0.4)); ms.scale.set(0.8, 0.45, 1.2); ms.position.set(0.5, alt + 0.1, 0.3); g.add(ms);
+  // papéis, porta-canetas, vasinho
+  for (let i = 0; i < 3; i++) { const pp = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.012, 0.72), MAT(i % 2 ? "#ffffff" : "#f4f1e6", 0.7)); pp.position.set(w2 - 0.75, alt + 0.07 + i * 0.014, 0.05); pp.rotation.y = -0.15 + i * 0.12; g.add(pp); }
+  const pc = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.26, 16), MAT(cor, 0.4)); pc.position.set(w2 - 0.3, alt + 0.19, -0.35); g.add(pc); contornoDe(pc, linha, 1.06);
+  ["#d9342b", "#2b4c7e", "#2a9d4a"].forEach((c, i) => { const cn = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.3, 8), MAT(c)); cn.position.set(w2 - 0.33 + i * 0.03, alt + 0.36, -0.35 + (i - 1) * 0.03); cn.rotation.z = (i - 1) * 0.15; g.add(cn); });
+  const vs = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.22, 16), MAT("#f2efe9", 0.4)); vs.position.set(-w2 + 0.35, alt + 0.17, -0.3); g.add(vs); contornoDe(vs, linha, 1.06);
+  for (let k = 0; k < 6; k++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), MAT(["#3f8f4a", "#4fa358", "#2f7d3d"][k % 3], 0.7)); f.scale.set(1, 1.6, 0.7); f.position.set(-w2 + 0.35 + Math.sin(k * 1.1) * 0.09, alt + 0.38 + (k % 2) * 0.08, -0.3 + Math.cos(k * 1.1) * 0.07); f.rotation.z = Math.sin(k * 1.1) * 0.6; g.add(f); }
+  g.traverse((m) => { if (m.isMesh && m.material.side !== THREE.BackSide && !m.material.transparent) { m.castShadow = true; m.receiveShadow = true; } });
+  return g;
+}
+
+// ---------------------------------------------------------------- multidão de clientes (acenando)
+// bonequinhos com cabelo, olhos, sorriso e camisas variadas, em degraus (arquibancada); aparecem um a um ("enche")
+// e acenam ("acenam")
+function multidao({ n = 36, colunas = 9, passo = 0.95, degrau = 0.55 } = {}) {
+  const g = new THREE.Group(), itens = [], bracos = [];
+  const linhas = Math.ceil(n / colunas);
+  const camisas = ["#2f63d8", "#e0457b", "#2a9d4a", "#f2a23a", "#8e6bbf", "#d9342b", "#1f6f78", "#e0b23a", "#5b6bd6"];
+  const peles = ["#f1c9a5", "#e0ac7e", "#c68a5e", "#9b6a45", "#7a4f33"];
+  const cabelos = ["#2a1a10", "#4a2c18", "#6b4226", "#1d1410", "#a8642a", "#d9b26a"];
+  const preto = MAT("#141414", 0.4);
+  for (let l = 0; l < linhas; l++) {
+    const deg = new THREE.Mesh(new THREE.BoxGeometry(colunas * passo + 0.6, degrau * (l + 1), passo), MAT(l % 2 ? "#e9e4da" : "#f4f1ea", 0.6));
+    deg.position.set(0, degrau * (l + 1) / 2, -l * passo); g.add(deg); contornoDe(deg, "#2a1a10", 1.01);
+  }
+  for (let i = 0; i < n; i++) {
+    const col = i % colunas, lin = Math.floor(i / colunas);
+    const p = new THREE.Group(); const sx = (col - (colunas - 1) / 2) * passo + (lin % 2 ? passo * 0.25 : 0);
+    p.position.set(sx, degrau * (lin + 1), -lin * passo); p.rotation.y = -sx * 0.04;
+    const camisa = MAT(camisas[(i * 7 + lin) % camisas.length], 0.6), pele = MAT(peles[(i * 3) % peles.length], 0.6);
+    const corpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.3, 4, 12), camisa); corpo.position.y = 0.42; p.add(corpo);
+    const cab = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 14), pele); cab.position.y = 0.98; p.add(cab);
+    const cabelo = new THREE.Mesh(new THREE.SphereGeometry(0.235, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), MAT(cabelos[(i * 5) % cabelos.length], 0.7)); cabelo.position.y = 1.0; cabelo.rotation.x = -0.25; p.add(cabelo);
+    if (i % 3 === 1) { const longo = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.25, 4, 10), cabelo.material); longo.position.set(0, 0.86, -0.1); longo.scale.z = 0.6; p.add(longo); }
+    for (const ex of [-0.08, 0.08]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), preto); o.position.set(ex, 1.0, 0.2); p.add(o); }
+    const boca = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 6, 12, Math.PI), preto); boca.rotation.z = Math.PI; boca.position.set(0, 0.92, 0.205); p.add(boca);
+    for (const lado of [-1, 1]) {
+      const om = new THREE.Group(); om.position.set(lado * 0.22, 0.62, 0); p.add(om);
+      const br = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.28, 4, 8), camisa); br.position.y = -0.18; om.add(br);
+      const mao = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), pele); mao.position.y = -0.36; om.add(mao);
+      om.rotation.z = lado * 0.25; om.userData.lado = lado;
+      if (lado === (i % 2 ? 1 : -1)) bracos.push(om); // um braço de cada um acena
+    }
+    g.add(p); itens.push(p);
+  }
+  g.userData.itens = itens; g.userData.bracos = bracos;
+  g.traverse((m) => { if (m.isMesh && m.material.side !== THREE.BackSide) { m.castShadow = true; m.receiveShadow = true; } });
+  return g;
+}
+registrarObjetos({ mesa_atendimento: (p) => mesaAtendimento(p), multidao: (p) => multidao(p) });

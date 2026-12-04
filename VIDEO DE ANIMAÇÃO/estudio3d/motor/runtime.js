@@ -154,7 +154,7 @@ function montarCena(C, ci) {
     const NOSSOS = MUNDO || R.bonecos === "nossos";
     const A = NOSSOS ? criarMundo(a.tipo, a.cores || {}) : BRANCO ? criarBranco(a.tipo, a.cores || {}) : PH ? criarPH(a.tipo, a.cores || {}) : PALITO ? criarPalito(a.tipo, a.cores || {}) : criarBoneco(a.tipo, a.cores || {});
     const esc = (a.escala || 1) * (A.escalaBase || 1) * (NOSSOS && !MUNDO ? 0.88 : 1); // na altura dos cenários do estilo ph
-    A.g.scale.setScalar(esc);
+    A.g.scale.setScalar(esc); A.escFixa = esc;
     if (a.segura) {
       const o = criarObjeto(a.segura.tipo, a.segura.props || {});
       o.scale.setScalar(a.segura.escala || 0.5);
@@ -193,7 +193,7 @@ function montarCena(C, ci) {
     return { def: o, grupo, obj, poeira, caixa, base: new THREE.Vector3(x, y, z) };
   });
 
-  const cam = new THREE.PerspectiveCamera(36, W / H, 0.1, 300);
+  const cam = new THREE.PerspectiveCamera(36, W / H, 0.35, 300);
   // plano geral: cabe tudo (atores, inclusive no fim da caminhada, + objetos)
   const caixa = new THREE.Box3();
   for (const a of atores) {
@@ -222,7 +222,7 @@ function enquadrar(caixa, cam, margem = 1.06, fov = 36) {
 // divide a cena em planos de no máximo MAX_PLANO segundos e escolhe o tipo de cada um
 function planejar(C, ci, atores, objetos) {
   const dur = Math.max(0.1, C.t1 - C.t0);
-  const n = Math.max(1, Math.ceil(dur / MAX_PLANO - 0.02));
+  const n = Math.max(1, Math.ceil(dur / MAX_PLANO - 0.02), C.camera?.planos?.length || 0); // o roteiro pode pedir mais planos que o mínimo
   const planos = [];
   const quemFala = (t0, t1) => {
     let melhor = null, pts = -1;
@@ -245,9 +245,9 @@ function planejar(C, ci, atores, objetos) {
     else if (entra >= 0 && ultimo !== "objeto") tipo = "objeto";
     else if (atores.length) tipo = ultimo === "rosto" ? (rnd(ci * 7 + i) < 0.5 ? "geral" : "medio") : "rosto";
     else tipo = "geral";
-    if (tipo === "objeto") foco = entra >= 0 ? entra : objetos.findIndex((o) => !o.cenario);
+    if (tipo === "objeto") foco = C.camera?.focos?.[i] != null ? objetos.map((o, k) => k).filter((k) => !objetos[k].cenario)[C.camera.focos[i]] : (entra >= 0 ? entra : objetos.findIndex((o) => !o.cenario)); // o roteiro pode dizer qual objeto cada plano mostra
     if (tipo === "objeto" && foco < 0) { tipo = "geral"; foco = null; }
-    else if (tipo !== "geral") foco = quemFala(t0, t1);
+    else if (tipo !== "geral" && tipo !== "objeto") foco = quemFala(t0, t1);
     if (tipo !== "geral" && foco == null) tipo = "geral";
     const lado = (i + ci) % 2 ? 1 : -1;
     planos.push({ t0, t1, tipo, foco, lado, sorteio: rnd(ci * 13 + i * 3) });
@@ -304,6 +304,10 @@ function atualizarObjeto(O, t) {
     if (a.tipo === "enche" && O.obj.userData.itens) { // os itens aparecem um a um (ex.: 97 de 100)
       const it = O.obj.userData.itens, v = Math.max(0, (t - a.t) / (a.dur || 2));
       it.forEach((m, j) => { const u = v * it.length - j; m.scale.setScalar(u <= 0 ? 0.0001 : Math.max(0.0001, back(Math.min(1, u / 3)))); });
+    }
+    if (a.tipo === "acenam" && O.obj.userData.bracos) { // multidão acenando (cada um no seu ritmo)
+      const on = Math.min(1, Math.max(0, (t - a.t) / 0.4));
+      O.obj.userData.bracos.forEach((b, j) => { b.rotation.z = b.userData.lado * (2.4 + on * 0.35 * Math.sin(t * 9 + j * 1.7)) * on + b.userData.lado * 0.25 * (1 - on); });
     }
     if (a.tipo === "barras" && O.obj.userData.barras) { // barras crescem uma a uma, depois a linha de tendência
       const bs = O.obj.userData.barras, v = (t - a.t) / (a.dur || 1.6);
@@ -386,6 +390,12 @@ function renderAt(t) {
   for (const c of CENAS) if (t >= c.C.t0) S = c;
   for (const a of S.atores) {
     atualizarAtor(a.A, t, { acoes: a.def.acoes || [], andar: a.def.andar || [], olharPara: a.def.olhar || null, base: { x: a.def.pos?.[0] || 0, z: a.def.pos?.[1] || 0, rot: a.def.rot || 0, y: a.def.alt || 0 } });
+    const d = a.def; // aparece / some com um "pop" (troca de pessoa)
+    let k = 1;
+    if (d.surge != null) k = t < d.surge ? 0 : Math.min(1, back(Math.min(1, (t - d.surge) / 0.35)));
+    if (d.some != null && t >= d.some) k = Math.min(k, Math.max(0, 1 - (t - d.some) / 0.2));
+    a.A.g.scale.setScalar(a.A.escFixa * Math.max(0.0001, k));
+    a.A.g.visible = k > 0.001;
     a.A.g.updateMatrixWorld(true);
   }
   for (const o of S.objetos) atualizarObjeto(o, t);

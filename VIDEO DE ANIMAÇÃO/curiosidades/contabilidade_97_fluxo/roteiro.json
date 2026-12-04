@@ -269,8 +269,8 @@
     {
      "tipo": "executivo",
      "pos": [
-      -2.6,
-      2.4
+      -2.4,
+      3.0
      ],
      "rot": 0.4,
      "segura": {
@@ -302,7 +302,7 @@
       "colunas": true
      },
      "pos": [
-      -1.5,
+      -5,
       0,
       -5
      ],
@@ -319,9 +319,9 @@
       "cor": "#4a4f63"
      },
      "pos": [
-      4.5,
+      3,
       0,
-      -6
+      -7
      ],
      "escala": 1.0,
      "entra": {
@@ -339,9 +339,9 @@
       "bandeira": "brasil"
      },
      "pos": [
-      10,
+      11,
       0,
-      -7
+      -5
      ],
      "escala": 1.6,
      "entra": {
@@ -352,10 +352,16 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral"
+     "objeto",
+     "objeto",
+     "objeto"
     ],
-    "margem": 0.85
+    "margem": 1.0,
+    "focos": [
+     0,
+     1,
+     2
+    ]
    },
    "titulo": {
     "texto": "QUEM PEDE O BALANÇO",
@@ -496,15 +502,64 @@
        "em": "inicio",
        "pose": "acena"
       }
+     ],
+     "some": {
+      "em": "pessoa"
+     }
+    },
+    {
+     "tipo": "atendente",
+     "pos": [
+      1.2,
+      -0.7
+     ],
+     "rot": -0.2,
+     "surge": {
+      "em": "pessoa"
+     },
+     "some": {
+      "em": "mês"
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "pessoa",
+       "pose": "acena"
+      }
+     ]
+    },
+    {
+     "tipo": "cadastro",
+     "pos": [
+      1.2,
+      -0.7
+     ],
+     "rot": -0.2,
+     "surge": {
+      "em": "mês"
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "mês",
+       "pose": "acena"
+      }
      ]
     }
    ],
    "objetos": [
     {
-     "tipo": "balcao",
+     "tipo": "mesa_atendimento",
      "props": {
-      "cor": "#7a7f8c",
-      "tela": "CHAMADO"
+      "cor": "#3f7fc4",
+      "tela": "ATENDIMENTO",
+      "placa": "ATENDIMENTO"
      },
      "pos": [
       1.2,
@@ -833,16 +888,17 @@
    ],
    "objetos": [
     {
-     "tipo": "grade_pessoas",
+     "tipo": "multidao",
      "props": {
-      "destaque": 97
+      "n": 36,
+      "colunas": 9
      },
      "pos": [
       0.2,
       0,
-      -5.6
+      -4.2
      ],
-     "escala": 1.5,
+     "escala": 1.0,
      "entra": {
       "modo": "surge",
       "em": "inicio"
@@ -851,7 +907,11 @@
       {
        "tipo": "enche",
        "em": "97%",
-       "dur": 1.6
+       "dur": 1.4
+      },
+      {
+       "tipo": "acenam",
+       "em": "clientes"
       }
      ]
     },
@@ -863,8 +923,8 @@
      },
      "pos": [
       0.2,
-      3.6,
-      -5.0
+      4.4,
+      -4.0
      ],
      "entra": {
       "modo": "surge",
