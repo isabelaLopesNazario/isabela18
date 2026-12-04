@@ -225,8 +225,14 @@ def legendas(toks, R):
         ini = g[0]["t0"]
         fim = grupos[gi + 1][0]["t0"] if gi + 1 < len(grupos) else g[-1]["t1"] + 0.4
         fim = min(fim, g[-1]["t1"] + 0.6)
-        html = " ".join((f"<b>{w['txt'].upper()}</b>" if w["dest"] else w["txt"].upper()) for w in g)
-        html = re.sub(r"[,.;:](</b>)?$", r"\1", html)
+        if L.get("brilho"):  # palavra em duas camadas: base com contorno e sombra + cobertura em degradê brilhante
+            def cam(w):
+                t = re.sub(r"[,.;:]$", "", w["txt"].upper())
+                return f'<span class="w{" d" if w["dest"] else ""}" data-t="{t}">{t}</span>'
+            html = " ".join(cam(w) for w in g)
+        else:
+            html = " ".join((f"<b>{w['txt'].upper()}</b>" if w["dest"] else w["txt"].upper()) for w in g)
+            html = re.sub(r"[,.;:](</b>)?$", r"\1", html)
         out.append((round(ini, 3), round(max(0.2, fim - ini), 3), html))
     return out
 
@@ -362,7 +368,8 @@ def escrever_projeto(R, cenas, legs, proj, D):
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
              **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo") if k in R}}
-    divs = "\n".join(f'      <div id="lg{i}" class="leg clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
+    cls_leg = "leg br" if L.get("brilho") else "leg"
+    divs = "\n".join(f'      <div id="lg{i}" class="{cls_leg} clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
     js = "\n".join(f'      tl.fromTo("#lg{i}", {{ scale: 0.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2)" }}, {s});' for i, (s, d, h) in enumerate(legs))
     # títulos (cartela grande no alto, com linha de apoio menor), como nos vídeos de curiosidade
     k = 0
@@ -410,6 +417,17 @@ def escrever_projeto(R, cenas, legs, proj, D):
         font-weight: 800; font-size: {L.get('tamanho', 74)}px; color: #fff; letter-spacing: -.005em; word-spacing: .28em;
         -webkit-text-stroke: {L.get('contorno', 10)}px #10131a; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.3); }}
       .leg b {{ color: {L.get('cor_destaque', '#ffd23f')}; font-weight: 800; }}
+      @font-face {{ font-family: "Fredoka"; font-weight: 600; src: url("motor/lib/fontes/Fredoka-SemiBold.woff2"); }}
+      @font-face {{ font-family: "Fredoka"; font-weight: 700; src: url("motor/lib/fontes/Fredoka-Bold.woff2"); }}
+      .leg.br {{ font-family: "Fredoka", "Poppins", sans-serif; font-weight: 700; letter-spacing: .01em; word-spacing: .2em;
+        -webkit-text-stroke: {L.get('contorno', 12)}px #10131a; color: #10131a;
+        text-shadow: 0 7px 0 #10131a, 0 16px 22px rgba(0,0,0,.45); }}
+      .leg.br .w {{ position: relative; display: inline-block; }}
+      .leg.br .w::after {{ content: attr(data-t); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none;
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, #eef3fb 46%, #c9d6ea 58%, #f4f7fc 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; }}
+      .leg.br .w.d::after {{ background: linear-gradient(180deg, #ffe2a8 0%, #ffc04d 28%, {L.get('cor_destaque', '#ff8a1f')} 50%, #e06a0a 70%, #ffa23a 100%);
+        -webkit-background-clip: text; background-clip: text; }}
       .tit {{ position: absolute; left: 40px; width: {W - 80}px; text-align: center; font-family: "Poppins", sans-serif; transform-origin: 50% 50%; }}
       .tit .tx {{ font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase;
         -webkit-text-stroke: 9px #2a1608; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.25); }}

@@ -138,10 +138,10 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const car = new THREE.Mesh(new THREE.BoxGeometry(0.12, TR - 0.3, 0.03), M(cc)); car.position.set(0, BASE + 0.3 + (TR - 0.3) / 2, FRENTE + 0.01); corpo.add(car);
     for (let i = 0; i < 4; i++) { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), M("#fafafa", 0.3)); bt.position.set(0, BASE + 0.5 + i * (TR - 0.8) / 3, FRENTE + 0.03); bt.scale.z = 0.5; corpo.add(bt); }
     // bolso no peito esquerdo (lado +x do boneco) com a sigla PH bordada
-    const bolso = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.03), M(cc)); bolso.position.set(0.44, TOPO - 0.7, FRENTE + 0.01); corpo.add(bolso);
+    const bolso = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.46, 0.03), M(cc)); bolso.position.set(0.44, TOPO - 0.7, FRENTE + 0.01); corpo.add(bolso);
     if (P.sigla !== false) {
-      const sg = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.2), new THREE.MeshStandardMaterial({ map: texSigla(P.sigla || "PH"), transparent: true, roughness: 0.7 }));
-      sg.position.set(0.44, TOPO - 0.62, FRENTE + 0.03); corpo.add(sg);
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.25), new THREE.MeshStandardMaterial({ map: texSigla(P.sigla || "PH"), transparent: true, roughness: 0.7 }));
+      sg.position.set(0.44, TOPO - 0.61, FRENTE + 0.03); corpo.add(sg);
     }
   }
   if (P.gola || P.gravata) {

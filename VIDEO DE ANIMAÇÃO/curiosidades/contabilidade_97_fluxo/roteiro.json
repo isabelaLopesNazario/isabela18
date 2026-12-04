@@ -20,7 +20,8 @@
   "palavras": 1,
   "topo": 1300,
   "tamanho": 100,
-  "cor_destaque": "#ff8a1f"
+  "cor_destaque": "#ff8a1f",
+  "brilho": true
  },
  "musica": true,
  "musica_lufs": -31,
