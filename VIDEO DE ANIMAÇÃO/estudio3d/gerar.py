@@ -16,8 +16,26 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parent
 MOTOR = RAIZ / "motor"
-HF = ["node", "/root/.claude/skills/hyperframes/scripts/plugin-cli.mjs"]
+RENDER = ["node", str(MOTOR / "render.mjs")]
 SR = 44100
+VOZ_PIPER = Path(os.environ.get("PIPER_DIR", Path.home() / ".cache" / "piper")) / "pt_BR-faber-medium.onnx"
+VOZ_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx"
+
+
+def baixar_voz():
+    """Baixa a voz grátis Piper (pt-BR) na primeira vez (uns 60 MB)."""
+    if VOZ_PIPER.exists():
+        return True
+    VOZ_PIPER.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        import urllib.request
+        print("baixando a voz grátis Piper (só na primeira vez)…")
+        for ext in ("", ".json"):
+            urllib.request.urlretrieve(VOZ_URL + ext, str(VOZ_PIPER) + ext)
+        return True
+    except Exception as e:  # sem internet: cai na voz robótica do espeak
+        print("  não consegui baixar a voz Piper:", e)
+        return False
 
 
 def sh(cmd, **kw):
@@ -53,8 +71,8 @@ def preparar_narracao(R, base, proj):
     else:  # voz-guia do sistema (rascunho)
         texto = " ".join(re.sub(r"\*", "", c["fala"]) for c in R["cenas"])
         tmp = proj / "assets" / "guia.wav"
-        modelo = Path("/root/.cache/piper/pt_BR-faber-medium.onnx")
-        if modelo.exists():  # voz grátis neural (Piper), bem mais natural que o espeak
+        modelo = VOZ_PIPER
+        if baixar_voz():  # voz grátis neural (Piper), bem mais natural que o espeak
             r = subprocess.run([sys.executable, "-m", "piper", "-m", str(modelo), "-f", str(tmp),
                                 "--length-scale", str(N.get("velocidade", 0.92)), "--sentence-silence", "0.18"],
                                input=texto, text=True, capture_output=True)
@@ -66,14 +84,18 @@ def preparar_narracao(R, base, proj):
     return saida
 
 
-def transcrever(narr, proj):
+def transcrever(narr, proj, modelo="small"):
+    """Tempo de cada palavra falada (faster-whisper, local e grátis). O texto certo vem do roteiro; daqui só os tempos."""
     cache = proj / "trabalho_transcricao.json"
     if cache.exists() and cache.stat().st_mtime > narr.stat().st_mtime:
         return json.loads(cache.read_text())
-    out = sh(HF + ["transcribe", str(narr), "--engine", "whisper", "--model", "medium", "--language", "pt", "--json"], cwd=proj)
-    info = json.loads(out.strip().splitlines()[-1])
-    palavras = json.loads(Path(info["transcriptPath"]).read_text())
-    Path(info["transcriptPath"]).unlink(missing_ok=True)
+    from faster_whisper import WhisperModel
+    print(f"transcrevendo a voz (whisper {modelo})…")
+    m = WhisperModel(modelo, device="auto", compute_type="int8")
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(narr), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+    segs, _ = m.transcribe(audio, language="pt", word_timestamps=True, vad_filter=False)
+    palavras = [{"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for sg in segs for w in (sg.words or [])]
     cache.write_text(json.dumps(palavras, ensure_ascii=False))
     return palavras
 
@@ -172,12 +194,18 @@ def resolver(R, toks, D):
                 o["sai"] = {"modo": s.get("modo", "some"), "t": round(quando(s.get("em"), c["t1"] - 0.4) + s.get("mais", 0), 3), "dur": s.get("dur", 0.35)}
             for an in o.get("anim", []):
                 an["t"] = round(quando(an.get("em"), c["t0"]) + an.get("mais", 0), 3)
+        tits = c.get("titulo")
+        tits = [tits] if isinstance(tits, dict) else (tits or [])
+        for tt in tits:
+            tt["t0"] = round(quando(tt.get("em"), c["t0"]) + tt.get("mais", 0), 3)
+            tt["t1"] = round(quando(tt["ate"]) if tt.get("ate") else c["t1"], 3)
+        c["titulo"] = tits
     return cenas
 
 
 # ------------------------------------------------------------------ legenda
 def legendas(toks, R):
-    L = R.get("legenda", {})
+    L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     if L.get("desligada"):
         return []
     max_p = min(3, L.get("palavras", 2))  # regra: no máximo 3 palavras
@@ -296,55 +324,82 @@ def grava_wav(arq, y):
         w.writeframes((st * 32767).astype(np.int16).tobytes())
 
 
-# ------------------------------------------------------------------ projeto HyperFrames
+# ------------------------------------------------------------------ projeto (página que o render.mjs desenha)
+PADRAO_ESTILO = {  # legenda por estilo; o roteiro pode trocar qualquer valor em "legenda"
+    "mundo": {"palavras": 1, "topo": 1010, "tamanho": 96, "cor_destaque": "#ff8a1f"},
+}
+
+
 def escrever_projeto(R, cenas, legs, proj, D):
     if (proj / "motor").exists():
         shutil.rmtree(proj / "motor")
-    shutil.copytree(MOTOR, proj / "motor")
-    (proj / "hyperframes.json").write_text(json.dumps({"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}}))
-    (proj / "package.json").write_text('{ "name": "estudio3d-projeto", "private": true, "type": "module" }\n')
-    (proj / ".gitignore").write_text(".hyperframes/\n*.mp4\n*.wav\n")
+    shutil.copytree(MOTOR, proj / "motor", ignore=shutil.ignore_patterns("render.mjs"))
+    (proj / ".gitignore").write_text("*.mp4\n*.wav\nmotor/\n")
     W, H = R.get("largura", 1080), R.get("altura", 1920)
-    L = R.get("legenda", {})
+    L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano") if k in R}}
-    divs = "\n".join(f'      <div id="lg{i}" class="leg clip" data-start="{s}" data-duration="{d}" data-track-index="1">{h}</div>' for i, (s, d, h) in enumerate(legs))
-    js = "\n".join(f'      tl.fromTo("#lg{i}", {{ scale: 0.86, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.14, ease: "power2.out" }}, {s});' for i, (s, d, h) in enumerate(legs))
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu") if k in R}}
+    divs = "\n".join(f'      <div id="lg{i}" class="leg clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
+    js = "\n".join(f'      tl.fromTo("#lg{i}", {{ scale: 0.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2)" }}, {s});' for i, (s, d, h) in enumerate(legs))
+    # títulos (cartela grande no alto, com linha de apoio menor), como nos vídeos de curiosidade
+    k = 0
+    for c in cenas:
+        for tt in c.get("titulo", []):
+            d = max(0.3, tt["t1"] - tt["t0"])
+            sub = f'<div class="sub">{tt["sub"]}</div>' if tt.get("sub") else ""
+            cor = tt.get("cor", L.get("cor_titulo", "#ff8a1f"))
+            divs += f'\n      <div id="tt{k}" class="tit clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}">{tt["texto"]}</div>{sub}</div>'
+            js += f'\n      tl.fromTo("#tt{k}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }}, {tt["t0"]});'
+            k += 1
     html = f"""<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={W}, height={H}" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="motor/lib/gsap.min.js"></script>
     <style>
+      @font-face {{ font-family: "Poppins"; font-weight: 700; src: url("motor/lib/fontes/Poppins-Bold.ttf"); }}
+      @font-face {{ font-family: "Poppins"; font-weight: 800; src: url("motor/lib/fontes/Poppins-ExtraBold.ttf"); }}
+      @font-face {{ font-family: "Poppins"; font-weight: 900; src: url("motor/lib/fontes/Poppins-Black.ttf"); }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #cfe3f2; }}
       #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; }}
       #cena {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; }}
+      .clip {{ visibility: hidden; }}
       .leg {{ position: absolute; left: 0; width: {W}px; top: {L.get('topo', 1330)}px; text-align: center; font-family: "Poppins", sans-serif;
         font-weight: 800; font-size: {L.get('tamanho', 74)}px; color: #fff; letter-spacing: -.005em;
-        -webkit-text-stroke: 8px #10131a; paint-order: stroke fill; text-shadow: 0 5px 0 rgba(0,0,0,.28); }}
+        -webkit-text-stroke: {L.get('contorno', 10)}px #10131a; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.3); }}
       .leg b {{ color: {L.get('cor_destaque', '#ffd23f')}; font-weight: 800; }}
+      .tit {{ position: absolute; left: 40px; width: {W - 80}px; text-align: center; font-family: "Poppins", sans-serif; transform-origin: 50% 50%; }}
+      .tit .tx {{ font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase;
+        -webkit-text-stroke: 9px #2a1608; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.25); }}
+      .tit .sub {{ margin-top: 8px; font-weight: 800; font-size: 36px; color: #fff; -webkit-text-stroke: 7px #10131a; paint-order: stroke fill; }}
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="{W}" data-height="{H}">
-      <canvas id="cena" class="clip" data-start="0" data-duration="{D}" data-track-index="0" width="{W}" height="{H}"></canvas>
+    <div id="root">
+      <canvas id="cena" width="{W}" height="{H}"></canvas>
 {divs}
     </div>
     <script>
+      window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
 {js}
       window.__timelines["main"] = tl;
+      const clips = [...document.querySelectorAll(".clip")].map((e) => [e, +e.dataset.start, +e.dataset.start + +e.dataset.duration]);
+      // avança tudo para o tempo t (o renderizador chama isto em cada quadro)
+      window.__seek = (t) => {{
+        for (const [e, a, b] of clips) e.style.visibility = t >= a && t < b ? "visible" : "hidden";
+        tl.seek(t, false);
+        window.dispatchEvent(new CustomEvent("hf-seek", {{ detail: {{ time: t }} }}));
+      }};
     </script>
     <script>window.__ROTEIRO = {json.dumps(dados, ensure_ascii=False)};</script>
     <script type="module">
-      window.__hf = window.__hf || {{}};
-      window.__hf.buildReady = window.__hf.buildReady || {{}};
-      window.__hf.buildReady["cena3d"] = (async () => {{
-        try {{ await document.fonts.load('900 100px Poppins'); await document.fonts.load('800 100px Poppins'); }} catch (e) {{}}
-        await import("./motor/runtime.js");
-      }})();
+      try {{ await Promise.all([document.fonts.load('900 100px Poppins'), document.fonts.load('800 100px Poppins'), document.fonts.load('700 100px Poppins')]); }} catch (e) {{}}
+      await import("./motor/runtime.js");
+      window.__seek(0);
+      window.__pronto = true;
     </script>
   </body>
 </html>
@@ -375,7 +430,7 @@ def main():
 
     narr = preparar_narracao(R, base, proj)
     D_voz = dur(narr)
-    palavras = transcrever(narr, proj)
+    palavras = transcrever(narr, proj, R.get("whisper", "small"))
     toks = alinhar(R, palavras, D_voz)
     cenas = resolver(R, toks, D_voz)
     D = round(cenas[-1]["t1"], 3)
@@ -387,10 +442,7 @@ def main():
 
     if "--previa" in args:
         ts = args[args.index("--previa") + 1]
-        out = sh(HF + ["snapshot", "--at", ts, "--json"], cwd=proj)
-        m = re.findall(r'"(/[^"]*contact-sheet[^"]*)"', out)
-        if m:
-            shutil.copy(m[0], saida / "previa.jpg"); print("prévia:", saida / "previa.jpg")
+        print(sh(RENDER + [str(proj), "--previa", ts, "--saida", str(saida / "previa.jpg")]).strip())
         return
     if "--sem-render" in args:
         return
@@ -409,7 +461,7 @@ def main():
 
     # render da animação (sem áudio)
     print("renderizando a animação…")
-    sh(HF + ["render", "--output", str(proj / "anim.mp4")], cwd=proj)
+    subprocess.run(RENDER + [str(proj), "--saida", str(proj / "anim.mp4"), "--fps", "30"], check=True)
 
     video = proj / "anim.mp4"
     if card:

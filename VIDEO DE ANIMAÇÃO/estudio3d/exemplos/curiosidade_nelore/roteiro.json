@@ -1,0 +1,304 @@
+{
+ "nome_saida": "curiosidade_nelore.mp4",
+ "estilo": "mundo",
+ "narracao": {
+  "velocidade": 0.9
+ },
+ "musica": true,
+ "cenas": [
+  {
+   "fala": "Por que quase toda vaca no Brasil é *branca?*",
+   "cenario": "campo",
+   "atores": [
+    {
+     "tipo": "trabalhador",
+     "pos": [
+      -2.2,
+      1.5
+     ],
+     "rot": 0.5,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "branca",
+       "pose": "confuso"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "vaca",
+     "pos": [
+      1.5,
+      0,
+      -0.5
+     ],
+     "rot": [
+      0,
+      -0.4,
+      0
+     ]
+    },
+    {
+     "tipo": "vaca",
+     "pos": [
+      5,
+      0,
+      -4
+     ],
+     "rot": [
+      0,
+      -1.2,
+      0
+     ],
+     "fundo": true
+    }
+   ],
+   "titulo": {
+    "texto": "Vaca branca?",
+    "em": "vaca",
+    "topo": 260
+   }
+  },
+  {
+   "fala": "Ela se chama *nelore,* e veio lá da *Índia.*",
+   "cenario": "espaco",
+   "camera": {
+    "planos": [
+     "orbita",
+     "objeto"
+    ]
+   },
+   "objetos": [
+    {
+     "tipo": "globo",
+     "props": {
+      "raio": 3.2,
+      "brasil": true
+     },
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "anim": [
+      {
+       "tipo": "gira",
+       "vel": 0.25
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "ÍNDIA",
+      "ponto": "#f08a24"
+     },
+     "pos": [
+      2.6,
+      6.4,
+      1.2
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "India"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "BRASIL",
+      "ponto": "#2f9a4a"
+     },
+     "pos": [
+      -2.4,
+      2.2,
+      2.4
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "nelore"
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "Nelore",
+    "sub": "raça que veio da Índia",
+    "em": "nelore",
+    "topo": 260
+   }
+  },
+  {
+   "fala": "Lá faz um *calor* enorme, e o pelo *claro* reflete o *sol.*",
+   "cenario": "rio",
+   "atores": [
+    {
+     "tipo": "cientista",
+     "pos": [
+      -2.4,
+      1.6
+     ],
+     "rot": 0.45,
+     "segura": {
+      "tipo": "vareta",
+      "mao": "D"
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "claro",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "vaca",
+     "pos": [
+      1.6,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "tipo": "sol",
+     "pos": [
+      3,
+      9,
+      -6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "calor"
+     },
+     "anim": [
+      {
+       "tipo": "pulsa",
+       "em": "sol"
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "Pelo claro",
+    "sub": "reflete o calor do sol",
+    "em": "claro",
+    "topo": 260
+   }
+  },
+  {
+   "fala": "Por isso ela *aguenta* o clima *tropical* melhor que as outras.",
+   "cenario": "floresta",
+   "atores": [
+    {
+     "tipo": "menina",
+     "pos": [
+      -2,
+      2
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "tropical",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "vaca",
+     "pos": [
+      1.8,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      -0.6,
+      0
+     ]
+    },
+    {
+     "tipo": "palmeira",
+     "pos": [
+      4.5,
+      0,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "fala": "Hoje, a maior parte do gado de *corte* do país tem sangue *nelore.*",
+   "cenario": "palco_azul",
+   "objetos": [
+    {
+     "tipo": "vaca",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      -0.5,
+      0
+     ],
+     "entra": {
+      "modo": "cai",
+      "em": "Hoje"
+     },
+     "escala": 1.4
+    },
+    {
+     "tipo": "dinheiro",
+     "pos": [
+      -3.2,
+      0,
+      -1.5
+     ],
+     "entra": {
+      "modo": "cresce",
+      "em": "corte"
+     }
+    },
+    {
+     "tipo": "bandeira",
+     "pos": [
+      3,
+      0,
+      -1.5
+     ],
+     "entra": {
+      "modo": "sobe",
+      "em": "pais"
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "Gado de corte",
+    "sub": "a maioria tem sangue nelore",
+    "em": "corte",
+    "topo": 260
+   }
+  }
+ ]
+}

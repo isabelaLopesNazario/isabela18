@@ -197,6 +197,12 @@ const CATALOGO = {
   balao: (p) => cartaz(p.texto, { bg: p.fundo || "#25d366", fg: p.cor || "#ffffff", fs: p.tamanho || 130, raio: 120, h: 300 }, p.largura || 3.6),
 };
 
+// outros módulos (ex.: mundo.js) acrescentam objetos e cenários por aqui
+const CENARIOS_EXTRA = {};
+export function registrarObjetos(lista) { Object.assign(CATALOGO, lista); }
+export function registrarCenarios(lista) { Object.assign(CENARIOS_EXTRA, lista); }
+export const catalogo = () => ({ objetos: Object.keys(CATALOGO), cenarios: ["praca", "cidade", "cidade_iso", "escritorio", "estudio", ...Object.keys(CENARIOS_EXTRA)] });
+
 export function criarObjeto(tipo, props = {}) {
   const f = CATALOGO[tipo];
   if (!f) { console.warn("objeto desconhecido:", tipo); return new THREE.Group(); }
@@ -277,6 +283,7 @@ function cidadeIso(C) {
 
 // ---------------------------------------------------------------- cenários
 export function criarCenario(nome, marca = {}) {
+  if (CENARIOS_EXTRA[nome]) return CENARIOS_EXTRA[nome](marca);
   const g = new THREE.Group();
   const C = { ceu: "#cfe3f2", grama: "#7fb069", chao: "#ead9b8", ...marca.cenario };
   if (nome === "cidade_iso" || nome === "maquete") {

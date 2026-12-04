@@ -12,8 +12,12 @@ faz o resto, sem editor de vídeo:
    escritas como no roteiro (sem os erros da transcrição).
 5. **Som:** gera efeitos sonoros (pop, whoosh, baque, puff, plim, moeda) nos momentos certos e uma **trilha própria**
    (acordes e arpejo gerados por código, sem direitos de terceiros), mixa com a voz a -14 LUFS.
-6. **Render:** HyperFrames + Three.js desenham quadro a quadro (1080x1920, 30 fps), e o ffmpeg junta tudo, com a
-   vinheta final opcional.
+6. **Render:** Three.js desenha cada quadro no Chromium (`motor/render.mjs`, via Playwright), em 4 partes ao mesmo
+   tempo, e o ffmpeg junta tudo (1080x1920, 30 fps), com a vinheta final opcional. Um vídeo de 15 s leva cerca de 1 minuto.
+
+**Precisa de:** Python 3 com `numpy`, `faster-whisper` e `piper-tts` (`pip install numpy faster-whisper piper-tts`),
+Node 18+ com `playwright` (e o Chromium dele) e `ffmpeg`. A voz grátis Piper (pt-BR) e o modelo do Whisper são baixados
+sozinhos na primeira vez. A fonte Poppins e o GSAP já estão em `motor/lib/` (funciona sem internet depois disso).
 
 ## Como usar
 
@@ -23,6 +27,45 @@ python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" <pasta-com-roteiro.json>       
 ```
 
 Exemplo completo: `VIDEO DE ANIMAÇÃO/estudio3d/exemplos/reforma/roteiro.json` (Reforma Tributária, PHcont).
+
+## Vídeos de curiosidade: estilo `"mundo"`
+
+Mundo 3D low-poly colorido, como nos vídeos de referência (`referencias/mundo/`): personagens de cabeça grande com cabelo
+em cuia e olhos saltados (fichas de personagem), cenários com gramado, rio, mata, vila de lajotas e ruas, objetos de
+explicação (globo, dinheiro, DNA, carimbo, leis), **título laranja** no alto e **legenda de uma palavra** no meio da tela,
+com a palavra de destaque em laranja. Exemplo completo: `exemplos/curiosidade_nelore/` (roteiro, prévia e quadros do vídeo).
+
+```json
+{ "estilo": "mundo", "narracao": { "arquivo": "minha_voz.mp4" }, "cenas": [
+  { "fala": "Em *1876,* um inglês saiu de Santarém com *70 mil* sementes.",
+    "cenario": "porto",
+    "camera": { "planos": ["aereo", "rosto", "objeto"] },
+    "atores": [ { "tipo": "cavalheiro", "pos": [1.5, 2], "acoes": [ { "em": "inglês", "pose": "aponta" } ] } ],
+    "objetos": [ { "tipo": "navio", "pos": [-3, 0, -3], "anim": [ { "tipo": "move", "para": [-12, 0, -3], "dur": 6, "em": "saiu" } ] },
+                 { "tipo": "etiqueta", "props": { "texto": "SANTARÉM" }, "pos": [0, 6, -3], "entra": { "modo": "surge", "em": "Santarém" } } ],
+    "titulo": { "texto": "70.000 sementes", "sub": "Porto de Santarém, Pará", "em": "70" } } ] }
+```
+
+- **Narração:** `narracao.arquivo` aceita áudio ou **vídeo** (o som é extraído). Sem arquivo, usa a voz grátis Piper.
+- **Título** (`"titulo"`, na cena): `texto`, `sub` (linha menor), `em`/`ate` (palavras ou segundos), `cor`, `topo` (px).
+  Pode ser uma lista de títulos.
+- **Personagens** (`motor/elenco_mundo.js`): `laboratorio` (camisa creme, gravata laranja), `atendimento` (azul, crachá),
+  `emissor` (bordô), `cadastro` (laranja-claro), `fiscal` (quepe), `cavalheiro` (cartola e bigode), `explorador`,
+  `seringueiro` (chapéu de palha), `cientista` (jaleco e óculos), `menina`, `vovo`, `crianca`, `trabalhador` (boné).
+  Troque cores com `"cores": {"camisa": "#...", "pele": "negra"}` (pele: `clara`, `media`, `morena`, `negra` ou cor).
+- **Cenários** (`motor/mundo.js`): `vila`, `cidade_lp`, `floresta`, `rio`, `campo`, `porto`, `palco_azul` (fundo
+  azul-marinho com anel dourado, para dados e leis), `por_do_sol`, `espaco`. O céu pode ser trocado com `"ceu": ["#alto", "#horizonte"]`.
+- **Objetos do kit:** natureza (`arvore_lp`, `pinheiro`, `palmeira`, `seringueira`, `arvore_alta`, `pedra`, `nuvem`,
+  `broto`, `semente`, `sol`), terreno (`bloco` com tipo gramado/elevado/margem/agua, `piso` com tipo rua/calcada/faixa/praca/caminho,
+  `plantacao` com `brotos`), mobiliário (`banco`, `lixeira`, `vaso`, `poste_luz`, `placa_direcional`, `cerca`, `mesa`),
+  construções (`casa`, `templo`, `loja`, `predio_lp`, `teatro`, todas com `nome` na fachada), veículos (`navio`,
+  `canoa`, `carro_lp`), animais (`vaca`, `vaca_malhada`, `boi`, `cavalo`, `elefante`, `cachorro`, `passaro`, `arara`),
+  explicação (`globo` com `brasil`, `plataforma`, `ilha` flutuante, `dinheiro`, `livro`, `bequer` copo/frasco, `dna`,
+  `carimbo`, `bandeira`, `cartela` (lei, documento), `seta3d`, `fumaca`, `etiqueta` (pílula "• AMAZÔNIA") e `proibido`).
+- **Entradas novas:** `cresce` (brota do chão) e `desce`. **Animações novas:** `move` (vai até `para` em `dur` s),
+  `balanca`, `carimba`.
+- **Câmera:** além de `geral`, `medio`, `rosto` e `objeto`, há `aereo` (sobrevoo do alto) e `orbita` (gira em volta).
+  O primeiro plano do vídeo abre com sobrevoo (`"camera": {"semAbertura": true}` desliga).
 
 ## O roteiro
 

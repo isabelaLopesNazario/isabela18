@@ -3,3 +3,5 @@ exemplos/*/projeto/*.mp4
 exemplos/*/projeto/assets/*.wav
 exemplos/*/projeto/assets/*.mp4
 exemplos/*/saida/*.mp4
+exemplos/*/projeto/
+__pycache__/

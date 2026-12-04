@@ -1,5 +1,5 @@
 // Monta as cenas descritas em window.__ROTEIRO (já com tempos absolutos) e desenha o quadro do tempo t.
-// Determinístico: tudo é função de t (exigência do HyperFrames, que busca quadro a quadro).
+// Determinístico: tudo é função de t (o renderizador busca quadro a quadro).
 // Estilo: luz em 3 faixas (toon), borda clara na silhueta, fundo desfocado, planos de no máximo 2 s
 // com a câmera sempre em movimento (geral / médio / rosto / objeto).
 import * as THREE from "./lib/three.module.js";
@@ -8,11 +8,13 @@ import { criarPalito } from "./elenco_palito.js";
 import { criarPH, contornar } from "./elenco_ph.js";
 import { criarBranco } from "./elenco_branco.js";
 import { criarObjeto, criarCenario } from "./objetos.js";
+import { criarMundo } from "./elenco_mundo.js";
+import "./mundo.js"; // kit low-poly dos vídeos de curiosidade (registra objetos e cenários)
 
 const R = window.__ROTEIRO;
 const W = R.largura || 1080, H = R.altura || 1920;
 const ESTILO = R.estilo || "ph";          // ph (padrão da referência) | palito | bloco
-const PALITO = ESTILO === "palito", PH = ESTILO === "ph", BRANCO = ESTILO === "branco";
+const PALITO = ESTILO === "palito", PH = ESTILO === "ph", BRANCO = ESTILO === "branco", MUNDO = ESTILO === "mundo";
 const MAX_PLANO = Math.min(2, R.max_plano || 1.9);
 const canvas = document.getElementById("cena");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -37,7 +39,7 @@ const GRAD = (() => {
 const RIM = R.borda || { cor: "#ffffff", forca: 0.8 };
 const cacheMat = new Map();
 function toon(mat, rim) {
-  if (!mat || !mat.isMeshStandardMaterial || PH || BRANCO) return mat;
+  if (!mat || !mat.isMeshStandardMaterial || PH || BRANCO || MUNDO) return mat;
   const chave = mat.uuid + (rim ? "r" : "");
   if (cacheMat.has(chave)) return cacheMat.get(chave);
   const m = new THREE.MeshToonMaterial({ color: mat.color, gradientMap: GRAD, map: mat.map || null, transparent: mat.transparent, opacity: mat.opacity, side: mat.side });
@@ -103,6 +105,18 @@ const CEU_PH = (() => {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 })();
 
+// céu em degradê com as cores do cenário ([alto, horizonte])
+const cacheCeu = new Map();
+function ceuDegrade(alto, baixo) {
+  const k = alto + baixo;
+  if (cacheCeu.has(k)) return cacheCeu.get(k);
+  const c = document.createElement("canvas"); c.width = 4; c.height = 256;
+  const x = c.getContext("2d"), gr = x.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, alto); gr.addColorStop(0.62, baixo); gr.addColorStop(1, baixo);
+  x.fillStyle = gr; x.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; cacheCeu.set(k, t); return t;
+}
+
 // ------------------------------------------------------------------ montagem
 const caixaDe = (obj) => {
   obj.updateMatrixWorld(true);
@@ -115,21 +129,24 @@ const caixaDe = (obj) => {
 function montarCena(C, ci) {
   const scene = new THREE.Scene();
   const cen = criarCenario(C.cenario || "praca", R.marca || {});
-  const ceu = new THREE.Color(cen.userData.ceu);
+  const ceuDef = C.ceu || R.ceu || cen.userData.ceu;
+  const gradiente = Array.isArray(ceuDef);
+  const horizonte = gradiente ? ceuDef[1] : ceuDef;
+  const ceu = gradiente ? ceuDegrade(ceuDef[0], ceuDef[1]) : new THREE.Color(ceuDef);
   scene.background = PH ? CEU_PH : ceu;
-  scene.fog = new THREE.Fog(PH ? "#e6eef4" : cen.userData.ceu, 45, 100);
+  if (!cen.userData.semNevoa) scene.fog = new THREE.Fog(PH ? "#e6eef4" : horizonte, MUNDO ? 55 : 45, MUNDO ? 140 : 100);
   aplicarToon(cen, false);
   scene.add(cen);
   const fundo = new THREE.Group(); fundo.add(cen); scene.add(fundo);
-  scene.add(new THREE.HemisphereLight("#ffffff", PH || BRANCO ? "#cfd6de" : "#b9c4d0", BRANCO ? 1.9 : PH ? 2.1 : 1.25));
-  const sol = new THREE.DirectionalLight("#fff6e6", BRANCO ? 2.0 : PH ? 1.7 : 2.6); sol.position.set(7, 16, 12);
+  scene.add(new THREE.HemisphereLight("#ffffff", MUNDO ? "#a9b89a" : PH || BRANCO ? "#cfd6de" : "#b9c4d0", MUNDO ? 1.55 : BRANCO ? 1.9 : PH ? 2.1 : 1.25));
+  const sol = new THREE.DirectionalLight("#fff3df", MUNDO ? 2.5 : BRANCO ? 2.0 : PH ? 1.7 : 2.6); sol.position.set(MUNDO ? -9 : 7, 16, 12);
   sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05;
-  Object.assign(sol.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16 }); scene.add(sol);
+  Object.assign(sol.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, far: 80 }); scene.add(sol);
 
   const fgMats = new Set();
   const atores = (C.atores || []).map((a) => {
-    const A = BRANCO ? criarBranco(a.tipo, a.cores || {}) : PH ? criarPH(a.tipo, a.cores || {}) : PALITO ? criarPalito(a.tipo, a.cores || {}) : criarBoneco(a.tipo, a.cores || {});
-    const esc = a.escala || 1;
+    const A = MUNDO ? criarMundo(a.tipo, a.cores || {}) : BRANCO ? criarBranco(a.tipo, a.cores || {}) : PH ? criarPH(a.tipo, a.cores || {}) : PALITO ? criarPalito(a.tipo, a.cores || {}) : criarBoneco(a.tipo, a.cores || {});
+    const esc = (a.escala || 1) * (A.escalaBase || 1);
     A.g.scale.setScalar(esc);
     if (a.segura) {
       const o = criarObjeto(a.segura.tipo, a.segura.props || {});
@@ -190,7 +207,7 @@ function enquadrar(caixa, cam, margem = 1.06, fov = 36) {
   const meiaL = (tam.x / 2) * margem + 0.35, meiaA = (tam.y / 2) * margem + 0.5;
   const d = Math.max(meiaL / Math.tan(fovH), meiaA / Math.tan(fovV)) + tam.z / 2;
   // estilo maquete: câmera mais alta, olhando de cima (quase isométrica)
-  return { alvo: new THREE.Vector3(centro.x, centro.y - tam.y * 0.08, centro.z), dist: d, alt: centro.y + d * (BRANCO ? 0.42 : 0.18), fov };
+  return { alvo: new THREE.Vector3(centro.x, centro.y - tam.y * 0.08, centro.z), dist: d, alt: centro.y + d * (BRANCO ? 0.42 : MUNDO ? 0.3 : 0.18), fov };
 }
 
 // divide a cena em planos de no máximo MAX_PLANO segundos e escolhe o tipo de cada um
@@ -213,6 +230,7 @@ function planejar(C, ci, atores, objetos) {
     let tipo, foco = null;
     const entra = objetos.findIndex((o) => !o.def.fora && o.def.entra && o.def.entra.t >= t0 - 0.15 && o.def.entra.t < t1 - 0.3);
     if (tipos && tipos[i]) tipo = tipos[i];
+    else if (MUNDO && ci === 0 && i === 0 && !C.camera?.semAbertura) tipo = "aereo"; // abre o vídeo com sobrevoo
     else if (!C.fala && objetos.length) tipo = i % 2 ? "objeto" : "geral"; // fecho sem fala: a mensagem sempre à vista
     else if (i === 0) tipo = ci === 0 || ci === R.cenas.length - 1 || atores.length === 0 || (entra >= 0 && n === 1) ? "geral" : (rnd(ci) < 0.5 ? "geral" : "medio");
     else if (entra >= 0 && ultimo !== "objeto") tipo = "objeto";
@@ -234,13 +252,16 @@ const CENAS = R.cenas.map(montarCena);
 function atualizarObjeto(O, t) {
   const d = O.def, e = d.entra || { t: -1, modo: "nenhum" }, s = d.sai;
   const esc = d.escala || 1;
-  let k = 1, dy = 0, rz = 0, rx = 0, dx = 0;
+  let k = 1, dy = 0, rz = 0, rx = 0, dx = 0; O._dz = 0;
   const u = (t - e.t) / (e.dur || 0.45);
   if (t < e.t && e.modo !== "nenhum") k = 0.0001;
   else if (e.modo === "surge") k = Math.max(0.0001, back(u));
   else if (e.modo === "cai") { dy = (1 - quique(u)) * 7; }
   else if (e.modo === "sobe") { dy = -(1 - ease(u)) * 4; k = Math.max(0.0001, ease(u * 1.5)); }
   else if (e.modo === "desliza") { dx = -(1 - ease(u)) * 10; }
+  let ky = 1;
+  if (e.modo === "cresce") { ky = t < e.t ? 0.0001 : Math.max(0.0001, back(u)); k = t < e.t ? 0.0001 : Math.min(1, 0.4 + u * 2); }
+  if (e.modo === "desce") { dy = (1 - ease(u)) * 9; }
   if (s && t >= s.t) {
     const v = (t - s.t) / (s.dur || 0.35);
     if (s.modo === "some") k = Math.max(0.0001, 1 - ease(v));
@@ -265,9 +286,15 @@ function atualizarObjeto(O, t) {
       if (atual) O.obj.userData.prancha.rotation.z = antes + (atual.ang - antes) * back((t - atual.t) / 0.6);
     }
     if (a.tipo === "pulsa" && t >= a.t) { const p = 1 + Math.sin((t - a.t) * 8) * 0.06; k *= p; }
+    if (a.tipo === "balanca") rz += Math.sin(t * (a.vel || 2)) * (a.amp || 0.06);
+    if (a.tipo === "move" && t >= a.t) { // anda até "para" [x,y,z] em "dur" segundos
+      const v = ease((t - a.t) / (a.dur || 2)), [px = 0, py = 0, pz = 0] = a.para || [];
+      dx += (px - O.base.x) * v; dy += (py - O.base.y) * v; O._dz = (pz - O.base.z) * v;
+    }
+    if (a.tipo === "carimba" && t >= a.t) { const v = (t - a.t) / 0.5; dy += v < 1 ? (v < 0.5 ? -ease(v * 2) * 1.2 : -(1 - ease((v - 0.5) * 2)) * 1.2) : 0; }
   }
-  O.grupo.scale.setScalar(esc * k);
-  O.grupo.position.set(O.base.x + dx, O.base.y + dy + bob, O.base.z);
+  O.grupo.scale.set(esc * k, esc * k * ky, esc * k);
+  O.grupo.position.set(O.base.x + dx, O.base.y + dy + bob, O.base.z + (O._dz || 0));
   O.grupo.rotation.z = (d.rot?.[2] || 0) + rz;
   O.grupo.rotation.x = (d.rot?.[0] || 0) + rx;
   O.grupo.rotation.y = (d.rot?.[1] || 0) + ry;
@@ -299,6 +326,12 @@ function atualizarCamera(S, t) {
     const e = enquadrar(cx, S.cam, 1.12, 32);
     ({ alvo, dist, alt, fov } = e);
     ang = P.lado * (0.18 + P.sorteio * 0.12);
+  } else if (P.tipo === "aereo") { // sobrevoo: bem alto, olhando para baixo
+    ({ alvo, dist, fov } = S.geral); dist *= 1.25; alt = alvo.y + dist * 0.85;
+    ang = P.lado * 0.15 + (u - 0.5) * 0.5;
+  } else if (P.tipo === "orbita") { // gira em volta do centro da cena
+    ({ alvo, dist, alt, fov } = S.geral);
+    ang = P.lado * 0.2 + P.lado * (u - 0.5) * 1.4;
   } else {
     ({ alvo, dist, alt, fov } = S.geral);
     ang = P.lado * (0.1 + P.sorteio * 0.12);
@@ -329,7 +362,7 @@ function renderAt(t) {
   for (const m of S.fgMats) { m.colorWrite = false; m.depthWrite = false; }
   S.fundo.visible = true; S.scene.background = S.ceu;
   renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
-  const forca = BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : P.tipo === "geral" ? 0.8 : 1.6; // maquete: a cidade aparece nítida no plano geral
+  const forca = MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : P.tipo === "geral" ? 0.8 : 1.6; // maquete: a cidade aparece nítida no plano geral
   for (let i = 0; i < 2; i++) {
     blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(forca / BW, 0); passar(blurMat, rtB);
     blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(0, forca / BH); passar(blurMat, rtA);
