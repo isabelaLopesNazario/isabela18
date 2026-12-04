@@ -96,6 +96,7 @@ padrão da skill da empresa no que ficou em aberto, avisando.
 
 Carregue a skill `hyperframes` (contrato: `class="clip"`, `data-start`, `data-duration`, timelines GSAP pausadas,
 sem transform CSS em elemento animado).
+Para a velocidade das animações (Easy Ease, Ease In/Out, influência, nada de Hold), siga a skill **`curvas-animacao`**.
 
 **O layout e o jeito de editar são os mesmos para todas as empresas**: tela dividida, gráfico em tela cheia, legenda
 entre as metades, transições leves e final calmo (detalhes na skill `phcont`, que foi onde esse padrão foi aprovado).
