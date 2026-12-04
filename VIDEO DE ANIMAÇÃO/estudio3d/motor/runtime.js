@@ -367,7 +367,7 @@ function poseDoPlano(S, P, t, comSoco = true) {
   return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (u - 0.5) * dist * 0.04, alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };
 }
 // troca de plano dentro da cena: com "voo", a câmera desliza do plano anterior para o novo (sem pulo seco)
-const TROCA = 0.7;
+const TROCA = 0.95;
 function atualizarCamera(S, t) {
   const P = S.planos.find((p) => t < p.t1) || S.planos[S.planos.length - 1];
   const ant = S.planos[S.planos.indexOf(P) - 1];
@@ -404,10 +404,10 @@ function renderAt(t) {
   let chicote = 0;
   if (VOO) {
     const prox = CENAS[S.ci + 1], dirDe = (i) => (i % 2 ? 1 : -1); // direção do giro na passagem i -> i+1
-    const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 0.2)) / 0.2)) : 0;
-    const chega = S.ci > 0 && !S.C.corte ? Math.max(0, 1 - (t - S.C.t0) / 0.28) : 0;
+    const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 0.42)) / 0.42)) : 0;
+    const chega = S.ci > 0 && !S.C.corte ? Math.max(0, 1 - (t - S.C.t0) / 0.6) : 0;
     const giro = sai > 0 ? dirDe(S.ci) * sai * sai : chega > 0 ? -dirDe(S.ci - 1) * chega * chega : 0;
-    if (giro) { S.cam.rotateY(giro * 0.85); chicote = Math.abs(giro); }
+    if (giro) { S.cam.rotateY(giro * 0.7); chicote = Math.abs(giro) * 0.8; }
   }
   if (chicote > 0.06) { // quadro inteiro borrado na direção do movimento
     for (const m of S.fgMats) { m.colorWrite = true; m.depthWrite = true; }

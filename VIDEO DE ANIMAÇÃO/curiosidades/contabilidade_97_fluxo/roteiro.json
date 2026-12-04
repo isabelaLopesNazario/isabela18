@@ -326,7 +326,8 @@
      "escala": 1.0,
      "entra": {
       "modo": "sobe",
-      "em": "investidor"
+      "em": "investidor",
+      "mais": -0.2
      }
     },
     {
@@ -346,7 +347,8 @@
      "escala": 1.6,
      "entra": {
       "modo": "sobe",
-      "em": "licitação"
+      "em": "licitação",
+      "mais": -0.45
      }
     }
    ],
