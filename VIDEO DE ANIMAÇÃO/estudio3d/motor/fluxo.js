@@ -107,8 +107,12 @@ registrarCenarios({
 // ---------------------------------------------------------------- grama com toque de realismo
 // textura com variação de tons, manchas e risquinhos de folha (repetida no chão) + tufos 3D na frente da câmera
 let _texGrama = null;
+// estilo da grama, escolhido no roteiro ("grama"): fofa (tufos redondos), lisa (gramado aparado com listras de corte)
+// ou folhas (folhinhas curtas e grossas de ponta arredondada)
+const estiloGrama = () => (window.__ROTEIRO && window.__ROTEIRO.grama) || "fofa";
 function texGrama() {
   if (_texGrama) return _texGrama;
+  if (estiloGrama() === "lisa") return (_texGrama = texGramaLisa());
   const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
   const x = c.getContext("2d");
   x.fillStyle = "#7cc251"; x.fillRect(0, 0, N, N);
@@ -129,6 +133,17 @@ function texGrama() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   _texGrama = t; return t;
 }
+function texGramaLisa() {
+  const N = 512, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d");
+  // duas faixas de corte por ladrilho (clara e escura) com borda suave, como gramado aparado
+  const gr = x.createLinearGradient(0, 0, N, 0);
+  gr.addColorStop(0, "#8ccf5c"); gr.addColorStop(0.44, "#8ccf5c"); gr.addColorStop(0.5, "#78bd4c"); gr.addColorStop(0.94, "#78bd4c"); gr.addColorStop(1, "#8ccf5c");
+  x.fillStyle = gr; x.fillRect(0, 0, N, N);
+  for (let i = 0; i < 180; i++) { const r = 20 + rnd(i) * 60, cx = rnd(i + 1) * N, cy = rnd(i + 2) * N; const g2 = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g2.addColorStop(0, rnd(i + 3) < 0.5 ? "rgba(60,130,40,0.10)" : "rgba(190,230,130,0.12)"); g2.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g2; x.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 14000; i++) { const px = rnd(i * 3 + 11) * N, py = rnd(i * 3 + 12) * N; x.fillStyle = i % 2 ? "rgba(70,140,45,0.25)" : "rgba(200,240,150,0.25)"; x.fillRect(px, py, 1.5, 1.5); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
 function chaoGramado(tam = 500, rep = 90) {
   const t = texGrama().clone(); t.needsUpdate = true; t.repeat.set(rep, rep);
   const m = new THREE.Mesh(new THREE.BoxGeometry(tam, 0.2, tam), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }));
@@ -137,7 +152,31 @@ function chaoGramado(tam = 500, rep = 90) {
 // tufos: lâminas finas instanciadas, com tons variados; "evita" recebe retângulos [x0,x1,z0,z1] sem grama (ruas, praça)
 // tufos fofos: bolinhas achatadas e arredondadas (sem pontas), agrupadas em moitinhas, com acabamento aveludado
 // e tons variados; "evita" recebe retângulos [x0,x1,z0,z1] sem grama (ruas, praça)
-function tufos({ x0 = -40, x1 = 40, z0 = 6, z1 = 30, densidade = 22, evita = [] } = {}) {
+function tufos(opts = {}) {
+  const est = estiloGrama();
+  if (est === "lisa") return new THREE.Group();
+  if (est === "folhas") return folhinhas(opts);
+  return tufosFofos(opts);
+}
+// folhinhas curtas, grossas e de ponta arredondada (cápsulas achatadas), levemente curvadas
+function folhinhas({ x0 = -40, x1 = 40, z0 = 6, z1 = 30, densidade = 22, evita = [] } = {}) {
+  const geo = new THREE.CapsuleGeometry(0.05, 0.16, 3, 6); geo.scale(1.5, 1, 0.45); geo.translate(0, 0.12, 0);
+  const n = Math.floor((x1 - x0) * (z1 - z0) * densidade * 1.1);
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshPhysicalMaterial({ roughness: 0.7, sheen: 0.6, sheenColor: new THREE.Color("#e4f8b8") }), n);
+  const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), cor = new THREE.Color();
+  const tons = ["#5aa83a", "#6cb845", "#7fc552", "#8fd063", "#4f9a33", "#9bd46c"];
+  let k = 0;
+  for (let i = 0; k < n && i < n * 2; i++) {
+    const px = x0 + rnd(i * 2 + 5) * (x1 - x0), pz = z0 + rnd(i * 2 + 6) * (z1 - z0);
+    if (evita.some(([a, b, c, d]) => px > a && px < b && pz > c && pz < d)) continue;
+    e.set((rnd(i + 7) - 0.5) * 0.7, rnd(i + 8) * 6.28, (rnd(i + 9) - 0.5) * 0.7); q.setFromEuler(e);
+    const h = 0.7 + rnd(i + 10) * 0.6; sc.set(1, h, 1); pos.set(px, 0, pz);
+    mesh.setMatrixAt(k, M4.compose(pos, q, sc)); mesh.setColorAt(k, cor.set(tons[Math.floor(rnd(i + 11) * tons.length)])); k++;
+  }
+  mesh.count = k; mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  mesh.receiveShadow = true; return mesh;
+}
+function tufosFofos({ x0 = -40, x1 = 40, z0 = 6, z1 = 30, densidade = 22, evita = [] } = {}) {
   const geo = new THREE.IcosahedronGeometry(0.2, 2); geo.translate(0, 0.06, 0);
   const n = Math.floor((x1 - x0) * (z1 - z0) * densidade * 0.38);
   const mat = new THREE.MeshPhysicalMaterial({ roughness: 0.85, sheen: 1, sheenRoughness: 0.6, sheenColor: new THREE.Color("#d8f5a8") });

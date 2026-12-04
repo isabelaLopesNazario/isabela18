@@ -367,7 +367,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo") if k in R}}
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama") if k in R}}
     cls_leg = "leg br" if L.get("brilho") else "leg"
     divs = "\n".join(f'      <div id="lg{i}" class="{cls_leg} clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
     js = "\n".join(f'      tl.fromTo("#lg{i}", {{ scale: 0.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2)" }}, {s});' for i, (s, d, h) in enumerate(legs))
