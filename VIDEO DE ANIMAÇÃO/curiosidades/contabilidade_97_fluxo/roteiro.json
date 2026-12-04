@@ -890,7 +890,7 @@
    }
   },
   {
-   "fala": "Conheça a *contabilidade* da *PH* *Cont.*",
+   "fala": "Conheça a *contabilidade* da *PHCONT*",
    "cenario": "cidade_real",
    "atores": [
     {
@@ -916,7 +916,7 @@
      "rot": -0.2,
      "acoes": [
       {
-       "em": "PH",
+       "em": "PHCONT",
        "pose": "acena"
       }
      ]
@@ -926,7 +926,7 @@
     {
      "tipo": "sede_vidro",
      "props": {
-      "nome": "PH CONT"
+      "nome": "PHCONT"
      },
      "pos": [
       0,
@@ -941,7 +941,7 @@
     }
    ],
    "titulo": {
-    "texto": "PH CONT",
+    "texto": "PHCONT",
     "sub": "conheça a nossa contabilidade",
     "cor": "#e0b23a",
     "em": "contabilidade"

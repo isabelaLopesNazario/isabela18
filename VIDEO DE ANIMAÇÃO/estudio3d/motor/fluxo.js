@@ -519,7 +519,7 @@ registrarCenarios({
   }, "#e6eaee"),
   escritorio_ph: interior("escritorio_ph", (g) => {
     piso(g, "porcelanato"); paredeComVista(g, { z: -11, cor: "#1f2b42" }); paredeLateral(g, -21, "#e9ecef"); paredeLateral(g, 21, "#e9ecef");
-    placaTexto(g, ["PH CONT"], 6, 1.6, 0, 10.3, -10.7, { bg: "#e0b23a", fg: "#1f2b42", raio: 20 });
+    placaTexto(g, ["PHCONT"], 6, 1.6, 0, 10.3, -10.7, { bg: "#e0b23a", fg: "#1f2b42", raio: 20 });
     for (const [x, z] of [[-14, -4], [14, -4]]) { mesa(g, x, z, 4.5, 2.2); cadeira(g, x, z + 1.7, Math.PI); caixa(g, 1.6, 1.0, 0.1, "#1f2b42", x, 2.1, z - 0.5); }
     planta(g, -18.5, 6, 1.2); planta(g, 18.5, 6, 1.2);
     for (const x of [-10, 0, 10]) pendente(g, x, -3, 8.6);
@@ -620,7 +620,7 @@ function casa({ nome = "SUA EMPRESA", cor = "#e08a2e", telhado = "#b8601f", larg
   return sombra(g);
 }
 // sede de vidro: fachada-cortina com montantes, lajes aparentes, marquise na entrada e letreiro dourado
-function sedeVidro({ nome = "PH CONT", cor = "#1f2b42", larg = 6, alt = 6.4, prof = 3.4, andares = 3 } = {}) {
+function sedeVidro({ nome = "PHCONT", cor = "#1f2b42", larg = 6, alt = 6.4, prof = 3.4, andares = 3 } = {}) {
   const g = new THREE.Group(), fz = prof / 2;
   caixa(g, larg, alt, prof, cor, 0, alt / 2, 0, 0.6);
   const vidroM = new THREE.MeshStandardMaterial({ color: "#7fb2dc", roughness: 0.08, metalness: 0.45 });
@@ -737,12 +737,12 @@ function quadroPro(p = {}) {
   g.add(sombraSuave(5.6, 2.6, 0.35));
   const alu = new THREE.MeshPhysicalMaterial({ color: "#c9ced6", metalness: 0.7, roughness: 0.3, clearcoat: 0.3 });
   const escuro = MAT("#2a3242", 0.5);
-  // moldura (4 perfis arredondados) com contorno
-  for (const [w, h, px, py] of [[bw + 0.24, 0.14, 0, bh / 2 + 0.05], [bw + 0.24, 0.14, 0, -bh / 2 - 0.05], [0.14, bh + 0.24, bw / 2 + 0.05, 0], [0.14, bh + 0.24, -bw / 2 - 0.05, 0]]) {
-    const m = new THREE.Mesh(new THREE.CapsuleGeometry(Math.min(w, h) / 2, Math.max(w, h) - Math.min(w, h), 4, 10), alu);
-    if (w > h) m.rotation.z = Math.PI / 2; m.position.set(px, cy + py, 0.02); g.add(m); contornoDe(m, "#16213a", 1.12);
-  }
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const k = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.2), escuro); k.position.set(sx * (bw / 2 + 0.05), cy + sy * (bh / 2 + 0.05), 0.03); g.add(k); }
+  // moldura lisa de cantos arredondados (uma peça só, sem pontas), com contorno
+  const rr = (sh, w, h, r) => { const x = -w / 2, y = -h / 2; sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r); sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h); sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r); sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y); return sh; };
+  const fora = rr(new THREE.Shape(), bw + 0.3, bh + 0.3, 0.16); fora.holes.push(rr(new THREE.Path(), bw - 0.02, bh - 0.02, 0.06));
+  const molG = new THREE.ExtrudeGeometry(fora, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 10 });
+  const mol = new THREE.Mesh(molG, alu); mol.position.set(0, cy, -0.02); g.add(mol);
+  const molC = new THREE.Mesh(new THREE.ExtrudeGeometry(rr(new THREE.Shape(), bw + 0.42, bh + 0.42, 0.22), { depth: 0.05, bevelEnabled: false, curveSegments: 10 }), MAT("#16213a", 0.6)); molC.position.set(0, cy, -0.04); g.add(molC);
   const fundo = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.1, bh + 0.1, 0.08), MAT("#dfe3e8", 0.5)); fundo.position.set(0, cy, -0.03); g.add(fundo);
   const tela = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshPhysicalMaterial({ map: telaQuadro(p), roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.15 }));
   tela.position.set(0, cy, 0.02); g.add(tela);
@@ -759,7 +759,7 @@ function quadroPro(p = {}) {
   const feltro = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.2), MAT("#5b5f66", 0.9)); feltro.position.y = -0.08; ap.add(feltro);
   // cavalete: pés em A, travessa, rodinhas
   for (const sx of [-1, 1]) {
-    const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, cy + bh / 2 - 0.2, 12), alu); pe.position.set(sx * (bw / 2 - 0.35), (cy + bh / 2 - 0.2) / 2, -0.12); g.add(pe); contornoDe(pe, "#16213a", 1.25);
+    const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, cy + 0.4, 12), alu); pe.position.set(sx * (bw / 2 - 0.35), (cy + 0.4) / 2, -0.12); g.add(pe); const peC = contornoDe(pe, "#16213a", 1); peC.scale.set(1.3, 1, 1.3);
     const pata = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 1.3), escuro); pata.position.set(sx * (bw / 2 - 0.35), 0.2, -0.12); g.add(pata);
     for (const sz of [-0.55, 0.55]) { const rd = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 16), MAT("#1b1f27", 0.6)); rd.rotation.z = Math.PI / 2; rd.position.set(sx * (bw / 2 - 0.35), 0.1, -0.12 + sz); g.add(rd); }
   }
