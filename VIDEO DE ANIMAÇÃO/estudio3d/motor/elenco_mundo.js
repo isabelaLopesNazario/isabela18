@@ -167,7 +167,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const cab = new THREE.Group(); cab.position.y = TOPO + 1.22; corpo.add(cab);
   cab.add(new THREE.Mesh(new THREE.SphereGeometry(1.0, 40, 30), M(P.pele, 0.65)));
   // cabelo: "topete_lado" (padrão, escolhido pela usuária), "natural", "topete", "topete_texturizado", "topete_classico", "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
-  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "topete_lado");
+  const estilo = P.chapeu ? "cuia" : (P.cabelo_estilo || (P.longo ? "longo" : "topete_lado")); // com chapéu, sempre cuia (pedido da usuária)
   const MC = M(P.cabelo, 0.8);
   // casca de cabelo lisa (capacete), com a linha do cabelo desenhada por ângulo:
   // franja logo acima das sobrancelhas (um pouco de lado), cobre a ponta das orelhas e desce na nuca.
