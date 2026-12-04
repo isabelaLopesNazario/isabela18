@@ -613,15 +613,14 @@
    ],
    "objetos": [
     {
-     "tipo": "quadro",
+     "tipo": "quadro_pro",
      "props": {
-      "linhas": [
-       "TUDO",
-       {
-        "t": "ORGANIZADO",
-        "fs": 90,
-        "cor": "#2a9d4a"
-       }
+      "titulo": "TUDO ORGANIZADO",
+      "itens": [
+       "Notas fiscais",
+       "Impostos em dia",
+       "Folha de pagamento",
+       "Relatórios"
       ]
      },
      "pos": [

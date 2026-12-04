@@ -704,3 +704,67 @@ function graficoPro({ valores = [0.35, 0.6, 0.85, 1.1], titulo = "FATURAMENTO", 
   return g;
 }
 registrarObjetos({ grafico_pro: (p) => graficoPro(p) });
+
+// ---------------------------------------------------------------- quadro branco elaborado
+// cavalete com rodinhas, moldura de alumínio contornada, bandeja com canetas e apagador; no quadro, título,
+// lista com ✓ verdes, gráfico de pizza, post-its e ímãs (tudo desenhado em canvas, nítido)
+function telaQuadro({ titulo = "TUDO ORGANIZADO", itens = ["Notas fiscais", "Impostos em dia", "Folha de pagamento", "Relatórios"], cor = "#2a9d4a" }) {
+  const W = 1600, H = 1000, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const fonte = (p, s) => `${p} ${s}px Poppins, "Arial Black", Arial, sans-serif`;
+  const fundo = x.createLinearGradient(0, 0, W, H); fundo.addColorStop(0, "#ffffff"); fundo.addColorStop(1, "#eef2f6"); x.fillStyle = fundo; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(255,255,255,0.7)"; x.beginPath(); x.moveTo(W * 0.55, 0); x.lineTo(W * 0.75, 0); x.lineTo(W * 0.45, H); x.lineTo(W * 0.25, H); x.fill(); // reflexo
+  x.fillStyle = "#1f2b42"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = fonte(900, 108); x.fillText(titulo, 70, 120);
+  x.strokeStyle = cor; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(72, 192); x.quadraticCurveTo(500, 178, 960, 196); x.stroke(); // sublinhado de caneta
+  itens.forEach((t, i) => {
+    const y = 300 + i * 150;
+    x.lineWidth = 8; x.strokeStyle = "#1f2b42"; x.fillStyle = "#ffffff"; x.beginPath(); x.roundRect(80, y - 45, 90, 90, 16); x.fill(); x.stroke();
+    x.strokeStyle = cor; x.lineWidth = 18; x.beginPath(); x.moveTo(98, y); x.lineTo(124, y + 28); x.lineTo(178, y - 44); x.stroke();
+    x.fillStyle = "#1f2b42"; x.font = fonte(700, 66); x.fillText(t, 210, y + 4);
+  });
+  // pizza
+  const cx = 1250, cy = 470, r = 190, fatias = [[0.45, "#2b4c7e"], [0.3, "#3a74b8"], [0.25, "#e0b23a"]]; let a = -Math.PI / 2;
+  x.fillStyle = "rgba(0,0,0,0.12)"; x.beginPath(); x.arc(cx + 10, cy + 14, r, 0, 7); x.fill();
+  for (const [p, cc] of fatias) { x.fillStyle = cc; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, r, a, a + p * Math.PI * 2); x.closePath(); x.fill(); x.lineWidth = 8; x.strokeStyle = "#ffffff"; x.stroke(); a += p * Math.PI * 2; }
+  x.lineWidth = 8; x.strokeStyle = "#1f2b42"; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke();
+  // post-its com ímã
+  const post = (px, py, rot, cc, txt) => { x.save(); x.translate(px, py); x.rotate(rot); x.fillStyle = "rgba(0,0,0,0.15)"; x.fillRect(-92, -82, 190, 180); x.fillStyle = cc; x.fillRect(-100, -92, 190, 180);
+    x.fillStyle = "#1f2b42"; x.textAlign = "center"; x.font = fonte(800, 44); x.fillText(txt, -5, 0); x.fillStyle = "#d9342b"; x.beginPath(); x.arc(-5, -78, 18, 0, 7); x.fill(); x.restore(); };
+  post(1120, 840, -0.06, "#ffe27a", "EM DIA"); post(1380, 830, 0.07, "#9fe3b0", "100%");
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function quadroPro(p = {}) {
+  const g = new THREE.Group(), bw = 4.6, bh = 2.9, cy = 3.25;
+  g.add(sombraSuave(5.6, 2.6, 0.35));
+  const alu = new THREE.MeshPhysicalMaterial({ color: "#c9ced6", metalness: 0.7, roughness: 0.3, clearcoat: 0.3 });
+  const escuro = MAT("#2a3242", 0.5);
+  // moldura (4 perfis arredondados) com contorno
+  for (const [w, h, px, py] of [[bw + 0.24, 0.14, 0, bh / 2 + 0.05], [bw + 0.24, 0.14, 0, -bh / 2 - 0.05], [0.14, bh + 0.24, bw / 2 + 0.05, 0], [0.14, bh + 0.24, -bw / 2 - 0.05, 0]]) {
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(Math.min(w, h) / 2, Math.max(w, h) - Math.min(w, h), 4, 10), alu);
+    if (w > h) m.rotation.z = Math.PI / 2; m.position.set(px, cy + py, 0.02); g.add(m); contornoDe(m, "#16213a", 1.12);
+  }
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const k = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.2), escuro); k.position.set(sx * (bw / 2 + 0.05), cy + sy * (bh / 2 + 0.05), 0.03); g.add(k); }
+  const fundo = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.1, bh + 0.1, 0.08), MAT("#dfe3e8", 0.5)); fundo.position.set(0, cy, -0.03); g.add(fundo);
+  const tela = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshPhysicalMaterial({ map: telaQuadro(p), roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.15 }));
+  tela.position.set(0, cy, 0.02); g.add(tela);
+  // bandeja com canetas e apagador
+  const band = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.7, 0.07, 0.3), alu); band.position.set(0, cy - bh / 2 - 0.18, 0.15); g.add(band); contornoDe(band, "#16213a", 1.04);
+  const aba = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.7, 0.1, 0.04), alu); aba.position.set(0, cy - bh / 2 - 0.12, 0.3); g.add(aba);
+  ["#2a9d4a", "#d9342b", "#2b4c7e"].forEach((cc, i) => {
+    const cn = new THREE.Group(); cn.position.set(-1.1 + i * 0.32, cy - bh / 2 - 0.08, 0.15); cn.rotation.z = Math.PI / 2; g.add(cn);
+    const corpo = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 12), MAT("#f4f4f4", 0.4)); cn.add(corpo);
+    const tampa = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.13, 12), MAT(cc, 0.4)); tampa.position.y = 0.24; cn.add(tampa);
+  });
+  const ap = new THREE.Group(); ap.position.set(0.9, cy - bh / 2 - 0.06, 0.15); g.add(ap);
+  const apC = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.12, 0.2), MAT("#2b4c7e", 0.5)); ap.add(apC); contornoDe(apC, "#16213a", 1.06);
+  const feltro = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.2), MAT("#5b5f66", 0.9)); feltro.position.y = -0.08; ap.add(feltro);
+  // cavalete: pés em A, travessa, rodinhas
+  for (const sx of [-1, 1]) {
+    const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, cy + bh / 2 - 0.2, 12), alu); pe.position.set(sx * (bw / 2 - 0.35), (cy + bh / 2 - 0.2) / 2, -0.12); g.add(pe); contornoDe(pe, "#16213a", 1.25);
+    const pata = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 1.3), escuro); pata.position.set(sx * (bw / 2 - 0.35), 0.2, -0.12); g.add(pata);
+    for (const sz of [-0.55, 0.55]) { const rd = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 16), MAT("#1b1f27", 0.6)); rd.rotation.z = Math.PI / 2; rd.position.set(sx * (bw / 2 - 0.35), 0.1, -0.12 + sz); g.add(rd); }
+  }
+  const trav = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, bw - 0.7, 12), alu); trav.rotation.z = Math.PI / 2; trav.position.set(0, 0.9, -0.12); g.add(trav);
+  g.traverse((m) => { if (m.isMesh && m.material.side !== THREE.BackSide && !m.material.transparent) { m.castShadow = true; m.receiveShadow = true; } });
+  return g;
+}
+registrarObjetos({ quadro_pro: (p) => quadroPro(p) });
