@@ -27,7 +27,7 @@
  "cenas": [
   {
    "fala": "Contabilidade não é só *guia* de *imposto.*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executivo",
@@ -136,7 +136,7 @@
   },
   {
    "fala": "Empresa que *fatura* bem precisa de um *balanço* *confiável*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executiva",
@@ -244,7 +244,7 @@
   },
   {
    "fala": "para o *banco,* *investidor* e *licitação.*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executivo",
@@ -345,7 +345,7 @@
   },
   {
    "fala": "E precisa de alguém que *conheça* o *negócio,*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executiva",
@@ -438,7 +438,7 @@
   },
   {
    "fala": "não de um *atendimento* que muda de *pessoa* todo *mês.*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executivo",
@@ -561,7 +561,7 @@
   },
   {
    "fala": "*Imagina* ter tudo *organizado,* *relatórios* na *mão* quando precisar,",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executivo",
@@ -662,7 +662,7 @@
   },
   {
    "fala": "e uma *equipe* que conhece bem o *histórico* do seu *negócio.*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executiva",
@@ -779,7 +779,7 @@
   },
   {
    "fala": "E é por isso que *97%* dos nossos *clientes* continuam com a *gente.*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executiva",
@@ -886,7 +886,7 @@
   },
   {
    "fala": "Conheça a *contabilidade* da *PH* *Cont.*",
-   "cenario": "vale",
+   "cenario": "cidade_viva",
    "atores": [
     {
      "tipo": "executiva",
