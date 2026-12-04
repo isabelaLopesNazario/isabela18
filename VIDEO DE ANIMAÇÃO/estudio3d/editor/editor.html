@@ -74,11 +74,14 @@ pre{background:#14161b;border-radius:10px;padding:10px 12px;font-size:13px;color
       <div class="linha"><span class="rot">Expressão</span><div class="seg" id="poses"></div></div>
     </div>
     <div class="grupo"><h2>Roupa</h2>
+      <div class="linha"><span class="rot">Estilo</span><div class="seg" id="roupas"></div></div>
       <div class="linha"><label for="c-camisa">Camisa</label><input type="color" id="c-camisa"></div>
       <div class="linha"><label for="c-calca">Calça</label><input type="color" id="c-calca"></div>
       <div class="linha"><label for="c-sapato">Sapato</label><input type="color" id="c-sapato"></div>
       <div class="linha"><label class="liga"><input type="checkbox" id="t-casaco"> Casaco</label><input type="color" id="c-casaco" aria-label="Cor do casaco">
         <label class="liga"><input type="checkbox" id="t-gravata"> Gravata</label><input type="color" id="c-gravata" aria-label="Cor da gravata"></div>
+      <div class="linha"><label class="liga"><input type="checkbox" id="t-saia"> Saia social</label><input type="color" id="c-saia" aria-label="Cor da saia">
+        <label class="liga"><input type="checkbox" id="t-lenco"> Lenço no bolso</label><input type="color" id="c-lenco" aria-label="Cor do lenço"></div>
       <div class="linha"><label class="liga"><input type="checkbox" id="t-gola"> Gola</label><label class="liga"><input type="checkbox" id="t-cracha"> Crachá</label><label class="liga"><input type="checkbox" id="t-jaleco"> Jaleco</label></div>
     </div>
     <div class="grupo"><h2>Acessórios</h2>
@@ -108,15 +111,16 @@ import * as THREE from "three";
 /*MOTOR*/
 {
 const $ = (id) => document.getElementById(id);
-const NOMES = { laboratorio: "Laboratório", atendimento: "Atendimento", emissor: "Emissor", cadastro: "Cadastro", fiscal: "Fiscal", cavalheiro: "Cavalheiro", explorador: "Explorador", seringueiro: "Seringueiro", cientista: "Cientista", menina: "Menina", vovo: "Vovó", crianca: "Criança", trabalhador: "Trabalhador" };
-const ESTILOS = [["topete", "Topete"], ["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
+const NOMES = { laboratorio: "Laboratório", atendimento: "Atendimento", emissor: "Emissor", cadastro: "Cadastro", fiscal: "Fiscal", cavalheiro: "Cavalheiro", explorador: "Explorador", seringueiro: "Seringueiro", cientista: "Cientista", menina: "Menina", vovo: "Vovó", crianca: "Criança", trabalhador: "Trabalhador", executivo: "Executivo", executiva: "Executiva", analista: "Analista", gerente: "Gerente" };
+const ESTILOS = [["natural", "Natural"], ["topete", "Topete baixo"], ["topete_lado", "Topete de lado"], ["topete_texturizado", "Topete texturizado"], ["topete_classico", "Topete clássico"], ["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
 const CABELOS = ["#1d1410", "#3a2616", "#6b4226", "#a8682e", "#e2b65a", "#9a9a9a", "#e8e8e8"];
 const POSES_UI = [["parado", "Sorrindo"], ["explica", "Falando"], ["aponta", "Apontando"], ["acena", "Acenando"], ["pensando", "Pensando"], ["confuso", "Confuso"], ["assustado", "Assustado"], ["comemora", "Comemorando"], ["triste", "Triste"]];
+const ROUPAS = [["comum", "Comum"], ["social", "Camisa social"], ["blazer", "Blazer"], ["terno", "Terno"]];
 const VISTAS = [["Frente", 0], ["3/4", -0.7], ["Perfil", -Math.PI / 2], ["Costas", Math.PI]];
-const PADRAO = { cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "topete", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
+const PADRAO = { roupa: "comum", saia: false, lenco: false, cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "natural", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
 
 let base = "laboratorio", P = {}, pose = "parado", tPose = 0, historico = [];
-const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].cabelo_estilo || (ELENCO_MUNDO[base].longo ? "longo" : "topete"), ...P });
+const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].cabelo_estilo || (ELENCO_MUNDO[base].longo ? "longo" : "natural"), ...P });
 
 // ---------- cena 3D
 const tela = $("tela"), palco = $("palco");
@@ -138,8 +142,10 @@ let A = null, alvoRot = 0, rot = 0;
 function montar() {
   if (A) { giro.remove(A.g); A.g.traverse((m) => { if (m.isMesh) m.geometry.dispose(); }); }
   const S = estado(), cores = { ...S };
-  if (!S.casaco) delete cores.casaco;
-  if (!S.gravata) delete cores.gravata;
+  if (!S.casaco) cores.casaco = false;
+  if (!S.gravata) cores.gravata = false;
+  if (!S.saia) cores.saia = false;
+  if (!S.lenco) cores.lenco = false;
   if (!S.chapeu) delete cores.chapeu;
   A = criarMundo(base, cores);
   A.g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
@@ -183,15 +189,16 @@ for (const [k, c] of Object.entries(PELE)) { const b = botao("", () => mudar("pe
 const cabelos = $("cabelos");
 for (const c of CABELOS) { const b = botao("", () => mudar("cabelo", c), "sw"); b.style.background = c; b.setAttribute("aria-label", "Cabelo " + c); b.dataset.c = c; cabelos.append(b); }
 for (const [k, n] of ESTILOS) $("estilos").append(botao(n, () => mudar("cabelo_estilo", k), "chip", k));
+for (const [k, n] of ROUPAS) $("roupas").append(botao(n, () => { if ((k === "terno" || k === "blazer") && !estado().casaco) P.casaco = "#1f2b42"; mudar("roupa", k); }, "chip", k));
 for (const [k, n] of POSES_UI) $("poses").append(botao(n, () => { pose = k; tPose = relogio.getElapsedTime(); sincronizar(); }, "chip", k));
 for (const [n, r] of VISTAS) $("vistas").append(botao(n, () => { alvoRot = r; marcarVista(n); }, "chip", n));
 function marcarVista(n) { for (const b of $("vistas").children) b.setAttribute("aria-pressed", b.dataset.k === n); }
 
-for (const k of ["pele", "cabelo", "camisa", "calca", "sapato", "casaco", "gravata"]) $("c-" + k).addEventListener("input", (e) => {
-  if (k === "casaco" || k === "gravata") $("t-" + k).checked = true;
+for (const k of ["pele", "cabelo", "camisa", "calca", "sapato", "casaco", "gravata", "saia", "lenco"]) $("c-" + k).addEventListener("input", (e) => {
+  if (["casaco", "gravata", "saia", "lenco"].includes(k)) $("t-" + k).checked = true;
   mudar(k, e.target.value);
 });
-for (const k of ["casaco", "gravata"]) $("t-" + k).addEventListener("change", (e) => mudar(k, e.target.checked ? $("c-" + k).value : false));
+for (const k of ["casaco", "gravata", "saia", "lenco"]) $("t-" + k).addEventListener("change", (e) => mudar(k, e.target.checked ? $("c-" + k).value : false));
 for (const k of ["gola", "cracha", "jaleco", "oculos", "bigode", "barba"]) $("t-" + k).addEventListener("change", (e) => mudar(k, e.target.checked));
 $("s-chapeu").addEventListener("change", (e) => mudar("chapeu", e.target.value));
 for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) $("r-" + k).addEventListener("input", (e) => { mudar(k, +e.target.value, true); enquadrar(); });
@@ -207,6 +214,9 @@ function sincronizar() {
   for (const k of ["pele", "cabelo", "camisa", "calca", "sapato"]) $("c-" + k).value = S[k];
   $("c-casaco").value = S.casaco || "#1b1b1f"; $("t-casaco").checked = !!S.casaco;
   $("c-gravata").value = S.gravata || "#f08a24"; $("t-gravata").checked = !!S.gravata;
+  $("c-saia").value = S.saia || S.calca || "#3a3f4a"; $("t-saia").checked = !!S.saia;
+  $("c-lenco").value = S.lenco || "#ffffff"; $("t-lenco").checked = !!S.lenco;
+  for (const b of $("roupas").children) b.setAttribute("aria-pressed", b.dataset.k === (S.roupa || "comum"));
   for (const k of ["gola", "cracha", "jaleco", "oculos", "bigode", "barba"]) $("t-" + k).checked = !!S[k];
   $("s-chapeu").value = S.chapeu || "";
   for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) { $("r-" + k).value = S[k]; $("v-" + k).textContent = Math.round(S[k] * 100) + "%"; }

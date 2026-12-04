@@ -1,5 +1,5 @@
 // Personagens do estilo "mundo" (vídeos de curiosidade low-poly), feitos a partir das fichas de referência:
-// cabeça grande e redonda, cabelo de topete (ou cuia com franja), olhos grandes saltados com pupila preta, sobrancelhas grossas,
+// cabeça grande e redonda, cabelo natural penteado para o lado, olhos grandes saltados com pupila preta, sobrancelhas grossas,
 // tronco de bloco, braços de bloco com mão redonda, calça escura e sapato marrom. Mesma interface do elenco.js.
 import * as THREE from "./lib/three.module.js";
 
@@ -9,7 +9,8 @@ const B = (c) => new THREE.MeshBasicMaterial({ color: c });
 const PELE = { clara: "#f2c6a0", media: "#d99c6e", morena: "#b87348", negra: "#7c4a2c" };
 
 // função -> roupa (cores das fichas). Qualquer valor pode ser trocado em "cores" no roteiro.
-// Campos: pele, cabelo, cabelo_estilo (topete|cuia|longo|rabo|coque|black|espetado|careca), camisa, calca, sapato,
+// Campos: pele, cabelo, cabelo_estilo (natural|topete|cuia|longo|rabo|coque|black|espetado|careca), camisa, calca, sapato,
+// roupa (comum|social|blazer|terno), saia (cor da saia social), meia, lenco (lenço no bolso do terno),
 // casaco, gravata, gola, cracha, jaleco, oculos, bigode, barba, chapeu (cartola|quepe|bone|explorador|palha),
 // cabeca (tamanho da cabeça, 1 = normal), olho (tamanho dos olhos), pupila, tronco e pernas (comprimento, 1 = normal),
 // escala (tamanho do boneco todo).
@@ -27,6 +28,11 @@ export const ELENCO_MUNDO = {
   menina:      { camisa: "#e0457b", calca: "#2b3140", sapato: "#5a3620", cabelo: "#3a2214", pele: PELE.media, longo: true },
   vovo:        { camisa: "#6f8f5a", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#e8e8e8", pele: PELE.clara, oculos: true },
   crianca:     { camisa: "#f2c230", calca: "#2f5fb0", sapato: "#c0392b", cabelo: "#4a2c1a", pele: PELE.media, escala: 0.72 },
+  // roupa de escritório
+  executivo:   { roupa: "terno", casaco: "#1f2b42", camisa: "#f4f4f2", gravata: "#b8322a", calca: "#1f2b42", sapato: "#16120f", cabelo: "#2a1a10", pele: PELE.media, lenco: "#ffffff" },
+  executiva:   { roupa: "blazer", casaco: "#3a3f4a", camisa: "#f4f4f2", saia: "#3a3f4a", calca: "#3a3f4a", sapato: "#16120f", cabelo: "#3a2214", cabelo_estilo: "coque", pele: PELE.morena },
+  analista:    { roupa: "social", camisa: "#bcd6ef", calca: "#5a606b", sapato: "#3a2618", cabelo: "#1d1410", pele: PELE.clara, cracha: true, oculos: true },
+  gerente:     { roupa: "terno", casaco: "#5a606b", camisa: "#f4f4f2", gravata: "#2f63d8", calca: "#5a606b", sapato: "#16120f", cabelo: "#6b4226", pele: PELE.clara },
   trabalhador: { camisa: "#2d7a3e", calca: "#2b3140", sapato: "#4a2e1a", cabelo: "#1d1410", pele: PELE.negra, chapeu: "bone" },
   // nomes antigos do estúdio também funcionam
   empresario:  { camisa: "#d8463c", calca: "#2b3140", sapato: "#4a3326", cabelo: "#2a1d14", pele: PELE.media },
@@ -36,6 +42,22 @@ export const ELENCO_MUNDO = {
   atendente:   { camisa: "#3aa35a", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#1d140e", pele: PELE.morena, cracha: true },
   concorrente: { camisa: "#e08a2e", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#6b4428", pele: PELE.clara },
 };
+
+// caixa com cantos arredondados (corpo, braços, pernas): cada vértice da caixa é empurrado para a "casca" de
+// uma caixa menor com raio r, deixando o boneco fofo e arredondado em vez de quadrado.
+function RB(w, h, d, r = 0.2, seg = 5, ry = r, barriga = 0) {
+  r = Math.min(r, w / 2 - 0.001, d / 2 - 0.001); ry = Math.min(ry, h / 2 - 0.001);
+  const geo = new THREE.BoxGeometry(w, h, d, seg, seg, seg), pos = geo.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+  const hx = w / 2 - r, hy = h / 2 - ry, hz = d / 2 - r;
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    c.set(Math.max(-hx, Math.min(hx, v.x)), Math.max(-hy, Math.min(hy, v.y)), Math.max(-hz, Math.min(hz, v.z)));
+    v.sub(c); v.y *= r / ry; if (v.lengthSq() > 0) v.setLength(r); v.y *= ry / r; v.add(c);
+    if (barriga) { const b = 1 + barriga * Math.sin(Math.PI * (v.y / h + 0.5)); v.x *= b; v.z *= 1 + (b - 1) * 0.6; } // um pouco mais cheio no meio
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals(); return geo;
+}
 
 function chapeu(tipo, cab) {
   const g = new THREE.Group(); cab.add(g);
@@ -69,13 +91,40 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const PERNA = 3.0 * kp, QUADRIL = PERNA + 0.05, TR = 2.5 * kt, LARG = 1.75, PROF = 0.95;
   const BASE = QUADRIL - 0.15, TOPO = BASE + TR, FRENTE = PROF / 2 + 0.01;
   // tronco (primeiro filho: a respiração mexe nele)
+  const ROUPA = P.roupa || "comum", PALETO = ROUPA === "terno" || ROUPA === "blazer";
+  if (PALETO && !P.casaco) P.casaco = "#1f2b42";
+  if (ROUPA === "social" || PALETO) P.gola = true;
   const corTronco = P.casaco || (P.jaleco ? "#f7f7f5" : P.camisa);
-  const tronco = new THREE.Mesh(new THREE.BoxGeometry(LARG, TR, PROF), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
-  const cinto = new THREE.Mesh(new THREE.BoxGeometry(LARG + 0.02, 0.32, PROF + 0.02), M(P.calca)); cinto.position.y = BASE + 0.16; corpo.add(cinto);
-  if (P.jaleco) { const aba = new THREE.Mesh(new THREE.BoxGeometry(LARG + 0.04, 0.9, PROF + 0.04), M("#f7f7f5")); aba.position.y = BASE - 0.2; corpo.add(aba); }
-  if (P.casaco || P.jaleco) { // camisa aparecendo em V
-    const v = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.001, TR * 0.45, 3), M(P.camisa)); v.rotation.set(0, 0, Math.PI); v.scale.z = 0.04;
-    v.position.set(0, TOPO - TR * 0.225, FRENTE); corpo.add(v);
+  const escurecer = (c, k = 0.82) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
+  const tronco = new THREE.Mesh(RB(LARG, TR, PROF, 0.46, 7, 0.24, 0.05), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
+  const cinto = new THREE.Mesh(RB(LARG + 0.02, 0.32, PROF + 0.02, 0.47, 7, 0.1), M(ROUPA === "comum" ? P.calca : "#1b1612", 0.5)); cinto.position.y = BASE + 0.16; corpo.add(cinto);
+  if (ROUPA === "social") { const f = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.04), M("#d8b45a", 0.3)); f.position.set(0, BASE + 0.16, FRENTE + 0.02); corpo.add(f); }
+  if (P.jaleco) { const aba = new THREE.Mesh(RB(LARG + 0.04, 0.9, PROF + 0.04, 0.48, 7, 0.2), M("#f7f7f5")); aba.position.y = BASE - 0.2; corpo.add(aba); }
+  if (P.casaco || P.jaleco) { // camisa aparecendo em V (mais aberto no blazer)
+    const aberto = ROUPA === "blazer" ? 1.35 : 1, fundoV = ROUPA === "blazer" ? 0.55 : 0.45;
+    const v = new THREE.Mesh(new THREE.CylinderGeometry(0.48 * aberto, 0.001, TR * fundoV, 3), M(P.camisa)); v.rotation.set(0, 0, Math.PI); v.scale.z = 0.04;
+    v.position.set(0, TOPO - TR * fundoV / 2, FRENTE); corpo.add(v);
+  }
+  if (PALETO) { // lapelas, botões, bolso, barra do paletó por cima do cinto
+    const corL = escurecer(P.casaco, 0.78), aberto = ROUPA === "blazer" ? 1.35 : 1, fundoV = ROUPA === "blazer" ? 0.55 : 0.45;
+    for (const sx of [-1, 1]) {
+      const l = new THREE.Mesh(new THREE.BoxGeometry(0.2, TR * fundoV * 1.08, 0.05), M(corL));
+      l.position.set(sx * (0.25 * aberto), TOPO - TR * fundoV / 2 - 0.02, FRENTE + 0.02); l.rotation.z = sx * (0.36 * aberto); corpo.add(l);
+      const pt = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.16, 0.05), M(corL)); pt.position.set(sx * 0.5 * aberto, TOPO - 0.42, FRENTE + 0.02); pt.rotation.z = sx * -0.5; corpo.add(pt);
+    }
+    const nb = ROUPA === "terno" ? 2 : 1;
+    for (let i = 0; i < nb; i++) { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), M("#141414", 0.3)); bt.position.set(0, BASE + TR * (0.4 - i * 0.14), FRENTE + 0.03); bt.scale.z = 0.5; corpo.add(bt); }
+    const bolso = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.06, 0.04), M(corL)); bolso.position.set(-0.48, TOPO - TR * 0.36, FRENTE + 0.02); corpo.add(bolso);
+    for (const sx of [-1, 1]) { const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.06, 0.04), M(corL)); b2.position.set(sx * 0.48, BASE + TR * 0.22, FRENTE + 0.02); corpo.add(b2); }
+    if (P.lenco) { const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.001, 0.12, 0.16, 3), M(P.lenco)); ln.position.set(-0.48, TOPO - TR * 0.36 + 0.1, FRENTE + 0.02); ln.scale.z = 0.3; corpo.add(ln); }
+    const barra = new THREE.Mesh(RB(LARG + 0.06, 0.5, PROF + 0.06, 0.49, 7, 0.16), M(P.casaco)); barra.position.y = BASE + 0.05; corpo.add(barra);
+    const fenda = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.52, 0.02), M(corL)); fenda.position.set(0, BASE + 0.05, FRENTE + 0.04); corpo.add(fenda);
+  }
+  if (ROUPA === "social") { // camisa social: carcela com botões e bolso no peito
+    const cc = escurecer(P.camisa, 0.9);
+    const car = new THREE.Mesh(new THREE.BoxGeometry(0.12, TR - 0.3, 0.03), M(cc)); car.position.set(0, BASE + 0.3 + (TR - 0.3) / 2, FRENTE + 0.01); corpo.add(car);
+    for (let i = 0; i < 4; i++) { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), M("#fafafa", 0.3)); bt.position.set(0, BASE + 0.5 + i * (TR - 0.8) / 3, FRENTE + 0.03); bt.scale.z = 0.5; corpo.add(bt); }
+    const bolso = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.03), M(cc)); bolso.position.set(-0.44, TOPO - 0.7, FRENTE + 0.01); corpo.add(bolso);
   }
   if (P.gola || P.gravata) {
     for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.18, 0.06), M("#ffffff")); c.position.set(sx * 0.18, TOPO - 0.12, FRENTE + 0.01); c.rotation.z = sx * -0.5; corpo.add(c); }
@@ -92,16 +141,24 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const pernas = [];
   for (const sx of [-0.43, 0.43]) {
     const p = new THREE.Group(); p.position.set(sx, QUADRIL, 0);
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.66, PERNA - 0.25, 0.7), M(P.calca)); m.position.y = -(PERNA - 0.25) / 2; p.add(m);
-    const pe = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.34, 1.02), M(P.sapato, 0.6)); pe.position.set(0, -(PERNA - 0.12), 0.14); p.add(pe);
+    const corPerna = P.saia ? (P.meia || P.pele) : P.calca;
+    const m = new THREE.Mesh(RB(P.saia ? 0.5 : 0.66, PERNA - 0.25, P.saia ? 0.54 : 0.7, 0.32, 6, 0.25), M(corPerna)); m.position.y = -(PERNA - 0.25) / 2; p.add(m);
+    if (ROUPA !== "comum" && !P.saia) { const vinco = new THREE.Mesh(new THREE.BoxGeometry(0.03, PERNA - 0.4, 0.02), M(escurecer(P.calca, 0.75))); vinco.position.set(0, -(PERNA - 0.25) / 2, 0.36); p.add(vinco); }
+    const pe = new THREE.Mesh(RB(0.72, 0.34, 1.02, 0.3, 6, 0.16), M(P.sapato, 0.6)); pe.position.set(0, -(PERNA - 0.12), 0.14); p.add(pe);
     g.add(p); pernas.push(p);
+  }
+  if (P.saia) { // saia social (lápis) até o joelho
+    const h = PERNA * 0.55;
+    const sa = new THREE.Mesh(new THREE.CylinderGeometry(LARG * 0.5, LARG * 0.47, h, 20, 1), M(P.saia)); sa.scale.set(1, 1, PROF / LARG + 0.12);
+    sa.position.y = QUADRIL + 0.05 - h / 2; g.add(sa);
   }
   const bracos = [], BRACO = 2.15 * kt;
   for (const sx of [-(LARG / 2 + 0.25), LARG / 2 + 0.25]) {
     const b = new THREE.Group(); b.position.set(sx, TOPO - 0.25, 0);
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.48, BRACO, 0.52), M(corTronco)); m.position.y = -BRACO / 2 + 0.1; b.add(m);
+    const m = new THREE.Mesh(RB(0.48, BRACO, 0.52, 0.24, 6), M(corTronco)); m.position.y = -BRACO / 2 + 0.1; b.add(m);
     const mao = new THREE.Group(); mao.position.y = -BRACO - 0.08; b.add(mao);
     mao.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), M(P.pele)));
+    if (ROUPA !== "comum") { const pu = new THREE.Mesh(RB(0.5, 0.18, 0.54, 0.25, 6, 0.08), M(PALETO ? P.camisa : escurecer(P.camisa, 0.9))); pu.position.y = -BRACO + 0.1; b.add(pu); }
     b.userData.mao = mao;
     corpo.add(b); bracos.push(b);
   }
@@ -109,53 +166,64 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   // cabeça: grande e redonda
   const cab = new THREE.Group(); cab.position.y = TOPO + 1.22; corpo.add(cab);
   cab.add(new THREE.Mesh(new THREE.SphereGeometry(1.0, 40, 30), M(P.pele, 0.65)));
-  // cabelo: estilos "topete" (padrão), "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
-  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "topete");
+  // cabelo: estilos "natural" (padrão, para o lado), "topete", "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
+  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "natural");
   const MC = M(P.cabelo, 0.8);
   // casca de cabelo lisa (capacete), com a linha do cabelo desenhada por ângulo:
   // franja logo acima das sobrancelhas (um pouco de lado), cobre a ponta das orelhas e desce na nuca.
   // Os vértices abaixo da linha entram na cabeça (somem), deixando uma borda grossa e limpa.
-  const casca = ({ testa = 0.66, lado = -0.05, nuca = -0.55, raio = 1.1, franja = true } = {}) => {
+  const casca = ({ testa = 0.66, lado = -0.05, nuca = -0.55, raio = 1.1, franja = true, lateral = false, mecha = true, topo = null } = {}) => {
     const geo = new THREE.SphereGeometry(raio, 120, 72), pos = geo.attributes.position, v = new THREE.Vector3();
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i);
       const ang = Math.abs(Math.atan2(v.x, v.z)); // 0 = frente, PI = nuca
       let linha = ang < 1.5 ? testa + (lado - testa) * Math.pow(ang / 1.5, 1.6) : lado + (nuca - lado) * ((ang - 1.5) / (Math.PI - 1.5));
-      if (franja && ang < 1.0) linha += -0.07 * Math.atan2(v.x, v.z) + 0.035 * Math.cos(Math.atan2(v.x, v.z) * 9); // franja de lado, com mechas
+      const a = Math.atan2(v.x, v.z);
+      if (lateral && ang < 1.3) linha += 0.17 * a * (1 - ang / 1.3) * 1.6 + 0.018 * Math.cos(a * 7); // franja caindo para um lado, ondas suaves
+      else if (franja && ang < 1.0) linha += -0.07 * a + 0.035 * Math.cos(a * 9); // franja de lado, com mechas
       const h = Math.hypot(v.x, v.z) || 1e-6;
       if (v.y < linha) { // abaixo da linha: dobra para dentro, formando uma borda lisa e grossa
         const fora = Math.sqrt(Math.max(0, raio * raio - linha * linha)), dentro = Math.sqrt(Math.max(0, 1 - linha * linha)) * 0.9;
         const u = Math.min(1, (linha - v.y) / 0.12);
         const r = fora + (dentro - fora) * u;
         v.set((v.x / h) * r, linha - 0.02 * u, (v.z / h) * r);
-      } else { const k = 1 + 0.05 * Math.max(0, v.y / raio); v.x *= k; v.z *= k; } // volume no alto
+      } else {
+        let k = 1 + 0.05 * Math.max(0, v.y / raio); // volume no alto
+        if (lateral) {
+          const nx = v.x / raio, ny = v.y / raio, nz = v.z / raio;
+          k += 0.1 * Math.exp(-((nx + 0.3) ** 2 + (ny - 0.72) ** 2 + (nz - 0.62) ** 2) / 0.12); // onda de cabelo caindo para o lado
+          if (nz > -0.2 && ny > 0.35) k -= 0.035 * Math.exp(-((nx - 0.36) ** 2) / 0.0035); // risca do lado
+        }
+        let sobe = 0;
+        if (topo) { // topete: volume na frente do alto da cabeça, penteado para cima e para trás
+          const nx = v.x / raio, ny = v.y / raio, nz = v.z / raio;
+          const e = Math.exp(-((nx - topo.x) ** 2 / (topo.largo || 0.16) + (ny - topo.y) ** 2 / 0.06 + (nz - topo.z) ** 2 / 0.12));
+          k += topo.h * 0.35 * e; sobe = topo.h * e; v.z += topo.h * 0.3 * e;
+        }
+        v.x *= k; v.z *= k; if (lateral && v.y > 0) v.y *= 1 + (k - 1) * 0.6;
+        v.y += sobe;
+      }
       pos.setXYZ(i, v.x, v.y, v.z);
     }
     geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, MC); cab.add(m);
     // mecha no topo (redemoinho) para não ficar um capacete liso demais
-    const mecha = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42, 6), MC); mecha.position.set(0.18, raio + 0.02, -0.15); mecha.rotation.set(-0.5, 0, -0.55); cab.add(mecha);
+    if (mecha) { const m2 = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42, 6), MC); m2.position.set(0.18, raio + 0.02, -0.15); m2.rotation.set(-0.5, 0, -0.55); cab.add(m2); }
     return m;
   };
   const calota = (franja = true) => casca({ franja });
   if (estilo === "cuia") calota();
-  if (estilo === "topete") { // laterais curtas e um topete alto na frente, jogado para cima e para trás
-    casca({ franja: false, testa: 0.72, lado: 0.0, nuca: -0.5 });
-    const curva = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.05, 0.84, 0.66), new THREE.Vector3(0.0, 1.08, 0.74), new THREE.Vector3(-0.05, 1.26, 0.52),
-      new THREE.Vector3(-0.04, 1.24, 0.16), new THREE.Vector3(0.0, 1.08, -0.22)]);
-    const N = 22;
-    for (let i = 0; i < N; i++) {
-      const u = i / (N - 1), c = curva.getPoint(u);
-      const r = 0.25 + 0.12 * Math.sin(Math.PI * Math.min(1, u * 1.25)); // mais cheio no meio da onda
-      const b = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), MC);
-      b.position.copy(c); b.scale.set(2.3 - u * 0.6, 0.8, 1.0); cab.add(b);
-    }
-    // mechas na ponta do topete
-    for (const [x, rz] of [[-0.3, 0.45], [0.05, 0.1], [0.36, -0.35]]) {
-      const m = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.36, 6), MC); m.position.set(x, 1.1, 0.86); m.rotation.set(1.2, 0, rz); cab.add(m);
+  if (estilo === "natural") casca({ franja: false, lateral: true, mecha: false, testa: 0.66, lado: -0.02 }); // curto, penteado para o lado
+  // topetes (todos baixos, só um volume na frente; o nome escolhe a variação)
+  if (estilo === "topete") casca({ franja: false, mecha: false, testa: 0.7, lado: -0.02, topo: { h: 0.2, x: 0, y: 0.84, z: 0.55 } });
+  if (estilo === "topete_lado") casca({ franja: false, lateral: true, mecha: false, testa: 0.68, lado: -0.02, topo: { h: 0.18, x: -0.28, y: 0.84, z: 0.52 } });
+  if (estilo === "topete_texturizado") {
+    casca({ franja: false, mecha: false, testa: 0.7, lado: -0.05, topo: { h: 0.16, x: 0, y: 0.84, z: 0.55 } });
+    for (const [x, y, z, rx, rz] of [[-0.34, 0.98, 0.62, 1.0, 0.35], [-0.1, 1.06, 0.6, 1.05, 0.1], [0.14, 1.06, 0.58, 1.0, -0.15], [0.36, 0.98, 0.58, 0.95, -0.4], [0.0, 1.12, 0.36, 0.7, 0]]) {
+      const m = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.26, 5), MC); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); cab.add(m);
     }
   }
+  if (estilo === "topete_classico") casca({ franja: false, mecha: false, testa: 0.74, lado: 0.02, nuca: -0.5, topo: { h: 0.3, x: 0, y: 0.84, z: 0.52, largo: 0.22 } });
   if (estilo === "longo") {
     casca({ lado: -0.6, nuca: -1.2 });
     const tras = new THREE.Mesh(new THREE.CapsuleGeometry(0.9, 1.1, 10, 24), MC); tras.position.set(0, -0.85, -0.42); tras.scale.set(1.15, 1, 0.5); cab.add(tras);
