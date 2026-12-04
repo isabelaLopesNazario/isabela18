@@ -8,7 +8,9 @@ const BASIC = (c) => new THREE.MeshBasicMaterial({ color: c });
 const TINTA = new THREE.MeshBasicMaterial({ color: "#1b1e26", side: THREE.BackSide });
 
 // contorno: casca escura um pouco maior, só com as faces de trás
+export const OPC = { contorno: true }; // o roteiro desliga com "contorno": false (visual liso, sem traço preto)
 export function contornar(raiz, esp = 0.035) {
+  if (!OPC.contorno) return;
   const lista = [];
   raiz.traverse((m) => { if (m.isMesh && !m.userData.semContorno) lista.push(m); });
   for (const m of lista) {

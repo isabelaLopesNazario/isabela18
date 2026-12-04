@@ -1,0 +1,656 @@
+{
+ "titulo": "NFS-e: padrão nacional, regras de cada município",
+ "nome_saida": "nfse_municipios_rascunho.mp4",
+ "estilo": "mundo",
+ "narracao": {
+  "velocidade": 0.95
+ },
+ "musica": true,
+ "cenas": [
+  {
+   "fala": "Cada *prefeitura* tem seu *emissor,* *cadastro,* *código* e *regras* diferentes.",
+   "cenario": "vila",
+   "atores": [
+    {
+     "tipo": "executivo",
+     "pos": [
+      -2.2,
+      1.8
+     ],
+     "rot": 0.5,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "código",
+       "pose": "confuso"
+      },
+      {
+       "em": "diferentes",
+       "pose": "assustado"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "templo",
+     "props": {
+      "nome": "PREFEITURA"
+     },
+     "pos": [
+      10,
+      0,
+      -20
+     ],
+     "rot": [
+      0,
+      -0.25,
+      0
+     ],
+     "entra": {
+      "modo": "cresce",
+      "em": "prefeitura"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "EMISSOR",
+      "ponto": "#2f9a4a"
+     },
+     "pos": [
+      -0.6,
+      4.6,
+      1.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "emissor"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "CADASTRO",
+      "ponto": "#3f7fc4"
+     },
+     "pos": [
+      2.8,
+      4.6,
+      1.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "cadastro"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "CÓDIGO",
+      "ponto": "#f08a24"
+     },
+     "pos": [
+      -0.6,
+      5.7,
+      1.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "código"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "REGRAS",
+      "ponto": "#c0392b"
+     },
+     "pos": [
+      2.8,
+      5.7,
+      1.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "regras"
+     }
+    }
+   ],
+   "camera": {
+    "planos": [
+     "aereo",
+     "medio",
+     "objeto"
+    ]
+   }
+  },
+  {
+   "fala": "O *padrão* *nacional* existe para isso:",
+   "cenario": "palco_azul",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -2.4,
+      1.2
+     ],
+     "rot": 0.45,
+     "segura": {
+      "tipo": "vareta",
+      "mao": "D"
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "nacional",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "cartela",
+     "props": {
+      "linhas": [
+       "PADRÃO",
+       "NACIONAL"
+      ],
+      "fundo": "#f2c230"
+     },
+     "pos": [
+      1.4,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "entra": {
+      "modo": "cai",
+      "em": "padrão"
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "Padrão nacional",
+    "em": "padrão",
+    "topo": 260
+   },
+   "camera": {
+    "margem": 1.9
+   }
+  },
+  {
+   "fala": "*unificar* o *processo* e o *modelo* do *documento.*",
+   "cenario": "cidade_lp",
+   "atores": [
+    {
+     "tipo": "analista",
+     "pos": [
+      -2.0,
+      1.6
+     ],
+     "rot": 0.45,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "documento",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "mesa",
+     "pos": [
+      1.4,
+      0,
+      0.4
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ]
+    },
+    {
+     "tipo": "livro",
+     "props": {
+      "aberto": true
+     },
+     "pos": [
+      1.4,
+      1.7,
+      0.4
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "modelo"
+     }
+    },
+    {
+     "tipo": "carimbo",
+     "props": {
+      "texto": "PADRÃO",
+      "cor": "#2f9a4a"
+     },
+     "pos": [
+      1.6,
+      3.0,
+      0.4
+     ],
+     "entra": {
+      "modo": "desce",
+      "em": "documento"
+     },
+     "anim": [
+      {
+       "tipo": "carimba",
+       "em": "documento",
+       "mais": 0.2
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "Um só modelo",
+    "sub": "de documento para o país",
+    "em": "modelo",
+    "topo": 260
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto"
+    ],
+    "margem": 1.9
+   }
+  },
+  {
+   "fala": "Ou seja, o *modelo* é *nacional,*",
+   "cenario": "espaco",
+   "camera": {
+    "planos": [
+     "orbita",
+     "objeto"
+    ]
+   },
+   "objetos": [
+    {
+     "tipo": "globo",
+     "props": {
+      "raio": 3.2,
+      "brasil": true
+     },
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "anim": [
+      {
+       "tipo": "gira",
+       "vel": 0.25
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "BRASIL",
+      "ponto": "#2f9a4a"
+     },
+     "pos": [
+      -2.4,
+      2.2,
+      2.4
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "nacional"
+     }
+    }
+   ]
+  },
+  {
+   "fala": "mas na *prática,* no *dia* a *dia,* continua *município* para *município.*",
+   "cenario": "cidade_lp",
+   "atores": [
+    {
+     "tipo": "gerente",
+     "pos": [
+      -2.4,
+      2.0
+     ],
+     "rot": 0.5,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "município",
+       "pose": "confuso"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "templo",
+     "props": {
+      "nome": "PREFEITURA A",
+      "telhado": "#1e3a73"
+     },
+     "pos": [
+      -6,
+      0,
+      -26
+     ],
+     "rot": [
+      0,
+      0.15,
+      0
+     ],
+     "entra": {
+      "modo": "cresce",
+      "em": "prática"
+     }
+    },
+    {
+     "tipo": "templo",
+     "props": {
+      "nome": "PREFEITURA B",
+      "telhado": "#c0392b",
+      "cor": "#f4d9b0"
+     },
+     "pos": [
+      34,
+      0,
+      -36
+     ],
+     "rot": [
+      0,
+      -0.45,
+      0
+     ],
+     "entra": {
+      "modo": "cresce",
+      "em": "dia"
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "Município para município",
+    "em": "continua",
+    "topo": 260
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto"
+    ],
+    "margem": 1.9
+   }
+  },
+  {
+   "fala": "Por isso, a *PH* *Contábil* acompanha as *regras* de cada *município,*",
+   "cenario": "vila",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -1.8,
+      2.2
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "regras",
+       "pose": "aponta"
+      }
+     ]
+    },
+    {
+     "tipo": "analista",
+     "pos": [
+      1.9,
+      2.0
+     ],
+     "rot": -0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "município",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "loja",
+     "props": {
+      "nome": "PHCONT",
+      "cor": "#1f2b42"
+     },
+     "pos": [
+      0,
+      0,
+      -15
+     ],
+     "entra": {
+      "modo": "cresce",
+      "em": "PH"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "CADA MUNICÍPIO",
+      "ponto": "#f2c230",
+      "largura": 4.2
+     },
+     "pos": [
+      0,
+      5.6,
+      1.2
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "município"
+     }
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "medio"
+    ]
+   }
+  },
+  {
+   "fala": "para as *notas* saírem *certas* e o *ISS* ser recolhido no *lugar* *correto.*",
+   "cenario": "vila",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -2.4,
+      1.8
+     ],
+     "rot": 0.5,
+     "acoes": [
+      {
+       "em": "notas",
+       "pose": "explica"
+      },
+      {
+       "em": "ISS",
+       "pose": "aponta"
+      },
+      {
+       "em": "correto",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "templo",
+     "props": {
+      "nome": "PREFEITURA"
+     },
+     "pos": [
+      12,
+      0,
+      -22
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ]
+    },
+    {
+     "tipo": "cartela",
+     "props": {
+      "linhas": [
+       "NOTA",
+       "✓"
+      ],
+      "fundo": "#ffffff",
+      "cor": "#1f2b42"
+     },
+     "pos": [
+      0.2,
+      0,
+      0.6
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "entra": {
+      "modo": "cai",
+      "em": "notas"
+     }
+    },
+    {
+     "tipo": "dinheiro",
+     "props": {
+      "pilhas": 2,
+      "altura": 5
+     },
+     "pos": [
+      2.4,
+      0,
+      0.6
+     ],
+     "entra": {
+      "modo": "cresce",
+      "em": "ISS"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "ISS",
+      "ponto": "#f08a24",
+      "largura": 2
+     },
+     "pos": [
+      2.4,
+      4.2,
+      1.2
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "ISS"
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "Nota certa",
+    "sub": "e ISS no lugar correto",
+    "em": "certas",
+    "topo": 260
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto"
+    ],
+    "margem": 1.9
+   }
+  },
+  {
+   "fala": "",
+   "dur": 1.8,
+   "cenario": "vila",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -1.4,
+      2.2
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": 0,
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "loja",
+     "props": {
+      "nome": "PHCONT",
+      "cor": "#1f2b42"
+     },
+     "pos": [
+      7,
+      0,
+      -15
+     ],
+     "rot": [
+      0,
+      -0.15,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

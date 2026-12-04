@@ -47,8 +47,9 @@ function predio({ nome = "PREFEITURA", cor = "#3f7fc4", telhado = "#2b5c93", lar
   const teto = new THREE.Mesh(new THREE.CylinderGeometry(0.01, larg * 0.62, 1.4, 4), MAT(telhado));
   teto.rotation.y = Math.PI / 4; teto.scale.z = 0.62; teto.position.y = alt + 0.7; g.add(teto);
   if (nome) {
-    const placa = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.8, 0.7), new THREE.MeshBasicMaterial({ map: texturaTexto(nome, { w: 1024, h: 180, fs: 120 }) }));
-    placa.position.set(0, alt - 0.45, 1.31); g.add(placa);
+    const duas = Array.isArray(nome) && nome.length > 1, ph = duas ? 1.15 : 0.7; // duas linhas: placa mais alta
+    const placa = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.86, ph), new THREE.MeshBasicMaterial({ map: texturaTexto(nome, { w: 1024, h: Math.round(1024 * ph / (larg * 0.86)), fs: duas ? 110 : 120 }) }));
+    placa.position.set(0, alt - 0.2 - ph / 2, colunas ? 1.74 : 1.31); g.add(placa); // com colunas, a placa fica na frente delas
   }
   if (colunas) {
     for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, alt - 0.9, 12), MAT("#f2efe8")); c.position.set(-larg * 0.36 + i * larg * 0.24, (alt - 0.9) / 2, 1.5); g.add(c); }
@@ -59,7 +60,7 @@ function predio({ nome = "PREFEITURA", cor = "#3f7fc4", telhado = "#2b5c93", lar
   const porta = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.3, 0.06), MAT("#5d4636")); porta.position.set(0, 0.65, 1.32); g.add(porta);
   if (bandeira) {
     const mastro = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 6), MAT("#8a8f96")); mastro.position.y = alt + 1.9; g.add(mastro);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.42, 0.03), MAT(bandeira)); b.position.set(0.37, alt + 2.45, 0); g.add(b);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.42, 0.03), bandeira === "brasil" ? new THREE.MeshBasicMaterial({ map: bandeiraBR() }) : MAT(bandeira)); b.position.set(0.37, alt + 2.45, 0); g.add(b);
   }
   return sombra(g);
 }
@@ -197,11 +198,71 @@ const CATALOGO = {
   balao: (p) => cartaz(p.texto, { bg: p.fundo || "#25d366", fg: p.cor || "#ffffff", fs: p.tamanho || 130, raio: 120, h: 300 }, p.largura || 3.6),
 };
 
+
+// ---------------------------------------------------------------- peças do vídeo aprovado da NFS-e (estilo "ph")
+function bandeiraBR() {
+  const c = document.createElement("canvas"); c.width = 210; c.height = 140; const x = c.getContext("2d");
+  x.fillStyle = "#1f9a48"; x.fillRect(0, 0, 210, 140); x.fillStyle = "#f6d02a"; x.beginPath(); x.moveTo(105, 14); x.lineTo(194, 70); x.lineTo(105, 126); x.lineTo(16, 70); x.fill();
+  x.fillStyle = "#24408e"; x.beginPath(); x.arc(105, 70, 30, 0, 7); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const placaTexto = (texto, w, h, opts = {}) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: texturaTexto(texto, { w: 1024, h: Math.round(1024 * h / w), fs: 150, ...opts }) }));
+function balcao({ cor = "#3f7fc4", tela = "EMISSOR", larg = 3.2 } = {}) { // balcão de atendimento com computador
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(new THREE.BoxGeometry(larg, 1.9, 1.1), MAT(cor)); b.position.y = 0.95; g.add(b);
+  const t = new THREE.Mesh(new THREE.BoxGeometry(larg + 0.2, 0.12, 1.3), MAT("#f4f2ee")); t.position.y = 1.96; g.add(t);
+  if (tela) {
+    const pe = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.45, 0.12), MAT("#2a2f3a")); pe.position.set(larg * 0.15, 2.24, 0); g.add(pe);
+    const mon = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.78, 0.08), MAT("#1b1e26")); mon.position.set(larg * 0.15, 2.82, 0); mon.rotation.y = -0.35; g.add(mon);
+    const sc = placaTexto([tela, { t: "▬▬▬▬▬", fs: 70, cor: "#9fb3d6" }, { t: "▬▬▬▬", fs: 70, cor: "#9fb3d6" }], 0.98, 0.66, { bg: "#eef3fb", fg: "#2b5c93", fs: 90 });
+    sc.position.set(0, 0, 0.045); mon.add(sc);
+  }
+  return sombra(g);
+}
+function guiche({ nome = "PALHOÇA", cor = "#3f7fc4", larg = 3.4 } = {}) { // guichê da prefeitura: balcão + painel alto com o nome da cidade
+  const g = balcao({ cor, tela: "", larg });
+  const fundo = new THREE.Mesh(new THREE.BoxGeometry(larg, 4.6, 0.3), MAT(cor)); fundo.position.set(0, 2.3, -1.6); g.add(fundo);
+  for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.8, 0.3), MAT("#f4f2ee")); c.position.set(sx * (larg / 2), 2.4, -0.1); g.add(c); }
+  const teto = new THREE.Mesh(new THREE.BoxGeometry(larg + 0.5, 0.3, 2.0), MAT("#f4f2ee")); teto.position.set(0, 4.85, -0.7); g.add(teto);
+  const p = placaTexto(nome, larg + 0.8, 1.0, { fg: cor }); p.position.set(0, 5.35, 0.32);
+  const pb = new THREE.Mesh(new THREE.BoxGeometry(larg + 0.9, 1.1, 0.12), MAT("#ffffff")); pb.position.set(0, 5.35, 0.24); g.add(pb, p);
+  return sombra(g);
+}
+function escritorioVidro({ nome = "PH CONTÁBIL", cor = "#1f3a6b", larg = 6, alt = 6.4 } = {}) { // prédio de vidro com placa dourada
+  const g = new THREE.Group();
+  const c = new THREE.Mesh(new THREE.BoxGeometry(larg, alt, 3), MAT(cor)); c.position.y = alt / 2; g.add(c);
+  const cols = 4, rows = 3;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const j1 = new THREE.Mesh(new THREE.BoxGeometry(larg / cols - 0.35, (alt - 2.2) / rows - 0.35, 0.06), MAT("#8fc4ea", 0.25));
+    j1.position.set(-larg / 2 + (i + 0.5) * (larg / cols), 2.2 + (j + 0.5) * ((alt - 2.2) / rows), 1.52); g.add(j1);
+  }
+  const porta = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.9, 0.06), MAT("#8fc4ea", 0.25)); porta.position.set(0, 0.95, 1.52); g.add(porta);
+  const topo = new THREE.Mesh(new THREE.BoxGeometry(larg + 0.3, 0.25, 3.3), MAT("#d9b85a", 0.5)); topo.position.y = alt + 0.12; g.add(topo);
+  const pb = new THREE.Mesh(new THREE.BoxGeometry(larg * 0.82, 0.95, 0.15), MAT("#e8c04a", 0.5)); pb.position.set(0, alt + 0.75, 1.3); g.add(pb);
+  const p = placaTexto(nome, larg * 0.8, 0.9, { bg: "#e8c04a", fg: "#1f2b42" }); p.position.set(0, alt + 0.75, 1.385); g.add(p);
+  return sombra(g);
+}
+function mapa({ pinos = [[-0.25, 0.2, "#e8432f"], [0.2, -0.1, "#3f7fc4"], [0.05, 0.3, "#2a9d4a"]] } = {}) { // mapa de municípios num painel, com pinos
+  const g = new THREE.Group();
+  const tex = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 512; const x = c.getContext("2d");
+    x.fillStyle = "#f4f2ee"; x.fillRect(0, 0, 512, 512); x.fillStyle = "#cfe8c4"; x.beginPath(); x.moveTo(70, 80); x.lineTo(430, 60); x.lineTo(460, 300); x.lineTo(380, 460); x.lineTo(90, 430); x.lineTo(50, 250); x.fill();
+    x.strokeStyle = "#ffffff"; x.lineWidth = 6; x.setLineDash([14, 10]); x.beginPath(); x.moveTo(250, 70); x.lineTo(240, 440); x.moveTo(60, 260); x.lineTo(450, 240); x.moveTo(240, 250); x.lineTo(400, 450); x.stroke();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const quadro = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 0.12), [MAT("#d9d4c8"), MAT("#d9d4c8"), MAT("#d9d4c8"), MAT("#d9d4c8"), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), MAT("#d9d4c8")]);
+  quadro.position.y = 3.2; g.add(quadro);
+  for (const sx of [-1.3, 1.3]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.4, 0.1), MAT("#8a8f96")); p.position.set(sx, 0.7, 0); g.add(p); }
+  for (const [px, py, cor] of pinos) {
+    const pin = CATALOGO.pino({ cor }); pin.scale.setScalar(0.35); pin.position.set(px * 4, 3.2 + py * 4 - 0.1, 0.1); g.add(pin);
+  }
+  return sombra(g);
+}
+Object.assign(CATALOGO, { balcao, guiche, escritorio_vidro: escritorioVidro, mapa });
+
 // outros módulos (ex.: mundo.js) acrescentam objetos e cenários por aqui
 const CENARIOS_EXTRA = {};
 export function registrarObjetos(lista) { Object.assign(CATALOGO, lista); }
 export function registrarCenarios(lista) { Object.assign(CENARIOS_EXTRA, lista); }
-export const catalogo = () => ({ objetos: Object.keys(CATALOGO), cenarios: ["praca", "cidade", "cidade_iso", "escritorio", "estudio", ...Object.keys(CENARIOS_EXTRA)] });
+export const catalogo = () => ({ objetos: Object.keys(CATALOGO), cenarios: ["bairro", "praca", "cidade", "cidade_iso", "escritorio", "estudio", ...Object.keys(CENARIOS_EXTRA)] });
 
 export function criarObjeto(tipo, props = {}) {
   const f = CATALOGO[tipo];
@@ -290,6 +351,12 @@ export function criarCenario(nome, marca = {}) {
     g.add(cidadeIso(C));
     g.userData.ceu = marca.fundoCidade || "#bcd9ef";
     return g;
+  }
+  if (nome === "bairro") { // chão de areia que vai até o horizonte, gramados atrás e árvores redondas (vídeo aprovado da NFS-e)
+    const chao = new THREE.Mesh(new THREE.BoxGeometry(220, 0.2, 220), MAT("#e6dcc8", 0.95)); chao.position.y = -0.1; chao.receiveShadow = true; g.add(chao);
+    for (const [x, z, w, d] of [[-14, -12, 14, 8], [14, -13, 14, 8], [0, -26, 60, 10], [-26, -4, 10, 22], [26, -4, 10, 22]]) { const gr = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), MAT("#a8cf8a")); gr.position.set(x, 0.02, z); gr.receiveShadow = true; g.add(gr); }
+    [[-9, -9], [9.5, -10], [-17, -11], [17, -12], [-4, -22], [5, -24], [-22, -2], [22, -3], [-12, -26], [13, -27]].forEach(([x, z], i) => { const a = arvore(1.3 + (i % 3) * 0.25); a.position.set(x, 0, z); g.add(a); });
+    g.userData.ceu = "#d8e8f2"; return g;
   }
   if (nome === "praca" || nome === "cidade") {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(13, 13.4, 1.2, 56), MAT(C.grama)); base.position.y = -0.6; base.receiveShadow = true; g.add(base);

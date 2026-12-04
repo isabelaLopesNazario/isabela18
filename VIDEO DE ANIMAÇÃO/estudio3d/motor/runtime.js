@@ -5,7 +5,7 @@
 import * as THREE from "./lib/three.module.js";
 import { criarBoneco, atualizarAtor } from "./elenco.js";
 import { criarPalito } from "./elenco_palito.js";
-import { criarPH, contornar } from "./elenco_ph.js";
+import { criarPH, contornar, OPC } from "./elenco_ph.js";
 import { criarBranco } from "./elenco_branco.js";
 import { criarObjeto, criarCenario } from "./objetos.js";
 import { criarMundo } from "./elenco_mundo.js";
@@ -14,6 +14,7 @@ import "./mundo.js"; // kit low-poly dos vídeos de curiosidade (registra objeto
 const R = window.__ROTEIRO;
 const W = R.largura || 1080, H = R.altura || 1920;
 const ESTILO = R.estilo || "ph";          // ph (padrão da referência) | palito | bloco
+OPC.contorno = R.contorno !== false;
 const PALITO = ESTILO === "palito", PH = ESTILO === "ph", BRANCO = ESTILO === "branco", MUNDO = ESTILO === "mundo";
 const MAX_PLANO = Math.min(2, R.max_plano || 1.9);
 const canvas = document.getElementById("cena");
@@ -134,7 +135,7 @@ function montarCena(C, ci) {
   const horizonte = gradiente ? ceuDef[1] : ceuDef;
   const ceu = gradiente ? ceuDegrade(ceuDef[0], ceuDef[1]) : new THREE.Color(ceuDef);
   scene.background = PH ? CEU_PH : ceu;
-  if (!cen.userData.semNevoa) scene.fog = new THREE.Fog(PH ? "#e6eef4" : horizonte, MUNDO ? 160 : 45, MUNDO ? 520 : 100);
+  if (!cen.userData.semNevoa) scene.fog = new THREE.Fog(PH ? "#e6eef4" : horizonte, MUNDO ? 160 : PH ? 110 : 45, MUNDO ? 520 : PH ? 320 : 100);
   aplicarToon(cen, false);
   scene.add(cen);
   const fundo = new THREE.Group(); fundo.add(cen); scene.add(fundo);
