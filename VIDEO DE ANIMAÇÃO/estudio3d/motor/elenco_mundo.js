@@ -1,9 +1,10 @@
 // Personagens do estilo "mundo" (vídeos de curiosidade low-poly), feitos a partir das fichas de referência:
-// cabeça grande e redonda, cabelo natural penteado para o lado, olhos grandes saltados com pupila preta, sobrancelhas grossas,
+// cabeça grande e redonda, cabelo natural penteado para o lado, olhos médios embutidos com íris e pupila, sobrancelhas grossas,
 // tronco de bloco, braços de bloco com mão redonda, calça escura e sapato marrom. Mesma interface do elenco.js.
 import * as THREE from "./lib/three.module.js";
 
-const M = (c, r = 0.75) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+// acabamento liso e "macio" (tecido e pele com leve brilho de borda), sem aspecto de pintura chapada
+const M = (c, r = 0.75) => new THREE.MeshPhysicalMaterial({ color: c, roughness: Math.min(0.9, r), metalness: 0, sheen: 0.45, sheenRoughness: 0.55, sheenColor: new THREE.Color("#ffffff"), clearcoat: r < 0.7 ? 0.12 : 0, clearcoatRoughness: 0.6 });
 const B = (c) => new THREE.MeshBasicMaterial({ color: c });
 
 const PELE = { clara: "#f2c6a0", media: "#d99c6e", morena: "#b87348", negra: "#7c4a2c" };
@@ -271,32 +272,65 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   if (P.barba) {
     const b = new THREE.Mesh(new THREE.SphereGeometry(1.03, 32, 16, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.55, Math.PI * 0.35), MC); cab.add(b);
   }
-  // olhos saltados (brancos grandes, pupila preta olhando para a frente) e sobrancelhas grossas
+  // olhos com íris, pupila e brilho (reflexo de luz), pálpebra de cima, sobrancelha arredondada, nariz e bochecha corada
   const olhos = [];
   const tamOlho = P.olho || 1;
+  const peleEsc = escurecer(P.pele, 0.9);
+  const branco = new THREE.MeshStandardMaterial({ color: "#fbfbf8", roughness: 0.25 });
+  const iris = M(P.iris || "#5b3a22", 0.3), preto = B(P.pupila || "#0e0e0e"), brilho = B("#ffffff");
+  const corSob = P.cabelo === "#e8e8e8" ? "#bdbdbd" : escurecer(P.cabelo || "#2a1a10", 0.8);
   for (const sx of [-0.33, 0.33]) {
-    const og = new THREE.Group(); og.position.set(sx, 0.12, 0.84); og.scale.setScalar(tamOlho); cab.add(og);
-    const br = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), B("#ffffff")); og.add(br);
-    const pu = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), B(P.pupila || "#121212")); pu.position.set(sx * 0.04, -0.02, 0.16); og.add(pu);
-    const sob = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.09, 0.08), B(P.cabelo === "#e8e8e8" ? "#bdbdbd" : "#2a1a10"));
-    sob.position.set(sx, 0.47, 0.9); sob.rotation.z = sx < 0 ? 0.12 : -0.12; cab.add(sob);
-    olhos.push({ br, pu, sob, sx, sobY: 0.47 });
+    // olho mais contido: globo menor e achatado, embutido na cabeça; pálpebra e cílios acompanham o tamanho do olho
+    const og = new THREE.Group(); og.position.set(sx, 0.12, 0.9); og.scale.setScalar(tamOlho); cab.add(og);
+    const br = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 24), branco); og.add(br);
+    const pu = new THREE.Group(); pu.position.set(sx * 0.03, -0.015, 0.075); og.add(pu);
+    const ir = new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 16), iris); ir.scale.z = 0.35; pu.add(ir);
+    const pp = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), preto); pp.scale.z = 0.35; pp.position.z = 0.025; pu.add(pp);
+    const bl = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), brilho); bl.scale.z = 0.4; bl.position.set(0.04, 0.045, 0.045); pu.add(bl);
+    const bl2 = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), brilho); bl2.scale.z = 0.4; bl2.position.set(-0.035, -0.035, 0.045); pu.add(bl2);
+    // pálpebra de cima (meia casca da cor da pele): desce para piscar e muda com a expressão
+    const palp = new THREE.Mesh(new THREE.SphereGeometry(0.212, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(P.pele, 0.6));
+    const lw = new THREE.Group(); lw.scale.set(1.04, 1.12, 0.62); og.add(lw); palp.rotation.x = -0.95; lw.add(palp);
+    if (P.cilios || P.cabelo_estilo === "longo" || P.longo) { // cílios saindo da borda da pálpebra, por fora do olho
+      const lado = sx > 0 ? 1 : -1;
+      for (let k = 0; k < 3; k++) {
+        const a = 0.55 + k * 0.32; // ângulo a partir do alto, para o canto de fora
+        const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.07, 2, 6), B("#1a1210"));
+        const rr = 0.235; c.position.set(lado * Math.sin(a) * rr, Math.cos(a) * rr * 1.1, 0.06);
+        c.rotation.z = -lado * a; lw.parent.add(c);
+      }
+    }
+    const sob = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.24, 4, 10), M(corSob, 0.8));
+    sob.rotation.z = Math.PI / 2 + (sx < 0 ? 0.12 : -0.12); sob.position.set(sx, 0.47, 0.9);
+    const sobG = new THREE.Group(); sobG.add(sob); sob.position.set(0, 0, 0); sobG.position.set(sx, 0.47, 0.9); sobG.rotation.z = sx < 0 ? 0.12 : -0.12; cab.add(sobG);
+    olhos.push({ og, base: tamOlho, br, pu, sob: sobG, sx, sobY: 0.47, palp });
+  }
+  const nariz = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 12), M(peleEsc, 0.55)); nariz.scale.set(1, 0.85, 0.8); nariz.position.set(0, -0.1, 0.98); cab.add(nariz);
+  for (const sx of [-0.52, 0.52]) { // bochecha corada
+    const bo = new THREE.Mesh(new THREE.CircleGeometry(0.15, 20), new THREE.MeshBasicMaterial({ color: "#f08b80", transparent: true, opacity: 0.32, depthWrite: false }));
+    bo.position.set(sx, -0.2, 0.86); bo.lookAt(sx * 3, -0.6, 3.5); cab.add(bo);
   }
   if (P.oculos) {
     for (const sx of [-0.33, 0.33]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.04, 8, 28), B("#151515")); a.position.set(sx, 0.12, 1.0); cab.add(a); }
     const pt = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.035, 0.035), B("#151515")); pt.position.set(0, 0.16, 1.03); cab.add(pt);
   }
   if (P.bigode) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.38, 4, 8), B(P.cabelo)); b.rotation.z = Math.PI / 2; b.position.set(0, -0.22, 0.95); cab.add(b); }
-  // bocas: sorriso largo, aberta (vermelho escuro com língua), triste
-  const sorriso = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 8, 20, Math.PI), B("#5a1a14")); sorriso.rotation.z = Math.PI; sorriso.position.set(0.04, -0.3, 0.92); cab.add(sorriso);
-  const aberta = new THREE.Group(); aberta.position.set(0.04, -0.4, 0.93); cab.add(aberta);
-  const fundo = new THREE.Mesh(new THREE.CircleGeometry(0.2, 24, 0, Math.PI), B("#6b1a16")); fundo.rotation.z = Math.PI; aberta.add(fundo);
-  const lingua = new THREE.Mesh(new THREE.CircleGeometry(0.1, 16, 0, Math.PI), B("#e0605a")); lingua.position.set(0, -0.1, 0.005); aberta.add(lingua);
-  aberta.lookAt(0, -0.4, 5);
-  const triste = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.045, 8, 20, Math.PI), B("#5a1a14")); triste.position.set(0.04, -0.5, 0.88); cab.add(triste);
+  // bocas: sorriso, aberta (sorriso aberto com dentes e língua), triste, "o" (surpresa) e preocupado (boca torta)
+  const labio = M("#7a2a22", 0.5), dentro = B("#5a1512"), dente = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.3 }), lingM = B("#e0645e");
+  const sorriso = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.038, 10, 24, Math.PI * 0.9), labio); sorriso.rotation.z = Math.PI * 1.05; sorriso.position.set(0.03, -0.3, 0.93); cab.add(sorriso);
+  const aberta = new THREE.Group(); aberta.position.set(0.03, -0.36, 0.94); cab.add(aberta);
+  const fundo = new THREE.Mesh(new THREE.CircleGeometry(0.21, 28, Math.PI, Math.PI), dentro); aberta.add(fundo);
+  const dentes = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.06), dente); dentes.position.set(0, -0.035, 0.004); aberta.add(dentes);
+  const lingua = new THREE.Mesh(new THREE.CircleGeometry(0.1, 18, 0, Math.PI), lingM); lingua.position.set(0, -0.2, 0.006); aberta.add(lingua);
+  aberta.lookAt(0.03, -0.4, 5);
+  const triste = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.038, 10, 20, Math.PI * 0.85), labio); triste.rotation.z = Math.PI * 0.075; triste.position.set(0.03, -0.48, 0.89); cab.add(triste);
+  const o = new THREE.Group(); o.position.set(0.03, -0.38, 0.93); cab.add(o);
+  const oF = new THREE.Mesh(new THREE.CircleGeometry(0.11, 24), dentro); oF.scale.y = 1.3; o.add(oF);
+  const oL = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.03, 8, 24), labio); oL.scale.y = 1.3; o.add(oL); o.lookAt(0.03, -0.4, 5);
+  const preocupado = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.22, 4, 8), labio); preocupado.rotation.z = Math.PI / 2 - 0.22; preocupado.position.set(0.05, -0.38, 0.93); cab.add(preocupado);
   if (P.chapeu) chapeu(P.chapeu, cab);
   if (P.cabeca) cab.scale.setScalar(P.cabeca);
 
   g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; } });
-  return { g, corpo, cab, bracos, pernas, olhos, bocas: { sorriso, aberta, triste }, tipo, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
+  return { g, corpo, cab, bracos, pernas, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
 }

@@ -86,15 +86,15 @@ export const POSES = {
   aponta:    { bE: [0, -0.18], bD: [0, 1.4], cab: [0, 0.25], boca: "aberta", olhos: 1, salto: 0 },
   explica:   { bE: [-0.7, -0.35], bD: [-0.7, 0.35], cab: [0, 0], boca: "aberta", olhos: 1, salto: 0 },
   acena:     { bE: [0, -0.12], bD: [0, 2.6], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, aceno: 1 },
-  assustado: { bE: [-0.3, -2.4], bD: [-0.3, 2.4], cab: [-0.1, 0], boca: "aberta", olhos: 1.4, salto: 0.35, sob: 0.2 },
-  pensando:  { bE: [0, -0.15], bD: [-2.1, 0.55], cab: [0.18, -0.25], boca: "triste", olhos: 1, salto: 0, sob: 0.3 },
+  assustado: { bE: [-0.3, -2.4], bD: [-0.3, 2.4], cab: [-0.1, 0], boca: "o", olhos: 1.4, salto: 0.35, sob: 0.2, palp: -0.3 },
+  pensando:  { bE: [0, -0.15], bD: [-2.1, 0.55], cab: [0.18, -0.25], boca: "preocupado", olhos: 1, salto: 0, sob: 0.3, palp: 0.25 },
   comemora:  { bE: [0, -2.8], bD: [0, 2.8], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.5, pulo: 1, sob: -0.15 },
   triste:    { bE: [0, -0.05], bD: [0, 0.05], cab: [0.35, 0], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   segura:    { bE: [0, -0.12], bD: [-1.3, 0.2], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 },
   desespero: { bE: [-0.9, -0.5], bD: [-2.5, -0.45], cab: [0.42, 0.1], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },
   discursa:  { bE: [-0.8, -0.2], bD: [-0.25, 2.55], cab: [-0.08, 0], boca: "aberta", olhos: 1, salto: 0 },
-  confuso:   { bE: [0, -0.15], bD: [-2.3, 0.9], cab: [0.1, 0.35], boca: "triste", olhos: 1.15, salto: 0, sob: 0.35 },
+  confuso:   { bE: [0, -0.15], bD: [-2.3, 0.9], cab: [0.1, 0.35], boca: "preocupado", olhos: 1.15, salto: 0, sob: 0.35 },
 };
 const lerp = (a, b, k) => a + (b - a) * k;
 const suave = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -138,12 +138,14 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   if (olharPara) { A.cab.rotation.y += THREE.MathUtils.clamp((olharPara[0] - x) * 0.12, -0.5, 0.5); }
   A.corpo.children[0].scale.y = 1 + Math.sin(t * 3 + z) * 0.012; // respiração
 
-  const boca = k < 0.5 ? ant.boca : atual.boca;
+  let boca = k < 0.5 ? ant.boca : atual.boca;
+  if (!A.bocas[boca]) boca = { o: "aberta", preocupado: "triste" }[boca] || "sorriso"; // bonecos antigos não têm todas as bocas
   for (const [nome, m] of Object.entries(A.bocas)) m.visible = nome === boca;
   if (boca === "aberta") A.bocas.aberta.scale.set(1, 1.0 + Math.abs(Math.sin(t * 11)) * 0.35, 1);
   const pisca = (t + x * 0.37) % 3.1 > 2.97 ? 0.12 : 1;
   const ol = lerp(ant.olhos, atual.olhos, k);
-  A.olhos.forEach((o) => { o.br.scale.set(ol, ol * 1.1 * pisca, 0.5); o.pu.scale.set(1, 1.15 * pisca, 0.5); o.sob.position.y = (o.sobY ?? 0.42) + (ol - 1) * 0.3;
+  A.olhos.forEach((o) => { const pk = o.palp ? 1 : pisca; const oc = 1 + Math.min(Math.max(ol - 1, -0.2), 0.12); if (o.og) o.og.scale.setScalar((o.base || 1) * oc); o.br.scale.set(1, 1.08 * pk, 0.45); o.pu.scale.set(1, 1.1 * pk, 1); o.sob.position.y = (o.sobY ?? 0.42) + (ol - 1) * 0.3;
     if (o.sobRZ === undefined) o.sobRZ = o.sob.rotation.z;
-    const sa = lerp(ant.sob || 0, atual.sob || 0, k); o.sob.rotation.z = o.sobRZ + (o.sx < 0 ? sa : -sa); });
+    const sa = lerp(ant.sob || 0, atual.sob || 0, k); o.sob.rotation.z = o.sobRZ + (o.sx < 0 ? sa : -sa);
+    if (o.palp) o.palp.rotation.x = pisca < 1 ? 1.5 : -0.95 + lerp(ant.palp || 0, atual.palp || 0, k); }); // pisca com a pálpebra
 }

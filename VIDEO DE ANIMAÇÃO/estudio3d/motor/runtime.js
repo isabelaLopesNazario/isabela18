@@ -144,8 +144,9 @@ function montarCena(C, ci) {
   const fundo = new THREE.Group(); fundo.add(cen); scene.add(fundo);
   scene.add(new THREE.HemisphereLight("#ffffff", VIVO ? "#b5d69a" : MUNDO ? "#a9b89a" : PH || BRANCO ? "#cfd6de" : "#b9c4d0", MUNDO ? 1.55 : BRANCO ? 1.9 : PH ? 2.1 : 1.25));
   const sol = new THREE.DirectionalLight("#fff3df", VIVO ? 2.3 : MUNDO ? 2.5 : BRANCO ? 2.0 : PH ? 1.7 : 2.6); sol.position.set(MUNDO ? -9 : 7, 16, 12);
-  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05;
-  Object.assign(sol.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, far: 80 }); scene.add(sol);
+  sol.castShadow = true; sol.shadow.mapSize.set(VIVO ? 4096 : 2048, VIVO ? 4096 : 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05;
+  if (VIVO) sol.position.set(-14, 30, 18); // sol mais de lado: sombras longas que dão volume aos prédios
+  Object.assign(sol.shadow.camera, VIVO ? { left: -70, right: 70, top: 70, bottom: -70, far: 200 } : { left: -22, right: 22, top: 22, bottom: -22, far: 80 }); scene.add(sol);
 
   const fgMats = new Set();
   const atores = (C.atores || []).map((a) => {
@@ -303,6 +304,11 @@ function atualizarObjeto(O, t) {
     if (a.tipo === "enche" && O.obj.userData.itens) { // os itens aparecem um a um (ex.: 97 de 100)
       const it = O.obj.userData.itens, v = Math.max(0, (t - a.t) / (a.dur || 2));
       it.forEach((m, j) => { const u = v * it.length - j; m.scale.setScalar(u <= 0 ? 0.0001 : Math.max(0.0001, back(Math.min(1, u / 3)))); });
+    }
+    if (a.tipo === "barras" && O.obj.userData.barras) { // barras crescem uma a uma, depois a linha de tendência
+      const bs = O.obj.userData.barras, v = (t - a.t) / (a.dur || 1.6);
+      bs.forEach((b, j) => { const u = v * (bs.length + 1) - j; b.scale.y = Math.max(0.0001, back(Math.min(1, Math.max(0, u)))); });
+      const lu = v * (bs.length + 1) - bs.length; O.obj.userData.linha.scale.setScalar(Math.max(0.0001, back(Math.min(1, Math.max(0, lu)))));
     }
     if (a.tipo === "carimba" && t >= a.t) { const v = (t - a.t) / 0.5; dy += v < 1 ? (v < 0.5 ? -ease(v * 2) * 1.2 : -(1 - ease((v - 0.5) * 2)) * 1.2) : 0; }
   }
