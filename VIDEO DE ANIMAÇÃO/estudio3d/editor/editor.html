@@ -109,14 +109,14 @@ import * as THREE from "three";
 {
 const $ = (id) => document.getElementById(id);
 const NOMES = { laboratorio: "Laboratório", atendimento: "Atendimento", emissor: "Emissor", cadastro: "Cadastro", fiscal: "Fiscal", cavalheiro: "Cavalheiro", explorador: "Explorador", seringueiro: "Seringueiro", cientista: "Cientista", menina: "Menina", vovo: "Vovó", crianca: "Criança", trabalhador: "Trabalhador" };
-const ESTILOS = [["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
+const ESTILOS = [["topete", "Topete"], ["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
 const CABELOS = ["#1d1410", "#3a2616", "#6b4226", "#a8682e", "#e2b65a", "#9a9a9a", "#e8e8e8"];
 const POSES_UI = [["parado", "Sorrindo"], ["explica", "Falando"], ["aponta", "Apontando"], ["acena", "Acenando"], ["pensando", "Pensando"], ["confuso", "Confuso"], ["assustado", "Assustado"], ["comemora", "Comemorando"], ["triste", "Triste"]];
 const VISTAS = [["Frente", 0], ["3/4", -0.7], ["Perfil", -Math.PI / 2], ["Costas", Math.PI]];
-const PADRAO = { cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "cuia", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
+const PADRAO = { cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "topete", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
 
 let base = "laboratorio", P = {}, pose = "parado", tPose = 0, historico = [];
-const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].longo ? "longo" : "cuia", ...P });
+const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].cabelo_estilo || (ELENCO_MUNDO[base].longo ? "longo" : "topete"), ...P });
 
 // ---------- cena 3D
 const tela = $("tela"), palco = $("palco");

@@ -54,7 +54,7 @@ com a palavra de destaque em laranja. Exemplo completo: `exemplos/curiosidade_ne
   `seringueiro` (chapéu de palha), `cientista` (jaleco e óculos), `menina`, `vovo`, `crianca`, `trabalhador` (boné).
   Troque cores com `"cores": {"camisa": "#...", "pele": "negra"}` (pele: `clara`, `media`, `morena`, `negra` ou cor).
   Corpo proporcional como na ficha (cabeça ≈ 1/4 da altura); `tronco`, `pernas`, `cabeca` e `olho` (1 = normal) mudam
-  as proporções; penteados com `cabelo_estilo`: `cuia`, `longo`, `rabo`, `coque`, `black`, `espetado`, `careca`; `barba`.
+  as proporções; penteados com `cabelo_estilo`: `topete` (padrão), `cuia`, `longo`, `rabo`, `coque`, `black`, `espetado`, `careca`; `barba`.
 - **Editor de bonecos** (`editor/index.html`, abre no navegador): escolhe a base, cores, penteado, roupa, acessórios,
   proporções e expressão, gira o boneco e copia o código para o Claude acrescentar em `ELENCO_MUNDO`. Depois de mudar
   `motor/elenco_mundo.js`, rode `node editor/montar.mjs` para o editor usar o boneco novo.

@@ -258,7 +258,7 @@ function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, base = 
 
 // ---- motor/elenco_mundo.js (bonecos)
 // Personagens do estilo "mundo" (vídeos de curiosidade low-poly), feitos a partir das fichas de referência:
-// cabeça grande e redonda, cabelo em cuia com franja, olhos grandes saltados com pupila preta, sobrancelhas grossas,
+// cabeça grande e redonda, cabelo de topete (ou cuia com franja), olhos grandes saltados com pupila preta, sobrancelhas grossas,
 // tronco de bloco, braços de bloco com mão redonda, calça escura e sapato marrom. Mesma interface do elenco.js.
 
 
@@ -268,7 +268,7 @@ const B = (c) => new THREE.MeshBasicMaterial({ color: c });
 const PELE = { clara: "#f2c6a0", media: "#d99c6e", morena: "#b87348", negra: "#7c4a2c" };
 
 // função -> roupa (cores das fichas). Qualquer valor pode ser trocado em "cores" no roteiro.
-// Campos: pele, cabelo, cabelo_estilo (cuia|longo|rabo|coque|black|espetado|careca), camisa, calca, sapato,
+// Campos: pele, cabelo, cabelo_estilo (topete|cuia|longo|rabo|coque|black|espetado|careca), camisa, calca, sapato,
 // casaco, gravata, gola, cracha, jaleco, oculos, bigode, barba, chapeu (cartola|quepe|bone|explorador|palha),
 // cabeca (tamanho da cabeça, 1 = normal), olho (tamanho dos olhos), pupila, tronco e pernas (comprimento, 1 = normal),
 // escala (tamanho do boneco todo).
@@ -368,8 +368,8 @@ function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   // cabeça: grande e redonda
   const cab = new THREE.Group(); cab.position.y = TOPO + 1.22; corpo.add(cab);
   cab.add(new THREE.Mesh(new THREE.SphereGeometry(1.0, 40, 30), M(P.pele, 0.65)));
-  // cabelo: estilos "cuia" (padrão), "longo", "rabo", "coque", "black", "espetado", "careca"
-  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "cuia");
+  // cabelo: estilos "topete" (padrão), "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
+  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "topete");
   const MC = M(P.cabelo, 0.8);
   // casca de cabelo lisa (capacete), com a linha do cabelo desenhada por ângulo:
   // franja logo acima das sobrancelhas (um pouco de lado), cobre a ponta das orelhas e desce na nuca.
@@ -398,6 +398,23 @@ function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   };
   const calota = (franja = true) => casca({ franja });
   if (estilo === "cuia") calota();
+  if (estilo === "topete") { // laterais curtas e um topete alto na frente, jogado para cima e para trás
+    casca({ franja: false, testa: 0.72, lado: 0.0, nuca: -0.5 });
+    const curva = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.05, 0.84, 0.66), new THREE.Vector3(0.0, 1.08, 0.74), new THREE.Vector3(-0.05, 1.26, 0.52),
+      new THREE.Vector3(-0.04, 1.24, 0.16), new THREE.Vector3(0.0, 1.08, -0.22)]);
+    const N = 22;
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1), c = curva.getPoint(u);
+      const r = 0.25 + 0.12 * Math.sin(Math.PI * Math.min(1, u * 1.25)); // mais cheio no meio da onda
+      const b = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), MC);
+      b.position.copy(c); b.scale.set(2.3 - u * 0.6, 0.8, 1.0); cab.add(b);
+    }
+    // mechas na ponta do topete
+    for (const [x, rz] of [[-0.3, 0.45], [0.05, 0.1], [0.36, -0.35]]) {
+      const m = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.36, 6), MC); m.position.set(x, 1.1, 0.86); m.rotation.set(1.2, 0, rz); cab.add(m);
+    }
+  }
   if (estilo === "longo") {
     casca({ lado: -0.6, nuca: -1.2 });
     const tras = new THREE.Mesh(new THREE.CapsuleGeometry(0.9, 1.1, 10, 24), MC); tras.position.set(0, -0.85, -0.42); tras.scale.set(1.15, 1, 0.5); cab.add(tras);
@@ -462,14 +479,14 @@ function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
 {
 const $ = (id) => document.getElementById(id);
 const NOMES = { laboratorio: "Laboratório", atendimento: "Atendimento", emissor: "Emissor", cadastro: "Cadastro", fiscal: "Fiscal", cavalheiro: "Cavalheiro", explorador: "Explorador", seringueiro: "Seringueiro", cientista: "Cientista", menina: "Menina", vovo: "Vovó", crianca: "Criança", trabalhador: "Trabalhador" };
-const ESTILOS = [["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
+const ESTILOS = [["topete", "Topete"], ["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
 const CABELOS = ["#1d1410", "#3a2616", "#6b4226", "#a8682e", "#e2b65a", "#9a9a9a", "#e8e8e8"];
 const POSES_UI = [["parado", "Sorrindo"], ["explica", "Falando"], ["aponta", "Apontando"], ["acena", "Acenando"], ["pensando", "Pensando"], ["confuso", "Confuso"], ["assustado", "Assustado"], ["comemora", "Comemorando"], ["triste", "Triste"]];
 const VISTAS = [["Frente", 0], ["3/4", -0.7], ["Perfil", -Math.PI / 2], ["Costas", Math.PI]];
-const PADRAO = { cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "cuia", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
+const PADRAO = { cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "topete", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
 
 let base = "laboratorio", P = {}, pose = "parado", tPose = 0, historico = [];
-const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].longo ? "longo" : "cuia", ...P });
+const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].cabelo_estilo || (ELENCO_MUNDO[base].longo ? "longo" : "topete"), ...P });
 
 // ---------- cena 3D
 const tela = $("tela"), palco = $("palco");
