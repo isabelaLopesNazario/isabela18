@@ -759,9 +759,8 @@ function quadroPro(p = {}) {
   const feltro = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.2), MAT("#5b5f66", 0.9)); feltro.position.y = -0.08; ap.add(feltro);
   // cavalete: pés em A, travessa, rodinhas
   for (const sx of [-1, 1]) {
-    const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, cy + 0.4, 12), alu); pe.position.set(sx * (bw / 2 - 0.35), (cy + 0.4) / 2, -0.12); g.add(pe); const peC = contornoDe(pe, "#16213a", 1); peC.scale.set(1.3, 1, 1.3);
-    const pata = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 1.3), escuro); pata.position.set(sx * (bw / 2 - 0.35), 0.2, -0.12); g.add(pata);
-    for (const sz of [-0.55, 0.55]) { const rd = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 16), MAT("#1b1f27", 0.6)); rd.rotation.z = Math.PI / 2; rd.position.set(sx * (bw / 2 - 0.35), 0.1, -0.12 + sz); g.add(rd); }
+    const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, cy + 0.2, 12), alu); pe.position.set(sx * (bw / 2 - 0.35), 0.2 + (cy + 0.2) / 2, -0.12); g.add(pe); const peC = contornoDe(pe, "#16213a", 1); peC.scale.set(1.3, 1, 1.3);
+    for (const sz of [-0.16, 0.16]) { const rd = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 20), MAT("#1b1f27", 0.6)); rd.rotation.z = Math.PI / 2; rd.position.set(sx * (bw / 2 - 0.35), 0.12, -0.12 + sz); g.add(rd); }
   }
   const trav = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, bw - 0.7, 12), alu); trav.rotation.z = Math.PI / 2; trav.position.set(0, 0.9, -0.12); g.add(trav);
   g.traverse((m) => { if (m.isMesh && m.material.side !== THREE.BackSide && !m.material.transparent) { m.castShadow = true; m.receiveShadow = true; } });
