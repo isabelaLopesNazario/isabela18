@@ -76,6 +76,9 @@ for gi, g in enumerate(grupos):
     html = " ".join(fmt(w) for w in g)
     legs.append((round(ini, 2), round(min(prox, cena_fim) - ini, 2), html, CARD_INI <= ini < CARD_FIM - 0.8))
 
+# a chamada final fica na tela até a logo entrar
+s_, d_, h_, c_ = legs[-1]; legs[-1] = (s_, round(LOGO_INI + 0.6 - s_, 2), h_, c_)
+
 # ---------------------------------------------------------------- cenas
 L, CLIPS = [], []
 def clip(id_, ini, fim, inner, cls="info", track=3):
@@ -113,10 +116,9 @@ anos = list(range(2026, 2034))
 inner = ('<div class="tit">' + frase("f6", [[("PHCONT", "pergaconte", 1), ("SIMULA", "simula", 2)]], {"PHCONT": "ouro"}) + '</div>'
          '<div class="barras">' + "".join(f'<div class="bc" style="left:{i * 104}px"><div class="bb" id="bb{i}" style="height:{70 + i * 26}px"></div><span id="ba{i}">{a}</span></div>' for i, a in enumerate(anos)) + '</div>')
 clip("c6", 26.50, CARD_FIM, inner)
-# 7 — tela cheia: FALE COM A PHCONT (fica na tela até a logo)
-clip("c7", CARD_FIM, LOGO_INI + 0.6, '<div class="big b7">' + frase("f7", [[("FALE", "fale", 1), ("COM", "com", 3), ("A", "a", 5)], [("PHCONT", "pergaconte", 2)]], {"PHCONT": "ouro"}) + '</div>', "topo")
+# 7 — final: sem texto grande; a chamada é só a legenda dourada com sombra leve (preferência da cliente)
 
-leg_html = "\n".join(f'<div id="lg{i}" class="clip leg {"leg-card" if c else "leg-cheia"}" data-start="{s}" data-duration="{d}" data-track-index="8">{h}</div>'
+leg_html = "\n".join(f'<div id="lg{i}" class="clip leg {"leg-final" if i == len(legs) - 1 else ("leg-card" if c else "leg-cheia")}" data-start="{s}" data-duration="{d}" data-track-index="8">{h}</div>'
                      for i, (s, d, h, c) in enumerate(legs))
 
 # ---------------------------------------------------------------- animações
@@ -158,7 +160,6 @@ for wid, quando in PALAVRA_A_PALAVRA:
     a(f'tl.fromTo("#{wid} .l", {{opacity:0, y:22, scale:.85}}, {{opacity:1, y:0, scale:1, duration:.5, stagger:.045, ease:"{EN}"}}, {max(0, quando - 0.08):.2f});')
 # sombra azul-marinho só com as palavras (tela cheia)
 a(f'tl.fromTo("#sombra1", {{opacity:0}}, {{opacity:1, duration:.4}}, {t("reforma") - 0.08:.2f});')
-a(f'tl.fromTo("#sombra2", {{opacity:0}}, {{opacity:1, duration:.4}}, {t("fale") - 0.08:.2f});')
 # cartão: a tela cheia encolhe para dentro do cartão e, no fim, cresce de volta
 a(f'tl.fromTo("#cardbox", {{x:0, y:0, width:1080, height:1920, borderRadius:0}}, {{x:170, y:800, width:740, height:1040, borderRadius:40, duration:1.0, ease:"power3.inOut"}}, {CARD_INI});')
 a(f'tl.fromTo("#cardpos", {{x:0, y:0}}, {{x:-170, y:-{CROP_Y}, duration:1.0, ease:"power3.inOut"}}, {CARD_INI});')
@@ -243,11 +244,14 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#070d1c; 
 .bc {{ position:absolute; bottom:0; width:82px; height:300px; }}
 .bb {{ position:absolute; left:0; right:0; bottom:0; border-radius:12px 12px 4px 4px; transform-origin:bottom center;
    background:linear-gradient(180deg,#E2C98C,#BBA372); box-shadow:0 0 22px rgba(201,173,110,.3); }}
-.bc span {{ position:absolute; left:-12px; right:-12px; top:312px; text-align:center; font-weight:700; font-size:22px; color:#C9AD6E; }}
+.bc span {{ position:absolute; left:-12px; right:-12px; top:312px; text-align:center; font-weight:700; font-size:27px; color:#C9AD6E; }}
 /* legenda */
 .leg {{ position:absolute; left:0; right:0; text-align:center; font-weight:700; font-size:54px; color:#fff; z-index:8; text-shadow:0 3px 14px rgba(0,0,0,.6); }}
 .leg b {{ color:#C9AD6E; font-weight:700; }}
 .leg-card {{ top:700px; }} .leg-cheia {{ top:1530px; }}
+.leg-final {{ top:1500px; color:#C9AD6E; font-size:62px; }} .leg-final b {{ color:#C9AD6E; }}
+.leg-final::before {{ content:""; position:absolute; left:50%; top:50%; width:820px; height:220px; transform:translate(-50%,-50%); z-index:-1;
+   background:radial-gradient(closest-side, rgba(7,13,28,.55), rgba(7,13,28,0)); }}
 #logo-final {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:20; opacity:0; }}
 """
 html = f"""<!doctype html>
