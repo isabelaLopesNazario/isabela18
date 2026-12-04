@@ -307,7 +307,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const bl2 = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 6), brilho); bl2.scale.z = 0.4; bl2.position.set(-0.035, -0.035, 0.045); pu.add(bl2);
     // pálpebra de cima (meia casca da cor da pele): desce para piscar e muda com a expressão
     const palp = new THREE.Mesh(new THREE.SphereGeometry(0.212, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M(P.pele, 0.6));
-    const lw = new THREE.Group(); lw.scale.set(1.04, 1.12, 0.62); og.add(lw); palp.rotation.x = -0.95; lw.add(palp);
+    const lw = new THREE.Group(); lw.scale.set(1.0, 1.06, 0.55); og.add(lw); palp.rotation.x = -0.95; lw.add(palp);
     if (P.cilios || P.cabelo_estilo === "longo" || P.longo) { // cílios saindo da borda da pálpebra, por fora do olho
       const lado = sx > 0 ? 1 : -1;
       for (let k = 0; k < 3; k++) {

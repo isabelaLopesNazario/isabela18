@@ -145,7 +145,7 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   if (boca === "aberta") A.bocas.aberta.scale.set(1, 1.0 + Math.abs(Math.sin(t * 11)) * 0.35, 1);
   const pisca = (t + x * 0.37) % 3.1 > 2.97 ? 0.12 : 1;
   const ol = lerp(ant.olhos, atual.olhos, k);
-  A.olhos.forEach((o) => { const pk = o.palp ? 1 : pisca; const oc = 1 + Math.min(Math.max(ol - 1, -0.2), 0.12); if (o.og) o.og.scale.setScalar((o.base || 1) * oc); o.br.scale.set(1, 1.08 * pk, 0.45); o.pu.scale.set(1, 1.1 * pk, 1); o.sob.position.y = (o.sobY ?? 0.42) + (ol - 1) * 0.3;
+  A.olhos.forEach((o) => { const pk = o.palp ? 1 : pisca; const oc = 1 + Math.min(Math.max(ol - 1, -0.2), 0.12); if (o.og) o.og.scale.setScalar((o.base || 1) * oc); o.br.scale.set(1, 1.08 * pk, 0.45); o.pu.scale.set(1, (pisca < 1 ? 0.05 : 1.1), pisca < 1 ? 0.2 : 1); o.pu.visible = pisca >= 1; // no piscar a íris some atrás da pálpebra o.sob.position.y = (o.sobY ?? 0.42) + (ol - 1) * 0.3;
     if (o.sobRZ === undefined) o.sobRZ = o.sob.rotation.z;
     const sa = lerp(ant.sob || 0, atual.sob || 0, k); o.sob.rotation.z = o.sobRZ + (o.sx < 0 ? sa : -sa);
     if (o.palp) o.palp.rotation.x = pisca < 1 ? 1.5 : -0.95 + lerp(ant.palp || 0, atual.palp || 0, k); }); // pisca com a pálpebra

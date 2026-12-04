@@ -384,14 +384,20 @@ function poseDoPlano(S, P, t, comSoco = true) {
 const TROCA = 1.2;
 function atualizarCamera(S, t) {
   const P = S.planos.find((p) => t < p.t1) || S.planos[S.planos.length - 1];
-  const ant = S.planos[S.planos.indexOf(P) - 1];
-  const k = VOO && ant ? Math.min(1, (t - P.t0) / TROCA) : 1;
-  let pose = poseDoPlano(S, P, t, !(VOO && ant));
-  if (k < 1) {
-    const e = k * k * (3 - 2 * k), a = poseDoPlano(S, ant, t, false);
-    pose = { pos: a.pos.lerp(pose.pos, e), alvo: a.alvo.lerp(pose.alvo, e), fov: a.fov + (pose.fov - a.fov) * e };
-    P.mistura = { ant, e };
-  } else P.mistura = null;
+  const idx = S.planos.indexOf(P), ant = S.planos[idx - 1];
+  // pose efetiva de um plano: mistura com a pose efetiva do anterior enquanto a troca não termina
+  // (a troca parte de onde a câmera realmente está, mesmo se o plano anterior não chegou ao fim do deslize)
+  const efetiva = (i, prof) => {
+    const Q = S.planos[i], A = S.planos[i - 1];
+    const dur = Math.min(TROCA, 0.85 * (Q.t1 - Q.t0));
+    const kk = VOO && A && prof < 4 ? Math.min(1, Math.max(0, (t - Q.t0) / dur)) : 1;
+    const pq = poseDoPlano(S, Q, t, !(VOO && A));
+    if (kk >= 1) return { pose: pq, e: 1 };
+    const e = kk * kk * (3 - 2 * kk), pa = efetiva(i - 1, prof + 1).pose;
+    return { pose: { pos: pa.pos.lerp(pq.pos, e), alvo: pa.alvo.lerp(pq.alvo, e), fov: pa.fov + (pq.fov - pa.fov) * e }, e };
+  };
+  const ef = efetiva(idx, 0), pose = ef.pose;
+  P.mistura = ef.e < 1 && ant ? { ant, e: ef.e } : null;
   S.cam.fov = pose.fov; S.cam.updateProjectionMatrix();
   S.cam.position.copy(pose.pos);
   S.cam.lookAt(pose.alvo);
