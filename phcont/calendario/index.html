@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário PHcont</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: organizado e calmo, uma agenda de trabalho de uma social media.
+   IDEA: a agenda de capa marinho com fita dourada que fica em cima da mesa do escritório.
+   PICTURE: a própria agenda: datas grandes penduradas, cartões com volume (base, sombra, borda de luz).
+   COLOUR and TYPE: marinho da PH, dourado #c9ad6e, bordô para alertas; Libre Caslon + Poppins (marca).
+   LAYOUT: faixa marinho no topo com o progresso, filtros, lista por mês, dias de gravação, avaliações. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#070d1c);--card:light-dark(#ffffff,#0f1c3a);--ink:light-dark(#0b1426,#f7f5f6);
+--mut:light-dark(#4d5670,#b7bfd3);--line:light-dark(#e2ddd0,#22345e);--gold:#c9ad6e;--golddk:light-dark(#8a6f32,#e1c98f);
+--navy:#0f1c3a;--wine:light-dark(#7a2a33,#d0606c);--shadow:light-dark(rgba(11,20,38,.12),rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.top{background:radial-gradient(120% 140% at 80% 0%,#1b2d55,#0f1c3a 55%,#070d1c);color:#f7f5f6;border-bottom:3px solid var(--gold)}
+.top h1{font-size:clamp(32px,5vw,48px)}.top h1 i{color:var(--gold);font-weight:400}
+.top p{color:#cfd6e6;max-width:62ch;margin:12px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(201,173,110,.45);border-radius:14px;padding:12px 18px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.stat b{display:block;font:700 28px/1 "Libre Caslon Text",serif;color:var(--gold)}.stat span{font-size:13px;color:#cfd6e6}
+.bar{height:10px;background:rgba(255,255,255,.12);border-radius:9px;margin-top:20px;overflow:hidden;max-width:520px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a88a4c,#e8d39f);transition:width .4s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;font:500 15px Poppins,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--gold)}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:clamp(26px,3.4vw,34px);margin:36px 0 6px}.lead{color:var(--mut);margin:0 0 18px;max-width:68ch}
+.list{display:grid;gap:14px}
+.post{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-top:1px solid light-dark(#fff,#2c4170);border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 var(--line),0 14px 26px -14px var(--shadow)}
+.post.done{opacity:.55}.post.done h3{text-decoration:line-through}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.date b{display:block;font:700 40px/1 "Libre Caslon Text",serif;color:var(--golddk)}
+.date span{font-size:13px;color:var(--mut);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:10px;background:light-dark(#efe7d3,#2a3352);color:light-dark(#5a4513,#e8dcc0)}
+.tag.rec{background:light-dark(#e6ebf6,#1b2d55);color:light-dark(#1b2d55,#c9d6f2)}
+.tag.no{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:500}
+.post h3{font-size:20px;margin:2px 0 6px}
+.hook{margin:0 0 6px;font-style:italic;color:var(--golddk)}.how{margin:0;color:var(--mut)}
+.check{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;cursor:pointer;min-height:44px;width:max-content}
+.check input{width:22px;height:22px;accent-color:#a88a4c}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 14px 26px -14px var(--shadow)}
+.box h3{font-size:22px;margin-bottom:4px}.box .when{color:var(--golddk);font-weight:600;margin:0 0 12px}
+.box h4{font-size:15px;margin:16px 0 6px}
+.box ul,.box ol{margin:0;padding-inline-start:20px}.box li{margin:4px 0}
+.note{border-left:4px solid var(--wine);background:light-dark(#faf0f1,#2a1419);padding:12px 16px;border-radius:0 12px 12px 0;margin:18px 0 0}
+.msg{background:light-dark(#f3f5fa,#091022);border:1px dashed var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;margin:10px 0}
+.btn{font:600 15px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--navy);color:#fff;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 14px -6px var(--shadow)}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){.post{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:14px}.date b{font-size:32px}.date{padding-right:8px}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <h1>Calendário de conteúdo <i>PHcont</i></h1>
+  <p>Dezembro de 2026 e janeiro de 2027: 22 posts, 2 dias de gravação e as ações para conseguir avaliações no Google. Marque cada post como feito, o progresso fica salvo neste aparelho.</p>
+  <div class="stats" id="stats"></div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <nav class="scroll" id="filters" aria-label="Filtrar posts"></nav>
+  <div id="months"></div>
+
+  <h2 id="gravacoes">Dias de gravação</h2>
+  <p class="lead">Em vez de ir várias vezes ao escritório, você vai só 2 vezes e grava tudo de uma vez. Leve esta lista aberta no celular e vá riscando.</p>
+  <div class="grid2" id="recs"></div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="box">
+      <h3>Antes de sair de casa</h3>
+      <ul>
+        <li>Celular carregado e com espaço livre (apague vídeos antigos já entregues).</li>
+        <li>Tripé, microfone de lapela e carregador portátil.</li>
+        <li>Roteiro das falas mandado antes para a apresentadora ler com calma.</li>
+        <li>Combine o horário com a equipe e peça para todos irem com roupa da cor da marca (azul, branco ou bege).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Na hora de gravar</h3>
+      <ul>
+        <li>Sempre na vertical, com a mesma configuração de câmera em tudo.</li>
+        <li>Pessoa de frente para a janela: a luz natural no rosto resolve quase tudo.</li>
+        <li>Grave cada fala 2 ou 3 vezes. Assim você sempre tem opção na edição.</li>
+        <li>Deixe 2 segundos de silêncio antes e depois de cada fala.</li>
+        <li>Confira o primeiro clipe (som e foco) antes de gravar o resto.</li>
+        <li>Nunca deixe aparecer na tela dados de clientes (nomes, valores, CNPJ).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4 style="font-size:18px;margin:24px 0 8px">Cenas de apoio para gravar sempre (5 a 10 segundos cada)</h4>
+  <div class="box"><ol id="broll"></ol></div>
+
+  <h2 id="google">Avaliações no Google</h2>
+  <p class="lead">Avaliações fazem a PHcont aparecer melhor para quem pesquisa contador na região. Uma meta boa para começar: 5 avaliações novas por mês.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Ações do mês</h3>
+      <ul>
+        <li>Mandar a mensagem ao lado para os clientes que tiveram algo resolvido no mês.</li>
+        <li>Criar um destaque "Avalie" no Instagram com o link de avaliação.</li>
+        <li>No vídeo de depoimento (27/01), terminar pedindo a avaliação.</li>
+        <li>Responder todas as avaliações em até 2 dias, até as negativas, sempre com educação.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Mensagem pronta para WhatsApp</h3>
+      <p class="how">Troque o nome do cliente e o link antes de enviar.</p>
+      <div class="msg" id="msg">Olá, [nome do cliente]! Aqui é da PHcont. Foi um prazer cuidar da sua empresa este ano. Se puder, deixe sua avaliação no Google, leva só 1 minutinho e nos ajuda muito: [link de avaliação]. Muito obrigado pela confiança!</div>
+      <button class="btn" id="copy" type="button">Copiar mensagem</button>
+    </div>
+  </div>
+
+  <p class="note"><b>Importante:</b> datas de impostos e regras mudam. Antes de postar qualquer conteúdo com prazo ou regra (13º, DAS, Simples Nacional, reforma tributária, lucros), confirme com a equipe da PHcont.</p>
+</div></main>
+
+<footer class="band"><div class="wrap">Feito para a PHcont, Assessoria e Consultoria Contábil. Temas sugeridos: ajuste à vontade com a equipe.</div></footer>
+
+<script>
+{
+const P=[
+["2026-12-07","Carrossel","5 coisas para organizar na empresa antes de 2027","Seu 2027 começa agora, não em janeiro.","Capa com foto da apresentadora. Slides: notas fiscais do ano, extratos bancários, 13º e folha, pró-labore, revisão do regime tributário. Último slide: fale com a PH.",0],
+["2026-12-09","Reels","13º salário: a 2ª parcela vence em 20 de dezembro","Empresário, já separou o dinheiro da 2ª parcela do 13º?","Apresentadora explica em 30 segundos: até quando pagar, que os descontos de INSS e IR entram na 2ª parcela e o que acontece se atrasar. Data em dourado na tela.",1],
+["2026-12-11","Bastidores","Um dia na PHcont","Você sabe o que um contador faz o dia todo?","Sequência rápida de cenas da equipe com música animada, de 15 a 20 segundos. Sem fala, só legenda.",1],
+["2026-12-14","Reels","MEI: o DAS vence todo dia 20","MEI, esquecer o dia 20 sai caro.","Explicar o que é o DAS, onde emitir e que o atraso gera multa e juros. Fechar com: salva esse vídeo pra lembrar.",1],
+["2026-12-16","Carrossel","Quer ir para o Simples Nacional? O prazo é janeiro","Trocar de regime só dá uma vez por ano.","Empresa já aberta pede a opção até o último dia útil de janeiro. Mostrar quem pode e por que fazer uma simulação antes com o contador.",0],
+["2026-12-18","Reels","Dúvida de cliente: MEI precisa de contador?","Sou MEI, preciso de contador? A resposta vai te surpreender.","Pergunta e resposta: não é obrigatório, mas o contador ajuda a não estourar o limite, emitir a nota certa e virar ME na hora certa.",1],
+["2026-12-21","Animação 3D","Reforma tributária: o que começa em 2027","Em 2027 um imposto novo aparece na sua nota.","Animação com os bonecos da PH: a CBS chega no lugar do PIS e da Cofins. Gravar só a narração no dia de gravação.",1],
+["2026-12-23","Data especial","Boas festas da equipe PHcont","Uma mensagem de quem cuida das contas da sua empresa.","Equipe reunida desejando Feliz Natal. Grave 2 versões: todos juntos e cada pessoa falando uma palavra. Capa no estilo da capa da Consciência Negra.",1],
+["2026-12-28","Carrossel","Retrospectiva PHcont 2026","2026 foi um ano de muito trabalho e de muitas conquistas.","Pedir para a equipe as conquistas e fotos do ano. Usar só números reais que eles passarem.",0],
+["2026-12-30","Data especial","Feliz 2027","Que 2027 seja o ano da sua empresa.","Capa marinho e dourada com a logo, frase curta e legenda com votos para os clientes.",0],
+["2027-01-04","Reels","Dinheiro da empresa não é seu","O erro número 1 de quem tem empresa pequena.","Explicar por que misturar conta pessoal e conta da empresa complica tudo, e como o pró-labore resolve.",1],
+["2027-01-06","Carrossel","O que fica de olho em janeiro","Janeiro tem prazos que muita gente esquece.","Slides: DAS no dia 20, opção pelo Simples até 29/01, IPVA e IPTU (datas variam), planejamento do ano.",0],
+["2027-01-08","Reels","Pró-labore ou distribuição de lucros?","Você sabe tirar dinheiro da sua empresa do jeito certo?","Dois cartões na tela: pró-labore (o salário do sócio, com INSS) e lucros (o que sobra, com regras próprias de imposto). Confirmar as regras atuais com a equipe.",1],
+["2027-01-11","Reels","Ainda dá tempo de ir para o Simples","Faltam 18 dias para o prazo do Simples Nacional.","Lembrete curto com a apresentadora e convite para uma simulação com a PH.",1],
+["2027-01-13","Carrossel","4 erros na nota fiscal de serviço","Um erro na nota pode virar multa.","Código de serviço errado, cidade do ISS errada, dados do tomador incompletos e nota fora do prazo. Pode usar imagens do vídeo da NFS-e.",0],
+["2027-01-15","Bastidores","Quem é quem na PHcont","Conheça quem cuida da sua empresa.","Cada pessoa da equipe fala nome, função e uma curiosidade, uns 10 segundos cada.",2],
+["2027-01-18","Reels","MEI, ME ou LTDA: qual abrir em 2027?","Vai abrir empresa este ano? Assista antes.","Três cartões: quanto fatura, quantos sócios e funcionários, quanto custa manter. Fechar com: a PH te ajuda a escolher.",2],
+["2027-01-20","Stories","Hoje vence o DAS","MEI, hoje é dia 20!","Stories com arte simples e enquete: Já pagou? Sim / Ainda não.",0],
+["2027-01-22","Carrossel","3 mitos da contabilidade","Contador só serve pra pagar imposto. Será?","Mitos: o contador só calcula imposto; empresa pequena não precisa de planejamento; MEI não tem obrigação nenhuma (tem o DAS e a declaração anual).",0],
+["2027-01-25","Animação 3D","Reforma tributária na prática: a CBS na nota","Sua nota fiscal vai mudar. Veja como.","Continuação do vídeo de 21/12, no mesmo cenário dos bonecos. Gravar a narração no dia de gravação.",2],
+["2027-01-27","Reels","Depoimento de cliente","O que os nossos clientes dizem da PH.","Um cliente (com autorização) conta como a PH ajudou. No final, pede avaliação no Google. Combinar com a equipe qual cliente convidar.",2],
+["2027-01-29","Reels","Último dia para optar pelo Simples","Hoje é o último dia!","Lembrete urgente de 15 segundos, com a data grande em dourado.",2]
+];
+const REC=[
+ {n:1,t:"Gravação 1",d:"Terça, 8 de dezembro",x:"Grava tudo de dezembro e o começo de janeiro.",extra:["Fotos da apresentadora para as capas dos carrosséis de dezembro e janeiro (de corpo inteiro, da cabeça até as mãos)."]},
+ {n:2,t:"Gravação 2",d:"Terça, 12 de janeiro",x:"Grava o resto de janeiro e já adianta fevereiro.",extra:["Fotos novas para as capas de fevereiro.","Combinar antes com o cliente do depoimento."]}
+];
+const BROLL=["Fachada e placa do escritório","Recepção e alguém chegando","Mãos digitando no teclado","Tela com planilha, sem dados de cliente","Reunião com cliente, filmada de costas","Caneca ou café com a logo","Documentos sendo organizados","Equipe conversando e rindo","Close na logo","Apresentadora caminhando até a câmera"];
+const WD=["dom","seg","ter","qua","qui","sex","sáb"],MO=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dt=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+let done={};try{done=JSON.parse(localStorage.getItem("phcal")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("phcal",JSON.stringify(done))}catch(e){}};
+const F=["Todos","Reels","Carrossel","Animação 3D","Bastidores","Data especial","Stories","Gravação 1","Gravação 2"];
+let cur="Todos";
+const fl=document.getElementById("filters");
+fl.innerHTML=F.map(f=>`<button class="chip" type="button" aria-pressed="${f===cur}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+const card=p=>{const D=dt(p[0]),id=p[0];return `<article class="post${done[id]?" done":""}">
+<div class="date"><b>${D.getDate()}</b><span>${WD[D.getDay()]}</span></div>
+<div><div class="tags"><span class="tag">${esc(p[1])}</span>${p[5]?`<span class="tag rec">Gravação ${p[5]}</span>`:`<span class="tag no">Sem gravação</span>`}</div>
+<h3>${esc(p[2])}</h3><p class="hook">"${esc(p[3])}"</p><p class="how">${esc(p[4])}</p>
+<label class="check"><input type="checkbox" data-id="${id}"${done[id]?" checked":""}> Postado</label></div></article>`};
+const render=()=>{
+ const list=P.filter(p=>cur==="Todos"||p[1]===cur||cur==="Gravação "+p[5]);
+ const by={};list.forEach(p=>{const D=dt(p[0]),k=MO[D.getMonth()]+" de "+D.getFullYear();(by[k]=by[k]||[]).push(p)});
+ const ks=Object.keys(by);
+ document.getElementById("months").innerHTML=ks.length?ks.map(k=>`<h2>${k[0].toUpperCase()+k.slice(1)}</h2><div class="list">${by[k].map(card).join("")}</div>`).join(""):`<p class="lead" style="margin-top:24px">Nenhum post com esse filtro.</p>`;
+ const n=P.filter(p=>done[p[0]]).length;
+ document.getElementById("stats").innerHTML=[[P.length,"posts no total"],[n,"já postados"],[P.filter(p=>p[5]).length,"precisam de gravação"],[2,"dias de gravação"]].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+ document.getElementById("prog").style.width=(n/P.length*100)+"%";
+};
+document.getElementById("recs").innerHTML=REC.map(r=>`<div class="box"><h3>${r.t}</h3><p class="when">${r.d}</p><p class="how">${r.x}</p>
+<h4>Falas e cenas</h4><ul>${P.filter(p=>p[5]===r.n).map(p=>{const D=dt(p[0]);return `<li><b>${D.getDate()}/${D.getMonth()+1}</b> · ${esc(p[2])}${p[1]==="Animação 3D"?" (só a narração)":""}</li>`}).join("")}</ul>
+<h4>Também</h4><ul>${r.extra.map(e=>`<li>${esc(e)}</li>`).join("")}<li>As cenas de apoio da lista abaixo.</li></ul></div>`).join("");
+document.getElementById("broll").innerHTML=BROLL.map(b=>`<li>${esc(b)}</li>`).join("");
+fl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.f;fl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+document.getElementById("months").addEventListener("change",e=>{const i=e.target.closest("input[data-id]");if(!i)return;done[i.dataset.id]=i.checked;save();render()});
+document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(document.getElementById("msg").textContent);b.textContent="Copiada!"}catch(err){b.textContent="Selecione o texto e copie"}setTimeout(()=>b.textContent="Copiar mensagem",2500)});
+render();
+}
+</script>
+</body>
+</html>
