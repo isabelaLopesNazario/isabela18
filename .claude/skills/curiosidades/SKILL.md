@@ -35,6 +35,13 @@ da narração, `saida/`).
 - Se faltar um objeto ou personagem, **crie** no `motor/mundo.js` (função + `registrarObjetos`) ou em
   `motor/elenco_mundo.js` (`ELENCO_MUNDO`), no mesmo visual: formas simples, `LP(cor)` facetado, cores da paleta `COR`.
 
+## Bonecos novos do editor
+
+A pessoa monta bonecos no editor (`VIDEO DE ANIMAÇÃO/estudio3d/editor/index.html`, também publicado como artefato
+"Editor de bonecos") e cola na conversa um JSON com `novo_boneco` (nome), `base` e os campos. Acrescente em
+`ELENCO_MUNDO` (`motor/elenco_mundo.js`) com esse nome e os campos (sem `novo_boneco` e `base`), rode
+`node "VIDEO DE ANIMAÇÃO/estudio3d/editor/montar.mjs"`, confira numa prévia e use pelo nome em `"tipo"`.
+
 ## Gerar e conferir
 
 ```bash

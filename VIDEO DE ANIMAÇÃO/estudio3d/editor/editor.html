@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de bonecos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina de brinquedo, alegre e direta, em português simples.
+   IDEA: a ficha de personagem das referências (painel grafite, etiqueta laranja "PERSONAGEM", vistas e expressões).
+   PICTURE: o boneco 3D grande num pedestal, girando com o dedo, ao lado dos controles.
+   COLOUR and TYPE: grafite #23262e, painel #2c3039, laranja #f08a24, creme #f1ece0; Poppins 800/700/500.
+   LAYOUT: palco 3D à esquerda (em cima no celular), ficha de controles à direita em grupos; salvar e copiar no fim. */
+:root{color-scheme:dark;--bg:#1d2026;--pn:#2a2e37;--pn2:#333844;--ln:#40465300;--ink:#f3f1ec;--mut:#a9afbb;--or:#f08a24;--cr:#f1ece0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0;font-weight:800}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px max(3vw,14px) 6px}
+.tag{background:var(--or);color:#fff;font-weight:800;padding:4px 14px;border-radius:8px;font-size:15px}
+.top p{margin:0;color:var(--mut);font-size:14px;flex-basis:100%}
+.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding:12px max(3vw,14px) 28px;max-width:1300px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+.palco{position:sticky;top:10px;align-self:start;background:radial-gradient(120% 80% at 50% 30%,#3a3f4c,#22252c 70%);border-radius:18px;overflow:hidden;height:min(78vh,720px);min-height:380px}
+@media(max-width:820px){.palco{position:relative;top:0;height:58vh}}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.vistas{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.vistas button,.chip,.seg button{font:600 13px Poppins,sans-serif;color:var(--ink);background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:8px 13px;min-height:38px;cursor:pointer}
+.vistas button[aria-pressed=true],.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.dica{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffffff88;font-size:13px;pointer-events:none}
+.ficha{display:grid;gap:12px}
+.grupo{background:var(--pn);border-radius:14px;padding:14px 14px 12px}
+.grupo h2{font-size:13px;font-weight:700;color:var(--or);margin:0 0 10px;letter-spacing:.02em}
+.linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.linha>label:first-child,.rot{width:92px;font-size:14px;color:var(--mut)}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--or);outline-offset:2px}
+input[type=color]{width:44px;height:36px;border:0;background:none;padding:0;cursor:pointer}
+input[type=range]{flex:1;accent-color:var(--or);min-height:36px}
+.val{width:42px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.liga{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:#ffffff0d;border-radius:10px;padding:6px 10px;min-height:38px;cursor:pointer}
+.liga input{width:18px;height:18px;accent-color:var(--or)}
+select,input[type=text]{font:500 16px Poppins,sans-serif;color:var(--ink);background:var(--pn2);border:1px solid #ffffff22;border-radius:10px;padding:8px 10px;min-height:42px}
+input[type=text]{flex:1}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 15px Poppins,sans-serif;border-radius:12px;padding:11px 16px;min-height:44px;cursor:pointer;border:0;background:var(--or);color:#fff}
+.btn.sec{background:#ffffff14;color:var(--ink);border:1px solid #ffffff26}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+pre{background:#14161b;border-radius:10px;padding:10px 12px;font-size:13px;color:#d8dbe2;white-space:pre-wrap;word-break:break-word;margin:10px 0 0;max-height:220px;overflow:auto}
+.ok{color:#7fd38a;font-size:14px;min-height:22px;margin-top:6px}
+.meus{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.meus .chip{display:inline-flex;gap:6px;align-items:center}
+.meus .x{opacity:.7;font-weight:800}
+.vazio{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){.palco canvas{cursor:default}}
+</style>
+</head>
+<body>
+<div class="top"><span class="tag">PERSONAGEM</span><h1>Editor de bonecos</h1>
+<p>Escolha um boneco de base, mude o que quiser e gire com o dedo. Quando ficar pronto, dê um nome e toque em Copiar para colar na conversa com o Claude: ele entra nos vídeos.</p></div>
+<main class="app">
+  <section class="palco" id="palco" aria-label="Boneco em 3D">
+    <canvas id="tela"></canvas>
+    <div class="dica" id="dica">Carregando o boneco…</div>
+    <div class="vistas" id="vistas"></div>
+  </section>
+  <section class="ficha">
+    <div class="grupo"><h2>Base</h2><div class="chips" id="bases"></div></div>
+    <div class="grupo"><h2>Rosto e cabelo</h2>
+      <div class="linha"><span class="rot">Pele</span><div class="chips" id="peles"></div><input type="color" id="c-pele" aria-label="Cor da pele"></div>
+      <div class="linha"><span class="rot">Penteado</span><div class="seg" id="estilos"></div></div>
+      <div class="linha"><span class="rot">Cor do cabelo</span><div class="chips" id="cabelos"></div><input type="color" id="c-cabelo" aria-label="Cor do cabelo"></div>
+      <div class="linha"><span class="rot">Expressão</span><div class="seg" id="poses"></div></div>
+    </div>
+    <div class="grupo"><h2>Roupa</h2>
+      <div class="linha"><label for="c-camisa">Camisa</label><input type="color" id="c-camisa"></div>
+      <div class="linha"><label for="c-calca">Calça</label><input type="color" id="c-calca"></div>
+      <div class="linha"><label for="c-sapato">Sapato</label><input type="color" id="c-sapato"></div>
+      <div class="linha"><label class="liga"><input type="checkbox" id="t-casaco"> Casaco</label><input type="color" id="c-casaco" aria-label="Cor do casaco">
+        <label class="liga"><input type="checkbox" id="t-gravata"> Gravata</label><input type="color" id="c-gravata" aria-label="Cor da gravata"></div>
+      <div class="linha"><label class="liga"><input type="checkbox" id="t-gola"> Gola</label><label class="liga"><input type="checkbox" id="t-cracha"> Crachá</label><label class="liga"><input type="checkbox" id="t-jaleco"> Jaleco</label></div>
+    </div>
+    <div class="grupo"><h2>Acessórios</h2>
+      <div class="linha"><label for="s-chapeu">Chapéu</label><select id="s-chapeu">
+        <option value="">Nenhum</option><option value="cartola">Cartola</option><option value="quepe">Quepe</option><option value="bone">Boné</option><option value="explorador">Explorador</option><option value="palha">Palha</option></select></div>
+      <div class="linha"><label class="liga"><input type="checkbox" id="t-oculos"> Óculos</label><label class="liga"><input type="checkbox" id="t-bigode"> Bigode</label><label class="liga"><input type="checkbox" id="t-barba"> Barba</label></div>
+    </div>
+    <div class="grupo"><h2>Proporções</h2>
+      <div class="linha"><label for="r-cabeca">Cabeça</label><input type="range" id="r-cabeca" min="0.8" max="1.35" step="0.05"><span class="val" id="v-cabeca"></span></div>
+      <div class="linha"><label for="r-olho">Olhos</label><input type="range" id="r-olho" min="0.7" max="1.4" step="0.05"><span class="val" id="v-olho"></span></div>
+      <div class="linha"><label for="r-tronco">Tronco</label><input type="range" id="r-tronco" min="0.7" max="1.35" step="0.05"><span class="val" id="v-tronco"></span></div>
+      <div class="linha"><label for="r-pernas">Pernas</label><input type="range" id="r-pernas" min="0.6" max="1.4" step="0.05"><span class="val" id="v-pernas"></span></div>
+      <div class="linha"><label for="r-escala">Altura</label><input type="range" id="r-escala" min="0.6" max="1.2" step="0.02"><span class="val" id="v-escala"></span></div>
+    </div>
+    <div class="grupo"><h2>Salvar</h2>
+      <div class="linha"><label for="nome">Nome</label><input type="text" id="nome" placeholder="ex.: professora" maxlength="30"></div>
+      <div class="acoes"><button class="btn" id="copiar">Copiar para o Claude</button><button class="btn sec" id="guardar">Guardar aqui</button><button class="btn sec" id="desfazer">Desfazer</button><button class="btn sec" id="voltar">Voltar à base</button></div>
+      <div class="ok" id="aviso" role="status"></div>
+      <pre id="codigo"></pre>
+      <div class="meus" id="meus"></div>
+    </div>
+  </section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+/*MOTOR*/
+{
+const $ = (id) => document.getElementById(id);
+const NOMES = { laboratorio: "Laboratório", atendimento: "Atendimento", emissor: "Emissor", cadastro: "Cadastro", fiscal: "Fiscal", cavalheiro: "Cavalheiro", explorador: "Explorador", seringueiro: "Seringueiro", cientista: "Cientista", menina: "Menina", vovo: "Vovó", crianca: "Criança", trabalhador: "Trabalhador" };
+const ESTILOS = [["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
+const CABELOS = ["#1d1410", "#3a2616", "#6b4226", "#a8682e", "#e2b65a", "#9a9a9a", "#e8e8e8"];
+const POSES_UI = [["parado", "Sorrindo"], ["explica", "Falando"], ["aponta", "Apontando"], ["acena", "Acenando"], ["pensando", "Pensando"], ["confuso", "Confuso"], ["assustado", "Assustado"], ["comemora", "Comemorando"], ["triste", "Triste"]];
+const VISTAS = [["Frente", 0], ["3/4", -0.7], ["Perfil", -Math.PI / 2], ["Costas", Math.PI]];
+const PADRAO = { cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "cuia", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
+
+let base = "laboratorio", P = {}, pose = "parado", tPose = 0, historico = [];
+const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].longo ? "longo" : "cuia", ...P });
+
+// ---------- cena 3D
+const tela = $("tela"), palco = $("palco");
+const renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+scene.add(new THREE.HemisphereLight("#ffffff", "#8a8f99", 1.7));
+const sol = new THREE.DirectionalLight("#fff3df", 2.4); sol.position.set(-5, 10, 8); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 7, bottom: -3 }); scene.add(sol);
+const contra = new THREE.DirectionalLight("#bcd6ff", 0.8); contra.position.set(6, 6, -6); scene.add(contra);
+const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.3, 0.3, 48), new THREE.MeshStandardMaterial({ color: "#3b404c", roughness: 0.8 }));
+pedestal.position.y = -0.15; pedestal.receiveShadow = true; scene.add(pedestal);
+const anel = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.04, 8, 64), new THREE.MeshStandardMaterial({ color: "#f08a24", roughness: 0.4 })); anel.rotation.x = Math.PI / 2; scene.add(anel);
+const giro = new THREE.Group(); scene.add(giro);
+let A = null, alvoRot = 0, rot = 0;
+
+function montar() {
+  if (A) { giro.remove(A.g); A.g.traverse((m) => { if (m.isMesh) m.geometry.dispose(); }); }
+  const S = estado(), cores = { ...S };
+  if (!S.casaco) delete cores.casaco;
+  if (!S.gravata) delete cores.gravata;
+  if (!S.chapeu) delete cores.chapeu;
+  A = criarMundo(base, cores);
+  A.g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  A.g.scale.setScalar(A.escalaBase || 1);
+  giro.add(A.g);
+}
+function enquadrar() {
+  const w = palco.clientWidth, h = palco.clientHeight;
+  renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  const alt = A ? new THREE.Box3().setFromObject(A.g).max.y + 0.5 : 6;
+  const tv = Math.tan(THREE.MathUtils.degToRad(14)), d = Math.max(alt * 0.62 / tv, 3.2 / (tv * cam.aspect));
+  cam.position.set(0, alt * 0.55, d); cam.lookAt(0, alt * 0.47, 0);
+}
+const ro = new ResizeObserver(enquadrar); ro.observe(palco);
+
+// girar com o dedo / mouse
+let arrasto = null;
+tela.addEventListener("pointerdown", (e) => { arrasto = { x: e.clientX, r: alvoRot }; tela.setPointerCapture(e.pointerId); tela.style.cursor = "grabbing"; });
+tela.addEventListener("pointermove", (e) => { if (arrasto) { alvoRot = arrasto.r + (e.clientX - arrasto.x) * 0.012; marcarVista(null); } });
+tela.addEventListener("pointerup", () => { arrasto = null; tela.style.cursor = "grab"; });
+
+const relogio = new THREE.Clock();
+function quadro() {
+  const t = relogio.getElapsedTime();
+  rot += (alvoRot - rot) * 0.14; giro.rotation.y = rot;
+  if (A) atualizarAtor(A, t, { acoes: [{ t: -99, pose: "parado" }, { t: tPose, pose }], base: { x: 0, z: 0, rot: 0, y: 0 } });
+  renderer.render(scene, cam);
+  requestAnimationFrame(quadro);
+}
+
+// ---------- controles
+const botao = (txt, on, cls = "chip", k) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = txt; b.onclick = on; if (k != null) b.dataset.k = k; return b; };
+function mudar(campo, valor, semHist) {
+  if (!semHist) { historico.push(JSON.stringify(P)); if (historico.length > 50) historico.shift(); }
+  P[campo] = valor; montar(); sincronizar();
+}
+const bases = $("bases");
+for (const k of Object.keys(NOMES)) bases.append(botao(NOMES[k], () => { historico.push(JSON.stringify({ __base: base, ...P })); base = k; P = {}; montar(); sincronizar(); enquadrar(); }, "chip", k));
+const peles = $("peles");
+for (const [k, c] of Object.entries(PELE)) { const b = botao("", () => mudar("pele", c), "sw"); b.style.background = c; b.title = k; b.setAttribute("aria-label", "Pele " + k); b.dataset.c = c; peles.append(b); }
+const cabelos = $("cabelos");
+for (const c of CABELOS) { const b = botao("", () => mudar("cabelo", c), "sw"); b.style.background = c; b.setAttribute("aria-label", "Cabelo " + c); b.dataset.c = c; cabelos.append(b); }
+for (const [k, n] of ESTILOS) $("estilos").append(botao(n, () => mudar("cabelo_estilo", k), "chip", k));
+for (const [k, n] of POSES_UI) $("poses").append(botao(n, () => { pose = k; tPose = relogio.getElapsedTime(); sincronizar(); }, "chip", k));
+for (const [n, r] of VISTAS) $("vistas").append(botao(n, () => { alvoRot = r; marcarVista(n); }, "chip", n));
+function marcarVista(n) { for (const b of $("vistas").children) b.setAttribute("aria-pressed", b.dataset.k === n); }
+
+for (const k of ["pele", "cabelo", "camisa", "calca", "sapato", "casaco", "gravata"]) $("c-" + k).addEventListener("input", (e) => {
+  if (k === "casaco" || k === "gravata") $("t-" + k).checked = true;
+  mudar(k, e.target.value);
+});
+for (const k of ["casaco", "gravata"]) $("t-" + k).addEventListener("change", (e) => mudar(k, e.target.checked ? $("c-" + k).value : false));
+for (const k of ["gola", "cracha", "jaleco", "oculos", "bigode", "barba"]) $("t-" + k).addEventListener("change", (e) => mudar(k, e.target.checked));
+$("s-chapeu").addEventListener("change", (e) => mudar("chapeu", e.target.value));
+for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) $("r-" + k).addEventListener("input", (e) => { mudar(k, +e.target.value, true); enquadrar(); });
+for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) $("r-" + k).addEventListener("pointerdown", () => historico.push(JSON.stringify(P)));
+
+function sincronizar() {
+  const S = estado();
+  for (const b of bases.children) b.setAttribute("aria-pressed", b.dataset.k === base);
+  for (const b of peles.children) b.setAttribute("aria-pressed", b.dataset.c === S.pele);
+  for (const b of cabelos.children) b.setAttribute("aria-pressed", b.dataset.c === S.cabelo);
+  for (const b of $("estilos").children) b.setAttribute("aria-pressed", b.dataset.k === S.cabelo_estilo);
+  for (const b of $("poses").children) b.setAttribute("aria-pressed", b.dataset.k === pose);
+  for (const k of ["pele", "cabelo", "camisa", "calca", "sapato"]) $("c-" + k).value = S[k];
+  $("c-casaco").value = S.casaco || "#1b1b1f"; $("t-casaco").checked = !!S.casaco;
+  $("c-gravata").value = S.gravata || "#f08a24"; $("t-gravata").checked = !!S.gravata;
+  for (const k of ["gola", "cracha", "jaleco", "oculos", "bigode", "barba"]) $("t-" + k).checked = !!S[k];
+  $("s-chapeu").value = S.chapeu || "";
+  for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) { $("r-" + k).value = S[k]; $("v-" + k).textContent = Math.round(S[k] * 100) + "%"; }
+  $("codigo").textContent = codigo();
+}
+const nomeLimpo = () => ($("nome").value || "meu_boneco").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "meu_boneco";
+function codigo() {
+  const S = estado(), out = {};
+  for (const [k, v] of Object.entries(S)) if (k !== "longo" && v !== false && v !== "" && v != null && !(PADRAO[k] === v && ["cabeca", "olho", "tronco", "pernas", "escala"].includes(k))) out[k] = v;
+  return JSON.stringify({ novo_boneco: nomeLimpo(), base, ...out }, null, 1);
+}
+$("nome").addEventListener("input", sincronizar);
+const aviso = (t) => { $("aviso").textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(() => ($("aviso").textContent = ""), 4000); };
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(codigo()); aviso("Copiado! Cole na conversa com o Claude para o boneco entrar nos vídeos."); }
+  catch { const r = document.createRange(); r.selectNodeContents($("codigo")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); aviso("Selecionei o código abaixo: copie e cole na conversa."); }
+};
+$("desfazer").onclick = () => {
+  const ant = historico.pop(); if (!ant) return aviso("Nada para desfazer.");
+  const o = JSON.parse(ant); if (o.__base) { base = o.__base; delete o.__base; } P = o; montar(); sincronizar(); enquadrar();
+};
+$("voltar").onclick = () => { historico.push(JSON.stringify(P)); P = {}; montar(); sincronizar(); enquadrar(); };
+
+// bonecos guardados neste aparelho
+const CHAVE = "editor-bonecos-v1";
+const lerMeus = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } };
+function mostrarMeus() {
+  const L = lerMeus(), box = $("meus"); box.textContent = "";
+  if (!L.length) { box.innerHTML = '<span class="vazio">Os bonecos que você guardar aparecem aqui (só neste aparelho).</span>'; return; }
+  L.forEach((m, i) => {
+    const b = botao("", () => { historico.push(JSON.stringify(P)); base = m.base; P = m.P; $("nome").value = m.nome; montar(); sincronizar(); enquadrar(); });
+    const n = document.createElement("span"); n.textContent = m.nome; b.append(n);
+    const x = document.createElement("span"); x.className = "x"; x.textContent = "×"; x.title = "Apagar";
+    x.onclick = (e) => { e.stopPropagation(); const L2 = lerMeus(); L2.splice(i, 1); try { localStorage.setItem(CHAVE, JSON.stringify(L2)); } catch {} mostrarMeus(); };
+    b.append(x); box.append(b);
+  });
+}
+$("guardar").onclick = () => {
+  const nome = $("nome").value.trim() || "Meu boneco", L = lerMeus().filter((m) => m.nome !== nome);
+  L.unshift({ nome, base, P: { ...P } });
+  try { localStorage.setItem(CHAVE, JSON.stringify(L.slice(0, 30))); aviso("Guardado neste aparelho. Para usar nos vídeos, toque em Copiar e cole na conversa."); }
+  catch { aviso("Este navegador não deixou guardar. Use Copiar."); }
+  mostrarMeus();
+};
+
+montar(); sincronizar(); mostrarMeus(); enquadrar(); marcarVista("Frente");
+$("dica").textContent = "Arraste para girar";
+requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>

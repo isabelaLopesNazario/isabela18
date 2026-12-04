@@ -53,6 +53,11 @@ com a palavra de destaque em laranja. Exemplo completo: `exemplos/curiosidade_ne
   `emissor` (bordô), `cadastro` (laranja-claro), `fiscal` (quepe), `cavalheiro` (cartola e bigode), `explorador`,
   `seringueiro` (chapéu de palha), `cientista` (jaleco e óculos), `menina`, `vovo`, `crianca`, `trabalhador` (boné).
   Troque cores com `"cores": {"camisa": "#...", "pele": "negra"}` (pele: `clara`, `media`, `morena`, `negra` ou cor).
+  Corpo proporcional como na ficha (cabeça ≈ 1/4 da altura); `tronco`, `pernas`, `cabeca` e `olho` (1 = normal) mudam
+  as proporções; penteados com `cabelo_estilo`: `cuia`, `longo`, `rabo`, `coque`, `black`, `espetado`, `careca`; `barba`.
+- **Editor de bonecos** (`editor/index.html`, abre no navegador): escolhe a base, cores, penteado, roupa, acessórios,
+  proporções e expressão, gira o boneco e copia o código para o Claude acrescentar em `ELENCO_MUNDO`. Depois de mudar
+  `motor/elenco_mundo.js`, rode `node editor/montar.mjs` para o editor usar o boneco novo.
 - **Cenários** (`motor/mundo.js`): `vila`, `cidade_lp`, `floresta`, `rio`, `campo`, `porto`, `palco_azul` (fundo
   azul-marinho com anel dourado, para dados e leis), `por_do_sol`, `espaco`. O céu pode ser trocado com `"ceu": ["#alto", "#horizonte"]`.
 - **Objetos do kit:** natureza (`arvore_lp`, `pinheiro`, `palmeira`, `seringueira`, `arvore_alta`, `pedra`, `nuvem`,

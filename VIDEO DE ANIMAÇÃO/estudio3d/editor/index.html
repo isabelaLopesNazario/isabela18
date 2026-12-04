@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de bonecos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina de brinquedo, alegre e direta, em português simples.
+   IDEA: a ficha de personagem das referências (painel grafite, etiqueta laranja "PERSONAGEM", vistas e expressões).
+   PICTURE: o boneco 3D grande num pedestal, girando com o dedo, ao lado dos controles.
+   COLOUR and TYPE: grafite #23262e, painel #2c3039, laranja #f08a24, creme #f1ece0; Poppins 800/700/500.
+   LAYOUT: palco 3D à esquerda (em cima no celular), ficha de controles à direita em grupos; salvar e copiar no fim. */
+:root{color-scheme:dark;--bg:#1d2026;--pn:#2a2e37;--pn2:#333844;--ln:#40465300;--ink:#f3f1ec;--mut:#a9afbb;--or:#f08a24;--cr:#f1ece0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0;font-weight:800}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px max(3vw,14px) 6px}
+.tag{background:var(--or);color:#fff;font-weight:800;padding:4px 14px;border-radius:8px;font-size:15px}
+.top p{margin:0;color:var(--mut);font-size:14px;flex-basis:100%}
+.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding:12px max(3vw,14px) 28px;max-width:1300px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+.palco{position:sticky;top:10px;align-self:start;background:radial-gradient(120% 80% at 50% 30%,#3a3f4c,#22252c 70%);border-radius:18px;overflow:hidden;height:min(78vh,720px);min-height:380px}
+@media(max-width:820px){.palco{position:relative;top:0;height:58vh}}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.vistas{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.vistas button,.chip,.seg button{font:600 13px Poppins,sans-serif;color:var(--ink);background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:8px 13px;min-height:38px;cursor:pointer}
+.vistas button[aria-pressed=true],.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.dica{position:absolute;top:12px;left:0;right:0;text-align:center;color:#ffffff88;font-size:13px;pointer-events:none}
+.ficha{display:grid;gap:12px}
+.grupo{background:var(--pn);border-radius:14px;padding:14px 14px 12px}
+.grupo h2{font-size:13px;font-weight:700;color:var(--or);margin:0 0 10px;letter-spacing:.02em}
+.linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.linha>label:first-child,.rot{width:92px;font-size:14px;color:var(--mut)}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--or);outline-offset:2px}
+input[type=color]{width:44px;height:36px;border:0;background:none;padding:0;cursor:pointer}
+input[type=range]{flex:1;accent-color:var(--or);min-height:36px}
+.val{width:42px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.liga{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:#ffffff0d;border-radius:10px;padding:6px 10px;min-height:38px;cursor:pointer}
+.liga input{width:18px;height:18px;accent-color:var(--or)}
+select,input[type=text]{font:500 16px Poppins,sans-serif;color:var(--ink);background:var(--pn2);border:1px solid #ffffff22;border-radius:10px;padding:8px 10px;min-height:42px}
+input[type=text]{flex:1}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 15px Poppins,sans-serif;border-radius:12px;padding:11px 16px;min-height:44px;cursor:pointer;border:0;background:var(--or);color:#fff}
+.btn.sec{background:#ffffff14;color:var(--ink);border:1px solid #ffffff26}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+pre{background:#14161b;border-radius:10px;padding:10px 12px;font-size:13px;color:#d8dbe2;white-space:pre-wrap;word-break:break-word;margin:10px 0 0;max-height:220px;overflow:auto}
+.ok{color:#7fd38a;font-size:14px;min-height:22px;margin-top:6px}
+.meus{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.meus .chip{display:inline-flex;gap:6px;align-items:center}
+.meus .x{opacity:.7;font-weight:800}
+.vazio{color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){.palco canvas{cursor:default}}
+</style>
+</head>
+<body>
+<div class="top"><span class="tag">PERSONAGEM</span><h1>Editor de bonecos</h1>
+<p>Escolha um boneco de base, mude o que quiser e gire com o dedo. Quando ficar pronto, dê um nome e toque em Copiar para colar na conversa com o Claude: ele entra nos vídeos.</p></div>
+<main class="app">
+  <section class="palco" id="palco" aria-label="Boneco em 3D">
+    <canvas id="tela"></canvas>
+    <div class="dica" id="dica">Carregando o boneco…</div>
+    <div class="vistas" id="vistas"></div>
+  </section>
+  <section class="ficha">
+    <div class="grupo"><h2>Base</h2><div class="chips" id="bases"></div></div>
+    <div class="grupo"><h2>Rosto e cabelo</h2>
+      <div class="linha"><span class="rot">Pele</span><div class="chips" id="peles"></div><input type="color" id="c-pele" aria-label="Cor da pele"></div>
+      <div class="linha"><span class="rot">Penteado</span><div class="seg" id="estilos"></div></div>
+      <div class="linha"><span class="rot">Cor do cabelo</span><div class="chips" id="cabelos"></div><input type="color" id="c-cabelo" aria-label="Cor do cabelo"></div>
+      <div class="linha"><span class="rot">Expressão</span><div class="seg" id="poses"></div></div>
+    </div>
+    <div class="grupo"><h2>Roupa</h2>
+      <div class="linha"><label for="c-camisa">Camisa</label><input type="color" id="c-camisa"></div>
+      <div class="linha"><label for="c-calca">Calça</label><input type="color" id="c-calca"></div>
+      <div class="linha"><label for="c-sapato">Sapato</label><input type="color" id="c-sapato"></div>
+      <div class="linha"><label class="liga"><input type="checkbox" id="t-casaco"> Casaco</label><input type="color" id="c-casaco" aria-label="Cor do casaco">
+        <label class="liga"><input type="checkbox" id="t-gravata"> Gravata</label><input type="color" id="c-gravata" aria-label="Cor da gravata"></div>
+      <div class="linha"><label class="liga"><input type="checkbox" id="t-gola"> Gola</label><label class="liga"><input type="checkbox" id="t-cracha"> Crachá</label><label class="liga"><input type="checkbox" id="t-jaleco"> Jaleco</label></div>
+    </div>
+    <div class="grupo"><h2>Acessórios</h2>
+      <div class="linha"><label for="s-chapeu">Chapéu</label><select id="s-chapeu">
+        <option value="">Nenhum</option><option value="cartola">Cartola</option><option value="quepe">Quepe</option><option value="bone">Boné</option><option value="explorador">Explorador</option><option value="palha">Palha</option></select></div>
+      <div class="linha"><label class="liga"><input type="checkbox" id="t-oculos"> Óculos</label><label class="liga"><input type="checkbox" id="t-bigode"> Bigode</label><label class="liga"><input type="checkbox" id="t-barba"> Barba</label></div>
+    </div>
+    <div class="grupo"><h2>Proporções</h2>
+      <div class="linha"><label for="r-cabeca">Cabeça</label><input type="range" id="r-cabeca" min="0.8" max="1.35" step="0.05"><span class="val" id="v-cabeca"></span></div>
+      <div class="linha"><label for="r-olho">Olhos</label><input type="range" id="r-olho" min="0.7" max="1.4" step="0.05"><span class="val" id="v-olho"></span></div>
+      <div class="linha"><label for="r-tronco">Tronco</label><input type="range" id="r-tronco" min="0.7" max="1.35" step="0.05"><span class="val" id="v-tronco"></span></div>
+      <div class="linha"><label for="r-pernas">Pernas</label><input type="range" id="r-pernas" min="0.6" max="1.4" step="0.05"><span class="val" id="v-pernas"></span></div>
+      <div class="linha"><label for="r-escala">Altura</label><input type="range" id="r-escala" min="0.6" max="1.2" step="0.02"><span class="val" id="v-escala"></span></div>
+    </div>
+    <div class="grupo"><h2>Salvar</h2>
+      <div class="linha"><label for="nome">Nome</label><input type="text" id="nome" placeholder="ex.: professora" maxlength="30"></div>
+      <div class="acoes"><button class="btn" id="copiar">Copiar para o Claude</button><button class="btn sec" id="guardar">Guardar aqui</button><button class="btn sec" id="desfazer">Desfazer</button><button class="btn sec" id="voltar">Voltar à base</button></div>
+      <div class="ok" id="aviso" role="status"></div>
+      <pre id="codigo"></pre>
+      <div class="meus" id="meus"></div>
+    </div>
+  </section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+// ---- motor/elenco.js (poses)
+// Personagens em estilo "bloquinho" (cabeça redonda, corpo de blocos) com sistema de poses.
+// criarBoneco(tipo) -> ator ; atualizarAtor(ator, t, acoes, andar) desenha a pose no tempo t.
+
+
+const MAT = (c, r = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+const BASIC = (c) => new THREE.MeshBasicMaterial({ color: c });
+
+const PERSONAGENS = {
+  empresario:  { pele: "#c8956b", camisa: "#d8463c", calca: "#2b3140", sapato: "#4a3326", cabelo: "#2a1d14" },
+  contador:    { pele: "#7a4a2e", camisa: "#1f2b42", calca: "#1f2b42", sapato: "#3a2a20", cabelo: "#1d140e", oculos: true, terno: true },
+  atendente:   { pele: "#8d5a3b", camisa: "#3aa35a", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#1d140e", cracha: true },
+  concorrente: { pele: "#e2b48e", camisa: "#e08a2e", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#6b4428" },
+  consultora:  { pele: "#d9a07a", camisa: "#1f2b42", calca: "#1f2b42", sapato: "#7a2a33", cabelo: "#5a3420", menina: true },
+  cliente:     { pele: "#a86c48", camisa: "#5b6bd6", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#2a1d14", menina: true },
+};
+
+function criarBoneco(tipo = "empresario", sobrescrever = {}) {
+  const P = { ...(PERSONAGENS[tipo] || PERSONAGENS.empresario), ...sobrescrever };
+  const g = new THREE.Group();
+  const corpo = new THREE.Group(); g.add(corpo);
+  const tronco = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.5, 0.62), MAT(P.camisa)); tronco.position.y = 1.95; corpo.add(tronco);
+  if (P.terno) {
+    const cb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.0, 0.02), MAT("#f2efe8")); cb.position.set(0, 2.2, 0.32); corpo.add(cb);
+    const gr = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 0.03), MAT("#c9ad6e", 0.5)); gr.position.set(0, 2.15, 0.34); corpo.add(gr);
+    for (const sx of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.7, 0.03), MAT("#16203a")); l.position.set(sx * 0.22, 2.35, 0.335); l.rotation.z = sx * 0.35; corpo.add(l); }
+  }
+  if (P.cracha) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.26, 0.02), BASIC("#ffffff")); c.position.set(0.3, 2.3, 0.32); corpo.add(c); }
+  if (P.menina) {
+    const gola = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.45, 3), MAT("#f2efe8")); gola.rotation.z = Math.PI; gola.position.set(0, 2.5, 0.315); gola.scale.z = 0.05; corpo.add(gola);
+    const faixa = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.08, 0.64), MAT("#c9ad6e", 0.4)); faixa.position.y = 1.4; corpo.add(faixa);
+  }
+  const pescoco = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.35, 10), MAT(P.pele)); pescoco.position.y = 2.85; corpo.add(pescoco);
+
+  const pernas = [];
+  for (const sx of [-0.28, 0.28]) {
+    const p = new THREE.Group(); p.position.set(sx, 1.2, 0);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.1, 0.44), MAT(P.calca)); m.position.y = -0.55; p.add(m);
+    const pe = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.24, 0.66), MAT(P.sapato)); pe.position.set(0, -1.08, 0.1); p.add(pe);
+    g.add(p); pernas.push(p);
+  }
+  const bracos = [];
+  for (const sx of [-0.73, 0.73]) {
+    const b = new THREE.Group(); b.position.set(sx, 2.6, 0);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.2, 0.34), MAT(P.camisa)); m.position.y = -0.58; b.add(m);
+    const mao = new THREE.Group(); mao.position.y = -1.25; b.add(mao);
+    mao.add(new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 10), MAT(P.pele)));
+    b.userData.mao = mao;
+    corpo.add(b); bracos.push(b);
+  }
+  const cab = new THREE.Group(); cab.position.y = 3.7; corpo.add(cab);
+  cab.add(new THREE.Mesh(new THREE.SphereGeometry(0.88, 32, 24), MAT(P.pele, 0.7)));
+  const cabelo = new THREE.Mesh(new THREE.SphereGeometry(0.915, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.47), MAT(P.cabelo));
+  cabelo.rotation.x = -0.42; cab.add(cabelo);
+  const franja = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), MAT(P.cabelo));
+  franja.scale.set(1.05, 0.33, 0.7); franja.position.set(0.2, 0.55, 0.6); franja.rotation.z = -0.35; cab.add(franja);
+  if (P.menina) {
+    const tras = new THREE.Mesh(new THREE.CapsuleGeometry(0.78, 1.1, 8, 20), MAT(P.cabelo)); tras.position.set(0, -0.55, -0.32); tras.scale.set(1.15, 1, 0.6); cab.add(tras);
+    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 1.0, 6, 12), MAT(P.cabelo)); m.position.set(sx * 0.82, -0.45, 0.12); m.rotation.z = sx * 0.08; cab.add(m); }
+    franja.scale.set(1.5, 0.4, 0.8); franja.position.set(0.12, 0.55, 0.58);
+  }
+  const olhos = [];
+  for (const sx of [-0.3, 0.3]) {
+    const br = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 16), BASIC("#ffffff")); br.position.set(sx, 0.08, 0.74); cab.add(br);
+    const pu = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), BASIC("#111111")); pu.position.set(sx, 0.06, 0.85); cab.add(pu);
+    const sob = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.07, 0.06), BASIC(P.cabelo)); sob.position.set(sx, 0.42, 0.78); sob.rotation.z = sx < 0 ? 0.1 : -0.1; cab.add(sob);
+    if (P.menina) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.04, 0.04), BASIC("#111111")); c.position.set(sx + (sx < 0 ? -0.2 : 0.2), 0.27, 0.78); c.rotation.z = sx < 0 ? 0.6 : -0.6; cab.add(c); }
+    olhos.push({ br, pu, sob, sx });
+  }
+  if (P.oculos) {
+    for (const sx of [-0.3, 0.3]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.035, 8, 28), BASIC("#111111")); a.position.set(sx, 0.08, 0.9); cab.add(a); }
+    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 0.03), BASIC("#111111")); pt.position.set(0, 0.12, 0.92); cab.add(pt);
+  }
+  // bocas: sorriso (arco), aberta (disco escuro), triste (arco invertido)
+  const sorriso = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.035, 8, 20, Math.PI), BASIC("#6b2a20")); sorriso.rotation.z = Math.PI; sorriso.position.set(0.03, -0.3, 0.8); cab.add(sorriso);
+  const aberta = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), BASIC("#4a1410")); aberta.position.set(0.03, -0.36, 0.84); aberta.scale.y = 1.2; cab.add(aberta);
+  const triste = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.035, 8, 20, Math.PI), BASIC("#6b2a20")); triste.position.set(0.03, -0.45, 0.8); cab.add(triste);
+
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  return { g, corpo, cab, bracos, pernas, olhos, bocas: { sorriso, aberta, triste }, tipo };
+}
+
+// ---------------------------------------------------------------- poses
+// bE/bD = braço esquerdo/direito do personagem: [rotX, rotZ] ; cab = [rotX, rotY] ; boca ; olhos (escala) ; salto (altura)
+const POSES = {
+  parado:    { bE: [0, -0.12], bD: [0, 0.12], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0 },
+  aponta:    { bE: [0, -0.18], bD: [0, 1.4], cab: [0, 0.25], boca: "aberta", olhos: 1, salto: 0 },
+  explica:   { bE: [-0.7, -0.35], bD: [-0.7, 0.35], cab: [0, 0], boca: "aberta", olhos: 1, salto: 0 },
+  acena:     { bE: [0, -0.12], bD: [0, 2.6], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, aceno: 1 },
+  assustado: { bE: [-0.3, -2.4], bD: [-0.3, 2.4], cab: [-0.1, 0], boca: "aberta", olhos: 1.4, salto: 0.35, sob: 0.2 },
+  pensando:  { bE: [0, -0.15], bD: [-2.1, 0.55], cab: [0.18, -0.25], boca: "triste", olhos: 1, salto: 0, sob: 0.3 },
+  comemora:  { bE: [0, -2.8], bD: [0, 2.8], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.5, pulo: 1, sob: -0.15 },
+  triste:    { bE: [0, -0.05], bD: [0, 0.05], cab: [0.35, 0], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
+  segura:    { bE: [0, -0.12], bD: [-1.3, 0.2], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 },
+  desespero: { bE: [-0.9, -0.5], bD: [-2.5, -0.45], cab: [0.42, 0.1], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
+  ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },
+  discursa:  { bE: [-0.8, -0.2], bD: [-0.25, 2.55], cab: [-0.08, 0], boca: "aberta", olhos: 1, salto: 0 },
+  confuso:   { bE: [0, -0.15], bD: [-2.3, 0.9], cab: [0.1, 0.35], boca: "triste", olhos: 1.15, salto: 0, sob: 0.35 },
+};
+const lerp = (a, b, k) => a + (b - a) * k;
+const suave = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+
+function poseEm(acoes, t) {
+  // acoes: [{t, pose}] ordenadas ; transição de 0,3 s
+  let ant = POSES.parado, atual = POSES.parado, k = 1, tAtual = -99;
+  for (const a of acoes) { if (a.t <= t) { ant = atual; atual = POSES[a.pose] || POSES.parado; tAtual = a.t; } }
+  k = suave((t - tAtual) / 0.3);
+  return { ant, atual, k, tAtual };
+}
+
+function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, base = { x: 0, z: 0, rot: 0, y: 0 } } = {}) {
+  const { ant, atual, k, tAtual } = poseEm(acoes, t);
+  const mix = (c, i) => lerp(ant[c][i], atual[c][i], k);
+  // deslocamento (andar): [{t0, t1, de:[x,z], para:[x,z]}]
+  let x = base.x, z = base.z, rot = base.rot, andando = false;
+  for (const w of andar) {
+    if (t >= w.t0) {
+      const u = Math.min(1, (t - w.t0) / Math.max(0.01, w.t1 - w.t0));
+      x = lerp(w.de[0], w.para[0], u); z = lerp(w.de[1], w.para[1], u);
+      if (u < 1) { andando = true; rot = Math.atan2(w.para[0] - w.de[0], w.para[1] - w.de[1]); }
+      else rot = w.rotFinal ?? base.rot;
+    }
+  }
+  A.g.position.x = x; A.g.position.z = z; A.g.rotation.y = rot;
+  const passo = andando ? Math.sin(t * 9) : 0;
+  A.pernas[0].rotation.x = passo * 0.55; A.pernas[1].rotation.x = -passo * 0.55;
+
+  const desdeAcao = t - tAtual;
+  let salto = lerp(ant.salto, atual.salto, k) * Math.sin(Math.PI * Math.min(1, Math.max(0, desdeAcao / 0.45)));
+  if (atual.pulo) salto = Math.abs(Math.sin(desdeAcao * 7)) * 0.45;
+  A.g.position.y = (base.y || 0) + salto + (andando ? Math.abs(passo) * 0.06 : 0);
+
+  A.bracos[0].rotation.x = mix("bE", 0) + (andando ? -passo * 0.5 : 0);
+  A.bracos[0].rotation.z = mix("bE", 1);
+  A.bracos[1].rotation.x = mix("bD", 0) + (andando ? passo * 0.5 : 0);
+  A.bracos[1].rotation.z = mix("bD", 1) + (atual.aceno ? Math.sin(t * 10) * 0.35 * k : 0);
+  A.cab.rotation.x = mix("cab", 0);
+  A.cab.rotation.y = mix("cab", 1) + Math.sin(t * 1.7 + x) * 0.04;
+  if (olharPara) { A.cab.rotation.y += THREE.MathUtils.clamp((olharPara[0] - x) * 0.12, -0.5, 0.5); }
+  A.corpo.children[0].scale.y = 1 + Math.sin(t * 3 + z) * 0.012; // respiração
+
+  const boca = k < 0.5 ? ant.boca : atual.boca;
+  for (const [nome, m] of Object.entries(A.bocas)) m.visible = nome === boca;
+  if (boca === "aberta") A.bocas.aberta.scale.set(1, 1.0 + Math.abs(Math.sin(t * 11)) * 0.35, 1);
+  const pisca = (t + x * 0.37) % 3.1 > 2.97 ? 0.12 : 1;
+  const ol = lerp(ant.olhos, atual.olhos, k);
+  A.olhos.forEach((o) => { o.br.scale.set(ol, ol * 1.1 * pisca, 0.5); o.pu.scale.set(1, 1.15 * pisca, 0.5); o.sob.position.y = (o.sobY ?? 0.42) + (ol - 1) * 0.3;
+    if (o.sobRZ === undefined) o.sobRZ = o.sob.rotation.z;
+    const sa = lerp(ant.sob || 0, atual.sob || 0, k); o.sob.rotation.z = o.sobRZ + (o.sx < 0 ? sa : -sa); });
+}
+
+// ---- motor/elenco_mundo.js (bonecos)
+// Personagens do estilo "mundo" (vídeos de curiosidade low-poly), feitos a partir das fichas de referência:
+// cabeça grande e redonda, cabelo em cuia com franja, olhos grandes saltados com pupila preta, sobrancelhas grossas,
+// tronco de bloco, braços de bloco com mão redonda, calça escura e sapato marrom. Mesma interface do elenco.js.
+
+
+const M = (c, r = 0.75) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+const B = (c) => new THREE.MeshBasicMaterial({ color: c });
+
+const PELE = { clara: "#f2c6a0", media: "#d99c6e", morena: "#b87348", negra: "#7c4a2c" };
+
+// função -> roupa (cores das fichas). Qualquer valor pode ser trocado em "cores" no roteiro.
+// Campos: pele, cabelo, cabelo_estilo (cuia|longo|rabo|coque|black|espetado|careca), camisa, calca, sapato,
+// casaco, gravata, gola, cracha, jaleco, oculos, bigode, barba, chapeu (cartola|quepe|bone|explorador|palha),
+// cabeca (tamanho da cabeça, 1 = normal), olho (tamanho dos olhos), pupila, tronco e pernas (comprimento, 1 = normal),
+// escala (tamanho do boneco todo).
+// Bonecos criados no editor (editor/index.html) entram aqui com o nome escolhido.
+const ELENCO_MUNDO = {
+  laboratorio: { camisa: "#f1ece0", gravata: "#f08a24", calca: "#1d2433", sapato: "#5a3620", cabelo: "#4a2c1a", pele: PELE.clara, gola: true },
+  atendimento: { camisa: "#2f63d8", calca: "#1d2026", sapato: "#5a3620", cabelo: "#5a3820", pele: PELE.clara, cracha: true },
+  emissor:     { camisa: "#7a1f2c", calca: "#1d2026", sapato: "#5a3620", cabelo: "#1d1410", pele: PELE.morena, cracha: true },
+  cadastro:    { camisa: "#f4a35e", calca: "#1d2026", sapato: "#5a3620", cabelo: "#6b4226", pele: PELE.media, cracha: true },
+  fiscal:      { camisa: "#22325c", gravata: "#e8c04a", calca: "#1a2240", sapato: "#2a1a10", cabelo: "#2a1a10", pele: PELE.clara, chapeu: "quepe", gola: true },
+  cavalheiro:  { camisa: "#efe6d2", casaco: "#1b1b1f", gravata: "#a3262e", calca: "#202028", sapato: "#1a1410", cabelo: "#3a2616", pele: PELE.clara, chapeu: "cartola", bigode: true },
+  explorador:  { camisa: "#c9b48a", calca: "#2b3140", sapato: "#4a2e1a", cabelo: "#3a2616", pele: PELE.clara, chapeu: "explorador" },
+  seringueiro: { camisa: "#d8c7a2", calca: "#2b3140", sapato: "#4a2e1a", cabelo: "#2a1a10", pele: PELE.morena, chapeu: "palha" },
+  cientista:   { camisa: "#ffffff", jaleco: true, gravata: "#3a7bd5", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#9a9a9a", pele: PELE.clara, oculos: true, gola: true },
+  menina:      { camisa: "#e0457b", calca: "#2b3140", sapato: "#5a3620", cabelo: "#3a2214", pele: PELE.media, longo: true },
+  vovo:        { camisa: "#6f8f5a", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#e8e8e8", pele: PELE.clara, oculos: true },
+  crianca:     { camisa: "#f2c230", calca: "#2f5fb0", sapato: "#c0392b", cabelo: "#4a2c1a", pele: PELE.media, escala: 0.72 },
+  trabalhador: { camisa: "#2d7a3e", calca: "#2b3140", sapato: "#4a2e1a", cabelo: "#1d1410", pele: PELE.negra, chapeu: "bone" },
+  // nomes antigos do estúdio também funcionam
+  empresario:  { camisa: "#d8463c", calca: "#2b3140", sapato: "#4a3326", cabelo: "#2a1d14", pele: PELE.media },
+  contador:    { camisa: "#f1ece0", casaco: "#1f2b42", gravata: "#c9ad6e", calca: "#1f2b42", sapato: "#3a2a20", cabelo: "#1d140e", pele: PELE.morena, oculos: true },
+  consultora:  { camisa: "#1f2b42", calca: "#1f2b42", sapato: "#7a2a33", cabelo: "#5a3420", pele: PELE.media, longo: true },
+  cliente:     { camisa: "#5b6bd6", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#2a1d14", pele: PELE.morena, longo: true },
+  atendente:   { camisa: "#3aa35a", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#1d140e", pele: PELE.morena, cracha: true },
+  concorrente: { camisa: "#e08a2e", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#6b4428", pele: PELE.clara },
+};
+
+function chapeu(tipo, cab) {
+  const g = new THREE.Group(); cab.add(g);
+  if (tipo === "cartola") {
+    const aba = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.08, 32), M("#141416")); aba.position.y = 0.72; g.add(aba);
+    const copa = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.76, 1.15, 32), M("#141416")); copa.position.y = 1.3; g.add(copa);
+    const fita = new THREE.Mesh(new THREE.CylinderGeometry(0.77, 0.77, 0.2, 32), M("#a3262e")); fita.position.y = 0.88; g.add(fita);
+  } else if (tipo === "quepe" || tipo === "bone") {
+    const cor = tipo === "quepe" ? "#1e2a52" : "#c0392b";
+    const copa = new THREE.Mesh(new THREE.SphereGeometry(1.2, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), M(cor)); copa.position.y = 0.42; copa.scale.y = 0.7; g.add(copa);
+    const pala = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 24, 1, false, -Math.PI / 2, Math.PI), M(tipo === "quepe" ? "#111" : cor));
+    pala.position.set(0, 0.56, 0.86); pala.rotation.x = 0.12; pala.scale.z = 0.85; g.add(pala);
+    if (tipo === "quepe") { const e = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), B("#e8c04a")); e.position.set(0, 0.85, 0.93); e.rotation.x = -0.5; g.add(e); }
+  } else if (tipo === "explorador" || tipo === "palha") {
+    const cor = tipo === "palha" ? "#d9b866" : "#a07a4e";
+    const aba = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, 0.08, 28), M(cor)); aba.position.y = 0.5; g.add(aba);
+    const copa = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.95, 0.65, 28), M(cor)); copa.position.y = 0.85; g.add(copa);
+    const fita = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.14, 28), M("#5a3a20")); fita.position.y = 0.6; g.add(fita);
+  }
+  return g;
+}
+
+function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
+  const P = { ...(ELENCO_MUNDO[tipo] || ELENCO_MUNDO.laboratorio), ...sobrescrever };
+  if (P.pele && PELE[P.pele]) P.pele = PELE[P.pele];
+  const g = new THREE.Group();
+  const corpo = new THREE.Group(); g.add(corpo);
+  // proporções da ficha (≈ 1,70 m): cabeça ≈ 1/4 da altura, tronco ≈ 1/3, pernas ≈ 2/5.
+  // "tronco" e "pernas" (1 = normal) esticam ou encurtam cada parte.
+  const kt = P.tronco || 1, kp = P.pernas || 1;
+  const PERNA = 3.0 * kp, QUADRIL = PERNA + 0.05, TR = 2.5 * kt, LARG = 1.75, PROF = 0.95;
+  const BASE = QUADRIL - 0.15, TOPO = BASE + TR, FRENTE = PROF / 2 + 0.01;
+  // tronco (primeiro filho: a respiração mexe nele)
+  const corTronco = P.casaco || (P.jaleco ? "#f7f7f5" : P.camisa);
+  const tronco = new THREE.Mesh(new THREE.BoxGeometry(LARG, TR, PROF), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
+  const cinto = new THREE.Mesh(new THREE.BoxGeometry(LARG + 0.02, 0.32, PROF + 0.02), M(P.calca)); cinto.position.y = BASE + 0.16; corpo.add(cinto);
+  if (P.jaleco) { const aba = new THREE.Mesh(new THREE.BoxGeometry(LARG + 0.04, 0.9, PROF + 0.04), M("#f7f7f5")); aba.position.y = BASE - 0.2; corpo.add(aba); }
+  if (P.casaco || P.jaleco) { // camisa aparecendo em V
+    const v = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.001, TR * 0.45, 3), M(P.camisa)); v.rotation.set(0, 0, Math.PI); v.scale.z = 0.04;
+    v.position.set(0, TOPO - TR * 0.225, FRENTE); corpo.add(v);
+  }
+  if (P.gola || P.gravata) {
+    for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.18, 0.06), M("#ffffff")); c.position.set(sx * 0.18, TOPO - 0.12, FRENTE + 0.01); c.rotation.z = sx * -0.5; corpo.add(c); }
+  }
+  if (P.gravata) {
+    const n = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.06), M(P.gravata, 0.5)); n.position.set(0, TOPO - 0.24, FRENTE + 0.02); corpo.add(n);
+    const lg = TR * 0.55;
+    const gr = new THREE.Mesh(new THREE.BoxGeometry(0.22, lg, 0.05), M(P.gravata, 0.5)); gr.position.set(0, TOPO - 0.3 - lg / 2, FRENTE + 0.02); corpo.add(gr);
+    const ponta = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.001, 0.22, 4), M(P.gravata, 0.5)); ponta.rotation.y = Math.PI / 4; ponta.scale.z = 0.3; ponta.position.set(0, TOPO - 0.3 - lg - 0.1, FRENTE + 0.02); corpo.add(ponta);
+  }
+  if (P.cracha) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.03), B("#ffffff")); c.position.set(0.48, TOPO - 0.62, FRENTE + 0.01); corpo.add(c); }
+  const pescoco = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.4, 14), M(P.pele)); pescoco.position.y = TOPO + 0.12; corpo.add(pescoco);
+
+  const pernas = [];
+  for (const sx of [-0.43, 0.43]) {
+    const p = new THREE.Group(); p.position.set(sx, QUADRIL, 0);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.66, PERNA - 0.25, 0.7), M(P.calca)); m.position.y = -(PERNA - 0.25) / 2; p.add(m);
+    const pe = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.34, 1.02), M(P.sapato, 0.6)); pe.position.set(0, -(PERNA - 0.12), 0.14); p.add(pe);
+    g.add(p); pernas.push(p);
+  }
+  const bracos = [], BRACO = 2.15 * kt;
+  for (const sx of [-(LARG / 2 + 0.25), LARG / 2 + 0.25]) {
+    const b = new THREE.Group(); b.position.set(sx, TOPO - 0.25, 0);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.48, BRACO, 0.52), M(corTronco)); m.position.y = -BRACO / 2 + 0.1; b.add(m);
+    const mao = new THREE.Group(); mao.position.y = -BRACO - 0.08; b.add(mao);
+    mao.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), M(P.pele)));
+    b.userData.mao = mao;
+    corpo.add(b); bracos.push(b);
+  }
+
+  // cabeça: grande e redonda
+  const cab = new THREE.Group(); cab.position.y = TOPO + 1.22; corpo.add(cab);
+  cab.add(new THREE.Mesh(new THREE.SphereGeometry(1.0, 40, 30), M(P.pele, 0.65)));
+  // cabelo: estilos "cuia" (padrão), "longo", "rabo", "coque", "black", "espetado", "careca"
+  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "cuia");
+  const MC = M(P.cabelo, 0.8);
+  // casca de cabelo lisa (capacete), com a linha do cabelo desenhada por ângulo:
+  // franja logo acima das sobrancelhas (um pouco de lado), cobre a ponta das orelhas e desce na nuca.
+  // Os vértices abaixo da linha entram na cabeça (somem), deixando uma borda grossa e limpa.
+  const casca = ({ testa = 0.66, lado = -0.05, nuca = -0.55, raio = 1.1, franja = true } = {}) => {
+    const geo = new THREE.SphereGeometry(raio, 120, 72), pos = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      const ang = Math.abs(Math.atan2(v.x, v.z)); // 0 = frente, PI = nuca
+      let linha = ang < 1.5 ? testa + (lado - testa) * Math.pow(ang / 1.5, 1.6) : lado + (nuca - lado) * ((ang - 1.5) / (Math.PI - 1.5));
+      if (franja && ang < 1.0) linha += -0.07 * Math.atan2(v.x, v.z) + 0.035 * Math.cos(Math.atan2(v.x, v.z) * 9); // franja de lado, com mechas
+      const h = Math.hypot(v.x, v.z) || 1e-6;
+      if (v.y < linha) { // abaixo da linha: dobra para dentro, formando uma borda lisa e grossa
+        const fora = Math.sqrt(Math.max(0, raio * raio - linha * linha)), dentro = Math.sqrt(Math.max(0, 1 - linha * linha)) * 0.9;
+        const u = Math.min(1, (linha - v.y) / 0.12);
+        const r = fora + (dentro - fora) * u;
+        v.set((v.x / h) * r, linha - 0.02 * u, (v.z / h) * r);
+      } else { const k = 1 + 0.05 * Math.max(0, v.y / raio); v.x *= k; v.z *= k; } // volume no alto
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, MC); cab.add(m);
+    // mecha no topo (redemoinho) para não ficar um capacete liso demais
+    const mecha = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.42, 6), MC); mecha.position.set(0.18, raio + 0.02, -0.15); mecha.rotation.set(-0.5, 0, -0.55); cab.add(mecha);
+    return m;
+  };
+  const calota = (franja = true) => casca({ franja });
+  if (estilo === "cuia") calota();
+  if (estilo === "longo") {
+    casca({ lado: -0.6, nuca: -1.2 });
+    const tras = new THREE.Mesh(new THREE.CapsuleGeometry(0.9, 1.1, 10, 24), MC); tras.position.set(0, -0.85, -0.42); tras.scale.set(1.15, 1, 0.5); cab.add(tras);
+    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 1.2, 8, 14), MC); m.position.set(sx * 0.93, -0.65, 0.12); m.rotation.z = sx * 0.06; cab.add(m); }
+  }
+  if (estilo === "rabo") {
+    calota();
+    const no = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), MC); no.position.set(0, 0.35, -1.02); cab.add(no);
+    const rabo = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.9, 6, 12), MC); rabo.position.set(0, -0.25, -1.18); rabo.rotation.x = 0.25; cab.add(rabo);
+  }
+  if (estilo === "coque") {
+    calota();
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), MC); c.position.set(0, 1.0, -0.45); cab.add(c);
+  }
+  if (estilo === "black") { // volume redondo com cachos (bolinhas na superfície)
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 3), MC); b.position.set(0, 0.45, -0.45); cab.add(b);
+    const pts = new THREE.IcosahedronGeometry(1.32, 1).attributes.position, q = new THREE.Vector3();
+    for (let i = 0; i < pts.count; i += 2) { q.fromBufferAttribute(pts, i); if (q.z > 1.0 && q.y < 0.6) continue;
+      const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 1), MC); c.position.copy(q).add(new THREE.Vector3(0, 0.45, -0.45)); cab.add(c); }
+  }
+  if (estilo === "espetado") {
+    casca({ franja: false, testa: 0.7 });
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2, r = i % 2 ? 0.55 : 0.3;
+      const k = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.6, 6), MC);
+      k.position.set(Math.cos(a) * r, 1.05 - r * 0.25, Math.sin(a) * r - 0.05); k.rotation.set(Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5); cab.add(k);
+    }
+  }
+  if (P.barba) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(1.03, 32, 16, Math.PI * 0.1, Math.PI * 0.8, Math.PI * 0.55, Math.PI * 0.35), MC); cab.add(b);
+  }
+  // olhos saltados (brancos grandes, pupila preta olhando para a frente) e sobrancelhas grossas
+  const olhos = [];
+  const tamOlho = P.olho || 1;
+  for (const sx of [-0.33, 0.33]) {
+    const og = new THREE.Group(); og.position.set(sx, 0.12, 0.84); og.scale.setScalar(tamOlho); cab.add(og);
+    const br = new THREE.Mesh(new THREE.SphereGeometry(0.27, 24, 18), B("#ffffff")); og.add(br);
+    const pu = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), B(P.pupila || "#121212")); pu.position.set(sx * 0.04, -0.02, 0.16); og.add(pu);
+    const sob = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.09, 0.08), B(P.cabelo === "#e8e8e8" ? "#bdbdbd" : "#2a1a10"));
+    sob.position.set(sx, 0.47, 0.9); sob.rotation.z = sx < 0 ? 0.12 : -0.12; cab.add(sob);
+    olhos.push({ br, pu, sob, sx, sobY: 0.47 });
+  }
+  if (P.oculos) {
+    for (const sx of [-0.33, 0.33]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.04, 8, 28), B("#151515")); a.position.set(sx, 0.12, 1.0); cab.add(a); }
+    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.035, 0.035), B("#151515")); pt.position.set(0, 0.16, 1.03); cab.add(pt);
+  }
+  if (P.bigode) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.38, 4, 8), B(P.cabelo)); b.rotation.z = Math.PI / 2; b.position.set(0, -0.22, 0.95); cab.add(b); }
+  // bocas: sorriso largo, aberta (vermelho escuro com língua), triste
+  const sorriso = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 8, 20, Math.PI), B("#5a1a14")); sorriso.rotation.z = Math.PI; sorriso.position.set(0.04, -0.3, 0.92); cab.add(sorriso);
+  const aberta = new THREE.Group(); aberta.position.set(0.04, -0.4, 0.93); cab.add(aberta);
+  const fundo = new THREE.Mesh(new THREE.CircleGeometry(0.2, 24, 0, Math.PI), B("#6b1a16")); fundo.rotation.z = Math.PI; aberta.add(fundo);
+  const lingua = new THREE.Mesh(new THREE.CircleGeometry(0.1, 16, 0, Math.PI), B("#e0605a")); lingua.position.set(0, -0.1, 0.005); aberta.add(lingua);
+  aberta.lookAt(0, -0.4, 5);
+  const triste = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.045, 8, 20, Math.PI), B("#5a1a14")); triste.position.set(0.04, -0.5, 0.88); cab.add(triste);
+  if (P.chapeu) chapeu(P.chapeu, cab);
+  if (P.cabeca) cab.scale.setScalar(P.cabeca);
+
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; } });
+  return { g, corpo, cab, bracos, pernas, olhos, bocas: { sorriso, aberta, triste }, tipo, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
+}
+
+{
+const $ = (id) => document.getElementById(id);
+const NOMES = { laboratorio: "Laboratório", atendimento: "Atendimento", emissor: "Emissor", cadastro: "Cadastro", fiscal: "Fiscal", cavalheiro: "Cavalheiro", explorador: "Explorador", seringueiro: "Seringueiro", cientista: "Cientista", menina: "Menina", vovo: "Vovó", crianca: "Criança", trabalhador: "Trabalhador" };
+const ESTILOS = [["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
+const CABELOS = ["#1d1410", "#3a2616", "#6b4226", "#a8682e", "#e2b65a", "#9a9a9a", "#e8e8e8"];
+const POSES_UI = [["parado", "Sorrindo"], ["explica", "Falando"], ["aponta", "Apontando"], ["acena", "Acenando"], ["pensando", "Pensando"], ["confuso", "Confuso"], ["assustado", "Assustado"], ["comemora", "Comemorando"], ["triste", "Triste"]];
+const VISTAS = [["Frente", 0], ["3/4", -0.7], ["Perfil", -Math.PI / 2], ["Costas", Math.PI]];
+const PADRAO = { cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "cuia", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
+
+let base = "laboratorio", P = {}, pose = "parado", tPose = 0, historico = [];
+const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].longo ? "longo" : "cuia", ...P });
+
+// ---------- cena 3D
+const tela = $("tela"), palco = $("palco");
+const renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+scene.add(new THREE.HemisphereLight("#ffffff", "#8a8f99", 1.7));
+const sol = new THREE.DirectionalLight("#fff3df", 2.4); sol.position.set(-5, 10, 8); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 7, bottom: -3 }); scene.add(sol);
+const contra = new THREE.DirectionalLight("#bcd6ff", 0.8); contra.position.set(6, 6, -6); scene.add(contra);
+const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.3, 0.3, 48), new THREE.MeshStandardMaterial({ color: "#3b404c", roughness: 0.8 }));
+pedestal.position.y = -0.15; pedestal.receiveShadow = true; scene.add(pedestal);
+const anel = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.04, 8, 64), new THREE.MeshStandardMaterial({ color: "#f08a24", roughness: 0.4 })); anel.rotation.x = Math.PI / 2; scene.add(anel);
+const giro = new THREE.Group(); scene.add(giro);
+let A = null, alvoRot = 0, rot = 0;
+
+function montar() {
+  if (A) { giro.remove(A.g); A.g.traverse((m) => { if (m.isMesh) m.geometry.dispose(); }); }
+  const S = estado(), cores = { ...S };
+  if (!S.casaco) delete cores.casaco;
+  if (!S.gravata) delete cores.gravata;
+  if (!S.chapeu) delete cores.chapeu;
+  A = criarMundo(base, cores);
+  A.g.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+  A.g.scale.setScalar(A.escalaBase || 1);
+  giro.add(A.g);
+}
+function enquadrar() {
+  const w = palco.clientWidth, h = palco.clientHeight;
+  renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  const alt = A ? new THREE.Box3().setFromObject(A.g).max.y + 0.5 : 6;
+  const tv = Math.tan(THREE.MathUtils.degToRad(14)), d = Math.max(alt * 0.62 / tv, 3.2 / (tv * cam.aspect));
+  cam.position.set(0, alt * 0.55, d); cam.lookAt(0, alt * 0.47, 0);
+}
+const ro = new ResizeObserver(enquadrar); ro.observe(palco);
+
+// girar com o dedo / mouse
+let arrasto = null;
+tela.addEventListener("pointerdown", (e) => { arrasto = { x: e.clientX, r: alvoRot }; tela.setPointerCapture(e.pointerId); tela.style.cursor = "grabbing"; });
+tela.addEventListener("pointermove", (e) => { if (arrasto) { alvoRot = arrasto.r + (e.clientX - arrasto.x) * 0.012; marcarVista(null); } });
+tela.addEventListener("pointerup", () => { arrasto = null; tela.style.cursor = "grab"; });
+
+const relogio = new THREE.Clock();
+function quadro() {
+  const t = relogio.getElapsedTime();
+  rot += (alvoRot - rot) * 0.14; giro.rotation.y = rot;
+  if (A) atualizarAtor(A, t, { acoes: [{ t: -99, pose: "parado" }, { t: tPose, pose }], base: { x: 0, z: 0, rot: 0, y: 0 } });
+  renderer.render(scene, cam);
+  requestAnimationFrame(quadro);
+}
+
+// ---------- controles
+const botao = (txt, on, cls = "chip", k) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = txt; b.onclick = on; if (k != null) b.dataset.k = k; return b; };
+function mudar(campo, valor, semHist) {
+  if (!semHist) { historico.push(JSON.stringify(P)); if (historico.length > 50) historico.shift(); }
+  P[campo] = valor; montar(); sincronizar();
+}
+const bases = $("bases");
+for (const k of Object.keys(NOMES)) bases.append(botao(NOMES[k], () => { historico.push(JSON.stringify({ __base: base, ...P })); base = k; P = {}; montar(); sincronizar(); enquadrar(); }, "chip", k));
+const peles = $("peles");
+for (const [k, c] of Object.entries(PELE)) { const b = botao("", () => mudar("pele", c), "sw"); b.style.background = c; b.title = k; b.setAttribute("aria-label", "Pele " + k); b.dataset.c = c; peles.append(b); }
+const cabelos = $("cabelos");
+for (const c of CABELOS) { const b = botao("", () => mudar("cabelo", c), "sw"); b.style.background = c; b.setAttribute("aria-label", "Cabelo " + c); b.dataset.c = c; cabelos.append(b); }
+for (const [k, n] of ESTILOS) $("estilos").append(botao(n, () => mudar("cabelo_estilo", k), "chip", k));
+for (const [k, n] of POSES_UI) $("poses").append(botao(n, () => { pose = k; tPose = relogio.getElapsedTime(); sincronizar(); }, "chip", k));
+for (const [n, r] of VISTAS) $("vistas").append(botao(n, () => { alvoRot = r; marcarVista(n); }, "chip", n));
+function marcarVista(n) { for (const b of $("vistas").children) b.setAttribute("aria-pressed", b.dataset.k === n); }
+
+for (const k of ["pele", "cabelo", "camisa", "calca", "sapato", "casaco", "gravata"]) $("c-" + k).addEventListener("input", (e) => {
+  if (k === "casaco" || k === "gravata") $("t-" + k).checked = true;
+  mudar(k, e.target.value);
+});
+for (const k of ["casaco", "gravata"]) $("t-" + k).addEventListener("change", (e) => mudar(k, e.target.checked ? $("c-" + k).value : false));
+for (const k of ["gola", "cracha", "jaleco", "oculos", "bigode", "barba"]) $("t-" + k).addEventListener("change", (e) => mudar(k, e.target.checked));
+$("s-chapeu").addEventListener("change", (e) => mudar("chapeu", e.target.value));
+for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) $("r-" + k).addEventListener("input", (e) => { mudar(k, +e.target.value, true); enquadrar(); });
+for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) $("r-" + k).addEventListener("pointerdown", () => historico.push(JSON.stringify(P)));
+
+function sincronizar() {
+  const S = estado();
+  for (const b of bases.children) b.setAttribute("aria-pressed", b.dataset.k === base);
+  for (const b of peles.children) b.setAttribute("aria-pressed", b.dataset.c === S.pele);
+  for (const b of cabelos.children) b.setAttribute("aria-pressed", b.dataset.c === S.cabelo);
+  for (const b of $("estilos").children) b.setAttribute("aria-pressed", b.dataset.k === S.cabelo_estilo);
+  for (const b of $("poses").children) b.setAttribute("aria-pressed", b.dataset.k === pose);
+  for (const k of ["pele", "cabelo", "camisa", "calca", "sapato"]) $("c-" + k).value = S[k];
+  $("c-casaco").value = S.casaco || "#1b1b1f"; $("t-casaco").checked = !!S.casaco;
+  $("c-gravata").value = S.gravata || "#f08a24"; $("t-gravata").checked = !!S.gravata;
+  for (const k of ["gola", "cracha", "jaleco", "oculos", "bigode", "barba"]) $("t-" + k).checked = !!S[k];
+  $("s-chapeu").value = S.chapeu || "";
+  for (const k of ["cabeca", "olho", "tronco", "pernas", "escala"]) { $("r-" + k).value = S[k]; $("v-" + k).textContent = Math.round(S[k] * 100) + "%"; }
+  $("codigo").textContent = codigo();
+}
+const nomeLimpo = () => ($("nome").value || "meu_boneco").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "meu_boneco";
+function codigo() {
+  const S = estado(), out = {};
+  for (const [k, v] of Object.entries(S)) if (k !== "longo" && v !== false && v !== "" && v != null && !(PADRAO[k] === v && ["cabeca", "olho", "tronco", "pernas", "escala"].includes(k))) out[k] = v;
+  return JSON.stringify({ novo_boneco: nomeLimpo(), base, ...out }, null, 1);
+}
+$("nome").addEventListener("input", sincronizar);
+const aviso = (t) => { $("aviso").textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(() => ($("aviso").textContent = ""), 4000); };
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(codigo()); aviso("Copiado! Cole na conversa com o Claude para o boneco entrar nos vídeos."); }
+  catch { const r = document.createRange(); r.selectNodeContents($("codigo")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); aviso("Selecionei o código abaixo: copie e cole na conversa."); }
+};
+$("desfazer").onclick = () => {
+  const ant = historico.pop(); if (!ant) return aviso("Nada para desfazer.");
+  const o = JSON.parse(ant); if (o.__base) { base = o.__base; delete o.__base; } P = o; montar(); sincronizar(); enquadrar();
+};
+$("voltar").onclick = () => { historico.push(JSON.stringify(P)); P = {}; montar(); sincronizar(); enquadrar(); };
+
+// bonecos guardados neste aparelho
+const CHAVE = "editor-bonecos-v1";
+const lerMeus = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } };
+function mostrarMeus() {
+  const L = lerMeus(), box = $("meus"); box.textContent = "";
+  if (!L.length) { box.innerHTML = '<span class="vazio">Os bonecos que você guardar aparecem aqui (só neste aparelho).</span>'; return; }
+  L.forEach((m, i) => {
+    const b = botao("", () => { historico.push(JSON.stringify(P)); base = m.base; P = m.P; $("nome").value = m.nome; montar(); sincronizar(); enquadrar(); });
+    const n = document.createElement("span"); n.textContent = m.nome; b.append(n);
+    const x = document.createElement("span"); x.className = "x"; x.textContent = "×"; x.title = "Apagar";
+    x.onclick = (e) => { e.stopPropagation(); const L2 = lerMeus(); L2.splice(i, 1); try { localStorage.setItem(CHAVE, JSON.stringify(L2)); } catch {} mostrarMeus(); };
+    b.append(x); box.append(b);
+  });
+}
+$("guardar").onclick = () => {
+  const nome = $("nome").value.trim() || "Meu boneco", L = lerMeus().filter((m) => m.nome !== nome);
+  L.unshift({ nome, base, P: { ...P } });
+  try { localStorage.setItem(CHAVE, JSON.stringify(L.slice(0, 30))); aviso("Guardado neste aparelho. Para usar nos vídeos, toque em Copiar e cole na conversa."); }
+  catch { aviso("Este navegador não deixou guardar. Use Copiar."); }
+  mostrarMeus();
+};
+
+montar(); sincronizar(); mostrarMeus(); enquadrar(); marcarVista("Frente");
+$("dica").textContent = "Arraste para girar";
+requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>
