@@ -419,7 +419,9 @@ def escrever_projeto(R, cenas, legs, proj, D):
       .leg b {{ color: {L.get('cor_destaque', '#ffd23f')}; font-weight: 800; }}
       @font-face {{ font-family: "Fredoka"; font-weight: 600; src: url("motor/lib/fontes/Fredoka-SemiBold.woff2"); }}
       @font-face {{ font-family: "Fredoka"; font-weight: 700; src: url("motor/lib/fontes/Fredoka-Bold.woff2"); }}
-      .leg.br {{ font-family: "Fredoka", "Poppins", sans-serif; font-weight: 700; letter-spacing: .01em; word-spacing: .2em;
+      @font-face {{ font-family: "Nunito"; font-weight: 800; src: url("motor/lib/fontes/Nunito-ExtraBold.woff2"); }}
+      @font-face {{ font-family: "Nunito"; font-weight: 900; src: url("motor/lib/fontes/Nunito-Black.woff2"); }}
+      .leg.br {{ font-family: "{L.get('fonte', 'Fredoka')}", "Poppins", sans-serif; font-weight: {L.get('peso', 700)}; letter-spacing: .01em; word-spacing: .2em;
         -webkit-text-stroke: {L.get('contorno', 12)}px #10131a; color: #10131a;
         text-shadow: 0 7px 0 #10131a, 0 16px 22px rgba(0,0,0,.45); }}
       .leg.br .w {{ position: relative; display: inline-block; }}

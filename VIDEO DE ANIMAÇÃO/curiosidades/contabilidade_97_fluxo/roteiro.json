@@ -21,7 +21,9 @@
   "topo": 1300,
   "tamanho": 100,
   "cor_destaque": "#ff8a1f",
-  "brilho": true
+  "brilho": true,
+  "fonte": "Nunito",
+  "peso": 900
  },
  "musica": true,
  "musica_lufs": -31,
