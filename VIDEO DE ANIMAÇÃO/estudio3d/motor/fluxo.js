@@ -696,9 +696,11 @@ function casa({ nome = "SUA EMPRESA", cor = "#e08a2e", telhado = "#b8601f", larg
   // letreiro
   if (nome) {
     const duas = Array.isArray(nome) && nome.length > 1, ph = duas ? 0.8 : 0.55, pw = larg * 0.78;
-    caixa(g, pw + 0.12, ph + 0.12, 0.1, "#2f3440", 0, alt - 0.42, fz + 0.06);
+    // com pórtico, a placa vai na frente da viga de cima (entablamento), logo abaixo do frontão, sempre à vista
+    const py = colunas ? alt - 0.16 : alt - 0.42, pzp = colunas ? fz + 1.72 : fz + 0.06;
+    caixa(g, pw + 0.12, ph + 0.12, 0.1, "#2f3440", 0, py, pzp);
     const p = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: texturaTexto(nome, { w: 1024, h: Math.round(1024 * ph / pw), fs: duas ? 110 : 130 }) }));
-    p.position.set(0, alt - 0.42, fz + 0.12 + (colunas ? 0.85 : 0)); g.add(p);
+    p.position.set(0, py, pzp + 0.06); g.add(p);
   }
   if (colunas) { // pórtico com frontão, colunas com base e capitel, escadaria
     const pz = fz + 0.8;
@@ -708,9 +710,9 @@ function casa({ nome = "SUA EMPRESA", cor = "#e08a2e", telhado = "#b8601f", larg
       const c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, alt - 0.6, 16), MAT("#f4f0e7")); c.position.set(x, 0.18 + (alt - 0.6) / 2, pz); g.add(c);
       caixa(g, 0.42, 0.14, 0.42, "#e9e3d6", x, 0.25, pz); caixa(g, 0.42, 0.14, 0.42, "#e9e3d6", x, alt - 0.35, pz);
     }
-    caixa(g, larg + 0.4, 0.32, 1.9, claro, 0, alt - 0.12, fz + 0.75);
+    caixa(g, larg + 0.4, 0.78, 1.9, claro, 0, alt - 0.16, fz + 0.75); // entablamento alto, com espaço para a placa
     const fr = new THREE.Shape(); fr.moveTo(-(larg + 0.4) / 2, 0); fr.lineTo((larg + 0.4) / 2, 0); fr.lineTo(0, 0.75); fr.closePath();
-    const fron = new THREE.Mesh(new THREE.ExtrudeGeometry(fr, { depth: 0.3, bevelEnabled: false }), MAT(claro)); fron.position.set(0, alt + 0.04, fz + 1.4); g.add(fron);
+    const fron = new THREE.Mesh(new THREE.ExtrudeGeometry(fr, { depth: 0.3, bevelEnabled: false }), MAT(claro)); fron.position.set(0, alt + 0.23, fz + 1.4); g.add(fron);
   }
   if (bandeira) {
     const mastro = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 8), MAT("#8a8f96")); mastro.position.set(larg * 0.42, alt + sobe + 0.9, 0); g.add(mastro);
