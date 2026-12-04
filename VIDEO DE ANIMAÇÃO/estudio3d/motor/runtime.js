@@ -134,7 +134,7 @@ function montarCena(C, ci) {
   const horizonte = gradiente ? ceuDef[1] : ceuDef;
   const ceu = gradiente ? ceuDegrade(ceuDef[0], ceuDef[1]) : new THREE.Color(ceuDef);
   scene.background = PH ? CEU_PH : ceu;
-  if (!cen.userData.semNevoa) scene.fog = new THREE.Fog(PH ? "#e6eef4" : horizonte, MUNDO ? 55 : 45, MUNDO ? 140 : 100);
+  if (!cen.userData.semNevoa) scene.fog = new THREE.Fog(PH ? "#e6eef4" : horizonte, MUNDO ? 160 : 45, MUNDO ? 520 : 100);
   aplicarToon(cen, false);
   scene.add(cen);
   const fundo = new THREE.Group(); fundo.add(cen); scene.add(fundo);
@@ -194,7 +194,9 @@ function montarCena(C, ci) {
     const fim = (a.def.andar || []).slice(-1)[0];
     if (fim) { const g = a.A.g, px = g.position.x, pz = g.position.z; g.position.set(fim.para[0], g.position.y, fim.para[1]); caixa.union(caixaDe(g)); g.position.set(px, g.position.y, pz); }
   }
-  for (const o of objetos) if (!o.def.fora) caixa.union(o.caixa);
+  // no estilo mundo, prédios em tamanho real (mais altos que 9) são cenário: a câmera enquadra as pessoas e eles ficam atrás
+  for (const o of objetos) o.cenario = !!o.def.fora || (MUNDO && o.caixa.max.y - o.caixa.min.y > 9);
+  for (const o of objetos) if (!o.cenario) caixa.union(o.caixa);
   if (caixa.isEmpty()) caixa.set(new THREE.Vector3(-3, 0, -1), new THREE.Vector3(3, 5, 1));
   const geral = enquadrar(caixa, cam, C.camera?.margem ?? 1.06);
   return { C, ci, scene, fundo, cam, atores, objetos, fgMats, geral, ceu: PH ? CEU_PH : ceu, planos: planejar(C, ci, atores, objetos) };
@@ -228,7 +230,7 @@ function planejar(C, ci, atores, objetos) {
   for (let i = 0; i < n; i++) {
     const t0 = C.t0 + (dur * i) / n, t1 = C.t0 + (dur * (i + 1)) / n;
     let tipo, foco = null;
-    const entra = objetos.findIndex((o) => !o.def.fora && o.def.entra && o.def.entra.t >= t0 - 0.15 && o.def.entra.t < t1 - 0.3);
+    const entra = objetos.findIndex((o) => !o.cenario && o.def.entra && o.def.entra.t >= t0 - 0.15 && o.def.entra.t < t1 - 0.3);
     if (tipos && tipos[i]) tipo = tipos[i];
     else if (MUNDO && ci === 0 && i === 0 && !C.camera?.semAbertura) tipo = "aereo"; // abre o vídeo com sobrevoo
     else if (!C.fala && objetos.length) tipo = i % 2 ? "objeto" : "geral"; // fecho sem fala: a mensagem sempre à vista
@@ -236,7 +238,8 @@ function planejar(C, ci, atores, objetos) {
     else if (entra >= 0 && ultimo !== "objeto") tipo = "objeto";
     else if (atores.length) tipo = ultimo === "rosto" ? (rnd(ci * 7 + i) < 0.5 ? "geral" : "medio") : "rosto";
     else tipo = "geral";
-    if (tipo === "objeto") foco = entra >= 0 ? entra : Math.max(0, objetos.findIndex((o) => !o.def.fora));
+    if (tipo === "objeto") foco = entra >= 0 ? entra : objetos.findIndex((o) => !o.cenario);
+    if (tipo === "objeto" && foco < 0) { tipo = "geral"; foco = null; }
     else if (tipo !== "geral") foco = quemFala(t0, t1);
     if (tipo !== "geral" && foco == null) tipo = "geral";
     const lado = (i + ci) % 2 ? 1 : -1;

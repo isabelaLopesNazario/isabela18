@@ -176,53 +176,102 @@ function telhadoDuasAguas(larg, prof, alt, cor) {
   const geo = new THREE.ExtrudeGeometry(s, { depth: prof + 0.5, bevelEnabled: false }); geo.translate(0, 0, -(prof + 0.5) / 2);
   return new THREE.Mesh(geo, LP(cor));
 }
-function casa({ nome = "", cor = COR.creme, telhado = COR.telhado, larg = 3.4, prof = 3, alt = 2.4 } = {}) {
-  const g = new THREE.Group();
-  g.add(caixa(larg, alt, prof, cor, 0, alt / 2));
-  const t = telhadoDuasAguas(larg, prof, 1.3, telhado); t.position.y = alt; g.add(t);
-  g.add(caixa(0.8, 1.5, 0.08, "#5a3a22", larg * 0.18, 0.75, prof / 2 + 0.02));
-  g.add(caixa(0.7, 0.7, 0.06, "#bfe0f0", -larg * 0.24, 1.4, prof / 2 + 0.02, 0.3));
-  if (nome) { const p = placaFachada(nome, larg * 0.85, { h: 0.7, fs: 110 }); p.position.set(0, alt + 0.45, prof / 2 + 0.25); p.rotation.x = -0.12; g.add(p); }
+// Construções com desenho próprio (não copiado das referências): cantos arredondados como os bonecos, laje reta
+// com beiral colorido, caixa-d'água no telhado, janelas grandes com moldura branca, porta com marquise e rodapé.
+// Escala real: M unidades = 1 metro (o boneco tem ~1,9 m; porta 2,2 m; um andar 3 m).
+export const M = 2.4;
+function rb(w, h, d, r = 0.4, seg = 3) { // caixa de cantos arredondados (facetada, combina com o low-poly)
+  r = Math.min(r, w / 2 - 0.01, h / 2 - 0.01, d / 2 - 0.01);
+  const geo = new THREE.BoxGeometry(w, h, d, seg * 2, seg * 2, seg * 2), pos = geo.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+  const hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r;
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    c.set(Math.max(-hx, Math.min(hx, v.x)), Math.max(-hy, Math.min(hy, v.y)), Math.max(-hz, Math.min(hz, v.z)));
+    v.sub(c); if (v.lengthSq() > 0) v.setLength(r); v.add(c); pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+const peca = (w, h, d, cor, x = 0, y = 0, z = 0, r = 0.4) => { const m = new THREE.Mesh(rb(w, h, d, r), LP(cor)); m.position.set(x, y, z); return m; };
+// janela com moldura branca e vidro (em metros, já escalada)
+function janela(g, x, y, z, w = 1.4, h = 1.3, vidro = "#9fd3ea") {
+  g.add(peca(w * M + 0.5, h * M + 0.5, 0.3, "#ffffff", x, y, z, 0.2));
+  g.add(caixa(w * M, h * M, 0.12, vidro, x, y, z + 0.12, 0.25));
+  g.add(caixa(0.16, h * M, 0.14, "#ffffff", x, y, z + 0.16));
+  g.add(peca(w * M + 0.9, 0.3, 0.7, "#ffffff", x, y - h * M / 2 - 0.25, z + 0.2, 0.12)); // peitoril
+}
+function porta(g, x, z, cor = "#8a5a34", larg = 1.1, alt = 2.2, marquise = "#1f2b42") {
+  g.add(peca(larg * M + 0.5, alt * M + 0.3, 0.3, "#ffffff", x, (alt * M) / 2 + 0.15, z, 0.15));
+  g.add(caixa(larg * M, alt * M, 0.14, cor, x, (alt * M) / 2, z + 0.12));
+  g.add(cil(0.14, 0.14, 0.12, "#f2c230", 10, x + larg * M * 0.32, alt * M * 0.48, z + 0.25)).rotation.x = Math.PI / 2;
+  g.add(peca(larg * M + 1.6, 0.35, 2.0, marquise, x, alt * M + 0.7, z + 0.9, 0.15));
+}
+function caixaDagua(g, x, y, z, cor = "#6fb6d9") {
+  g.add(cil(1.3, 1.3, 1.6, cor, 14, x, y + 0.8, z)); g.add(cil(1.4, 1.4, 0.3, "#ffffff", 14, x, y + 1.7, z));
+}
+function laje(g, w, d, y, cor) { g.add(peca(w + 1.2, 0.9, d + 1.2, cor, 0, y + 0.45, 0, 0.35)); }
+function rodape(g, w, d, cor) { g.add(peca(w + 0.3, 1.0, d + 0.3, cor, 0, 0.5, 0, 0.3)); }
+
+function casa({ nome = "", cor = COR.creme, telhado = "#d9643a", larg = 8, prof = 7, alt = 3.2 } = {}) { // medidas em metros
+  const g = new THREE.Group(), W = larg * M, D = prof * M, H = alt * M;
+  g.add(peca(W, H, D, cor, 0, H / 2, 0, 0.8)); rodape(g, W, D, escurecerCor(cor, 0.8)); laje(g, W, D, H, telhado);
+  const f = D / 2 + 0.05;
+  porta(g, W * 0.18, f, "#8a5a34", 1.0, 2.2, telhado);
+  janela(g, -W * 0.22, 1.6 * M, f, 1.6, 1.2);
+  caixaDagua(g, -W * 0.25, H + 0.9, -D * 0.15);
+  g.add(peca(1.8 * M, 0.7 * M, 0.5 * M, "#7a4a2a", -W * 0.22, 0.35 * M, f + 0.8, 0.2)); // floreira
+  for (const dx of [-0.5, 0, 0.5]) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), LP("#4fa34a")); b.position.set(-W * 0.22 + dx * M, 0.8 * M, f + 0.8); g.add(b); }
+  if (nome) { const p = placaFachada(nome, W * 0.6, { h: 0.9 * M, fs: 120 }); p.position.set(0, H + 0.9 + 0.5 * M, D / 2 + 0.6); g.add(p); }
   return sombra(g);
 }
-function templo({ nome = "", cor = "#efe6d2", telhado = "#1e3a73", larg = 5, prof = 3.6, alt = 3.2, colunas = 4 } = {}) {
-  const g = new THREE.Group();
-  for (let i = 0; i < 3; i++) g.add(caixa(larg + 1.2 - i * 0.3, 0.22, prof + 1.4 - i * 0.3, "#e4ddd0", 0, 0.11 + i * 0.22));
-  g.add(caixa(larg * 0.8, alt, prof * 0.7, "#e0c9a0", 0, 0.66 + alt / 2, -prof * 0.12));
-  for (let i = 0; i < colunas; i++) { const c = cil(0.22, 0.25, alt, cor, 12, -larg * 0.42 + (i * larg * 0.84) / (colunas - 1), 0.66 + alt / 2, prof / 2 - 0.1); g.add(c); }
-  g.add(caixa(larg + 0.3, 0.4, prof + 0.3, cor, 0, 0.66 + alt + 0.2));
-  const t = new THREE.Mesh(new THREE.CylinderGeometry(0.01, larg * 0.78, 1.5, 4), LP(telhado)); t.rotation.y = Math.PI / 4; t.scale.z = 0.72; t.position.y = 0.66 + alt + 1.15; g.add(t);
-  g.add(caixa(0.9, 1.7, 0.08, "#5a3a22", 0, 0.66 + 0.85, prof * 0.23 - 0.05));
-  if (nome) { const p = placaFachada(nome, larg * 0.62, { bg: "#16264f", fg: "#ffffff", h: 0.62, fs: 110 }); p.position.set(0, 0.66 + alt + 0.2, prof / 2 + 0.2); g.add(p); }
+function templo({ nome = "PREFEITURA", cor = "#f4efe4", telhado = "#1e3a73", larg = 16, prof = 9, alt = 7, colunas = 0 } = {}) { // prefeitura moderna
+  const g = new THREE.Group(), W = larg * M, D = prof * M, H = alt * M, f = D / 2 + 0.05;
+  g.add(peca(W, H, D, cor, 0, H / 2, 0, 0.8)); rodape(g, W, D, "#c9c0b0"); laje(g, W, D, H, telhado);
+  // bloco da entrada, mais alto, avançado e colorido
+  const we = 5 * M, he = H + 1.2 * M;
+  g.add(peca(we, he, 2.4 * M, telhado, 0, he / 2, f + 0.6 * M, 0.6));
+  g.add(caixa(we * 0.62, 3.0 * M, 0.2, "#9fd3ea", 0, 1.5 * M, f + 1.82 * M, 0.25)); // porta de vidro alta
+  g.add(caixa(0.2, 3.0 * M, 0.24, "#ffffff", 0, 1.5 * M, f + 1.84 * M));
+  for (let i = 0; i < 3; i++) g.add(peca(we + 1.2 * M - i * 0.5 * M, 0.18 * M, 1.4 * M - i * 0.35 * M, "#d8d0c2", 0, 0.09 * M + i * 0.18 * M, f + 2.6 * M - i * 0.2 * M, 0.1)); // degraus
+  // janelas em duas fileiras dos dois lados da entrada
+  for (const lado of [-1, 1]) for (let k = 0; k < 2; k++) for (const andar of [1.7, 4.9]) janela(g, lado * (we / 2 + 1.6 * M + k * 2.6 * M), andar * M, f, 1.5, 1.6);
+  // mastro com a bandeira do Brasil (cores) no alto
+  g.add(cil(0.12, 0.12, 4 * M, "#dcdcdc", 8, W * 0.36, H + 2 * M, D * 0.1));
+  const band = new THREE.Mesh(new THREE.PlaneGeometry(1.6 * M, 1.1 * M), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, map: texCanvas(160, 110, (x, w, h) => { x.fillStyle = "#1f9a48"; x.fillRect(0, 0, w, h); x.fillStyle = "#f6d02a"; x.beginPath(); x.moveTo(w / 2, 10); x.lineTo(w - 12, h / 2); x.lineTo(w / 2, h - 10); x.lineTo(12, h / 2); x.fill(); x.fillStyle = "#24408e"; x.beginPath(); x.arc(w / 2, h / 2, 24, 0, 7); x.fill(); }) }));
+  band.position.set(W * 0.36 + 0.8 * M + 0.1, H + 3.4 * M, D * 0.1); g.add(band);
+  if (nome) { const p = placaFachada(nome, we * 0.92, { bg: "#ffffff", fg: telhado, h: 1.0 * M, fs: 120 }); p.position.set(0, 3.0 * M + 1.0 * M, f + 1.84 * M); g.add(p); }
   return sombra(g);
 }
-function loja({ nome = "SUA MARCA", cor = "#f08a24", larg = 5, alt = 3.2, prof = 3 } = {}) {
-  const g = new THREE.Group();
-  const t = tijolos(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(larg / 2, alt / 2);
-  const corpo = new THREE.Mesh(new THREE.BoxGeometry(larg, alt, prof), [LP("#a84a2a"), LP("#a84a2a"), LP("#2a3550"), LP("#a84a2a"), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), LP("#a84a2a")]);
-  corpo.position.y = alt / 2; g.add(corpo);
-  g.add(caixa(larg + 0.4, 0.3, prof + 0.6, "#1b2a4a", 0, alt + 0.15, 0.2));
-  const p = placaFachada(nome, larg * 0.92, { bg: cor, fg: "#ffffff", h: 1.0, fs: 150 }); p.position.set(0, alt + 0.7, prof / 2 + 0.25); g.add(p);
-  g.add(caixa(0.9, 1.7, 0.08, "#6a3e22", -larg * 0.3, 0.85, prof / 2 + 0.03));
-  g.add(caixa(0.6, 0.45, 0.06, "#bfe0f0", -larg * 0.3, 1.25, prof / 2 + 0.08, 0.3));
-  const vit = texCanvas(256, 160, (x, w, h) => { x.fillStyle = "#8ec3dd"; x.fillRect(0, 0, w, h); x.fillStyle = "#f3efe6"; x.fillRect(0, 70, w, 6); x.fillRect(0, 140, w, 6); const cs = ["#e8b33a", "#d8604a", "#1f3b73", "#f08a24", "#ffffff"]; for (let i = 0; i < 10; i++) { x.fillStyle = cs[i % 5]; x.fillRect(12 + (i % 5) * 48, i < 5 ? 30 : 100, 34, 36); } });
-  const v = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.42, 1.4), new THREE.MeshBasicMaterial({ map: vit })); v.position.set(larg * 0.18, 1.35, prof / 2 + 0.03); g.add(v);
-  g.add(caixa(larg * 0.46, 0.08, 0.2, "#f3eee4", larg * 0.18, 2.08, prof / 2 + 0.08));
+function loja({ nome = "SUA MARCA", cor = "#f08a24", larg = 10, alt = 4.2, prof = 8 } = {}) { // escritório/loja com frente de vidro
+  const g = new THREE.Group(), W = larg * M, D = prof * M, H = alt * M, f = D / 2 + 0.05;
+  g.add(peca(W, H, D, "#f4efe4", 0, H / 2, 0, 0.8)); rodape(g, W, D, "#2a3550"); laje(g, W, D, H, cor);
+  const vw = W - 2 * M, vh = H - 1.8 * M;
+  g.add(peca(vw + 0.6, vh + 0.6, 0.3, "#2a3550", 0, 1.0 * M + vh / 2, f, 0.15));
+  g.add(caixa(vw, vh, 0.16, "#a8d8ee", 0, 1.0 * M + vh / 2, f + 0.12, 0.2));
+  for (let k = 1; k < 4; k++) g.add(caixa(0.18, vh, 0.2, "#2a3550", -vw / 2 + (k * vw) / 4, 1.0 * M + vh / 2, f + 0.16));
+  g.add(caixa(vw / 4 - 0.4, 2.2 * M, 0.2, "#7fc0de", -vw / 2 + vw / 8 + vw / 4, 1.1 * M, f + 0.2, 0.2)); // porta de vidro
+  g.add(peca(W + 0.6, 0.4, 2.2 * M, cor, 0, 1.0 * M + vh + 0.4, f + 1.1 * M, 0.15)); // toldo
+  const p = placaFachada(nome, W * 0.7, { bg: cor, fg: "#ffffff", h: 1.3 * M, fs: 150 }); p.position.set(0, H + 0.9 + 0.65 * M, D / 2 + 0.7); g.add(p);
+  for (const sx of [-1, 1]) { g.add(cil(0.5 * M, 0.42 * M, 0.9 * M, "#f4efe4", 10, sx * (W / 2 - 0.6 * M), 0.45 * M, f + 1.5 * M)); const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.75 * M, 0), LP("#4fa34a")); b.position.set(sx * (W / 2 - 0.6 * M), 1.4 * M, f + 1.5 * M); g.add(b); }
   return sombra(g);
 }
-function predioLP({ cor = "#e8c9a0", andares = 4, larg = 3, prof = 3, janela = "#3b6f9c" } = {}) {
-  const g = new THREE.Group(), h = andares * 1.1;
-  g.add(caixa(larg, h, prof, cor, 0, h / 2));
-  for (let a = 0; a < andares; a++) for (let j = 0; j < Math.max(1, Math.floor(larg / 0.9)); j++) g.add(caixa(0.45, 0.55, 0.05, janela, -larg / 2 + 0.55 + j * 0.9, 0.7 + a * 1.1, prof / 2 + 0.02, 0.3));
-  g.add(caixa(larg + 0.15, 0.15, prof + 0.15, "#f3eee4", 0, h + 0.07));
+function predioLP({ cor = "#e8c9a0", andares = 5, larg = 10, prof = 9, janela: vidro = "#9fd3ea" } = {}) { // prédio de apartamentos
+  const g = new THREE.Group(), W = larg * M, D = prof * M, H = andares * 3 * M, f = D / 2 + 0.05;
+  g.add(peca(W, H, D, cor, 0, H / 2, 0, 0.8)); rodape(g, W, D, escurecerCor(cor, 0.8)); laje(g, W, D, H, "#f4efe4");
+  const n = Math.max(2, Math.floor(larg / 3));
+  for (let a = 0; a < andares; a++) {
+    if (a > 0) g.add(peca(W + 0.4, 0.3, 1.0, "#ffffff", 0, a * 3 * M + 0.15, f + 0.4, 0.12)); // faixa da sacada
+    for (let j = 0; j < n; j++) janela(g, -W / 2 + (W / n) * (j + 0.5), a * 3 * M + 1.7 * M, f, 1.4, 1.4, vidro);
+  }
+  caixaDagua(g, W * 0.2, H + 0.9, 0);
   return sombra(g);
 }
+const escurecerCor = (hex, k) => { const c = new THREE.Color(hex); c.multiplyScalar(k); return "#" + c.getHexString(); };
 function cupula({ nome = "", cor = "#e89ab0" } = {}) { // teatro com cúpula colorida (ex.: Teatro Amazonas)
-  const g = templo({ nome, cor: "#f6f0e6", telhado: cor, larg: 5, prof: 4, alt: 3, colunas: 6 });
+  const g = templo({ nome, cor: "#f6f0e6", telhado: cor });
   g.traverse((m) => { if (m.isMesh && m.material === LP("#e0c9a0")) m.material = LP(cor); });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(1.9, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({
     map: texCanvas(256, 128, (x, w, h) => { const cs = ["#1f3b73", "#f2c230", "#2f8a3a", "#c8442e"]; for (let r = 0; r < 8; r++) for (let k = 0; k < 16; k++) { x.fillStyle = cs[(r + k) % 4]; x.fillRect(k * 16, r * 16, 16, 16); } }), roughness: 0.5, flatShading: true }));
-  dome.position.set(0, 5.4, -0.7); g.add(dome);
+  dome.scale.setScalar(2.6); dome.position.set(0, 7 * M + 0.9, 0); g.add(dome);
   return sombra(g);
 }
 
@@ -426,7 +475,7 @@ registrarObjetos({
 // ------------------------------------------------------------------ cenários
 // cada cenário devolve um grupo; userData.ceu = [cor do alto, cor do horizonte]
 function montes(g, cor = "#5fb04a", n = 6, raio = 38) {
-  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI - Math.PI; const m = new THREE.Mesh(new THREE.SphereGeometry(10 + rnd() * 6, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), LP(cor)); m.position.set(Math.cos(a) * raio, -2, Math.sin(a) * raio); m.scale.y = 0.5; g.add(m); }
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI - Math.PI; const m = new THREE.Mesh(new THREE.SphereGeometry((10 + rnd() * 6) * raio / 38, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), LP(cor)); m.position.set(Math.cos(a) * raio, -2, Math.sin(a) * raio); m.scale.y = 0.5; g.add(m); }
 }
 function chaoVerde(g, tam = 90, cor = COR.gramado) { const c = caixa(tam, 0.4, tam, cor, 0, -0.2); c.receiveShadow = true; g.add(c); }
 function espalharArvores(g, n, area, livre = 7, escala = [0.8, 1.3], tipo = "redonda") {
@@ -439,24 +488,24 @@ function espalharArvores(g, n, area, livre = 7, escala = [0.8, 1.3], tipo = "red
 
 registrarCenarios({
   vila: () => { // praça de lajotas com casas, morros e árvores (estilo dos vídeos do INPI)
-    SEMENTE = 3; const g = new THREE.Group(); chaoVerde(g);
-    const p = piso({ tipo: "praca", larg: 34, prof: 22 }); p.position.z = -3; g.add(p);
-    const cores = ["#f1e4c6", "#e8c9a0", "#cfe0e6", "#f3d6b8", "#e9dcc8"];
-    for (let i = 0; i < 7; i++) { const c = casa({ cor: cores[i % 5], larg: 3 + rnd() * 1.5, alt: 2.2 + rnd() }); c.position.set(-15 + i * 5, 0, -16 - rnd() * 3); g.add(c); }
-    for (let i = 0; i < 4; i++) { const b = predioLP({ cor: cores[(i + 2) % 5], andares: 3 + Math.floor(rnd() * 3) }); b.position.set(-12 + i * 8, 0, -24); g.add(b); }
-    for (const [x, z] of [[-11, -8], [11, -9], [-14, -2], [14, -3], [-8, -13], [8, -13]]) { const a = arvoreLP({ escala: 1.1 + rnd() * 0.3 }); a.position.set(x, 0, z); g.add(a); }
-    montes(g); g.userData.ceu = ["#8fc8ef", "#dff0fa"]; return sombra(g);
+    SEMENTE = 3; const g = new THREE.Group(); chaoVerde(g, 260);
+    const p = piso({ tipo: "praca", larg: 70, prof: 40 }); p.position.z = -6; g.add(p);
+    const cores = ["#f1e4c6", "#f6c9a8", "#cfe0e6", "#f3e0a8", "#d9ecd2"], tetos = ["#d9643a", "#1f6f8b", "#e0a526", "#3f8f5a", "#b8465a"];
+    for (let i = 0; i < 6; i++) { const c = casa({ cor: cores[i % 5], telhado: tetos[(i + 1) % 5], larg: 7 + rnd() * 2, alt: 3 + rnd() * 0.6 }); c.position.set(-55 + i * 22, 0, -42 - rnd() * 6); g.add(c); }
+    for (let i = 0; i < 4; i++) { const b = predioLP({ cor: cores[(i + 2) % 5], andares: 4 + Math.floor(rnd() * 3) }); b.position.set(-48 + i * 32, 0, -80); g.add(b); }
+    for (const [x, z] of [[-30, -16], [30, -18], [-38, -4], [38, -6], [-20, -30], [20, -30]]) { const a = arvoreLP({ escala: 2.2 + rnd() * 0.6 }); a.position.set(x, 0, z); g.add(a); }
+    montes(g, "#5fb04a", 7, 120); g.userData.ceu = ["#8fc8ef", "#dff0fa"]; return sombra(g);
   },
   cidade_lp: () => { // rua, calçadas, faixa de pedestre, prédios e mobiliário
-    SEMENTE = 5; const g = new THREE.Group(); chaoVerde(g, 90, "#8bc860");
-    const r = piso({ tipo: "rua", larg: 6, prof: 60 }); r.rotation.y = Math.PI / 2; r.position.set(0, 0, 4); g.add(r);
+    SEMENTE = 5; const g = new THREE.Group(); chaoVerde(g, 260, "#8bc860");
+    const r = piso({ tipo: "rua", larg: 6, prof: 200 }); r.rotation.y = Math.PI / 2; r.position.set(0, 0, 4); g.add(r);
     const f = piso({ tipo: "faixa", larg: 4, prof: 6 }); f.position.set(5, 0.01, 4); g.add(f);
-    for (const z of [-0.6, 8.6]) { const c = piso({ tipo: "calcada", larg: 60, prof: 3.2 }); c.position.z = z; g.add(c); }
+    for (const z of [-0.6, 8.6]) { const c = piso({ tipo: "calcada", larg: 200, prof: 3.2 }); c.position.z = z; g.add(c); }
     const cores = ["#e8c9a0", "#cfe0e6", "#f1e4c6", "#e7b98b", "#d6dfe8"];
-    for (let i = 0; i < 6; i++) { const b = predioLP({ cor: cores[i % 5], andares: 3 + Math.floor(rnd() * 4), larg: 3.6 }); b.position.set(-16 + i * 6.4, 0, -6); g.add(b); }
+    for (let i = 0; i < 6; i++) { const b = predioLP({ cor: cores[i % 5], andares: 3 + Math.floor(rnd() * 4), larg: 10 }); b.position.set(-70 + i * 28, 0, -14); g.add(b); }
     for (const [o, x] of [[posteLuz(), -6], [banco(), -2.5], [lixeira(), 1.2], [vaso({ grande: true }), 3.5], [posteLuz(), 8]]) { o.position.set(x, 0.18, -1.2); g.add(o); }
     const car = carroLP({ cor: "#2f63d8" }); car.position.set(-9, 0.1, 2.6); g.add(car);
-    montes(g); g.userData.ceu = ["#8fc8ef", "#dff0fa"]; return sombra(g);
+    montes(g, "#5fb04a", 7, 120); g.userData.ceu = ["#8fc8ef", "#dff0fa"]; return sombra(g);
   },
   floresta: () => { // gramado com muitas árvores low-poly e um rio ao fundo
     SEMENTE = 9; const g = new THREE.Group(); chaoVerde(g, 120, "#6cc04a");
