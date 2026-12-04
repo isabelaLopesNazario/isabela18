@@ -18,11 +18,11 @@ faz o resto, sem editor de vídeo:
 ## Como usar
 
 ```bash
-python3 estudio3d/gerar.py <pasta-com-roteiro.json> --previa 2,6,12   # imagens rápidas para conferir
-python3 estudio3d/gerar.py <pasta-com-roteiro.json>                   # vídeo final em <pasta>/saida/
+python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" <pasta-com-roteiro.json> --previa 2,6,12   # imagens rápidas para conferir
+python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" <pasta-com-roteiro.json>                   # vídeo final em <pasta>/saida/
 ```
 
-Exemplo completo: `estudio3d/exemplos/reforma/roteiro.json` (Reforma Tributária, PHcont).
+Exemplo completo: `VIDEO DE ANIMAÇÃO/estudio3d/exemplos/reforma/roteiro.json` (Reforma Tributária, PHcont).
 
 ## O roteiro
 

@@ -2,11 +2,11 @@
 """Estúdio 3D: roteiro.json -> vídeo MP4 vertical com bonequinhos, cenários, câmera, legenda, efeitos e música.
 
 Uso:
-  python3 estudio3d/gerar.py <pasta-do-roteiro>            # tudo: voz, sincronia, render, mixagem
-  python3 estudio3d/gerar.py <pasta> --previa 2,8,15        # só imagens desses segundos (rápido, para conferir)
-  python3 estudio3d/gerar.py <pasta> --sem-render           # só monta o projeto e os sons
+  python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" <pasta-do-roteiro>            # tudo: voz, sincronia, render, mixagem
+  python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" <pasta> --previa 2,8,15        # só imagens desses segundos (rápido, para conferir)
+  python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" <pasta> --sem-render           # só monta o projeto e os sons
 
-Formato do roteiro: veja estudio3d/LEIAME.md.
+Formato do roteiro: veja VIDEO DE ANIMAÇÃO/estudio3d/LEIAME.md.
 """
 import json, math, os, re, shutil, subprocess, sys, unicodedata, wave
 from difflib import SequenceMatcher
