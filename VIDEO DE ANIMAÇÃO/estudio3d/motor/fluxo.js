@@ -95,6 +95,54 @@ registrarCenarios({
   },
 });
 
+
+// ---------------------------------------------------------------- grama com toque de realismo
+// textura com variação de tons, manchas e risquinhos de folha (repetida no chão) + tufos 3D na frente da câmera
+let _texGrama = null;
+function texGrama() {
+  if (_texGrama) return _texGrama;
+  const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
+  const x = c.getContext("2d");
+  x.fillStyle = "#7cc251"; x.fillRect(0, 0, N, N);
+  for (let i = 0; i < 260; i++) { // manchas claras/escuras
+    const r = 14 + rnd(i) * 46, cx = rnd(i + 1) * N, cy = rnd(i + 2) * N;
+    const gr = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    const tom = rnd(i + 3) < 0.5 ? "rgba(70,140,40,0.22)" : "rgba(170,215,110,0.22)";
+    gr.addColorStop(0, tom); gr.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = gr; for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) { x.save(); x.translate(dx, dy); x.fillRect(cx - r, cy - r, r * 2, r * 2); x.restore(); }
+  }
+  const tons = ["#5aa33a", "#6fb846", "#8fd063", "#4c9233", "#a3d873", "#79bf4e"];
+  for (let i = 0; i < 9000; i++) { // folhinhas
+    const px = rnd(i * 3 + 11) * N, py = rnd(i * 3 + 12) * N, h = 3 + rnd(i * 3 + 13) * 7, a = (rnd(i + 99) - 0.5) * 0.8;
+    x.strokeStyle = tons[i % tons.length]; x.lineWidth = 1.2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.sin(a) * h, py - Math.cos(a) * h); x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  _texGrama = t; return t;
+}
+function chaoGramado(tam = 500, rep = 90) {
+  const t = texGrama().clone(); t.needsUpdate = true; t.repeat.set(rep, rep);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(tam, 0.2, tam), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }));
+  m.position.y = -0.1; m.receiveShadow = true; return m;
+}
+// tufos: lâminas finas instanciadas, com tons variados; "evita" recebe retângulos [x0,x1,z0,z1] sem grama (ruas, praça)
+function tufos({ x0 = -40, x1 = 40, z0 = 6, z1 = 30, densidade = 22, evita = [] } = {}) {
+  const geo = new THREE.ConeGeometry(0.035, 0.34, 3, 1); geo.translate(0, 0.17, 0);
+  const n = Math.floor((x1 - x0) * (z1 - z0) * densidade);
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.9 }), n);
+  const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), cor = new THREE.Color();
+  const tons = ["#4f9a33", "#63b03f", "#7cc251", "#8fd063", "#3f8a2c", "#9bd46c"];
+  let k = 0;
+  for (let i = 0; k < n && i < n * 2; i++) {
+    const px = x0 + rnd(i * 2 + 5) * (x1 - x0), pz = z0 + rnd(i * 2 + 6) * (z1 - z0);
+    if (evita.some(([a, b, c, d]) => px > a && px < b && pz > c && pz < d)) continue;
+    e.set((rnd(i + 7) - 0.5) * 0.5, rnd(i + 8) * 6.28, (rnd(i + 9) - 0.5) * 0.5); q.setFromEuler(e);
+    const h = 0.6 + rnd(i + 10) * 0.9; sc.set(1, h, 1); pos.set(px, 0, pz);
+    mesh.setMatrixAt(k, M4.compose(pos, q, sc)); mesh.setColorAt(k, cor.set(tons[Math.floor(rnd(i + 11) * tons.length)])); k++;
+  }
+  mesh.count = k; mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  return mesh;
+}
+
 // ---------------------------------------------------------------- cidade viva
 // fachada com janelas (textura repetida por andar), em cores alegres
 const cacheJanela = new Map();
@@ -153,7 +201,7 @@ registrarCenarios({
   // cidade: praça no meio (onde ficam os bonecos), rua em volta, prédios coloridos atrás e dos lados, céu azul com nuvens
   cidade_viva: () => {
     const g = new THREE.Group();
-    const chao = new THREE.Mesh(new THREE.BoxGeometry(500, 0.2, 500), MAT("#8fd06a", 0.95)); chao.position.y = -0.1; chao.receiveShadow = true; g.add(chao);
+    g.add(chaoGramado());
     const asfalto = MAT("#5b6270", 0.9), calcada = MAT("#e9e4da", 0.95);
     // praça
     const praca = new THREE.Mesh(new THREE.BoxGeometry(22, 0.16, 16), calcada); praca.position.set(0, 0.03, -1); g.add(praca);
@@ -188,6 +236,8 @@ registrarCenarios({
     for (const [x, z] of [[-11, -9], [11, -9], [-11, 6], [11, 6]]) { const p = poste(); p.position.set(x, 0, z); if (x > 0) p.rotation.y = Math.PI; g.add(p); }
     [[-30, -11.2, "#e0503a", 0], [22, -13.8, "#3f7fc4", Math.PI], [-15.8, -26, "#f7d774", Math.PI / 2], [48, -11.2, "#2a9d4a", 0]].forEach(([x, z, c, r]) => { const k = carro(c); k.position.set(x, 0, z); k.rotation.y = r; g.add(k); });
     sombra(g);
+    // tufos de grama na frente (onde a câmera chega perto), sem cobrir ruas e praça
+    g.add(tufos({ x0: -45, x1: 45, z0: -6, z1: 34, densidade: 18, evita: [[-11.2, 11.2, -9.2, 7.2], [-18.6, -11.4, -40, 40], [11.4, 18.6, -40, 40], [-41, -19, -11.5, 7.5], [19, 41, -11.5, 7.5]] }));
     [[-40, 46, -150], [20, 52, -170], [70, 44, -140], [-90, 56, -190], [100, 58, -200]].forEach(([x, y, z], k) => { const n = nuvem(7 + rnd(k) * 3, k); n.position.set(x, y, z); g.add(n); });
     g.userData.ceu = ["#4d9fe0", "#d5ecf8"];
     return g;
