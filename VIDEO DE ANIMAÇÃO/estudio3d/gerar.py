@@ -426,16 +426,17 @@ def escrever_projeto(R, cenas, legs, proj, D):
         text-shadow: 0 7px 0 #10131a, 0 16px 22px rgba(0,0,0,.45); }}
       .leg.br .w {{ position: relative; display: inline-block; }}
       .leg.br .w::after {{ content: attr(data-t); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none;
-        background: linear-gradient(180deg, #ffffff 0%, #ffffff 30%, #eef3fb 46%, #c9d6ea 58%, #f4f7fc 100%);
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #f3f8ff 55%, #e2ecfa 70%, #ffffff 100%);
         -webkit-background-clip: text; background-clip: text; color: transparent; }}
-      .leg.br .w.d::after {{ background: linear-gradient(180deg, #ffe2a8 0%, #ffc04d 28%, {L.get('cor_destaque', '#ff8a1f')} 50%, #e06a0a 70%, #ffa23a 100%);
+      .leg.br .w.d::after {{ background: linear-gradient(180deg, #fff1c7 0%, #ffd45c 30%, #ffad2e 52%, {L.get('cor_destaque', '#ff8a1f')} 78%, #ffb54a 100%);
         -webkit-background-clip: text; background-clip: text; }}
       .tit {{ position: absolute; left: 40px; width: {W - 80}px; text-align: center; font-family: "Poppins", sans-serif; transform-origin: 50% 50%; }}
       .tit .tx {{ font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase;
         -webkit-text-stroke: 9px #2a1608; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.25); }}
       .tit3d .tx {{ position: relative; text-shadow: 0 2px 0 #2a1608, 0 4px 0 #2a1608, 0 6px 0 #2a1608, 0 8px 0 #2a1608, 0 10px 0 #2a1608, 0 18px 22px rgba(0,0,0,.45); }}
       .tit3d .tx::after {{ content: attr(data-t); position: absolute; left: 0; top: 0; width: 100%; -webkit-text-stroke: 0; text-shadow: none;
-        background: linear-gradient(180deg, color-mix(in srgb, var(--c) 40%, white) 0%, color-mix(in srgb, var(--c) 80%, white) 30%, var(--c) 52%, color-mix(in srgb, var(--c) 78%, black) 100%);
+        background: linear-gradient(180deg, color-mix(in srgb, var(--c) 35%, white) 0%, color-mix(in srgb, var(--c) 70%, white) 32%, color-mix(in srgb, var(--c) 88%, white) 55%, var(--c) 100%);
+        filter: saturate(1.35) brightness(1.08);
         -webkit-background-clip: text; background-clip: text; color: transparent; }}
       .tit .sub {{ margin-top: 10px; font-weight: 800; font-size: 46px; color: #fff; -webkit-text-stroke: 7px #10131a; paint-order: stroke fill; }}
       .rew {{ position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.0) 0 34px, rgba(255,255,255,.55) 34px 40px); }}
