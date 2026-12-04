@@ -321,9 +321,9 @@ function atualizarObjeto(O, t) {
 
 // ------------------------------------------------------------------ câmera (sempre em movimento)
 const _v = new THREE.Vector3();
-function atualizarCamera(S, t) {
-  const P = S.planos.find((p) => t < p.t1) || S.planos[S.planos.length - 1];
-  const u = suave((t - P.t0) / Math.max(0.1, P.t1 - P.t0));
+// pose de câmera de um plano no instante t (sem aplicar): posição, alvo e abertura
+function poseDoPlano(S, P, t, comSoco = true) {
+  const u = suave(Math.min(1.15, (t - P.t0) / Math.max(0.1, P.t1 - P.t0)));
   let alvo, dist, alt, fov, ang;
   if (P.tipo === "rosto" || P.tipo === "medio") {
     const a = S.atores[P.foco];
@@ -358,11 +358,25 @@ function atualizarCamera(S, t) {
   // movimento contínuo: aproxima, gira e sobe um pouco ao longo do plano + "soco" leve no corte
   const giro = -P.lado * 0.22 * (u - 0.5);
   const dolly = VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
-  const soco = (1 - ease((t - P.t0) / 0.35)) * 0.05;
+  const soco = comSoco ? (1 - ease((t - P.t0) / 0.35)) * 0.05 : 0;
   const dd = dist * (dolly + soco);
-  S.cam.fov = fov; S.cam.updateProjectionMatrix();
-  S.cam.position.set(alvo.x + Math.sin(ang + giro) * dd, alt + (u - 0.5) * dist * 0.04, alvo.z + Math.cos(ang + giro) * dd);
-  S.cam.lookAt(alvo.x, alvo.y, alvo.z);
+  return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (u - 0.5) * dist * 0.04, alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };
+}
+// troca de plano dentro da cena: com "voo", a câmera desliza do plano anterior para o novo (sem pulo seco)
+const TROCA = 0.7;
+function atualizarCamera(S, t) {
+  const P = S.planos.find((p) => t < p.t1) || S.planos[S.planos.length - 1];
+  const ant = S.planos[S.planos.indexOf(P) - 1];
+  const k = VOO && ant ? Math.min(1, (t - P.t0) / TROCA) : 1;
+  let pose = poseDoPlano(S, P, t, !(VOO && ant));
+  if (k < 1) {
+    const e = k * k * (3 - 2 * k), a = poseDoPlano(S, ant, t, false);
+    pose = { pos: a.pos.lerp(pose.pos, e), alvo: a.alvo.lerp(pose.alvo, e), fov: a.fov + (pose.fov - a.fov) * e };
+    P.mistura = { ant, e };
+  } else P.mistura = null;
+  S.cam.fov = pose.fov; S.cam.updateProjectionMatrix();
+  S.cam.position.copy(pose.pos);
+  S.cam.lookAt(pose.alvo);
   return P;
 }
 
@@ -402,7 +416,8 @@ function renderAt(t) {
   for (const m of S.fgMats) { m.colorWrite = false; m.depthWrite = false; }
   S.fundo.visible = true; S.scene.background = S.ceu;
   renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
-  const forca = MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : VIVO ? (P.tipo === "geral" ? 0.25 : 0.8) : P.tipo === "geral" ? 0.8 : 1.6; // maquete: a cidade aparece nítida no plano geral
+  const forcaDe = (P) => MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : VIVO ? (P.tipo === "geral" ? 0.25 : 0.8) : P.tipo === "geral" ? 0.8 : 1.6;
+  const forca = P.mistura ? forcaDe(P.mistura.ant) + (forcaDe(P) - forcaDe(P.mistura.ant)) * P.mistura.e : forcaDe(P); // maquete: a cidade aparece nítida no plano geral
   for (let i = 0; i < 2; i++) {
     blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(forca / BW, 0); passar(blurMat, rtB);
     blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(0, forca / BH); passar(blurMat, rtA);
