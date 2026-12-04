@@ -227,7 +227,7 @@ def legendas(toks, R):
         fim = min(fim, g[-1]["t1"] + 0.6)
         if L.get("brilho"):  # palavra em duas camadas: base com contorno e sombra + cobertura em degradê brilhante
             def cam(w):
-                t = re.sub(r"[,.;:]$", "", w["txt"].upper())
+                t = re.sub(r"[,.;:]$", "", w["txt"] if L.get("caixa") == "normal" else w["txt"].upper())
                 return f'<span class="w{" d" if w["dest"] else ""}" data-t="{t}">{t}</span>'
             html = " ".join(cam(w) for w in g)
         else:
@@ -378,7 +378,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
             d = max(0.3, tt["t1"] - tt["t0"])
             sub = f'<div class="sub">{tt["sub"]}</div>' if tt.get("sub") else ""
             cor = tt.get("cor", L.get("cor_titulo", "#ff8a1f"))
-            divs += f'\n      <div id="tt{k}" class="tit clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}">{tt["texto"]}</div>{sub}</div>'
+            divs += f'\n      <div id="tt{k}" class="tit{' tit3d' if R.get('legenda', {}).get('brilho') else ''} clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}; --c:{cor}" data-t="{tt["texto"].upper()}">{tt["texto"]}</div>{sub}</div>'
             js += f'\n      tl.fromTo("#tt{k}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }}, {tt["t0"]});'
             k += 1
     # transições com sentido: ◀◀ (volta no tempo), clarão (algo muda de nome), ▶▶ (o tempo passa)
@@ -433,6 +433,10 @@ def escrever_projeto(R, cenas, legs, proj, D):
       .tit {{ position: absolute; left: 40px; width: {W - 80}px; text-align: center; font-family: "Poppins", sans-serif; transform-origin: 50% 50%; }}
       .tit .tx {{ font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase;
         -webkit-text-stroke: 9px #2a1608; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.25); }}
+      .tit3d .tx {{ position: relative; text-shadow: 0 2px 0 #2a1608, 0 4px 0 #2a1608, 0 6px 0 #2a1608, 0 8px 0 #2a1608, 0 10px 0 #2a1608, 0 18px 22px rgba(0,0,0,.45); }}
+      .tit3d .tx::after {{ content: attr(data-t); position: absolute; left: 0; top: 0; width: 100%; -webkit-text-stroke: 0; text-shadow: none;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--c) 40%, white) 0%, color-mix(in srgb, var(--c) 80%, white) 30%, var(--c) 52%, color-mix(in srgb, var(--c) 78%, black) 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; }}
       .tit .sub {{ margin-top: 10px; font-weight: 800; font-size: 46px; color: #fff; -webkit-text-stroke: 7px #10131a; paint-order: stroke fill; }}
       .rew {{ position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.0) 0 34px, rgba(255,255,255,.55) 34px 40px); }}
       .rew .ic {{ position: absolute; left: 0; width: {W}px; top: {H // 2 - 110}px; text-align: center; font-size: 150px; color: #fff; letter-spacing: -.12em;

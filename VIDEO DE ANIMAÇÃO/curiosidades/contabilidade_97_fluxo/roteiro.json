@@ -23,7 +23,8 @@
   "cor_destaque": "#ff8a1f",
   "brilho": true,
   "fonte": "Nunito",
-  "peso": 900
+  "peso": 900,
+  "caixa": "normal"
  },
  "musica": true,
  "musica_lufs": -31,
