@@ -3,6 +3,18 @@
 // tronco de bloco, braços de bloco com mão redonda, calça escura e sapato marrom. Mesma interface do elenco.js.
 import * as THREE from "./lib/three.module.js";
 
+// sigla bordada no bolso da camisa social (azul-marinho com traço dourado)
+const _siglas = {};
+function texSigla(txt) {
+  if (_siglas[txt]) return _siglas[txt];
+  const c = document.createElement("canvas"); c.width = 256; c.height = 150; const x = c.getContext("2d");
+  x.textAlign = "center"; x.textBaseline = "middle"; x.font = '900 104px Poppins, "Arial Black", Arial, sans-serif';
+  x.lineWidth = 10; x.strokeStyle = "rgba(255,255,255,0.85)"; x.strokeText(txt, 128, 66);
+  x.fillStyle = "#1f2b42"; x.fillText(txt, 128, 66);
+  x.fillStyle = "#c9a23a"; x.beginPath(); x.roundRect(58, 124, 140, 14, 7); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return (_siglas[txt] = t);
+}
+
 // acabamento liso e "macio" (tecido e pele com leve brilho de borda), sem aspecto de pintura chapada
 const M = (c, r = 0.75) => new THREE.MeshPhysicalMaterial({ color: c, roughness: Math.min(0.9, r), metalness: 0, sheen: 0.45, sheenRoughness: 0.55, sheenColor: new THREE.Color("#ffffff"), clearcoat: r < 0.7 ? 0.12 : 0, clearcoatRoughness: 0.6 });
 const B = (c) => new THREE.MeshBasicMaterial({ color: c });
@@ -125,7 +137,12 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const cc = escurecer(P.camisa, 0.9);
     const car = new THREE.Mesh(new THREE.BoxGeometry(0.12, TR - 0.3, 0.03), M(cc)); car.position.set(0, BASE + 0.3 + (TR - 0.3) / 2, FRENTE + 0.01); corpo.add(car);
     for (let i = 0; i < 4; i++) { const bt = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), M("#fafafa", 0.3)); bt.position.set(0, BASE + 0.5 + i * (TR - 0.8) / 3, FRENTE + 0.03); bt.scale.z = 0.5; corpo.add(bt); }
-    const bolso = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.03), M(cc)); bolso.position.set(-0.44, TOPO - 0.7, FRENTE + 0.01); corpo.add(bolso);
+    // bolso no peito esquerdo (lado +x do boneco) com a sigla PH bordada
+    const bolso = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.03), M(cc)); bolso.position.set(0.44, TOPO - 0.7, FRENTE + 0.01); corpo.add(bolso);
+    if (P.sigla !== false) {
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.2), new THREE.MeshStandardMaterial({ map: texSigla(P.sigla || "PH"), transparent: true, roughness: 0.7 }));
+      sg.position.set(0.44, TOPO - 0.62, FRENTE + 0.03); corpo.add(sg);
+    }
   }
   if (P.gola || P.gravata) {
     for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.18, 0.06), M("#ffffff")); c.position.set(sx * 0.18, TOPO - 0.12, FRENTE + 0.01); c.rotation.z = sx * -0.5; corpo.add(c); }
@@ -136,7 +153,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const gr = new THREE.Mesh(new THREE.BoxGeometry(0.22, lg, 0.05), M(P.gravata, 0.5)); gr.position.set(0, TOPO - 0.3 - lg / 2, FRENTE + 0.02); corpo.add(gr);
     const ponta = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.001, 0.22, 4), M(P.gravata, 0.5)); ponta.rotation.y = Math.PI / 4; ponta.scale.z = 0.3; ponta.position.set(0, TOPO - 0.3 - lg - 0.1, FRENTE + 0.02); corpo.add(ponta);
   }
-  if (P.cracha) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.03), B("#ffffff")); c.position.set(0.48, TOPO - 0.62, FRENTE + 0.01); corpo.add(c); }
+  if (P.cracha) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.03), B("#ffffff")); c.position.set(ROUPA === "social" ? -0.48 : 0.48, TOPO - 0.62, FRENTE + 0.01); corpo.add(c); }
   const pescoco = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.4, 14), M(P.pele)); pescoco.position.y = TOPO + 0.12; corpo.add(pescoco);
 
   const pernas = [];

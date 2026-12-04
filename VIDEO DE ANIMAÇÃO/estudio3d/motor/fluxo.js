@@ -441,13 +441,70 @@ function cadeira(g, x, z, ry = 0, cor = "#2f3a4f") {
   const c = new THREE.Group(); caixa(c, 0.9, 0.14, 0.9, cor, 0, 0.9, 0); caixa(c, 0.9, 1.0, 0.12, cor, 0, 1.45, -0.42); caixa(c, 0.1, 0.9, 0.1, "#4a4f58", 0, 0.45, 0);
   c.position.set(x, 0, z); c.rotation.y = ry; g.add(c);
 }
+// estante elaborada: móvel de madeira com veio, laterais e prateleiras com borda frontal e contorno, rodapé e cornija;
+// conteúdo variado por prateleira (livros de alturas e larguras diferentes com faixas na lombada, alguns inclinados,
+// pastas com etiqueta, apoios de livro, vasinho de planta, porta-retrato e caixa organizadora)
+let _texMadeiraEst = null;
+function texMadeiraEstante() {
+  if (_texMadeiraEst) return _texMadeiraEst;
+  const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d");
+  x.fillStyle = "#9a6a43"; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${i % 2 ? "70,40,20" : "200,150,100"},${0.08 + (i % 5) * 0.03})`; x.lineWidth = 1 + (i % 3); x.beginPath(); const y0 = (i * 37) % 256; x.moveTo(0, y0); x.bezierCurveTo(80, y0 + 6 * Math.sin(i), 170, y0 - 6 * Math.cos(i), 256, y0 + 3); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return (_texMadeiraEst = t);
+}
 function estantePastas(g, x, z, { larg = 6, prat = 4, ry = 0 } = {}) {
-  const e = new THREE.Group(), cores = ["#d9534f", "#f0ad4e", "#5cb85c", "#428bca", "#8e6bbf", "#f7d774"];
-  caixa(e, larg, prat * 1.5 + 0.2, 1.0, "#e9e4da", 0, (prat * 1.5 + 0.2) / 2, -0.1);
+  const e = new THREE.Group(), alt = prat * 1.5 + 0.35, prof = 1.0;
+  let sem = Math.abs(Math.round(x * 13 + z * 7)) + 1; const rnd = () => { sem = (sem * 16807) % 2147483647; return sem / 2147483647; };
+  const mad = new THREE.MeshPhysicalMaterial({ map: texMadeiraEstante(), roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.4 });
+  const madEsc = MAT("#5a3a22", 0.7), linha = "#2a1a10";
+  const peca = (w, h, d, px, py, pz, m = mad, cont = true) => { const k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); k.position.set(px, py, pz); e.add(k); if (cont) contornoDe(k, linha, 1.015); return k; };
+  peca(larg - 0.1, alt, 0.06, 0, alt / 2, -prof / 2 + 0.03, madEsc, false); // fundo escuro
+  for (const sx of [-1, 1]) peca(0.14, alt + 0.1, prof, sx * (larg / 2 - 0.07), (alt + 0.1) / 2, 0);
+  peca(larg + 0.3, 0.16, prof + 0.16, 0, alt + 0.15, 0.03); // cornija
+  peca(larg + 0.1, 0.06, prof + 0.06, 0, alt + 0.26, 0.03);
+  peca(larg - 0.1, 0.22, 0.06, 0, 0.11, prof / 2 - 0.05, madEsc, false); // rodapé recuado
+  const cores = ["#b33a3a", "#d98b2b", "#2f7d4a", "#2b4c7e", "#6b4c9a", "#c9a23a", "#1f6f78", "#8a2f4f", "#e8e2d4"];
+  const matLivro = cores.map((c) => MAT(c, 0.6)), ouro = MAT("#e0b23a", 0.35), branco = MAT("#f6f3ec", 0.5);
+  const geoLivro = new THREE.BoxGeometry(1, 1, 1);
   for (let p = 0; p < prat; p++) {
-    caixa(e, larg - 0.2, 0.1, 0.95, "#d6cfc2", 0, 0.2 + p * 1.5, 0.05);
-    for (let k = 0; k < Math.floor((larg - 0.6) / 0.38); k++) caixa(e, 0.3, 1.1, 0.8, cores[(k + p * 2) % 6], -larg / 2 + 0.45 + k * 0.38, 0.8 + p * 1.5, 0.12, 0.6);
+    const y0 = 0.25 + p * 1.5;
+    peca(larg - 0.24, 0.1, prof - 0.08, 0, y0, 0); // prateleira
+    peca(larg - 0.24, 0.12, 0.05, 0, y0 - 0.01, prof / 2 - 0.06); // borda frontal
+    const tipo = p % 3; let cx = -larg / 2 + 0.25; const fim = larg / 2 - 0.25;
+    const livro = (w, h, d, m, incl = 0) => {
+      const k = new THREE.Mesh(geoLivro, m); k.scale.set(w, h, d);
+      const px = cx + w / 2 + (incl ? Math.sin(Math.abs(incl)) * h / 2 : 0);
+      k.position.set(px, y0 + 0.05 + h / 2 * Math.cos(incl), 0.05); k.rotation.z = -incl; e.add(k);
+      if (rnd() < 0.7) for (const fy of [0.3, -0.3]) { const f = new THREE.Mesh(geoLivro, ouro); f.scale.set(w * 1.02, 0.04, 0.02); f.position.set(0, fy * h, d / 2 + 0.005); f.scale.divide(k.scale); f.position.divide(k.scale); k.add(f); }
+      cx += w + (incl ? h * Math.sin(Math.abs(incl)) : 0) + 0.015;
+    };
+    // apoio de livro no começo
+    peca(0.05, 0.55, 0.45, cx + 0.03, y0 + 0.33, 0.05, MAT("#2f3440", 0.4), false); peca(0.3, 0.04, 0.45, cx + 0.15, y0 + 0.07, 0.05, MAT("#2f3440", 0.4), false); cx += 0.1;
+    let extra = 0;
+    while (cx < fim - 0.5) {
+      if (tipo === 1 && extra === 0 && cx > -larg / 2 + 1.6) { // pastas com etiqueta
+        for (let k = 0; k < 4 && cx < fim - 0.5; k++) { const m = matLivro[(p + k) % 4 + 1]; const w = 0.26; const pa = new THREE.Mesh(geoLivro, m); pa.scale.set(w, 1.15, 0.82); pa.position.set(cx + w / 2, y0 + 0.05 + 0.575, 0.06); e.add(pa);
+          const et = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.34, 0.01), branco); et.position.set(cx + w / 2, y0 + 0.78, 0.475); e.add(et);
+          const fu = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 12), MAT("#1b1f27")); fu.rotation.x = Math.PI / 2; fu.position.set(cx + w / 2, y0 + 0.35, 0.475); e.add(fu); cx += w + 0.02; }
+        extra = 1; continue;
+      }
+      if (extra === 0 && tipo !== 1 && rnd() < 0.08 && cx < fim - 1.2) { // espaço com objeto decorativo
+        if (tipo === 0) { // vasinho
+          const v = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.32, 16), MAT("#f2efe9", 0.4)); v.position.set(cx + 0.3, y0 + 0.21, 0.05); e.add(v); contornoDe(v, linha, 1.05);
+          for (let k = 0; k < 6; k++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), MAT(["#3f8f4a", "#4fa358", "#2f7d3d"][k % 3], 0.7)); f.scale.set(1, 1.6, 0.7); f.position.set(cx + 0.3 + Math.sin(k * 1.1) * 0.12, y0 + 0.48 + (k % 2) * 0.1, 0.05 + Math.cos(k * 1.1) * 0.08); f.rotation.z = Math.sin(k * 1.1) * 0.6; e.add(f); }
+        } else { // porta-retrato
+          const q = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.62, 0.05), MAT("#2f3440", 0.4)); q.position.set(cx + 0.3, y0 + 0.37, 0.1); q.rotation.x = -0.12; e.add(q);
+          const ft = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.52), MAT("#9fc6e8", 0.5)); ft.position.z = 0.03; q.add(ft);
+          const so = new THREE.Mesh(new THREE.CircleGeometry(0.08, 16), MAT("#f7d774")); so.position.set(0.08, 0.12, 0.035); q.add(so);
+        }
+        cx += 0.62; extra = 1; continue;
+      }
+      const h = 0.75 + rnd() * 0.45, w = 0.13 + rnd() * 0.14, d = 0.6 + rnd() * 0.2;
+      const incl = rnd() < 0.05 ? 0.28 : 0;
+      livro(w, h, d, matLivro[Math.floor(rnd() * cores.length)], incl);
+    }
   }
+  e.traverse((m) => { if (m.isMesh && m.material.side !== THREE.BackSide) { m.castShadow = true; m.receiveShadow = true; } });
   e.position.set(x, 0, z); e.rotation.y = ry; g.add(e);
 }
 function pendente(g, x, z, y = 9) { caixa(g, 0.04, 10 - y, 0.04, "#333", x, y + (10 - y) / 2, z); const l = new THREE.Mesh(new THREE.ConeGeometry(0.6, 0.6, 16, 1, true), MAT("#2f3440")); l.position.set(x, y, z); g.add(l); const b = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff3c4" })); b.position.set(x, y - 0.25, z); g.add(b); }
