@@ -200,6 +200,10 @@ def resolver(R, toks, D):
             tt["t0"] = round(quando(tt.get("em"), c["t0"]) + tt.get("mais", 0), 3)
             tt["t1"] = round(quando(tt["ate"]) if tt.get("ate") else c["t1"], 3)
         c["titulo"] = tits
+        av = c.get("avanca")  # ▶▶ no canto: o tempo passando
+        if av:
+            av = av if isinstance(av, dict) else {}
+            c["avanca"] = {"t0": round(quando(av.get("em"), c["t0"]), 3), "t1": round(quando(av["ate"]) if av.get("ate") else c["t1"], 3)}
     return cenas
 
 
@@ -257,6 +261,16 @@ def sfx(nome):
         r = np.convolve(rng.standard_normal(n), np.ones(60) / 60, mode="same")
         y = r * env(n, 0.01, 0.12)
         return y / (np.abs(y).max() + 1e-9) * 0.4
+    if nome == "rebobina":  # fita voltando: chiado com tom que cai rápido
+        n = int(0.7 * SR); t = np.arange(n) / SR
+        f = 2400 * np.exp(-t * 3) + 300
+        tom = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.12
+        r = np.convolve(rng.standard_normal(n), np.ones(6) / 6, mode="same") * 0.25
+        return (tom + r) * np.minimum(1, t / 0.03) * np.minimum(1, (0.7 - t) / 0.15)
+    if nome == "brilho":
+        n = int(0.9 * SR); t = np.arange(n) / SR
+        y = sum(np.sin(2 * np.pi * f * t) * np.exp(-((t - d) / 0.12) ** 2) for f, d in [(1568, 0.05), (2093, 0.15), (2637, 0.25), (3136, 0.35)])
+        return y * 0.16
     if nome == "moeda":
         n = int(0.6 * SR); t = np.arange(n) / SR
         return (np.sin(2 * np.pi * 2093 * t) + np.sin(2 * np.pi * 2637 * t) * (t > 0.08)) * env(n, 0.001, 0.15) * 0.25
@@ -268,6 +282,15 @@ def eventos_sonoros(cenas):
     for ci, c in enumerate(cenas):
         if ci > 0:
             ev.append((c["t0"] - 0.15, "whoosh"))
+        if c.get("transicao") == "volta":
+            ev.append((c["t0"] - 0.3, "rebobina"))
+        if c.get("transicao") == "clarao":
+            ev.append((c["t0"] - 0.12, "brilho"))
+        for o in c.get("objetos", []):
+            for an in o.get("anim", []):
+                if an.get("tipo") == "enche":
+                    for k in range(8):
+                        ev.append((an["t"] + k * an.get("dur", 2) / 8, "pop"))
         for o in c.get("objetos", []):
             e = o.get("entra")
             if e:
@@ -338,7 +361,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade") if k in R}}
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo") if k in R}}
     divs = "\n".join(f'      <div id="lg{i}" class="leg clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
     js = "\n".join(f'      tl.fromTo("#lg{i}", {{ scale: 0.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2)" }}, {s});' for i, (s, d, h) in enumerate(legs))
     # títulos (cartela grande no alto, com linha de apoio menor), como nos vídeos de curiosidade
@@ -351,6 +374,23 @@ def escrever_projeto(R, cenas, legs, proj, D):
             divs += f'\n      <div id="tt{k}" class="tit clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}">{tt["texto"]}</div>{sub}</div>'
             js += f'\n      tl.fromTo("#tt{k}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }}, {tt["t0"]});'
             k += 1
+    # transições com sentido: ◀◀ (volta no tempo), clarão (algo muda de nome), ▶▶ (o tempo passa)
+    for ci, c in enumerate(cenas):
+        tr = c.get("transicao")
+        if tr == "volta":
+            a = round(c["t0"] - 0.3, 3)
+            divs += f'\n      <div id="rw{ci}" class="rew clip" data-start="{a}" data-duration="0.85"><div class="ic">◀◀</div></div>'
+            js += f'\n      tl.fromTo("#rw{ci}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12 }}, {a}); tl.to("#rw{ci}", {{ opacity: 0, duration: 0.25 }}, {a + 0.6});'
+            js += f'\n      tl.fromTo("#rw{ci} ", {{ backgroundPositionY: "0px" }}, {{ backgroundPositionY: "-240px", duration: 0.85, ease: "none" }}, {a});'
+        elif tr == "clarao":
+            a = round(c["t0"] - 0.12, 3)
+            divs += f'\n      <div id="fl{ci}" class="flash clip" data-start="{a}" data-duration="0.6"></div>'
+            js += f'\n      tl.fromTo("#fl{ci}", {{ opacity: 0 }}, {{ opacity: 0.95, duration: 0.12 }}, {a}); tl.to("#fl{ci}", {{ opacity: 0, duration: 0.45 }}, {a + 0.13});'
+        av = c.get("avanca")
+        if av:
+            d = max(0.3, av["t1"] - av["t0"])
+            divs += f'\n      <div id="ff{ci}" class="ff clip" data-start="{av["t0"]}" data-duration="{d:.3f}">▶▶</div>'
+            js += f'\n      tl.fromTo("#ff{ci}", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)" }}, {av["t0"]});'
     html = f"""<!doctype html>
 <html lang="pt-BR">
   <head>
@@ -373,7 +413,13 @@ def escrever_projeto(R, cenas, legs, proj, D):
       .tit {{ position: absolute; left: 40px; width: {W - 80}px; text-align: center; font-family: "Poppins", sans-serif; transform-origin: 50% 50%; }}
       .tit .tx {{ font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase;
         -webkit-text-stroke: 9px #2a1608; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.25); }}
-      .tit .sub {{ margin-top: 8px; font-weight: 800; font-size: 36px; color: #fff; -webkit-text-stroke: 7px #10131a; paint-order: stroke fill; }}
+      .tit .sub {{ margin-top: 10px; font-weight: 800; font-size: 46px; color: #fff; -webkit-text-stroke: 7px #10131a; paint-order: stroke fill; }}
+      .rew {{ position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.0) 0 34px, rgba(255,255,255,.55) 34px 40px); }}
+      .rew .ic {{ position: absolute; left: 0; width: {W}px; top: {H // 2 - 110}px; text-align: center; font-size: 150px; color: #fff; letter-spacing: -.12em;
+        text-shadow: 0 0 18px rgba(0,0,0,.35); font-family: "DejaVu Sans", sans-serif; }}
+      .flash {{ position: absolute; inset: 0; background: #fff; }}
+      .ff {{ position: absolute; right: 70px; top: {int(H * 0.43)}px; font-size: 96px; color: #ffd21f; letter-spacing: -.14em; font-family: "DejaVu Sans", sans-serif;
+        -webkit-text-stroke: 5px #2a1608; paint-order: stroke fill; transform-origin: 50% 50%; }}
     </style>
   </head>
   <body>

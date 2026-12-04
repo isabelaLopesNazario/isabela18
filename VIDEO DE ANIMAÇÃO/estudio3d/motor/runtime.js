@@ -9,13 +9,15 @@ import { criarPH, contornar, OPC } from "./elenco_ph.js";
 import { criarBranco } from "./elenco_branco.js";
 import { criarObjeto, criarCenario } from "./objetos.js";
 import { criarMundo } from "./elenco_mundo.js";
-import "./mundo.js"; // kit low-poly dos vídeos de curiosidade (registra objetos e cenários)
+import "./mundo.js";
+import "./fluxo.js"; // mundo vivo, etiquetas em pílula, números que viram objetos // kit low-poly dos vídeos de curiosidade (registra objetos e cenários)
 
 const R = window.__ROTEIRO;
 const W = R.largura || 1080, H = R.altura || 1920;
 const ESTILO = R.estilo || "ph";          // ph (padrão da referência) | palito | bloco
 OPC.contorno = R.contorno !== false;
 const PALITO = ESTILO === "palito", PH = ESTILO === "ph", BRANCO = ESTILO === "branco", MUNDO = ESTILO === "mundo";
+const VIVO = !!R.vivo, VOO = !!R.voo; // cores vivas com céu azul / câmera que "voa" de uma cena para a outra (sem corte seco)
 const MAX_PLANO = Math.min(2, R.max_plano || 1.9);
 const canvas = document.getElementById("cena");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -134,13 +136,14 @@ function montarCena(C, ci) {
   const gradiente = Array.isArray(ceuDef);
   const horizonte = gradiente ? ceuDef[1] : ceuDef;
   const ceu = gradiente ? ceuDegrade(ceuDef[0], ceuDef[1]) : new THREE.Color(ceuDef);
-  scene.background = PH ? CEU_PH : ceu;
-  if (!cen.userData.semNevoa) scene.fog = new THREE.Fog(PH ? "#e6eef4" : horizonte, MUNDO ? 160 : PH ? 110 : 45, MUNDO ? 520 : PH ? 320 : 100);
+  const CEU_FIXO = PH && !VIVO;
+  scene.background = CEU_FIXO ? CEU_PH : ceu;
+  if (!cen.userData.semNevoa) scene.fog = new THREE.Fog(CEU_FIXO ? "#e6eef4" : horizonte, MUNDO ? 160 : PH ? 110 : 45, MUNDO ? 520 : PH ? 320 : 100);
   aplicarToon(cen, false);
   scene.add(cen);
   const fundo = new THREE.Group(); fundo.add(cen); scene.add(fundo);
-  scene.add(new THREE.HemisphereLight("#ffffff", MUNDO ? "#a9b89a" : PH || BRANCO ? "#cfd6de" : "#b9c4d0", MUNDO ? 1.55 : BRANCO ? 1.9 : PH ? 2.1 : 1.25));
-  const sol = new THREE.DirectionalLight("#fff3df", MUNDO ? 2.5 : BRANCO ? 2.0 : PH ? 1.7 : 2.6); sol.position.set(MUNDO ? -9 : 7, 16, 12);
+  scene.add(new THREE.HemisphereLight("#ffffff", VIVO ? "#b5d69a" : MUNDO ? "#a9b89a" : PH || BRANCO ? "#cfd6de" : "#b9c4d0", MUNDO ? 1.55 : BRANCO ? 1.9 : PH ? 2.1 : 1.25));
+  const sol = new THREE.DirectionalLight("#fff3df", VIVO ? 2.3 : MUNDO ? 2.5 : BRANCO ? 2.0 : PH ? 1.7 : 2.6); sol.position.set(MUNDO ? -9 : 7, 16, 12);
   sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05;
   Object.assign(sol.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, far: 80 }); scene.add(sol);
 
@@ -202,7 +205,7 @@ function montarCena(C, ci) {
   for (const o of objetos) if (!o.cenario) caixa.union(o.caixa);
   if (caixa.isEmpty()) caixa.set(new THREE.Vector3(-3, 0, -1), new THREE.Vector3(3, 5, 1));
   const geral = enquadrar(caixa, cam, C.camera?.margem ?? 1.06);
-  return { C, ci, scene, fundo, cam, atores, objetos, fgMats, geral, ceu: PH ? CEU_PH : ceu, planos: planejar(C, ci, atores, objetos) };
+  return { C, ci, scene, fundo, cam, atores, objetos, fgMats, geral, ceu: CEU_FIXO ? CEU_PH : ceu, planos: planejar(C, ci, atores, objetos) };
 }
 
 // distância para caber a caixa no quadro vertical (com espaço para a legenda embaixo)
@@ -297,6 +300,10 @@ function atualizarObjeto(O, t) {
       const v = ease((t - a.t) / (a.dur || 2)), [px = 0, py = 0, pz = 0] = a.para || [];
       dx += (px - O.base.x) * v; dy += (py - O.base.y) * v; O._dz = (pz - O.base.z) * v;
     }
+    if (a.tipo === "enche" && O.obj.userData.itens) { // os itens aparecem um a um (ex.: 97 de 100)
+      const it = O.obj.userData.itens, v = Math.max(0, (t - a.t) / (a.dur || 2));
+      it.forEach((m, j) => { const u = v * it.length - j; m.scale.setScalar(u <= 0 ? 0.0001 : Math.max(0.0001, back(Math.min(1, u / 3)))); });
+    }
     if (a.tipo === "carimba" && t >= a.t) { const v = (t - a.t) / 0.5; dy += v < 1 ? (v < 0.5 ? -ease(v * 2) * 1.2 : -(1 - ease((v - 0.5) * 2)) * 1.2) : 0; }
   }
   O.grupo.scale.set(esc * k, esc * k * ky, esc * k);
@@ -344,7 +351,7 @@ function atualizarCamera(S, t) {
   }
   // movimento contínuo: aproxima, gira e sobe um pouco ao longo do plano + "soco" leve no corte
   const giro = -P.lado * 0.22 * (u - 0.5);
-  const dolly = 1.07 - 0.1 * u;
+  const dolly = VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
   const soco = (1 - ease((t - P.t0) / 0.35)) * 0.05;
   const dd = dist * (dolly + soco);
   S.cam.fov = fov; S.cam.updateProjectionMatrix();
@@ -363,12 +370,33 @@ function renderAt(t) {
   }
   for (const o of S.objetos) atualizarObjeto(o, t);
   const P = atualizarCamera(S, t);
+  // câmera que voa: no fim da cena gira rápido para o lado, a próxima chega girando do outro lado (sem corte seco)
+  let chicote = 0;
+  if (VOO) {
+    const prox = CENAS[S.ci + 1], dirDe = (i) => (i % 2 ? 1 : -1); // direção do giro na passagem i -> i+1
+    const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 0.2)) / 0.2)) : 0;
+    const chega = S.ci > 0 && !S.C.corte ? Math.max(0, 1 - (t - S.C.t0) / 0.28) : 0;
+    const giro = sai > 0 ? dirDe(S.ci) * sai * sai : chega > 0 ? -dirDe(S.ci - 1) * chega * chega : 0;
+    if (giro) { S.cam.rotateY(giro * 0.85); chicote = Math.abs(giro); }
+  }
+  if (chicote > 0.06) { // quadro inteiro borrado na direção do movimento
+    for (const m of S.fgMats) { m.colorWrite = true; m.depthWrite = true; }
+    S.fundo.visible = true; S.scene.background = S.ceu;
+    renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
+    const f = 1.5 + chicote * 9;
+    for (let i = 0; i < 3; i++) {
+      blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(f / BW, 0); passar(blurMat, rtB);
+      blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(f * 0.6 / BW, 0); passar(blurMat, rtA);
+    }
+    copiaMat.uniforms.tex.value = rtA.texture; passar(copiaMat, null);
+    return;
+  }
 
   // 1) fundo (cenário + sombras dos personagens) em baixa resolução, desfocado
   for (const m of S.fgMats) { m.colorWrite = false; m.depthWrite = false; }
   S.fundo.visible = true; S.scene.background = S.ceu;
   renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
-  const forca = MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : P.tipo === "geral" ? 0.8 : 1.6; // maquete: a cidade aparece nítida no plano geral
+  const forca = MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : VIVO ? (P.tipo === "geral" ? 0.25 : 0.8) : P.tipo === "geral" ? 0.8 : 1.6; // maquete: a cidade aparece nítida no plano geral
   for (let i = 0; i < 2; i++) {
     blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(forca / BW, 0); passar(blurMat, rtB);
     blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(0, forca / BH); passar(blurMat, rtA);

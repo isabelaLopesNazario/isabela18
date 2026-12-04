@@ -1,0 +1,956 @@
+{
+ "titulo": "Contabilidade não é só guia de imposto (fluxo)",
+ "nome_saida": "phcont_contabilidade_97_fluxo.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "arquivo": "../contabilidade_97/bruto.mov",
+  "inicio": 0,
+  "fim": 28.7
+ },
+ "final": {
+  "video": "../contabilidade_97/bruto.mov",
+  "inicio": 30.4,
+  "fim": 32.1,
+  "lento": 0.5,
+  "segura": 1.2
+ },
+ "legenda": {
+  "palavras": 1,
+  "topo": 1300,
+  "tamanho": 100,
+  "cor_destaque": "#ff8a1f"
+ },
+ "musica": true,
+ "musica_lufs": -31,
+ "cenas": [
+  {
+   "fala": "Contabilidade não é só *guia* de *imposto.*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executivo",
+     "pos": [
+      -1.2,
+      1.6
+     ],
+     "rot": 0.3,
+     "segura": {
+      "tipo": "documento",
+      "props": {
+       "titulo": "GUIA"
+      },
+      "escala": 0.5
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "imposto",
+       "pose": "confuso"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "documento",
+     "props": {
+      "titulo": "IMPOSTO",
+      "alerta": true
+     },
+     "pos": [
+      1.8,
+      4.6,
+      0.8
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0.1
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "guia"
+     },
+     "anim": [
+      {
+       "tipo": "flutua"
+      }
+     ]
+    },
+    {
+     "tipo": "predio",
+     "props": {
+      "nome": "SUA EMPRESA",
+      "cor": "#e08a2e",
+      "telhado": "#b8601f"
+     },
+     "pos": [
+      2,
+      0,
+      -8
+     ],
+     "escala": 2.2,
+     "fundo": true
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "SÓ IMPOSTO?",
+      "cor": "#d9342b"
+     },
+     "pos": [
+      1.6,
+      3.2,
+      1.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "imposto"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "CONTABILIDADE",
+    "sub": "não é só guia de imposto",
+    "cor": "#ff7a1a",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto"
+    ],
+    "margem": 1.15
+   }
+  },
+  {
+   "fala": "Empresa que *fatura* bem precisa de um *balanço* *confiável*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -2.3,
+      1.4
+     ],
+     "rot": 0.4,
+     "segura": {
+      "tipo": "vareta",
+      "mao": "D"
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "balanço",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "grafico",
+     "props": {
+      "valores": [
+       0.35,
+       0.6,
+       0.85,
+       1.1
+      ]
+     },
+     "pos": [
+      1.6,
+      0,
+      -0.4
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "entra": {
+      "modo": "sobe",
+      "em": "fatura"
+     }
+    },
+    {
+     "tipo": "documento",
+     "props": {
+      "titulo": "BALANÇO"
+     },
+     "pos": [
+      0.4,
+      5.6,
+      1.0
+     ],
+     "rot": [
+      0,
+      -0.2,
+      0.05
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "balanço"
+     },
+     "anim": [
+      {
+       "tipo": "flutua"
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "CONFIÁVEL",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      1.6,
+      7.0,
+      1.2
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "confiável"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "BALANÇO",
+    "sub": "para empresa que fatura bem",
+    "cor": "#2fae4a",
+    "em": "balanço"
+   }
+  },
+  {
+   "fala": "para o *banco,* *investidor* e *licitação.*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executivo",
+     "pos": [
+      -2.6,
+      2.4
+     ],
+     "rot": 0.4,
+     "segura": {
+      "tipo": "documento",
+      "props": {
+       "titulo": "BALANÇO"
+      },
+      "escala": 0.45
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "licitação",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "predio",
+     "props": {
+      "nome": "BANCO",
+      "cor": "#2a9d4a",
+      "telhado": "#1f7a3a",
+      "colunas": true
+     },
+     "pos": [
+      -1.5,
+      0,
+      -5
+     ],
+     "escala": 1.6,
+     "entra": {
+      "modo": "sobe",
+      "em": "banco"
+     }
+    },
+    {
+     "tipo": "escritorio_vidro",
+     "props": {
+      "nome": "INVESTIDOR",
+      "cor": "#4a4f63"
+     },
+     "pos": [
+      4.5,
+      0,
+      -6
+     ],
+     "escala": 1.0,
+     "entra": {
+      "modo": "sobe",
+      "em": "investidor"
+     }
+    },
+    {
+     "tipo": "predio",
+     "props": {
+      "nome": "LICITAÇÃO",
+      "cor": "#3f7fc4",
+      "telhado": "#2b5c93",
+      "colunas": true,
+      "bandeira": "brasil"
+     },
+     "pos": [
+      10,
+      0,
+      -7
+     ],
+     "escala": 1.6,
+     "entra": {
+      "modo": "sobe",
+      "em": "licitação"
+     }
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 0.85
+   },
+   "titulo": {
+    "texto": "QUEM PEDE O BALANÇO",
+    "cor": "#ff7a1a",
+    "em": "inicio"
+   }
+  },
+  {
+   "fala": "E precisa de alguém que *conheça* o *negócio,*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -1.4,
+      1.8
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "negócio",
+       "pose": "aponta"
+      }
+     ]
+    },
+    {
+     "tipo": "executivo",
+     "pos": [
+      1.4,
+      1.6
+     ],
+     "rot": -0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "negócio",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "predio",
+     "props": {
+      "nome": "SUA EMPRESA",
+      "cor": "#e08a2e",
+      "telhado": "#b8601f"
+     },
+     "pos": [
+      0,
+      0,
+      -5
+     ],
+     "escala": 2.2
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "CONHECE O NEGÓCIO",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      0,
+      5.6,
+      2.4
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "conheça"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto"
+    ],
+    "margem": 1.2
+   },
+   "titulo": {
+    "texto": "ALGUÉM QUE CONHEÇA",
+    "sub": "o seu negócio",
+    "cor": "#2fae4a",
+    "em": "inicio"
+   }
+  },
+  {
+   "fala": "não de um *atendimento* que muda de *pessoa* todo *mês.*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executivo",
+     "pos": [
+      -2.4,
+      2.4
+     ],
+     "rot": 0.45,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "pessoa",
+       "pose": "confuso"
+      },
+      {
+       "em": "mês",
+       "pose": "assustado"
+      }
+     ]
+    },
+    {
+     "tipo": "atendimento",
+     "pos": [
+      1.2,
+      -0.7
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "balcao",
+     "props": {
+      "cor": "#7a7f8c",
+      "tela": "CHAMADO"
+     },
+     "pos": [
+      1.2,
+      0,
+      0.6
+     ],
+     "rot": [
+      0,
+      -0.2,
+      0
+     ],
+     "entra": {
+      "modo": "sobe",
+      "em": "atendimento"
+     }
+    },
+    {
+     "tipo": "calendario",
+     "props": {
+      "texto": "TODO MÊS"
+     },
+     "pos": [
+      3.6,
+      6.6,
+      1.0
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "mês"
+     },
+     "anim": [
+      {
+       "tipo": "flutua"
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "OUTRA PESSOA",
+      "cor": "#d9342b"
+     },
+     "pos": [
+      1.2,
+      5.2,
+      1.4
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "pessoa"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "MUDA TODO MÊS",
+    "cor": "#ff7a1a",
+    "em": "atendimento"
+   },
+   "avanca": {
+    "em": "pessoa"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto",
+     "geral"
+    ],
+    "margem": 1.15
+   }
+  },
+  {
+   "fala": "*Imagina* ter tudo *organizado,* *relatórios* na *mão* quando precisar,",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executivo",
+     "pos": [
+      -1.6,
+      1.4
+     ],
+     "rot": 0.35,
+     "segura": {
+      "tipo": "documento",
+      "props": {
+       "titulo": "RELATÓRIO"
+      },
+      "escala": 0.55
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "relatórios",
+       "pose": "segura"
+      },
+      {
+       "em": "precisar",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "quadro",
+     "props": {
+      "linhas": [
+       "TUDO",
+       {
+        "t": "ORGANIZADO",
+        "fs": 90,
+        "cor": "#2a9d4a"
+       }
+      ]
+     },
+     "pos": [
+      1.8,
+      0,
+      -0.8
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "entra": {
+      "modo": "cai",
+      "em": "organizado"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "NA MÃO",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      -0.6,
+      6.6,
+      1.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "mão"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "transicao": "clarao",
+   "titulo": {
+    "texto": "TUDO ORGANIZADO",
+    "sub": "relatórios quando precisar",
+    "cor": "#2fae4a",
+    "em": "organizado"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto",
+     "geral"
+    ],
+    "margem": 1.15
+   }
+  },
+  {
+   "fala": "e uma *equipe* que conhece bem o *histórico* do seu *negócio.*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -2.4,
+      1.8
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "equipe",
+       "pose": "acena"
+      },
+      {
+       "em": "negócio",
+       "pose": "explica"
+      }
+     ]
+    },
+    {
+     "tipo": "analista",
+     "pos": [
+      0,
+      1.6
+     ],
+     "rot": 0,
+     "segura": {
+      "tipo": "documento",
+      "props": {
+       "titulo": "HISTÓRICO"
+      },
+      "escala": 0.45
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "histórico",
+       "pose": "segura"
+      }
+     ]
+    },
+    {
+     "tipo": "gerente",
+     "pos": [
+      2.4,
+      1.8
+     ],
+     "rot": -0.3,
+     "acoes": [
+      {
+       "em": "equipe",
+       "pose": "acena"
+      },
+      {
+       "em": "negócio",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "escritorio_vidro",
+     "props": {
+      "nome": "PH CONT"
+     },
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "escala": 1.6
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "HISTÓRICO",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      0,
+      5.4,
+      2.2
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "histórico"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "UMA EQUIPE",
+    "sub": "que conhece o seu histórico",
+    "cor": "#2fae4a",
+    "em": "equipe"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto",
+     "geral"
+    ],
+    "margem": 1.3
+   }
+  },
+  {
+   "fala": "E é por isso que *97%* dos nossos *clientes* continuam com a *gente.*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -2.4,
+      1.4
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "97%",
+       "pose": "aponta"
+      },
+      {
+       "em": "gente",
+       "pose": "comemora"
+      }
+     ]
+    },
+    {
+     "tipo": "executivo",
+     "pos": [
+      2.6,
+      1.0
+     ],
+     "rot": -0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "gente",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "grade_pessoas",
+     "props": {
+      "destaque": 97
+     },
+     "pos": [
+      0.2,
+      0,
+      -5.6
+     ],
+     "escala": 1.5,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio"
+     },
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "97%",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "97% FICAM",
+      "cor": "#e0b23a"
+     },
+     "pos": [
+      0.2,
+      3.6,
+      -5.0
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "clientes"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "97% DOS CLIENTES",
+    "sub": "continuam com a gente",
+    "cor": "#e0b23a",
+    "em": "97%"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto",
+     "geral"
+    ],
+    "margem": 1.05
+   }
+  },
+  {
+   "fala": "Conheça a *contabilidade* da *PH* *Cont.*",
+   "cenario": "vale",
+   "atores": [
+    {
+     "tipo": "executiva",
+     "pos": [
+      -1.2,
+      1.8
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      }
+     ]
+    },
+    {
+     "tipo": "analista",
+     "pos": [
+      1.2,
+      1.8
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "PH",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "escritorio_vidro",
+     "props": {
+      "nome": "PH CONT"
+     },
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "escala": 1.6,
+     "entra": {
+      "modo": "sobe",
+      "em": "contabilidade"
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "PH CONT",
+    "sub": "conheça a nossa contabilidade",
+    "cor": "#e0b23a",
+    "em": "contabilidade"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.4
+   }
+  }
+ ],
+ "qualidade": "alta",
+ "vivo": true,
+ "voo": true
+}
