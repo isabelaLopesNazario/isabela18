@@ -428,8 +428,8 @@ function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   // cabeça: grande e redonda
   const cab = new THREE.Group(); cab.position.y = TOPO + 1.22; corpo.add(cab);
   cab.add(new THREE.Mesh(new THREE.SphereGeometry(1.0, 40, 30), M(P.pele, 0.65)));
-  // cabelo: estilos "natural" (padrão, para o lado), "topete", "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
-  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "natural");
+  // cabelo: "topete_lado" (padrão, escolhido pela usuária), "natural", "topete", "topete_texturizado", "topete_classico", "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
+  const estilo = P.cabelo_estilo || (P.longo ? "longo" : "topete_lado");
   const MC = M(P.cabelo, 0.8);
   // casca de cabelo lisa (capacete), com a linha do cabelo desenhada por ângulo:
   // franja logo acima das sobrancelhas (um pouco de lado), cobre a ponta das orelhas e desce na nuca.
@@ -550,15 +550,15 @@ function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
 {
 const $ = (id) => document.getElementById(id);
 const NOMES = { laboratorio: "Laboratório", atendimento: "Atendimento", emissor: "Emissor", cadastro: "Cadastro", fiscal: "Fiscal", cavalheiro: "Cavalheiro", explorador: "Explorador", seringueiro: "Seringueiro", cientista: "Cientista", menina: "Menina", vovo: "Vovó", crianca: "Criança", trabalhador: "Trabalhador", executivo: "Executivo", executiva: "Executiva", analista: "Analista", gerente: "Gerente" };
-const ESTILOS = [["natural", "Natural"], ["topete", "Topete baixo"], ["topete_lado", "Topete de lado"], ["topete_texturizado", "Topete texturizado"], ["topete_classico", "Topete clássico"], ["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
+const ESTILOS = [["topete_lado", "Topete de lado"], ["natural", "Natural"], ["topete", "Topete baixo"], ["topete_texturizado", "Topete texturizado"], ["topete_classico", "Topete clássico"], ["cuia", "Cuia"], ["longo", "Longo"], ["rabo", "Rabo"], ["coque", "Coque"], ["black", "Black"], ["espetado", "Espetado"], ["careca", "Careca"]];
 const CABELOS = ["#1d1410", "#3a2616", "#6b4226", "#a8682e", "#e2b65a", "#9a9a9a", "#e8e8e8"];
 const POSES_UI = [["parado", "Sorrindo"], ["explica", "Falando"], ["aponta", "Apontando"], ["acena", "Acenando"], ["pensando", "Pensando"], ["confuso", "Confuso"], ["assustado", "Assustado"], ["comemora", "Comemorando"], ["triste", "Triste"]];
 const ROUPAS = [["comum", "Comum"], ["social", "Camisa social"], ["blazer", "Blazer"], ["terno", "Terno"]];
 const VISTAS = [["Frente", 0], ["3/4", -0.7], ["Perfil", -Math.PI / 2], ["Costas", Math.PI]];
-const PADRAO = { roupa: "comum", saia: false, lenco: false, cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "natural", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
+const PADRAO = { roupa: "comum", saia: false, lenco: false, cabeca: 1, olho: 1, tronco: 1, pernas: 1, escala: 1, cabelo_estilo: "topete_lado", chapeu: "", gola: false, cracha: false, jaleco: false, oculos: false, bigode: false, barba: false };
 
 let base = "laboratorio", P = {}, pose = "parado", tPose = 0, historico = [];
-const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].cabelo_estilo || (ELENCO_MUNDO[base].longo ? "longo" : "natural"), ...P });
+const estado = () => ({ ...PADRAO, ...ELENCO_MUNDO[base], cabelo_estilo: ELENCO_MUNDO[base].cabelo_estilo || (ELENCO_MUNDO[base].longo ? "longo" : "topete_lado"), ...P });
 
 // ---------- cena 3D
 const tela = $("tela"), palco = $("palco");
