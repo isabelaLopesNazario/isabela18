@@ -55,7 +55,7 @@ com a palavra de destaque em laranja. Exemplo completo: `exemplos/curiosidade_ne
   Troque cores com `"cores": {"camisa": "#...", "pele": "negra"}` (pele: `clara`, `media`, `morena`, `negra` ou cor).
   Corpo proporcional como na ficha (cabeça ≈ 1/4 da altura), com tronco, braços, pernas e sapatos arredondados (`RB`);
   `tronco`, `pernas`, `cabeca` e `olho` (1 = normal) mudam as proporções; penteados com `cabelo_estilo`: `topete_lado`
-  (padrão, topete baixo de lado), `natural` (curto e de lado), `topete` (baixo), `topete_texturizado`, `topete_classico`, `cuia`, `longo`,
+  (padrão, topete baixo de lado), `natural` (curto e de lado), `topete` (baixo), `topete_texturizado`, `topete_classico`, `cuia`, `longo` (liso, até os ombros),
   `rabo`, `coque`, `black`, `espetado`, `careca`; `barba`. Com `chapeu`, o cabelo é sempre `cuia`. Roupa de escritório com `roupa`: `social` (camisa social com
   botões, cinto e vinco na calça), `blazer`, `terno`; mais `gravata`, `casaco`, `saia`, `lenco` (cores ou `false`).
   Bases prontas de escritório: `executivo`, `executiva`, `analista`, `gerente`.

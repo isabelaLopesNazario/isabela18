@@ -486,10 +486,26 @@ function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     }
   }
   if (estilo === "topete_classico") casca({ franja: false, mecha: false, testa: 0.74, lado: 0.02, nuca: -0.5, topo: { h: 0.3, x: 0, y: 0.84, z: 0.52, largo: 0.22 } });
-  if (estilo === "longo") {
-    casca({ lado: -0.6, nuca: -1.2 });
-    const tras = new THREE.Mesh(new THREE.CapsuleGeometry(0.9, 1.1, 10, 24), MC); tras.position.set(0, -0.85, -0.42); tras.scale.set(1.15, 1, 0.5); cab.add(tras);
-    for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 1.2, 8, 14), MC); m.position.set(sx * 0.93, -0.65, 0.12); m.rotation.z = sx * 0.06; cab.add(m); }
+  if (estilo === "longo") { // liso, na altura dos ombros: topo de lado + uma "cortina" lisa que desce atrás e dos lados
+    casca({ franja: false, lateral: true, mecha: false, testa: 0.66, lado: -0.1, nuca: -0.4 });
+    const A = 1.02, ext = 1.13, int = 0.97, topo = 0.55, fim = -1.35; // abertura do rosto (rad), raios, altura
+    const forma = new THREE.Shape();
+    forma.absarc(0, 0, ext, Math.PI / 2 + A, Math.PI * 2.5 - A, false); // contorna por trás (o +y da forma vira a frente)
+    forma.absarc(0, 0, int, Math.PI * 2.5 - A, Math.PI / 2 + A, true);
+    const geo = new THREE.ExtrudeGeometry(forma, { depth: topo - fim, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.05, bevelSegments: 3, curveSegments: 48, steps: 10 });
+    geo.rotateX(Math.PI / 2); geo.translate(0, topo, 0); // extrusão vira altura (de topo até fim)
+    const pos = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      if (v.y > 0) { const f = Math.sqrt(Math.max(0.05, 1.21 - v.y * v.y)) / 1.1; v.x *= f; v.z *= f; } // acompanha a cabeça no alto
+      else { // cai liso e rente: mais fino atrás (perto da nuca), pontas abrindo de leve
+        const t = Math.min(1, -v.y / 1.35), pontas = 0.05 * Math.max(0, (-v.y - 1.05) / 0.3);
+        v.x *= 1 - 0.07 * t + pontas; v.z *= (v.z < 0 ? 1 - 0.28 * t : 1 - 0.05 * t) + pontas;
+      }
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.computeVertexNormals();
+    cab.add(new THREE.Mesh(geo, MC));
   }
   if (estilo === "rabo") {
     calota();
