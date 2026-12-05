@@ -461,7 +461,7 @@ const misturaMat = new THREE.ShaderMaterial({
   fragmentShader: "uniform sampler2D a; uniform sampler2D b; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(a, vUv), texture2D(b, vUv), k);\n#include <colorspace_fragment>\n}",
   depthTest: false, depthWrite: false,
 });
-const JUNTA = 0.4; // na troca de cena, as duas se misturam por ~8 quadros (sem salto)
+const JUNTA = 0.14; // na troca de cena, as duas se misturam por ~8 quadros (sem salto)
 
 function renderAt(t) {
   let S = CENAS[0];
