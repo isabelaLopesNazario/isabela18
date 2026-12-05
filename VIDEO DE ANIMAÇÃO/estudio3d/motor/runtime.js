@@ -464,6 +464,11 @@ const JUNTA = 0.4; // na troca de cena, as duas se misturam por ~8 quadros (sem 
 function renderAt(t) {
   let S = CENAS[0];
   for (const c of CENAS) if (t >= c.C.t0) S = c;
+  { // preto e branco (só a cena 3D; títulos e legenda continuam coloridos)
+    const pb = S.C.pb; let g = 0;
+    if (pb && t >= pb.t0 - 0.15 && t < pb.t1) g = Math.min(1, (t - (pb.t0 - 0.15)) / 0.15, (pb.t1 - t) / 0.2);
+    canvas.style.filter = g > 0.01 ? `grayscale(${g.toFixed(3)}) contrast(${(1 + 0.12 * g).toFixed(3)})` : "";
+  }
   const { P, chicote } = prepararCena(S, t);
   if (chicote > 0.06) {
     // vizinha para misturar: a próxima (pouco antes da troca) ou a anterior (logo depois)

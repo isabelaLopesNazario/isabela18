@@ -248,6 +248,10 @@ def resolver(R, toks, D):
         if av:
             av = av if isinstance(av, dict) else {}
             c["avanca"] = {"t0": round(quando(av.get("em"), c["t0"]), 3), "t1": round(quando(av["ate"]) if av.get("ate") else c["t1"], 3)}
+        pb = c.get("pb")  # trecho em preto e branco (ex.: troca de funcionário)
+        if pb:
+            pb = pb if isinstance(pb, dict) else {"em": pb}
+            c["pb"] = {"t0": round(quando(pb.get("em"), c["t0"]), 3), "t1": round(quando(pb["ate"]) if pb.get("ate") else c["t1"], 3)}
     return cenas
 
 

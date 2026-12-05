@@ -669,6 +669,32 @@
       "em": "pessoa"
      },
      "some": {
+      "em": "pessoa",
+      "mais": 0.37
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "pessoa",
+       "pose": "acena"
+      }
+     ]
+    },
+    {
+     "tipo": "analista",
+     "pos": [
+      1.2,
+      -0.7
+     ],
+     "rot": -0.2,
+     "surge": {
+      "em": "pessoa",
+      "mais": 0.37
+     },
+     "some": {
       "em": "mês"
      },
      "acoes": [
@@ -756,7 +782,8 @@
       "textos": [
        "JAN",
        "FEV",
-       "MAR"
+       "MAR",
+       "ABR"
       ],
       "largura": 2.2
      },
@@ -824,6 +851,9 @@
      "geral"
     ],
     "margem": 1.2
+   },
+   "pb": {
+    "em": "pessoa"
    }
   },
   {
