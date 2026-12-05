@@ -103,7 +103,7 @@
      ],
      "entra": {
       "modo": "surge",
-      "em": "guia"
+      "em": "inicio"
      },
      "anim": [
       {
@@ -286,7 +286,8 @@
      "objeto"
     ],
     "margem": 1.15
-   }
+   },
+   "respiro": 1.6
   },
   {
    "fala": "para o *banco,* *investidor* e *licitação.*",
@@ -661,6 +662,10 @@
      "rosto"
     ],
     "margem": 1.15
+   },
+   "respiro": 1.2,
+   "pausas": {
+    "pessoa": 0.7
    }
   },
   {
@@ -1047,5 +1052,6 @@
  "vivo": true,
  "voo": true,
  "grama": "folhas",
- "max_plano": 3.0
+ "max_plano": 4.5,
+ "respiro": 0.7
 }

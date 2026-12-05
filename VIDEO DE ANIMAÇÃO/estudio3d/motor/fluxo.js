@@ -552,8 +552,41 @@ function estantePastas(g, x, z, { larg = 6, prat = 4, ry = 0 } = {}) {
   e.traverse((m) => { if (m.isMesh && m.material.side !== THREE.BackSide) { m.castShadow = true; m.receiveShadow = true; } });
   e.position.set(x, 0, z); e.rotation.y = ry; g.add(e);
 }
-function pendente(g, x, z, y = 9) { caixa(g, 0.04, 10 - y, 0.04, "#333", x, y + (10 - y) / 2, z); const l = new THREE.Mesh(new THREE.ConeGeometry(0.6, 0.6, 16, 1, true), MAT("#2f3440")); l.position.set(x, y, z); g.add(l); const b = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff3c4" })); b.position.set(x, y - 0.25, z); g.add(b); }
-function interior(nome, montar, ceu = "#e9edf1") { return () => { const g = new THREE.Group(); montar(g); sombra(g); g.userData.ceu = ceu; return g; }; }
+function pendente(g, x, z, y = 9) { caixa(g, 0.04, 11 - y, 0.04, "#333", x, y + (11 - y) / 2, z); const l = new THREE.Mesh(new THREE.ConeGeometry(0.6, 0.6, 16, 1, true), MAT("#2f3440")); l.position.set(x, y, z); g.add(l); const b = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff3c4" })); b.position.set(x, y - 0.25, z); g.add(b); }
+// forro das salas: placa virada para baixo (some quando a câmera olha de cima), com quadriculado e luminárias
+const TETOS = { galpao: { h: 14, cor: "#d4d8dd", estilo: "metal" }, palco: { h: 13.4, cor: "#2a2230", estilo: "escuro" } };
+function texForro(estilo, cor) {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512; const x = c.getContext("2d");
+  x.fillStyle = cor; x.fillRect(0, 0, 512, 512);
+  if (estilo === "metal") { // telhado de galpão: chapas com nervuras e vigas
+    for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.18)"; x.fillRect(i * 32, 0, 16, 512); }
+    x.fillStyle = "#8d949c"; for (let j = 0; j < 4; j++) x.fillRect(0, j * 128 + 56, 512, 14);
+    x.fillStyle = "#fff8de"; for (let j = 0; j < 4; j++) for (let i = 0; i < 2; i++) x.fillRect(i * 256 + 88, j * 128 + 20, 80, 24);
+  } else if (estilo === "escuro") {
+    x.strokeStyle = "rgba(255,255,255,.06)"; x.lineWidth = 4; for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, 512); x.stroke(); x.beginPath(); x.moveTo(0, i * 64); x.lineTo(512, i * 64); x.stroke(); }
+  } else { // forro de escritório: placas com junta e luminárias
+    x.strokeStyle = "rgba(90,100,115,.28)"; x.lineWidth = 4;
+    for (let i = 0; i <= 8; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, 512); x.stroke(); x.beginPath(); x.moveTo(0, i * 64); x.lineTo(512, i * 64); x.stroke(); }
+    for (const [i, j] of [[1, 1], [5, 1], [3, 3], [1, 5], [5, 5], [3, 7], [7, 3]]) {
+      x.fillStyle = "#c9ced6"; x.fillRect(i * 64 + 2, j * 64 + 2, 124, 60);
+      const gr = x.createLinearGradient(0, j * 64 + 8, 0, j * 64 + 58); gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.5, "#fffbe6"); gr.addColorStop(1, "#ffffff");
+      x.fillStyle = gr; x.fillRect(i * 64 + 10, j * 64 + 10, 108, 44);
+    }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+function forro(g, nome) {
+  const cfg = TETOS[nome] || { h: 11, cor: "#f3f1ec", estilo: "placas" };
+  const W = 42.4, Z0 = -11, Z1 = 40, D = Z1 - Z0;
+  const t = texForro(cfg.estilo, cfg.cor); t.repeat.set(W / 12, D / 12);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: t, side: THREE.FrontSide }));
+  m.rotation.x = Math.PI / 2; m.position.set(0, cfg.h, (Z0 + Z1) / 2); m.userData.semSombra = true; g.add(m); // normal para baixo
+  if (cfg.estilo !== "escuro") { // sanca (moldura) no encontro do forro com as paredes
+    const s = new THREE.Mesh(new THREE.BoxGeometry(W, 0.45, 0.6), MAT(escurece(cfg.cor, 0.93))); s.position.set(0, cfg.h - 0.22, Z0 + 0.5); g.add(s);
+    for (const sx of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.45, D), MAT(escurece(cfg.cor, 0.93))); l.position.set(sx * (W / 2 - 0.5), cfg.h - 0.22, (Z0 + Z1) / 2); g.add(l); }
+  }
+}
+function interior(nome, montar, ceu = "#e9edf1") { return () => { const g = new THREE.Group(); montar(g); sombra(g); forro(g, nome); g.userData.ceu = ceu; return g; }; }
 
 // torres de vidro (centro financeiro)
 function texVidroTorre(cor) {
@@ -621,7 +654,7 @@ registrarCenarios({
   }, "#e6eaee"),
   escritorio_ph: interior("escritorio_ph", (g) => {
     piso(g, "porcelanato"); paredeComVista(g, { z: -11, cor: "#1f2b42" }); paredeLateral(g, -21, "#e9ecef"); paredeLateral(g, 21, "#e9ecef");
-    placaTexto(g, ["PHCONT"], 6, 1.6, 0, 10.3, -10.7, { bg: "#e0b23a", fg: "#1f2b42", raio: 20 });
+    placaTexto(g, ["PHCONT"], 6, 1.6, 0, 9.75, -10.7, { bg: "#e0b23a", fg: "#1f2b42", raio: 20 });
     for (const [x, z] of [[-14, -4], [14, -4]]) { mesa(g, x, z, 4.5, 2.2); cadeira(g, x, z + 1.7, Math.PI); caixa(g, 1.6, 1.0, 0.1, "#1f2b42", x, 2.1, z - 0.5); }
     planta(g, -18.5, 6, 1.2); planta(g, 18.5, 6, 1.2);
     for (const x of [-10, 0, 10]) pendente(g, x, -3, 8.6);

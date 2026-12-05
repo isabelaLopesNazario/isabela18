@@ -139,6 +139,46 @@ def alinhar(R, palavras, D):
     return toks
 
 
+def respirar(R, toks, narr, proj):
+    """Abre pausas na voz para a imagem respirar: depois de cada cena ("respiro", em segundos, no roteiro ou na cena)
+    e depois de palavras escolhidas da cena ("pausas": {"palavra": segundos}). Desloca o tempo das palavras."""
+    cortes = []  # (índice do token depois do qual entra a pausa, segundos)
+    for i in range(len(toks) - 1):
+        a, b = toks[i], toks[i + 1]
+        c = R["cenas"][a["cena"]]
+        g = 0.0
+        if b["cena"] != a["cena"]:
+            g = c.get("respiro", R.get("respiro", 0))
+        else:
+            for pal, seg in c.get("pausas", {}).items():
+                if norm(a["txt"]) == norm(pal):
+                    g = seg
+        if g > 0:
+            cortes.append((i, g))
+    if not cortes:
+        return narr, 0.0
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(narr), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    y = np.frombuffer(pcm, np.float32).reshape(-1, 2)
+    partes, ant, desl = [], 0, 0.0
+    for i, g in cortes:
+        a, b = toks[i], toks[i + 1]
+        t = max(a["t1"] + 0.02, b["t0"] - 0.1) if b["t0"] - a["t1"] > 0.12 else (a["t1"] + b["t0"]) / 2
+        k = int(t * SR)
+        partes += [y[ant:k], np.zeros((int(g * SR), 2), np.float32)]
+        ant = k
+        desl += g
+        for tk in toks[i + 1:]:
+            tk["t0"] += g; tk["t1"] += g
+    partes.append(y[ant:])
+    z = np.concatenate(partes)
+    saida = proj / "assets" / "narracao_respiro.wav"
+    with wave.open(str(saida), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(z, -1, 1) * 32767).astype(np.int16).tobytes())
+    print(f"respiros: {len(cortes)} pausas, +{desl:.1f} s")
+    return saida, desl
+
+
 def resolver(R, toks, D):
     """Converte 'em': 'palavra' / segundos relativos em tempos absolutos."""
     cenas = R["cenas"]
@@ -300,7 +340,7 @@ def eventos_sonoros(cenas):
     ev = []
     for ci, c in enumerate(cenas):
         if ci > 0:
-            ev.append((c["t0"] - 0.6, "whoosh"))
+            ev.append((c["t0"] - 0.8, "whoosh"))
         if c.get("transicao") == "volta":
             ev.append((c["t0"] - 0.3, "rebobina"))
         if c.get("transicao") == "clarao":
@@ -520,6 +560,8 @@ def main():
     D_voz = dur(narr)
     palavras = transcrever(narr, proj, R.get("whisper", "small"))
     toks = alinhar(R, palavras, D_voz)
+    narr, extra = respirar(R, toks, narr, proj)
+    D_voz += extra
     cenas = resolver(R, toks, D_voz)
     D = round(cenas[-1]["t1"], 3)
     legs = legendas(toks, R)

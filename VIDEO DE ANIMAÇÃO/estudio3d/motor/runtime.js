@@ -18,7 +18,7 @@ const ESTILO = R.estilo || "ph";          // ph (padrão da referência) | palit
 OPC.contorno = R.contorno !== false;
 const PALITO = ESTILO === "palito", PH = ESTILO === "ph", BRANCO = ESTILO === "branco", MUNDO = ESTILO === "mundo";
 const VIVO = !!R.vivo, VOO = !!R.voo; // cores vivas com céu azul / câmera que "voa" de uma cena para a outra (sem corte seco)
-const MAX_PLANO = Math.min(3.5, R.max_plano || 1.9);
+const MAX_PLANO = Math.min(5, R.max_plano || 1.9);
 const canvas = document.getElementById("cena");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(R.qualidade === "alta" ? 2 : 1); renderer.setSize(W, H, false); // "alta": desenha em 2x e reduz (bordas lisas, texto nítido)
@@ -381,7 +381,7 @@ function poseDoPlano(S, P, t, comSoco = true) {
   return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (u - 0.5) * dist * 0.04, alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };
 }
 // troca de plano dentro da cena: com "voo", a câmera desliza do plano anterior para o novo (sem pulo seco)
-const TROCA = 1.5;
+const TROCA = 2.0;
 function atualizarCamera(S, t) {
   const P = S.planos.find((p) => t < p.t1) || S.planos[S.planos.length - 1];
   const idx = S.planos.indexOf(P), ant = S.planos[idx - 1];
@@ -423,10 +423,10 @@ function prepararCena(S, t) {
   let chicote = 0;
   if (VOO) {
     const prox = CENAS[S.ci + 1], dirDe = (i) => (i % 2 ? 1 : -1); // direção do giro na passagem i -> i+1
-    const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 0.8)) / 0.8)) : 0;
-    const chega = S.ci > 0 && !S.C.corte ? Math.min(1, Math.max(0, 1 - (t - S.C.t0) / 1.0)) : 0;
+    const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 1.1)) / 1.1)) : 0;
+    const chega = S.ci > 0 && !S.C.corte ? Math.min(1, Math.max(0, 1 - (t - S.C.t0) / 1.3)) : 0;
     const giro = sai > 0 ? dirDe(S.ci) * sai * sai : chega > 0 ? -dirDe(S.ci - 1) * chega * chega : 0;
-    if (giro) { S.cam.rotateY(giro * 0.35); chicote = Math.abs(giro) * 0.3; }
+    if (giro) { S.cam.rotateY(giro * 0.25); chicote = Math.abs(giro) * 0.2; }
   }
   return { P, chicote };
 }
@@ -449,7 +449,7 @@ const misturaMat = new THREE.ShaderMaterial({
   fragmentShader: "uniform sampler2D a; uniform sampler2D b; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(a, vUv), texture2D(b, vUv), k);\n#include <colorspace_fragment>\n}",
   depthTest: false, depthWrite: false,
 });
-const JUNTA = 0.3; // na troca de cena, as duas se misturam por ~8 quadros (sem salto)
+const JUNTA = 0.4; // na troca de cena, as duas se misturam por ~8 quadros (sem salto)
 
 function renderAt(t) {
   let S = CENAS[0];
