@@ -274,7 +274,7 @@ function atualizarObjeto(O, t) {
   if (e.modo === "desce") { dy = (1 - ease(u)) * 9; }
   if (s && t >= s.t) {
     const v = (t - s.t) / (s.dur || 0.35);
-    if (s.modo === "some") k = Math.max(0.0001, 1 - ease(v));
+    if (s.modo === "some" || s.modo === "encolhe") k = Math.max(0.0001, 1 - ease(v)); // "encolhe": some sem fumacinha
     else if (s.modo === "cai") { rz = ease(v) * 1.4 * (d.lado || 1); dy = -ease(v) * 0.4; k = Math.max(0.0001, 1 - ease((v - 0.6) * 2.5)); }
     const w = (t - s.t) / 0.6;
     O.poeira.children.forEach((m) => {

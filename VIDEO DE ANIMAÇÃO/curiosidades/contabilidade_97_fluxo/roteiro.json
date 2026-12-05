@@ -535,9 +535,9 @@
       "cor": "#2fae4a"
      },
      "pos": [
-      -2.6,
-      4.3,
-      2.6
+      3.6,
+      5.9,
+      2.2
      ],
      "entra": {
       "modo": "surge",
@@ -549,7 +549,8 @@
        "tipo": "flutua",
        "amp": 0.08
       }
-     ]
+     ],
+     "escala": 0.9
     },
     {
      "tipo": "etiqueta",
@@ -558,9 +559,9 @@
       "cor": "#2fae4a"
      },
      "pos": [
-      0,
-      5.0,
-      2.6
+      3.6,
+      4.5,
+      2.2
      ],
      "entra": {
       "modo": "surge",
@@ -572,7 +573,8 @@
        "tipo": "flutua",
        "amp": 0.08
       }
-     ]
+     ],
+     "escala": 0.9
     },
     {
      "tipo": "etiqueta",
@@ -581,9 +583,9 @@
       "cor": "#2fae4a"
      },
      "pos": [
-      2.6,
-      4.3,
-      2.6
+      3.6,
+      3.1,
+      2.2
      ],
      "entra": {
       "modo": "surge",
@@ -595,7 +597,8 @@
        "tipo": "flutua",
        "amp": 0.08
       }
-     ]
+     ],
+     "escala": 0.9
     }
    ],
    "camera": {
@@ -731,9 +734,9 @@
       "cor": "#d9342b"
      },
      "pos": [
-      1.8,
-      5.0,
-      0.6
+      0.6,
+      5.4,
+      0.4
      ],
      "entra": {
       "modo": "surge",
@@ -758,9 +761,9 @@
       "largura": 2.2
      },
      "pos": [
-      4.4,
+      3.0,
       0,
-      -0.4
+      -3.2
      ],
      "rot": [
       0,
@@ -938,18 +941,18 @@
        "em": "organizado",
        "mais": 0.0,
        "para": [
-        1.8,
-        3.2,
-        -0.4
+        -8.0,
+        3.0,
+        -9.4
        ],
-       "dur": 0.7
+       "dur": 0.6
       }
      ],
      "sai": {
-      "modo": "some",
+      "modo": "encolhe",
       "em": "organizado",
-      "mais": 0.55,
-      "dur": 0.25
+      "mais": 0.45,
+      "dur": 0.2
      }
     },
     {
@@ -984,18 +987,18 @@
        "em": "organizado",
        "mais": 0.05,
        "para": [
-        1.8,
-        3.2,
-        -0.4
+        -7.4,
+        3.5,
+        -9.4
        ],
-       "dur": 0.7
+       "dur": 0.6
       }
      ],
      "sai": {
-      "modo": "some",
+      "modo": "encolhe",
       "em": "organizado",
-      "mais": 0.6000000000000001,
-      "dur": 0.25
+      "mais": 0.5,
+      "dur": 0.2
      }
     },
     {
@@ -1030,18 +1033,18 @@
        "em": "organizado",
        "mais": 0.1,
        "para": [
-        1.8,
-        3.2,
-        -0.4
+        -8.0,
+        4.0,
+        -9.4
        ],
-       "dur": 0.7
+       "dur": 0.6
       }
      ],
      "sai": {
-      "modo": "some",
+      "modo": "encolhe",
       "em": "organizado",
-      "mais": 0.65,
-      "dur": 0.25
+      "mais": 0.55,
+      "dur": 0.2
      }
     },
     {
@@ -1076,18 +1079,18 @@
        "em": "organizado",
        "mais": 0.15000000000000002,
        "para": [
-        1.8,
-        3.2,
-        -0.4
+        -7.4,
+        3.0,
+        -9.4
        ],
-       "dur": 0.7
+       "dur": 0.6
       }
      ],
      "sai": {
-      "modo": "some",
+      "modo": "encolhe",
       "em": "organizado",
-      "mais": 0.7000000000000001,
-      "dur": 0.25
+      "mais": 0.6000000000000001,
+      "dur": 0.2
      }
     },
     {
@@ -1122,18 +1125,18 @@
        "em": "organizado",
        "mais": 0.2,
        "para": [
-        1.8,
-        3.2,
-        -0.4
+        -8.0,
+        3.5,
+        -9.4
        ],
-       "dur": 0.7
+       "dur": 0.6
       }
      ],
      "sai": {
-      "modo": "some",
+      "modo": "encolhe",
       "em": "organizado",
-      "mais": 0.75,
-      "dur": 0.25
+      "mais": 0.65,
+      "dur": 0.2
      }
     }
    ],
