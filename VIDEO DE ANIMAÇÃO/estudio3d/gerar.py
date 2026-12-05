@@ -222,6 +222,11 @@ def legendas(toks, R):
         atual.append(t)
         prox = toks[i + 1] if i + 1 < len(toks) else None
         pausa = prox and prox["t0"] - t["t1"] > 0.25
+        # palavra curtinha e rápida junta com a seguinte (no máximo 2), para não piscar nem encavalar
+        junta = prox and not pausa and prox["cena"] == t["cena"] and len(atual) < max_p + 1 and len(t["txt"]) <= 4 \
+            and prox["t0"] - atual[0]["t0"] < 0.3 and not re.search(r"[.,?!;:]$", t["txt"]) and L.get("junta_curtas", True)
+        if junta:
+            continue
         if len(atual) >= max_p or not prox or pausa or prox["cena"] != t["cena"] or re.search(r"[.,?!;:]$", t["txt"]):
             grupos.append(atual); atual = []
     out = []
@@ -237,7 +242,11 @@ def legendas(toks, R):
         else:
             html = " ".join((f"<b>{w['txt'].upper()}</b>" if w["dest"] else w["txt"].upper()) for w in g)
             html = re.sub(r"[,.;:](</b>)?$", r"\1", html)
-        out.append((round(ini, 3), round(max(0.2, fim - ini), 3), html))
+        prox_ini = grupos[gi + 1][0]["t0"] if gi + 1 < len(grupos) else None
+        dur = max(0.2, fim - ini)
+        if prox_ini is not None:
+            dur = min(dur, prox_ini - ini)  # some exatamente quando a próxima entra (sem letras encavaladas)
+        out.append((round(ini, 3), round(max(0.05, dur), 3), html))
     return out
 
 
@@ -291,7 +300,7 @@ def eventos_sonoros(cenas):
     ev = []
     for ci, c in enumerate(cenas):
         if ci > 0:
-            ev.append((c["t0"] - 0.45, "whoosh"))
+            ev.append((c["t0"] - 0.6, "whoosh"))
         if c.get("transicao") == "volta":
             ev.append((c["t0"] - 0.3, "rebobina"))
         if c.get("transicao") == "clarao":

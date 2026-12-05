@@ -658,8 +658,7 @@
    "camera": {
     "planos": [
      "geral",
-     "rosto",
-     "geral"
+     "rosto"
     ],
     "margem": 1.15
    }
@@ -758,8 +757,7 @@
    "camera": {
     "planos": [
      "geral",
-     "objeto",
-     "geral"
+     "objeto"
     ],
     "margem": 1.15
    }
@@ -839,7 +837,7 @@
      },
      "pos": [
       0,
-      5.4,
+      4.8,
       2.2
      ],
      "entra": {
@@ -863,8 +861,7 @@
    "camera": {
     "planos": [
      "geral",
-     "objeto",
-     "geral"
+     "objeto"
     ],
     "margem": 1.3
    }
@@ -975,8 +972,7 @@
    "camera": {
     "planos": [
      "geral",
-     "objeto",
-     "geral"
+     "objeto"
     ],
     "margem": 1.05
    }
@@ -1050,5 +1046,6 @@
  "qualidade": "alta",
  "vivo": true,
  "voo": true,
- "grama": "folhas"
+ "grama": "folhas",
+ "max_plano": 3.0
 }
