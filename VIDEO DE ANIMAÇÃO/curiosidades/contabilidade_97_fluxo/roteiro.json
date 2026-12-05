@@ -259,9 +259,9 @@
       "cor": "#2fae4a"
      },
      "pos": [
-      -0.2,
-      2.9,
-      2.2
+      0.9,
+      3.7,
+      2.0
      ],
      "entra": {
       "modo": "surge",
@@ -493,7 +493,7 @@
     {
      "tipo": "executiva",
      "pos": [
-      -1.4,
+      -1.5,
       1.8
      ],
      "rot": 0.35,
@@ -511,7 +511,7 @@
     {
      "tipo": "executivo",
      "pos": [
-      1.4,
+      1.5,
       1.6
      ],
      "rot": -0.35,
@@ -529,16 +529,44 @@
    ],
    "objetos": [
     {
+     "tipo": "caixas",
+     "pos": [
+      -4.0,
+      0,
+      1.2
+     ],
+     "rot": [
+      0,
+      0.3,
+      0
+     ],
+     "escala": 0.9
+    },
+    {
+     "tipo": "dinheiro",
+     "props": {
+      "pilhas": 2,
+      "altura": 6
+     },
+     "pos": [
+      4.1,
+      0,
+      1.4
+     ],
+     "escala": 0.8
+    },
+    {
      "tipo": "etiqueta",
      "props": {
       "texto": "✓ ESTOQUE",
       "cor": "#2fae4a"
      },
      "pos": [
-      3.6,
-      5.9,
-      2.2
+      -4.1,
+      2.7,
+      1.8
      ],
+     "escala": 1.1,
      "entra": {
       "modo": "surge",
       "em": "conheça",
@@ -549,8 +577,7 @@
        "tipo": "flutua",
        "amp": 0.08
       }
-     ],
-     "escala": 0.9
+     ]
     },
     {
      "tipo": "etiqueta",
@@ -559,10 +586,11 @@
       "cor": "#2fae4a"
      },
      "pos": [
-      3.6,
-      4.5,
-      2.2
+      4.3,
+      2.3,
+      2.0
      ],
+     "escala": 1.1,
      "entra": {
       "modo": "surge",
       "em": "conheça",
@@ -573,40 +601,19 @@
        "tipo": "flutua",
        "amp": 0.08
       }
-     ],
-     "escala": 0.9
-    },
-    {
-     "tipo": "etiqueta",
-     "props": {
-      "texto": "✓ EQUIPE",
-      "cor": "#2fae4a"
-     },
-     "pos": [
-      3.6,
-      3.1,
-      2.2
-     ],
-     "entra": {
-      "modo": "surge",
-      "em": "negócio",
-      "mais": 0
-     },
-     "anim": [
-      {
-       "tipo": "flutua",
-       "amp": 0.08
-      }
-     ],
-     "escala": 0.9
+     ]
     }
    ],
    "camera": {
     "planos": [
-     "geral",
      "geral"
     ],
-    "margem": 1.3
+    "margem": 1.0,
+    "frontal": true,
+    "desloca": [
+     1.2,
+     0
+    ]
    },
    "titulo": {
     "texto": "ALGUÉM QUE CONHEÇA",
@@ -622,7 +629,7 @@
     {
      "tipo": "executivo",
      "pos": [
-      -2.4,
+      -1.7,
       2.4
      ],
      "rot": 0.45,
@@ -754,28 +761,6 @@
      }
     },
     {
-     "tipo": "etiqueta",
-     "props": {
-      "texto": "OUTRA PESSOA",
-      "cor": "#d9342b"
-     },
-     "pos": [
-      0.6,
-      5.4,
-      0.4
-     ],
-     "entra": {
-      "modo": "surge",
-      "em": "pessoa"
-     },
-     "anim": [
-      {
-       "tipo": "flutua",
-       "amp": 0.08
-      }
-     ]
-    },
-    {
      "tipo": "placa_troca",
      "props": {
       "topo": "MÊS",
@@ -790,11 +775,11 @@
      "pos": [
       3.0,
       0,
-      -3.2
+      -3.0
      ],
      "rot": [
       0,
-      -0.35,
+      -0.3,
       0
      ],
      "entra": {
@@ -816,12 +801,12 @@
       "fundo": "#ffffff",
       "cor": "#d9342b",
       "tamanho": 170,
-      "largura": 2.6
+      "largura": 3.0
      },
      "pos": [
-      -1.3,
-      3.6,
-      3.4
+      -3.6,
+      3.4,
+      2.6
      ],
      "entra": {
       "modo": "surge",
@@ -842,15 +827,13 @@
     "em": "atendimento",
     "sub": "e você explica tudo de novo"
    },
-   "avanca": {
-    "em": "pessoa"
-   },
    "camera": {
     "planos": [
      "geral",
      "geral"
     ],
-    "margem": 1.2
+    "margem": 0.95,
+    "frontal": true
    },
    "pb": {
     "em": "pessoa"
@@ -924,9 +907,9 @@
       "cor": "#2fae4a"
      },
      "pos": [
-      -0.6,
-      6.6,
-      1.6
+      -3.8,
+      3.4,
+      2.0
      ],
      "entra": {
       "modo": "surge",
@@ -1259,9 +1242,9 @@
       "cor": "#2fae4a"
      },
      "pos": [
-      0,
-      4.8,
-      2.2
+      5.0,
+      1.5,
+      0.6
      ],
      "entra": {
       "modo": "surge",
@@ -1502,9 +1485,9 @@
       "cor": "#e0b23a"
      },
      "pos": [
-      0,
       5.2,
-      1.6
+      3.4,
+      1.0
      ],
      "entra": {
       "modo": "surge",
@@ -1516,7 +1499,8 @@
        "tipo": "flutua",
        "amp": 0.08
       }
-     ]
+     ],
+     "escala": 1.3
     }
    ],
    "titulo": {

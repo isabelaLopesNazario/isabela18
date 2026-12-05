@@ -1050,3 +1050,16 @@ function placaTroca({ topo = "ANO", textos = ["2019", "2026"], cor = "#d9342b", 
   return sombra(g);
 }
 registrarObjetos({ placa_troca: (p) => placaTroca(p) });
+
+// ---------------------------------------------------------------- pilha de caixas de papelão (estoque)
+function caixasEstoque() {
+  const g = new THREE.Group(), pal = ["#c9955a", "#b98448", "#d8a868"];
+  caixa(g, 2.6, 0.25, 1.8, "#a87a46", 0, 0.12, 0); // palete
+  [[-0.65, 0, 0], [0.65, 0, 0], [0, 1, 0], [-0.65, 0, -0.1]].forEach(([x, n], i) => {
+    const y = 0.25 + 0.55 + n * 1.1;
+    caixa(g, 1.2, 1.1, 1.2, pal[i % 3], x, y, 0, 0.9);
+    caixa(g, 0.25, 1.12, 1.22, "#e9d9b0", x, y, 0, 0.9); // fita
+  });
+  return sombra(g);
+}
+registrarObjetos({ caixas: () => caixasEstoque() });
