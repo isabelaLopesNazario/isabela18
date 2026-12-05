@@ -612,7 +612,7 @@ def main():
         mix += f"[3:a]loudnorm=I={R.get('musica_lufs', -30)}:TP=-6,volume=1.0[m];"
         n = 3
     rot = "[v][f]" + ("[m]" if n == 3 else "")
-    mix += f"{rot}amix=inputs={n}:normalize=0:duration=longest,alimiter=limit=0.84[a]"
+    mix += f"{rot}amix=inputs={n}:normalize=0:duration=longest,alimiter=limit=0.84:level=false[a]"
     final = saida / R.get("nome_saida", "video.mp4")
     sh(["ffmpeg", "-v", "error", "-y"] + ent + ["-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)])
