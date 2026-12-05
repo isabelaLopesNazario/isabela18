@@ -503,7 +503,8 @@ def escrever_projeto(R, cenas, legs, proj, D):
       .rew {{ position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.0) 0 34px, rgba(255,255,255,.55) 34px 40px); }}
       .rew .ic {{ position: absolute; left: 0; width: {W}px; top: {H // 2 - 110}px; text-align: center; font-size: 150px; color: #fff; letter-spacing: -.12em;
         text-shadow: 0 0 18px rgba(0,0,0,.35); font-family: "DejaVu Sans", sans-serif; }}
-      .flash {{ position: absolute; inset: 0; background: #fff; }}
+      .flash {{ position: absolute; inset: 0; background: #fff; z-index: 2; }}
+      .leg, .tit {{ z-index: 5; }} /* clarão nunca apaga título nem legenda */
       .ff {{ position: absolute; right: 70px; top: {int(H * 0.43)}px; font-size: 96px; color: #ffd21f; letter-spacing: -.14em; font-family: "DejaVu Sans", sans-serif;
         -webkit-text-stroke: 5px #2a1608; paint-order: stroke fill; transform-origin: 50% 50%; }}
     </style>
@@ -611,7 +612,7 @@ def main():
         mix += f"[3:a]loudnorm=I={R.get('musica_lufs', -30)}:TP=-6,volume=1.0[m];"
         n = 3
     rot = "[v][f]" + ("[m]" if n == 3 else "")
-    mix += f"{rot}amix=inputs={n}:normalize=0:duration=longest,alimiter=limit=0.95[a]"
+    mix += f"{rot}amix=inputs={n}:normalize=0:duration=longest,alimiter=limit=0.84[a]"
     final = saida / R.get("nome_saida", "video.mp4")
     sh(["ffmpeg", "-v", "error", "-y"] + ent + ["-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)])
