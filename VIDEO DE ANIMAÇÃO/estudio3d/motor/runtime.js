@@ -463,6 +463,36 @@ const misturaMat = new THREE.ShaderMaterial({
 });
 const JUNTA = 0.14; // na troca de cena, as duas se misturam por ~8 quadros (sem salto)
 
+
+// título nunca por cima dos personagens: se o topo de alguém sobe até o título, ele diminui (e, se precisar, sobe um pouco)
+const _p = new THREE.Vector3();
+function ajustarTitulos(S, t) {
+  let topo = Infinity;
+  for (const a of S.atores) {
+    if (!a.A.g.visible) continue;
+    const cx = caixaDe(a.A.g); if (cx.isEmpty()) continue;
+    for (const x of [cx.min.x, (cx.min.x + cx.max.x) / 2, cx.max.x]) for (const z of [cx.min.z, cx.max.z]) {
+      _p.set(x, cx.max.y, z).project(S.cam);
+      if (_p.z > 1 || _p.x < -1.05 || _p.x > 1.05) continue;
+      topo = Math.min(topo, (1 - _p.y) / 2 * H);
+    }
+  }
+  for (const el of document.querySelectorAll(".tit")) {
+    const t0 = +el.dataset.start, t1 = t0 + +el.dataset.duration;
+    let s = 1, dy = 0;
+    if (t >= t0 - 0.05 && t <= t1 + 0.05 && topo < Infinity) {
+      const alto = el.offsetHeight, meio = el.offsetTop + alto / 2, limite = topo - 24;
+      if (meio + alto / 2 > limite) {
+        s = Math.max(0.55, Math.min(1, (limite - meio) / (alto / 2)));
+        const fundo = meio + (alto / 2) * s;
+        if (fundo > limite) dy = -Math.min(el.offsetTop - 30 + alto / 2 * (1 - s), fundo - limite);
+      }
+    }
+    el.style.scale = s < 0.999 ? s.toFixed(3) : "";
+    el.style.translate = dy < -0.5 ? `0 ${dy.toFixed(1)}px` : "";
+  }
+}
+
 function renderAt(t) {
   let S = CENAS[0];
   for (const c of CENAS) if (t >= c.C.t0) S = c;
@@ -472,6 +502,7 @@ function renderAt(t) {
     canvas.style.filter = g > 0.01 ? `grayscale(${g.toFixed(3)}) contrast(${(1 + 0.12 * g).toFixed(3)})` : "";
   }
   const { P, chicote } = prepararCena(S, t);
+  ajustarTitulos(S, t);
   if (chicote > 0.06) {
     // vizinha para misturar: a próxima (pouco antes da troca) ou a anterior (logo depois)
     let N = null, w = 0;
