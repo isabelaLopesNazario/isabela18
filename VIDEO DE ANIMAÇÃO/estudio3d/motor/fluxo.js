@@ -1063,3 +1063,51 @@ function caixasEstoque() {
   return sombra(g);
 }
 registrarObjetos({ caixas: () => caixasEstoque() });
+
+// ---------------------------------------------------------------- livro do balanço aberto: balança da justiça + ATIVOS/PASSIVOS
+function paginaBalanca() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 640; const x = c.getContext("2d");
+  x.fillStyle = "#fbf7ee"; x.fillRect(0, 0, 512, 640);
+  const az = "#1f3f7a", ou = "#e0a526";
+  x.strokeStyle = az; x.fillStyle = az; x.lineCap = "round"; x.lineJoin = "round";
+  x.lineWidth = 16; x.beginPath(); x.moveTo(256, 150); x.lineTo(256, 470); x.stroke();          // coluna
+  x.beginPath(); x.moveTo(110, 190); x.lineTo(402, 190); x.stroke();                             // travessão
+  x.beginPath(); x.arc(256, 140, 20, 0, Math.PI * 2); x.fill();                                  // topo
+  x.fillRect(176, 468, 160, 26); x.fillRect(206, 448, 100, 24);                                  // base
+  x.lineWidth = 6;
+  for (const px of [130, 382]) {
+    x.beginPath(); x.moveTo(px, 190); x.lineTo(px - 62, 330); x.moveTo(px, 190); x.lineTo(px + 62, 330); x.stroke(); // correntes
+    x.fillStyle = ou; x.beginPath(); x.moveTo(px - 80, 330); x.quadraticCurveTo(px, 400, px + 80, 330); x.closePath(); x.fill();
+    x.strokeStyle = az; x.lineWidth = 6; x.stroke(); x.fillStyle = az;
+  }
+  x.font = "900 64px Poppins, Arial"; x.textAlign = "center"; x.fillText("BALANÇO", 256, 580);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function paginaContas() {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 640; const x = c.getContext("2d");
+  x.fillStyle = "#fbf7ee"; x.fillRect(0, 0, 512, 640);
+  x.fillStyle = "#cfe0f5"; x.fillRect(30, 50, 452, 80);
+  x.strokeStyle = "#1f3f7a"; x.lineWidth = 4; x.strokeRect(30, 50, 452, 540); x.beginPath(); x.moveTo(256, 50); x.lineTo(256, 590); x.moveTo(30, 130); x.lineTo(482, 130); x.stroke();
+  x.fillStyle = "#1f3f7a"; x.font = "900 44px Poppins, Arial"; x.textAlign = "center"; x.fillText("ATIVOS", 143, 106); x.fillText("PASSIVOS", 369, 106);
+  for (let i = 0; i < 4; i++) for (const cx of [143, 369]) {
+    const y = 180 + i * 104;
+    x.fillStyle = "#ffffff"; x.fillRect(cx - 80, y, 52, 52); x.strokeStyle = "#1f3f7a"; x.lineWidth = 5; x.strokeRect(cx - 80, y, 52, 52);
+    x.strokeStyle = "#e8761a"; x.lineWidth = 10; x.beginPath(); x.moveTo(cx - 70, y + 26); x.lineTo(cx - 56, y + 42); x.lineTo(cx - 30, y + 8); x.stroke();
+    x.fillStyle = "#b9c6d6"; x.fillRect(cx - 14, y + 18, 80, 14);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function livroBalanco() {
+  const g = new THREE.Group(), W = 1.6, H = 2.0, ab = 0.32; // cada página; ab = quanto as páginas se abrem para a frente
+  const capa = MAT("#1f3f7a", 0.6);
+  for (const lado of [-1, 1]) {
+    const p = new THREE.Group(); p.rotation.y = -lado * ab; g.add(p);
+    const cp = new THREE.Mesh(new THREE.BoxGeometry(W + 0.08, H + 0.12, 0.08), capa); cp.position.set(lado * (W / 2 + 0.02), 0, -0.06); p.add(cp);
+    const bl = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.1), MAT("#f3ecdc", 0.8)); bl.position.set(lado * W / 2, 0, 0.02); p.add(bl);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.06, H - 0.06), new THREE.MeshBasicMaterial({ map: lado < 0 ? paginaBalanca() : paginaContas() }));
+    f.position.set(lado * W / 2, 0, 0.075); p.add(f);
+  }
+  const lombada = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, H + 0.12, 10), capa); lombada.position.z = -0.08; g.add(lombada);
+  return sombra(g);
+}
+registrarObjetos({ livro_balanco: () => livroBalanco() });
