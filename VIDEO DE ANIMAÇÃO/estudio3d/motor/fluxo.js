@@ -950,7 +950,7 @@ function mesaAtendimento({ cor = "#3f7fc4", tela = "ATENDIMENTO", larg = 3.6, pl
 // ---------------------------------------------------------------- multidão de clientes (acenando)
 // bonequinhos com cabelo, olhos, sorriso e camisas variadas, em degraus (arquibancada); aparecem um a um ("enche")
 // e acenam ("acenam")
-function multidao({ n = 36, colunas = 9, passo = 0.95, degrau = 0.55 } = {}) {
+function multidao({ n = 36, colunas = 9, passo = 0.95, degrau = 0.55, fora = 0 } = {}) { // fora: quantos ficam cinza (ex.: 3 de 100 que saíram)
   const g = new THREE.Group(), itens = [], bracos = [];
   const linhas = Math.ceil(n / colunas);
   const camisas = ["#2f63d8", "#e0457b", "#2a9d4a", "#f2a23a", "#8e6bbf", "#d9342b", "#1f6f78", "#e0b23a", "#5b6bd6"];
@@ -965,20 +965,22 @@ function multidao({ n = 36, colunas = 9, passo = 0.95, degrau = 0.55 } = {}) {
     const col = i % colunas, lin = Math.floor(i / colunas);
     const p = new THREE.Group(); const sx = (col - (colunas - 1) / 2) * passo + (lin % 2 ? passo * 0.25 : 0);
     p.position.set(sx, degrau * (lin + 1), -lin * passo); p.rotation.y = -sx * 0.04;
-    const camisa = MAT(camisas[(i * 7 + lin) % camisas.length], 0.6), pele = MAT(peles[(i * 3) % peles.length], 0.6);
+    const saiu = fora > 0 && i % Math.floor(n / fora) === Math.floor(n / fora) - 1 && i < Math.floor(n / fora) * fora;
+    const camisa = MAT(saiu ? "#a9adb3" : camisas[(i * 7 + lin) % camisas.length], 0.6), pele = MAT(peles[(i * 3) % peles.length], 0.6);
     const corpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.3, 4, 12), camisa); corpo.position.y = 0.42; p.add(corpo);
     const cab = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 14), pele); cab.position.y = 0.98; p.add(cab);
     const cabelo = new THREE.Mesh(new THREE.SphereGeometry(0.235, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), MAT(cabelos[(i * 5) % cabelos.length], 0.7)); cabelo.position.y = 1.0; cabelo.rotation.x = -0.25; p.add(cabelo);
     if (i % 3 === 1) { const longo = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.25, 4, 10), cabelo.material); longo.position.set(0, 0.86, -0.1); longo.scale.z = 0.6; p.add(longo); }
     for (const ex of [-0.08, 0.08]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), preto); o.position.set(ex, 1.0, 0.2); p.add(o); }
-    const boca = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 6, 12, Math.PI), preto); boca.rotation.z = Math.PI; boca.position.set(0, 0.92, 0.205); p.add(boca);
+    const boca = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 6, 12, Math.PI), preto); boca.rotation.z = saiu ? 0 : Math.PI; boca.position.set(0, 0.92, 0.205); p.add(boca);
     for (const lado of [-1, 1]) {
       const om = new THREE.Group(); om.position.set(lado * 0.22, 0.62, 0); p.add(om);
       const br = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.28, 4, 8), camisa); br.position.y = -0.18; om.add(br);
       const mao = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), pele); mao.position.y = -0.36; om.add(mao);
       om.rotation.z = lado * 0.25; om.userData.lado = lado;
-      if (lado === (i % 2 ? 1 : -1)) bracos.push(om); // um braço de cada um acena
+      if (!saiu && lado === (i % 2 ? 1 : -1)) bracos.push(om); // um braço de cada um acena
     }
+    if (saiu) p.traverse((m) => { if (m.isMesh && m.material !== preto) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = 0.55; m.material.color.lerp(new THREE.Color("#b8bcc2"), 0.6); } });
     g.add(p); itens.push(p);
   }
   g.userData.itens = itens; g.userData.bracos = bracos;
@@ -1031,3 +1033,20 @@ function leao({ cor = "#e5a443", juba = "#b9622a", claro = "#f6dca6" } = {}) {
   return g;
 }
 registrarObjetos({ leao: (p) => leao(p) });
+
+// ---------------------------------------------------------------- placa que vira (anos, meses): anim "troca"
+function placaTroca({ topo = "ANO", textos = ["2019", "2026"], cor = "#d9342b", largura = 3 } = {}) {
+  const g = new THREE.Group(), W = largura, H = largura * 0.9;
+  const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.4, 10), MAT("#3a3f48")); poste.position.y = 1.2; g.add(poste);
+  const corpo = new THREE.Group(); corpo.position.y = 2.4 + H / 2; g.add(corpo);
+  const fundo = new THREE.Mesh(new THREE.BoxGeometry(W + 0.16, H + 0.16, 0.16), MAT("#1f2b42")); corpo.add(fundo);
+  const cab = new THREE.Mesh(new THREE.PlaneGeometry(W, H * 0.3), new THREE.MeshBasicMaterial({ map: texturaTexto(topo, { bg: cor, fg: "#ffffff", w: 640, h: 190, fs: 120 }) }));
+  cab.position.set(0, H * 0.35, 0.09); corpo.add(cab);
+  const faces = textos.map((t) => {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(W, H * 0.7), new THREE.MeshBasicMaterial({ map: texturaTexto(t, { bg: "#ffffff", fg: "#1f2b42", w: 640, h: 448, fs: t.length > 4 ? 170 : 230 }) }));
+    const piv = new THREE.Group(); piv.position.set(0, H * 0.2, 0.1); f.position.y = -H * 0.35; piv.add(f); piv.visible = false; corpo.add(piv); return piv;
+  });
+  faces[0].visible = true; g.userData.faces = faces;
+  return sombra(g);
+}
+registrarObjetos({ placa_troca: (p) => placaTroca(p) });

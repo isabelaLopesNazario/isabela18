@@ -233,9 +233,9 @@
       "titulo": "BALANÇO"
      },
      "pos": [
-      0.4,
-      5.6,
-      1.0
+      -1.0,
+      4.9,
+      1.8
      ],
      "rot": [
       0,
@@ -255,13 +255,13 @@
     {
      "tipo": "etiqueta",
      "props": {
-      "texto": "CONFIÁVEL",
+      "texto": "✓ CONFIÁVEL",
       "cor": "#2fae4a"
      },
      "pos": [
-      1.6,
-      7.0,
-      1.2
+      -0.2,
+      2.9,
+      2.2
      ],
      "entra": {
       "modo": "surge",
@@ -273,20 +273,38 @@
        "amp": 0.08
       }
      ]
+    },
+    {
+     "tipo": "dinheiro",
+     "props": {
+      "pilhas": 2,
+      "altura": 7
+     },
+     "pos": [
+      4.3,
+      0,
+      1.0
+     ],
+     "escala": 0.8,
+     "entra": {
+      "modo": "cresce",
+      "em": "fatura",
+      "dur": 0.9
+     }
     }
    ],
    "titulo": {
     "texto": "BALANÇO",
-    "sub": "para empresa que fatura bem",
+    "sub": "a foto da saúde da sua empresa",
     "cor": "#2fae4a",
     "em": "balanço"
    },
    "camera": {
     "planos": [
      "geral",
-     "objeto"
+     "geral"
     ],
-    "margem": 1.15
+    "margem": 1.0
    }
   },
   {
@@ -377,6 +395,75 @@
       "em": "licitação",
       "mais": -0.45
      }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ CRÉDITO",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      -5,
+      2.3,
+      0.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "banco",
+      "mais": 0.3
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ INVESTIMENTO",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      3,
+      5.2,
+      -3.4
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "investidor",
+      "mais": 0.3
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ PROPOSTA ACEITA",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      11,
+      2.3,
+      0.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "licitação",
+      "mais": 0.3
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
     }
    ],
    "camera": {
@@ -395,7 +482,8 @@
    "titulo": {
     "texto": "QUEM PEDE O BALANÇO",
     "cor": "#ff7a1a",
-    "em": "inicio"
+    "em": "inicio",
+    "sub": "o balanço abre essas portas"
    }
   },
   {
@@ -443,33 +531,64 @@
     {
      "tipo": "etiqueta",
      "props": {
-      "texto": "SUA EMPRESA",
-      "cor": "#e0b23a"
+      "texto": "✓ ESTOQUE",
+      "cor": "#2fae4a"
      },
      "pos": [
-      0,
-      3.7,
-      -1
+      -2.6,
+      4.3,
+      2.6
      ],
      "entra": {
       "modo": "surge",
-      "em": "inicio"
-     }
+      "em": "conheça",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
     },
     {
      "tipo": "etiqueta",
      "props": {
-      "texto": "CONHECE O NEGÓCIO",
+      "texto": "✓ VENDAS",
       "cor": "#2fae4a"
      },
      "pos": [
       0,
-      5.6,
-      2.4
+      5.0,
+      2.6
      ],
      "entra": {
       "modo": "surge",
-      "em": "conheça"
+      "em": "conheça",
+      "mais": 0.3
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ EQUIPE",
+      "cor": "#2fae4a"
+     },
+     "pos": [
+      2.6,
+      4.3,
+      2.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "negócio",
+      "mais": 0
      },
      "anim": [
       {
@@ -482,7 +601,7 @@
    "camera": {
     "planos": [
      "geral",
-     "medio"
+     "geral"
     ],
     "margem": 1.3
    },
@@ -606,39 +725,78 @@
      }
     },
     {
-     "tipo": "calendario",
-     "props": {
-      "texto": "TODO MÊS"
-     },
-     "pos": [
-      3.6,
-      6.6,
-      1.0
-     ],
-     "entra": {
-      "modo": "surge",
-      "em": "mês"
-     },
-     "anim": [
-      {
-       "tipo": "flutua"
-      }
-     ]
-    },
-    {
      "tipo": "etiqueta",
      "props": {
       "texto": "OUTRA PESSOA",
       "cor": "#d9342b"
      },
      "pos": [
-      1.2,
-      5.2,
-      1.4
+      1.8,
+      5.0,
+      0.6
      ],
      "entra": {
       "modo": "surge",
       "em": "pessoa"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "placa_troca",
+     "props": {
+      "topo": "MÊS",
+      "textos": [
+       "JAN",
+       "FEV",
+       "MAR"
+      ],
+      "largura": 2.2
+     },
+     "pos": [
+      4.4,
+      0,
+      -0.4
+     ],
+     "rot": [
+      0,
+      -0.35,
+      0
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "atendimento"
+     },
+     "anim": [
+      {
+       "tipo": "troca",
+       "em": "pessoa",
+       "dur": 0.74
+      }
+     ]
+    },
+    {
+     "tipo": "balao",
+     "props": {
+      "texto": "De novo?!",
+      "fundo": "#ffffff",
+      "cor": "#d9342b",
+      "tamanho": 170,
+      "largura": 2.6
+     },
+     "pos": [
+      -1.3,
+      3.6,
+      3.4
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "pessoa",
+      "mais": 0.2
      },
      "anim": [
       {
@@ -651,7 +809,8 @@
    "titulo": {
     "texto": "MUDA TODO MÊS",
     "cor": "#ff7a1a",
-    "em": "atendimento"
+    "em": "atendimento",
+    "sub": "e você explica tudo de novo"
    },
    "avanca": {
     "em": "pessoa"
@@ -659,9 +818,9 @@
    "camera": {
     "planos": [
      "geral",
-     "rosto"
+     "geral"
     ],
-    "margem": 1.15
+    "margem": 1.2
    }
   },
   {
@@ -746,6 +905,236 @@
        "amp": 0.08
       }
      ]
+    },
+    {
+     "tipo": "documento",
+     "props": {
+      "titulo": "NOTA"
+     },
+     "pos": [
+      -3.6,
+      3.2,
+      1.2
+     ],
+     "rot": [
+      0,
+      0,
+      0.5
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio",
+      "mais": 0.0
+     },
+     "anim": [
+      {
+       "tipo": "balanca",
+       "vel": 3,
+       "amp": 0.12
+      },
+      {
+       "tipo": "move",
+       "em": "organizado",
+       "mais": 0.0,
+       "para": [
+        1.8,
+        3.2,
+        -0.4
+       ],
+       "dur": 0.7
+      }
+     ],
+     "sai": {
+      "modo": "some",
+      "em": "organizado",
+      "mais": 0.55,
+      "dur": 0.25
+     }
+    },
+    {
+     "tipo": "documento",
+     "props": {
+      "titulo": "GUIA"
+     },
+     "pos": [
+      -0.4,
+      4.6,
+      1.6
+     ],
+     "rot": [
+      0,
+      0,
+      -0.6
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio",
+      "mais": 0.1
+     },
+     "anim": [
+      {
+       "tipo": "balanca",
+       "vel": 4,
+       "amp": 0.12
+      },
+      {
+       "tipo": "move",
+       "em": "organizado",
+       "mais": 0.05,
+       "para": [
+        1.8,
+        3.2,
+        -0.4
+       ],
+       "dur": 0.7
+      }
+     ],
+     "sai": {
+      "modo": "some",
+      "em": "organizado",
+      "mais": 0.6000000000000001,
+      "dur": 0.25
+     }
+    },
+    {
+     "tipo": "documento",
+     "props": {
+      "titulo": "FOLHA"
+     },
+     "pos": [
+      0.6,
+      2.4,
+      2.2
+     ],
+     "rot": [
+      0,
+      0,
+      0.9
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio",
+      "mais": 0.2
+     },
+     "anim": [
+      {
+       "tipo": "balanca",
+       "vel": 5,
+       "amp": 0.12
+      },
+      {
+       "tipo": "move",
+       "em": "organizado",
+       "mais": 0.1,
+       "para": [
+        1.8,
+        3.2,
+        -0.4
+       ],
+       "dur": 0.7
+      }
+     ],
+     "sai": {
+      "modo": "some",
+      "em": "organizado",
+      "mais": 0.65,
+      "dur": 0.25
+     }
+    },
+    {
+     "tipo": "documento",
+     "props": {
+      "titulo": "RECIBO"
+     },
+     "pos": [
+      3.8,
+      4.0,
+      1.0
+     ],
+     "rot": [
+      0,
+      0,
+      -0.4
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio",
+      "mais": 0.30000000000000004
+     },
+     "anim": [
+      {
+       "tipo": "balanca",
+       "vel": 6,
+       "amp": 0.12
+      },
+      {
+       "tipo": "move",
+       "em": "organizado",
+       "mais": 0.15000000000000002,
+       "para": [
+        1.8,
+        3.2,
+        -0.4
+       ],
+       "dur": 0.7
+      }
+     ],
+     "sai": {
+      "modo": "some",
+      "em": "organizado",
+      "mais": 0.7000000000000001,
+      "dur": 0.25
+     }
+    },
+    {
+     "tipo": "documento",
+     "props": {
+      "titulo": "NOTA"
+     },
+     "pos": [
+      -2.2,
+      5.6,
+      0.6
+     ],
+     "rot": [
+      0,
+      0,
+      0.3
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio",
+      "mais": 0.4
+     },
+     "anim": [
+      {
+       "tipo": "balanca",
+       "vel": 7,
+       "amp": 0.12
+      },
+      {
+       "tipo": "move",
+       "em": "organizado",
+       "mais": 0.2,
+       "para": [
+        1.8,
+        3.2,
+        -0.4
+       ],
+       "dur": 0.7
+      }
+     ],
+     "sai": {
+      "modo": "some",
+      "em": "organizado",
+      "mais": 0.75,
+      "dur": 0.25
+     }
     }
    ],
    "transicao": "clarao",
@@ -851,11 +1240,50 @@
        "amp": 0.08
       }
      ]
+    },
+    {
+     "tipo": "placa_troca",
+     "props": {
+      "topo": "ANO",
+      "textos": [
+       "2019",
+       "2020",
+       "2021",
+       "2022",
+       "2023",
+       "2024",
+       "2025",
+       "2026"
+      ],
+      "largura": 2.4
+     },
+     "pos": [
+      5.0,
+      0,
+      -0.6
+     ],
+     "rot": [
+      0,
+      -0.35,
+      0
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "equipe"
+     },
+     "anim": [
+      {
+       "tipo": "troca",
+       "em": "equipe",
+       "mais": 0.3,
+       "dur": 2.0
+      }
+     ]
     }
    ],
    "titulo": {
     "texto": "UMA EQUIPE",
-    "sub": "que conhece o seu histórico",
+    "sub": "há anos com o seu negócio",
     "cor": "#2fae4a",
     "em": "equipe"
    },
@@ -916,8 +1344,9 @@
     {
      "tipo": "multidao",
      "props": {
-      "n": 36,
-      "colunas": 9
+      "n": 100,
+      "colunas": 20,
+      "fora": 3
      },
      "pos": [
       0.2,
@@ -944,13 +1373,13 @@
     {
      "tipo": "etiqueta",
      "props": {
-      "texto": "97% FICAM",
+      "texto": "97 DE 100 FICAM",
       "cor": "#e0b23a"
      },
      "pos": [
       0.2,
-      4.4,
-      -4.0
+      5.0,
+      -3.0
      ],
      "entra": {
       "modo": "surge",
@@ -961,7 +1390,8 @@
        "tipo": "flutua",
        "amp": 0.08
       }
-     ]
+     ],
+     "escala": 1.7
     }
    ],
    "titulo": {
@@ -975,7 +1405,11 @@
      "geral",
      "objeto"
     ],
-    "margem": 1.05
+    "focos": [
+     0,
+     0
+    ],
+    "margem": 0.8
    }
   },
   {
@@ -1027,11 +1461,34 @@
       "modo": "sobe",
       "em": "contabilidade"
      }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "FALE COM A PHCONT",
+      "cor": "#e0b23a"
+     },
+     "pos": [
+      0,
+      5.2,
+      1.6
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "PHCONT",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
     }
    ],
    "titulo": {
     "texto": "PHCONT",
-    "sub": "conheça a nossa contabilidade",
+    "sub": "muito mais do que cuidar dos números",
     "cor": "#e0b23a",
     "em": "contabilidade"
    },

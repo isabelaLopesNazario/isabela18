@@ -285,7 +285,7 @@ function atualizarObjeto(O, t) {
       m.scale.setScalar(on ? 0.6 + w * 0.8 : 0.0001);
     });
   }
-  let ry = 0, bob = 0;
+  let ry = 0, bob = 0, mx = 0, my = 0, mz = 0;
   for (const a of d.anim || []) {
     if (a.tipo === "gira") ry += (t - (a.t || 0)) * (a.vel || 1.5);
     if (a.tipo === "flutua") bob += Math.sin(t * (a.vel || 2.2)) * (a.amp || 0.15);
@@ -297,9 +297,18 @@ function atualizarObjeto(O, t) {
     }
     if (a.tipo === "pulsa" && t >= a.t) { const p = 1 + Math.sin((t - a.t) * 8) * 0.06; k *= p; }
     if (a.tipo === "balanca") rz += Math.sin(t * (a.vel || 2)) * (a.amp || 0.06);
-    if (a.tipo === "move" && t >= a.t) { // anda até "para" [x,y,z] em "dur" segundos
-      const v = ease((t - a.t) / (a.dur || 2)), [px = 0, py = 0, pz = 0] = a.para || [];
-      dx += (px - O.base.x) * v; dy += (py - O.base.y) * v; O._dz = (pz - O.base.z) * v;
+    if (a.tipo === "move" && t >= a.t) { // anda até "para" [x,y,z] em "dur" segundos; vários "move" seguidos fazem um trajeto
+      const v = ease(Math.min(1, (t - a.t) / (a.dur || 2))), [px = 0, py = 0, pz = 0] = a.para || [];
+      const cx = O.base.x + mx, cy = O.base.y + my, cz = O.base.z + mz;
+      mx += (px - cx) * v; my += (py - cy) * v; mz += (pz - cz) * v;
+    }
+    if (a.tipo === "troca" && O.obj.userData.faces) { // placa que vira: um texto depois do outro
+      const fs = O.obj.userData.faces, n = fs.length, v = Math.max(0, (t - a.t) / (a.dur || 2));
+      const passo = (a.dur || 2) / Math.max(1, n - 2); // a primeira virada em a.t, a última em a.t + dur
+      const idx = t < a.t ? 0 : Math.min(n - 1, Math.floor((t - a.t) / passo + 1e-6) + 1);
+      fs.forEach((f, j) => { f.visible = j === idx; });
+      const dentro = t < a.t ? 9 : (t - a.t) - (idx - 1) * passo;
+      fs[idx].rotation.x = dentro < 0.3 ? -(1 - ease(dentro / 0.3)) * 1.4 : 0;
     }
     if (a.tipo === "corre" && t >= a.t) { // corre em linha reta até "para" (velocidade constante), com galope
       const u = Math.min(1, (t - a.t) / (a.dur || 2)), [px = 0, py = 0, pz = 0] = a.para || [];
@@ -323,6 +332,7 @@ function atualizarObjeto(O, t) {
     }
     if (a.tipo === "carimba" && t >= a.t) { const v = (t - a.t) / 0.5; dy += v < 1 ? (v < 0.5 ? -ease(v * 2) * 1.2 : -(1 - ease((v - 0.5) * 2)) * 1.2) : 0; }
   }
+  dx += mx; dy += my; O._dz = (O._dz || 0) + mz;
   O.grupo.scale.set(esc * k, esc * k * ky, esc * k);
   O.grupo.position.set(O.base.x + dx, O.base.y + dy + bob, O.base.z + (O._dz || 0));
   O.grupo.rotation.z = (d.rot?.[2] || 0) + rz;
@@ -423,10 +433,10 @@ function prepararCena(S, t) {
   let chicote = 0;
   if (VOO) {
     const prox = CENAS[S.ci + 1], dirDe = (i) => (i % 2 ? 1 : -1); // direção do giro na passagem i -> i+1
-    const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 1.1)) / 1.1)) : 0;
-    const chega = S.ci > 0 && !S.C.corte ? Math.min(1, Math.max(0, 1 - (t - S.C.t0) / 1.3)) : 0;
+    const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 0.5)) / 0.5)) : 0;
+    const chega = S.ci > 0 && !S.C.corte ? Math.min(1, Math.max(0, 1 - (t - S.C.t0) / 0.6)) : 0;
     const giro = sai > 0 ? dirDe(S.ci) * sai * sai : chega > 0 ? -dirDe(S.ci - 1) * chega * chega : 0;
-    if (giro) { S.cam.rotateY(giro * 0.25); chicote = Math.abs(giro) * 0.2; }
+    if (giro) { S.cam.rotateY(giro * 0.18); chicote = Math.abs(giro) * 0.12; }
   }
   return { P, chicote };
 }
