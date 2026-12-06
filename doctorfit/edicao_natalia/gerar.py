@@ -74,7 +74,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#140f10; 
 .dest {{ position:absolute; left:60px; right:60px; top:1330px; text-align:center; font-family:'Playfair Display', serif; font-weight:500;
    font-size:68px; line-height:1.18; text-shadow:0 3px 18px rgba(0,0,0,.35); }}
 .dest em, .msg em {{ font-style:italic; color:#F7C9D4; }}
-.leg {{ position:absolute; left:90px; right:90px; top:1620px; text-align:center; font-weight:400; font-size:44px; line-height:1.3;
+.leg {{ position:absolute; left:90px; right:90px; top:1470px; text-align:center; font-weight:400; font-size:44px; line-height:1.3;
    color:#fffaf8; text-shadow:0 2px 10px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.6); }}
 .fundo-msg {{ position:absolute; inset:0; background:radial-gradient(900px 700px at 50% 45%, #2a1d20 0%, #140f10 70%); }}
 .msg {{ position:absolute; left:0; right:0; top:700px; text-align:center; font-family:'Playfair Display', serif; font-weight:500; }}
