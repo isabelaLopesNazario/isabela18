@@ -325,15 +325,15 @@
    }
   },
   {
-   "fala": "Subir uma *escada* vira um desafio: cada *degrau* pesa.",
-   "cenario": "vila",
-   "dur_min": 7.2,
+   "fala": "Subir a *escada* para o segundo *andar* vira um desafio: cada *degrau* pesa.",
+   "cenario": "escada_casa",
+   "dur_min": 7.8,
    "atores": [
     {
      "tipo": "vovo",
      "pos": [
-      16.4,
-      0.2
+      7.4,
+      0.4
      ],
      "rot": -1.5707963267948966,
      "andar": [
@@ -341,12 +341,12 @@
        "em": "inicio",
        "mais": 0.2,
        "de": [
-        16.4,
-        0.2
+        7.4,
+        0.4
        ],
        "para": [
-        14.45,
-        0.2
+        4.9,
+        0.4
        ],
        "dur": 2.2,
        "lento": true,
@@ -356,34 +356,34 @@
        "em": "inicio",
        "mais": 2.6,
        "de": [
-        14.45,
-        0.2
+        4.9,
+        0.4
        ],
        "para": [
-        13.5,
-        0.2
+        4.0,
+        0.4
        ],
        "dur": 1.4,
        "lento": true,
        "alt_de": 0,
-       "alt_para": 0.585,
+       "alt_para": 0.55,
        "rotFinal": -1.5707963267948966
       },
       {
        "em": "inicio",
        "mais": 4.3,
        "de": [
-        13.5,
-        0.2
+        4.0,
+        0.4
        ],
        "para": [
-        12.525,
-        0.2
+        3.2,
+        0.4
        ],
        "dur": 1.8,
        "lento": true,
-       "alt_de": 0.585,
-       "alt_para": 1.17,
+       "alt_de": 0.55,
+       "alt_para": 1.1,
        "rotFinal": -0.55
       }
      ],
@@ -409,11 +409,14 @@
     {
      "tipo": "escada",
      "props": {
-      "degraus": 5,
+      "degraus": 10,
+      "alt": 0.55,
+      "prof": 0.8,
+      "larg": 3.0,
       "corrimao": false
      },
      "pos": [
-      13.5,
+      4.0,
       0,
       0.2
      ],
@@ -422,18 +425,7 @@
       1.5707963267948966,
       0
      ],
-     "escala": 1.3
-    },
-    {
-     "tipo": "arvore_lp",
-     "props": {
-      "escala": 1.4
-     },
-     "pos": [
-      7.5,
-      0,
-      -3.5
-     ]
+     "escala": 1
     }
    ],
    "titulo": {
@@ -447,7 +439,11 @@
      "geral",
      "geral"
     ],
-    "margem": 0.8
+    "margem": 1.15,
+    "desloca": [
+     -2.2,
+     0
+    ]
    }
   },
   {

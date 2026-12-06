@@ -1315,4 +1315,22 @@ registrarCenarios({
     planta(g, -18.5, -8.5, 1.3); planta(g, 18.5, -8.5, 1.3);
     pendente(g, 0, -2, 8.2);
   }, "#f3e9da"),
+  // escada da casa subindo para o 2º andar (mezanino à esquerda); a escada em si vem do roteiro (objeto "escada", topo em y 5.5, x -3.6)
+  escada_casa: interior("escada_casa", (g) => {
+    piso(g, "madeira"); caixa(g, 44, 11, 0.4, "#efe0cc", 0, 5.5, -11); paredeLateral(g, -21, "#eadbc6"); paredeLateral(g, 21, "#eadbc6");
+    caixa(g, 44, 0.3, 0.45, "#ffffff", 0, 0.15, -10.8);
+    // 2º andar: laje do mezanino, com borda clara e guarda-corpo de madeira
+    caixa(g, 17.4, 0.5, 12.6, "#b98a5a", -12.3, 5.25, -4.7, 0.8);
+    caixa(g, 17.4, 0.12, 0.3, "#ffffff", -12.3, 5.0, 1.45);
+    caixa(g, 17.0, 0.14, 0.18, "#8a6038", -12.3, 7.0, 1.3);
+    for (let x = -20.6; x <= -4.0; x += 1.1) caixa(g, 0.1, 1.5, 0.1, "#8a6038", x, 6.25, 1.3);
+    caixa(g, 0.14, 1.6, 0.14, "#8a6038", -3.7, 6.3, 1.3);
+    // porta do quarto lá em cima e quadro
+    caixa(g, 2.6, 4.0, 0.12, "#ffffff", -12, 7.5, -10.72); caixa(g, 2.2, 3.7, 0.14, "#a8744a", -12, 7.4, -10.7);
+    const mac = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), MAT("#e0b040", 0.3)); mac.position.set(-11.3, 7.2, -10.6); g.add(mac);
+    for (const [x, y, c] of [[-1, 4.0, "#e0a526"], [1.6, 3.0, "#5d7fa8"]]) { caixa(g, 1.8, 1.4, 0.1, "#ffffff", x, y, -10.75); caixa(g, 1.5, 1.1, 0.12, c, x, y, -10.72); }
+    // térreo: aparador com vaso, planta
+    caixa(g, 3.2, 1.6, 1.0, "#a8744a", 10, 0.8, -9.8, 0.8); planta(g, 14, -8.5, 1.3);
+    pendente(g, 6, -2, 9.6);
+  }, "#efe0cc"),
 });
