@@ -1145,17 +1145,27 @@ function sacolas() {
   });
   return sombra(g);
 }
-function escada({ degraus = 4, larg = 2.6, alt = 0.45, prof = 0.75, cor = "#c9a27a" } = {}) {
+function sacola({ cor = "#d9b27c", cheia = 0 } = {}) { // uma sacola só, com a alça em cima (origem na alça), para segurar na mão
+  const s = new THREE.Group(), g = new THREE.Group(); g.position.y = 0; s.add(g);
+  caixa(g, 0.95, 1.25, 0.6, cor, 0, 0.63, 0, 0.95);
+  caixa(g, 0.97, 0.08, 0.62, escurece(cor, 0.85), 0, 1.24, 0);
+  const al = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.035, 6, 16, Math.PI), MAT(escurece(cor, 0.7))); al.position.set(0, 1.26, 0); g.add(al);
+  [["#e2552b", 0.16], ["#7ab648", 0.14], ["#f2c230", 0.15]].forEach(([c, r], k) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), MAT(c, 0.5)); m.position.set(-0.22 + k * 0.22, 1.3 + (k % 2) * 0.08, 0.05); g.add(m); });
+  const lt = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.55, 14), MAT(cheia ? "#ffffff" : "#c98a3e", 0.4)); lt.position.set(0.25, 1.4, -0.08); g.add(lt);
+  return sombra(s);
+}
+function escada({ degraus = 4, larg = 2.6, alt = 0.45, prof = 0.75, cor = "#c9a27a", lado = 1, corrimao = true } = {}) {
   const g = new THREE.Group();
   for (let i = 0; i < degraus; i++) {
     caixa(g, larg, alt * (i + 1), prof, i % 2 ? cor : escurece(cor, 0.94), 0, alt * (i + 1) / 2, -i * prof, 0.8);
     caixa(g, larg + 0.04, 0.06, prof + 0.04, "#f4efe6", 0, alt * (i + 1) + 0.03, -i * prof, 0.6);
   }
+  if (!corrimao) return sombra(g);
   // corrimão
   const top = alt * degraus, comp = Math.hypot(degraus * prof, top);
-  for (let i = 0; i <= degraus; i += 2) caixa(g, 0.08, 1.6, 0.08, "#3a3f48", larg / 2 + 0.1, alt * Math.max(1, i) + 0.8, -i * prof + prof / 2 - 0.1);
+  for (let i = 0; i <= degraus; i += 2) caixa(g, 0.08, 1.6, 0.08, "#3a3f48", lado * (larg / 2 + 0.1), alt * Math.max(1, i) + 0.8, -i * prof + prof / 2 - 0.1);
   const cr = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, comp + 0.6, 10), MAT("#3a3f48", 0.4));
-  cr.position.set(larg / 2 + 0.1, top / 2 + 1.6, -(degraus - 1) * prof / 2); cr.rotation.x = Math.atan2(degraus * prof, top) - Math.PI; g.add(cr);
+  cr.position.set(lado * (larg / 2 + 0.1), top / 2 + 1.6, -(degraus - 1) * prof / 2); cr.rotation.x = Math.atan2(degraus * prof, top) - Math.PI; g.add(cr);
   return sombra(g);
 }
 function poltrona({ cor = "#5d7fa8" } = {}) {
@@ -1270,7 +1280,7 @@ function rackBarra(g, x, z, ry = 0) {
   r.position.set(x, 0, z); r.rotation.y = ry; g.add(r);
 }
 registrarObjetos({
-  halter: (p) => halter(p), sacolas: () => sacolas(), escada: (p) => escada(p), poltrona: (p) => poltrona(p),
+  halter: (p) => halter(p), sacolas: () => sacolas(), sacola: (p) => sacola(p), escada: (p) => escada(p), poltrona: (p) => poltrona(p),
   musculo: (p) => musculo(p), prato: () => prato(), suporte_halteres: () => suporteHalteres(),
 });
 registrarCenarios({

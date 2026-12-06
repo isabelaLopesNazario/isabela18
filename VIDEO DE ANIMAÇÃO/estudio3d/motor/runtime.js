@@ -155,10 +155,11 @@ function montarCena(C, ci) {
     const A = NOSSOS ? criarMundo(a.tipo, a.cores || {}) : BRANCO ? criarBranco(a.tipo, a.cores || {}) : PH ? criarPH(a.tipo, a.cores || {}) : PALITO ? criarPalito(a.tipo, a.cores || {}) : criarBoneco(a.tipo, a.cores || {});
     const esc = (a.escala || 1) * (A.escalaBase || 1) * (NOSSOS && !MUNDO ? 0.88 : 1); // na altura dos cenários do estilo ph
     A.g.scale.setScalar(esc); A.escFixa = esc;
-    if (a.segura) {
+    for (const sg of [].concat(a.segura || [])) { a.segura = sg; // "segura" pode ser uma lista (um objeto em cada mão)
       const o = criarObjeto(a.segura.tipo, a.segura.props || {});
       o.scale.setScalar(a.segura.escala || 0.5);
       if (a.segura.tipo === "vareta") { o.position.set(0, -0.8, 0); }
+      else if (a.segura.tipo === "sacola") { o.position.set(0, -1.32 * (a.segura.escala || 0.5) - 0.05, 0.05); o.rotation.y = Math.PI / 2; }
       else if (a.segura.tipo === "lupa") { o.position.set(0, -0.2, 0.25); o.rotation.set(1.45, 0, -0.5); }
       else { o.position.set(0, -0.1, 0.35); o.rotation.x = Math.PI / 2; }
       A.bracos[a.segura.mao === "E" ? 0 : 1].userData.mao.add(o);

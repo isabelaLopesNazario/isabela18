@@ -95,6 +95,8 @@ export const POSES = {
   ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },
   discursa:  { bE: [-0.8, -0.2], bD: [-0.25, 2.55], cab: [-0.08, 0], boca: "aberta", olhos: 1, salto: 0 },
   confuso:   { bE: [0, -0.15], bD: [-2.3, 0.9], cab: [0.1, 0.35], boca: "preocupado", olhos: 1.15, salto: 0, sob: 0.35 },
+  esforco:   { bE: [0.08, -0.22], bD: [0.08, 0.22], cab: [0.38, 0], boca: "triste", olhos: 0.85, salto: 0, sob: 0.5, treme: 1 },
+  cansado:   { bE: [-0.5, -0.35], bD: [0.1, 0.06], cab: [0.42, 0.15], boca: "triste", olhos: 0.8, salto: 0, sob: 0.55, treme: 1 },
 };
 const lerp = (a, b, k) => a + (b - a) * k;
 const suave = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -111,24 +113,27 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   const { ant, atual, k, tAtual } = poseEm(acoes, t);
   const mix = (c, i) => lerp(ant[c][i], atual[c][i], k);
   // deslocamento (andar): [{t0, t1, de:[x,z], para:[x,z]}]
-  let x = base.x, z = base.z, rot = base.rot, andando = false, correndo = false;
+  let x = base.x, z = base.z, rot = base.rot, andando = false, correndo = false, yAnd = base.y || 0, lento = false;
   for (const w of andar) {
     if (t >= w.t0) {
       const u = Math.min(1, (t - w.t0) / Math.max(0.01, w.t1 - w.t0));
       x = lerp(w.de[0], w.para[0], u); z = lerp(w.de[1], w.para[1], u);
-      if (u < 1) { andando = true; rot = Math.atan2(w.para[0] - w.de[0], w.para[1] - w.de[1]);
+      if (w.y1 !== undefined) { const uy = Math.min(1, Math.max(0, (u - 0.25) / 0.5)); yAnd = lerp(w.y0 ?? yAnd, w.y1, uy * uy * (3 - 2 * uy)); } // degrau: sobe no meio do passo
+      if (u < 1) { andando = true; lento = !!w.lento; rot = Math.atan2(w.para[0] - w.de[0], w.para[1] - w.de[1]);
         correndo = Math.hypot(w.para[0] - w.de[0], w.para[1] - w.de[1]) / Math.max(0.01, w.t1 - w.t0) > 2.5; } // rápido = corre
       else rot = w.rotFinal ?? base.rot;
     }
   }
   A.g.position.x = x; A.g.position.z = z; A.g.rotation.y = rot;
-  const passo = andando ? Math.sin(t * (correndo ? 16 : 9)) : 0, amp = correndo ? 0.95 : 0.55;
+  const passo = andando ? Math.sin(t * (correndo ? 16 : lento ? 4.5 : 9)) : 0, amp = correndo ? 0.95 : lento ? 0.38 : 0.55;
   A.pernas[0].rotation.x = passo * amp; A.pernas[1].rotation.x = -passo * amp;
 
   const desdeAcao = t - tAtual;
   let salto = lerp(ant.salto, atual.salto, k) * Math.sin(Math.PI * Math.min(1, Math.max(0, desdeAcao / 0.45)));
   if (atual.pulo) salto = Math.abs(Math.sin(desdeAcao * 7)) * 0.45;
-  A.g.position.y = (base.y || 0) + salto + (andando ? Math.abs(passo) * (correndo ? 0.16 : 0.06) : 0);
+  A.g.position.y = yAnd + salto + (andando ? Math.abs(passo) * (correndo ? 0.16 : 0.06) : 0);
+  const treme = (atual.treme || 0) * k + (ant.treme || 0) * (1 - k);
+  A.g.position.x += treme * Math.sin(t * 31) * 0.018; // esforço: o corpo treme de leve
 
   A.bracos[0].rotation.x = mix("bE", 0) + (andando ? -passo * 0.5 : 0);
   A.bracos[0].rotation.z = mix("bE", 1);
@@ -136,6 +141,7 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   A.bracos[1].rotation.z = mix("bD", 1) + (atual.aceno ? Math.sin(t * 10) * 0.35 * k : 0);
   A.cab.rotation.x = mix("cab", 0);
   A.cab.rotation.y = mix("cab", 1) + Math.sin(t * 1.7 + x) * 0.04;
+  A.cab.rotation.z = treme * Math.sin(t * 23) * 0.04;
   if (olharPara) { A.cab.rotation.y += THREE.MathUtils.clamp((olharPara[0] - x) * 0.12, -0.5, 0.5); }
   A.corpo.children[0].scale.y = 1 + Math.sin(t * 3 + z) * 0.012; // respiração
 

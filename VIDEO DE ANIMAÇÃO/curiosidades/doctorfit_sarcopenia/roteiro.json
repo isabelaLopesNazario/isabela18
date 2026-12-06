@@ -325,146 +325,109 @@
    }
   },
   {
-   "fala": "Com menos força, levantar da *cadeira,* subir *escada* e carregar *sacolas* fica difícil.",
+   "fala": "Subir uma *escada* vira um desafio: cada *degrau* pesa.",
    "cenario": "sala_casa",
+   "dur_min": 7.2,
    "atores": [
     {
      "tipo": "vovo",
      "pos": [
-      0,
-      1.8
+      3.4,
+      0.2
      ],
-     "rot": 0,
+     "rot": -1.5707963267948966,
+     "andar": [
+      {
+       "em": "inicio",
+       "mais": 0.2,
+       "de": [
+        3.4,
+        0.2
+       ],
+       "para": [
+        1.45,
+        0.2
+       ],
+       "dur": 2.2,
+       "lento": true,
+       "rotFinal": -1.5707963267948966
+      },
+      {
+       "em": "inicio",
+       "mais": 2.6,
+       "de": [
+        1.45,
+        0.2
+       ],
+       "para": [
+        0.5,
+        0.2
+       ],
+       "dur": 1.4,
+       "lento": true,
+       "alt_de": 0,
+       "alt_para": 0.585,
+       "rotFinal": -1.5707963267948966
+      },
+      {
+       "em": "inicio",
+       "mais": 4.3,
+       "de": [
+        0.5,
+        0.2
+       ],
+       "para": [
+        -0.475,
+        0.2
+       ],
+       "dur": 1.8,
+       "lento": true,
+       "alt_de": 0.585,
+       "alt_para": 1.17,
+       "rotFinal": -0.55
+      }
+     ],
      "acoes": [
       {
        "em": "inicio",
-       "pose": "ombros"
+       "pose": "parado"
       },
       {
-       "em": "difícil",
-       "pose": "triste"
+       "em": "inicio",
+       "mais": 2.6,
+       "pose": "esforco"
+      },
+      {
+       "em": "inicio",
+       "mais": 6.1,
+       "pose": "cansado"
       }
      ]
     }
    ],
    "objetos": [
     {
-     "tipo": "poltrona",
-     "pos": [
-      -2.9,
-      0,
-      0.4
-     ],
-     "rot": [
-      0,
-      0.5,
-      0
-     ],
-     "escala": 0.85
-    },
-    {
      "tipo": "escada",
+     "props": {
+      "degraus": 5,
+      "corrimao": false
+     },
      "pos": [
-      3.9,
+      0.5,
       0,
-      -1.0
+      0.2
      ],
      "rot": [
       0,
-      -0.5,
+      1.5707963267948966,
       0
      ],
-     "escala": 0.65
-    },
-    {
-     "tipo": "sacolas",
-     "pos": [
-      2.6,
-      0,
-      1.8
-     ],
-     "escala": 0.75,
-     "entra": {
-      "modo": "cai",
-      "em": "sacolas"
-     }
-    },
-    {
-     "tipo": "etiqueta",
-     "props": {
-      "texto": "✗ CADEIRA",
-      "cor": "#d63a3a"
-     },
-     "pos": [
-      -3.2,
-      2.5,
-      0.8
-     ],
-     "escala": 0.9,
-     "entra": {
-      "modo": "surge",
-      "em": "cadeira",
-      "mais": 0
-     },
-     "anim": [
-      {
-       "tipo": "flutua",
-       "amp": 0.08
-      }
-     ]
-    },
-    {
-     "tipo": "etiqueta",
-     "props": {
-      "texto": "✗ ESCADA",
-      "cor": "#d63a3a"
-     },
-     "pos": [
-      4.2,
-      2.4,
-      -0.8
-     ],
-     "escala": 0.9,
-     "entra": {
-      "modo": "surge",
-      "em": "escada",
-      "mais": 0
-     },
-     "anim": [
-      {
-       "tipo": "flutua",
-       "amp": 0.08
-      }
-     ]
-    },
-    {
-     "tipo": "etiqueta",
-     "props": {
-      "texto": "✗ SACOLAS",
-      "cor": "#d63a3a"
-     },
-     "pos": [
-      2.8,
-      1.8,
-      2.2
-     ],
-     "escala": 0.9,
-     "entra": {
-      "modo": "surge",
-      "em": "sacolas",
-      "mais": 0
-     },
-     "anim": [
-      {
-       "tipo": "flutua",
-       "amp": 0.08
-      }
-     ]
+     "escala": 1.3
     }
    ],
    "titulo": {
-    "texto": "MENOS FORÇA",
-    "sub": "o dia a dia fica pesado",
+    "texto": "SUBIR ESCADA",
+    "sub": "cada degrau vira um esforço",
     "cor": "#d63a3a",
     "em": "inicio"
    },
@@ -473,7 +436,90 @@
      "geral",
      "geral"
     ],
-    "margem": 1.0
+    "margem": 0.8
+   }
+  },
+  {
+   "fala": "E carregar as *sacolas* do mercado fica *pesado* demais.",
+   "cenario": "sala_casa",
+   "dur_min": 6.2,
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -3.6,
+      0.4
+     ],
+     "rot": 1.5707963267948966,
+     "segura": [
+      {
+       "tipo": "sacola",
+       "mao": "E",
+       "escala": 1.3
+      },
+      {
+       "tipo": "sacola",
+       "mao": "D",
+       "escala": 1.3,
+       "props": {
+        "cor": "#e6c999",
+        "cheia": 1
+       }
+      }
+     ],
+     "andar": [
+      {
+       "em": "inicio",
+       "mais": 0.2,
+       "de": [
+        -3.6,
+        0.4
+       ],
+       "para": [
+        0.2,
+        0.4
+       ],
+       "dur": 4.2,
+       "lento": true,
+       "rotFinal": 0.15
+      }
+     ],
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "esforco"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "poltrona",
+     "pos": [
+      3.6,
+      0,
+      -1.2
+     ],
+     "rot": [
+      0,
+      -0.5,
+      0
+     ],
+     "escala": 0.85
+    }
+   ],
+   "titulo": {
+    "texto": "CARREGAR PESO",
+    "sub": "as compras ficam pesadas",
+    "cor": "#d63a3a",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 0.8
    }
   },
   {

@@ -238,7 +238,7 @@ def resolver(R, toks, D):
             novo = []
             for w in a.get("andar", []):
                 t0 = quando(w.get("em"), c["t0"]) + w.get("mais", 0)
-                novo.append({"t0": t0, "t1": t0 + w.get("dur", 1.5), "de": w.get("de", a.get("pos", [0, 0])), "para": w["para"], "rotFinal": w.get("rotFinal", a.get("rot", 0))})
+                novo.append({"t0": t0, "t1": t0 + w.get("dur", 1.5), "de": w.get("de", a.get("pos", [0, 0])), "para": w["para"], "rotFinal": w.get("rotFinal", a.get("rot", 0)), **({"y0": w["alt_de"]} if "alt_de" in w else {}), **({"y1": w["alt_para"]} if "alt_para" in w else {}), **({"lento": True} if w.get("lento") else {})})
             a["andar"] = novo
             for chave in ("surge", "some"):  # ator que aparece/some (ex.: troca de pessoa no atendimento)
                 if chave in a:
