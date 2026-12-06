@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
   for (let i = 1; i <= 7; i++) {
     await p.goto('file://' + __dirname + '/carrossel.html?s=' + i, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
-    await p.screenshot({ path: __dirname + '/final/doctorfit_sem_maquinas_' + i + '.png' });
+    await p.screenshot({ path: __dirname + '/final/doctorfit_peso_livre_' + i + '.png' });
   }
   await b.close();
 })();
