@@ -39,7 +39,7 @@ export const ELENCO_MUNDO = {
   seringueiro: { camisa: "#d8c7a2", calca: "#2b3140", sapato: "#4a2e1a", cabelo: "#2a1a10", pele: PELE.morena, chapeu: "palha" },
   cientista:   { camisa: "#ffffff", jaleco: true, gravata: "#3a7bd5", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#9a9a9a", pele: PELE.clara, oculos: true, gola: true },
   menina:      { camisa: "#e0457b", calca: "#2b3140", sapato: "#5a3620", cabelo: "#3a2214", pele: PELE.media, longo: true },
-  professor:   { camisa: "#1a1c1a", calca: "#2a2d2a", sapato: "#ccf200", cabelo: "#2a1a10", pele: PELE.morena, cracha: true },
+  professor:   { camisa: "#1a1c1a", calca: "#2a2d2a", sapato: "#ccf200", cabelo: "#2a1a10", pele: PELE.morena, logo: "motor/lib/logo_doctorfit.png", logoProp: 586 / 148 },
   adulto:      { camisa: "#3a7bd5", calca: "#2b3140", sapato: "#4a3326", cabelo: "#3a2616", pele: PELE.clara },
   vovo:        { camisa: "#6f8f5a", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#e8e8e8", pele: PELE.clara, oculos: true },
   crianca:     { camisa: "#f2c230", calca: "#2f5fb0", sapato: "#c0392b", cabelo: "#4a2c1a", pele: PELE.media, escala: 0.72 },
@@ -154,6 +154,12 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const lg = TR * 0.55;
     const gr = new THREE.Mesh(new THREE.BoxGeometry(0.22, lg, 0.05), M(P.gravata, 0.5)); gr.position.set(0, TOPO - 0.3 - lg / 2, FRENTE + 0.02); corpo.add(gr);
     const ponta = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.001, 0.22, 4), M(P.gravata, 0.5)); ponta.rotation.y = Math.PI / 4; ponta.scale.z = 0.3; ponta.position.set(0, TOPO - 0.3 - lg - 0.1, FRENTE + 0.02); corpo.add(ponta);
+  }
+  if (P.logo) { // logo da marca estampada no meio do peito
+    const tex = new THREE.TextureLoader().load(P.logo); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const lw = LARG * 0.72, lh = lw / (P.logoProp || 4);
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(lw, lh), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    l.position.set(0, TOPO - TR * 0.36, FRENTE + 0.035); l.userData.semContorno = true; corpo.add(l);
   }
   if (P.cracha) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.03), B("#ffffff")); c.position.set(ROUPA === "social" ? -0.48 : 0.48, TOPO - 0.62, FRENTE + 0.01); corpo.add(c); }
   const pescoco = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.4, 14), M(P.pele)); pescoco.position.y = TOPO + 0.12; corpo.add(pescoco);
