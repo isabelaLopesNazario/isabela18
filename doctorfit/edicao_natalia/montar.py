@@ -11,7 +11,7 @@ def palavras(n):
     d = json.load(open(TR / f"t{n}/transcript.json")); return d["words"] if isinstance(d, dict) else d
 # (vídeo, 1ª palavra começa, última palavra termina, enquadramento fechado?, momento)
 # tempos conferidos no áudio: o Whisper atrasa até 1,3 s no vídeo longo (5499), então 81.40 e 98.30 foram medidos à mão
-TRECHOS = [(5495, 2.0, 10.0, False, "abertura: ela chegando na DoctorFit (sem fala)"),
+TRECHOS = [(5495, 0.3, 11.6, False, "abertura: ela chegando na DoctorFit (sem fala)"),
            (5497, 0.00, 6.80, False, "Me chama Natália... tratamento de câncer"),
            (5498, 0.00, 18.88, False, "descobri de uma forma até engraçada... senti um caroço"),
            (5499, 25.64, 81.40, False, "uai, isso é novo... carcinoma... tratamento pesado, mas existe alternativa... de olho no corpo"),
