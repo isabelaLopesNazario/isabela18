@@ -112,6 +112,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 .claro .n45{color:var(--preto);background:linear-gradient(180deg,transparent 70%,var(--lima) 70%);padding:0 10px}
 .claro .min{color:var(--preto)}
 .claro .aspas{-webkit-text-stroke:0;color:var(--lima)}
+.palavra{position:absolute;left:96px;top:740px;display:flex;align-items:center;gap:30px;background:var(--lima);color:var(--preto);
+  font-family:Oswald,sans-serif;font-weight:700;font-size:150px;line-height:1;padding:26px 54px 34px 44px;border-radius:24px;letter-spacing:.04em}
+.palavra svg{width:96px;height:96px;fill:none;stroke:var(--preto);stroke-width:2.2;stroke-linejoin:round}
+.botao.escuro-btn{left:96px;right:96px;bottom:auto;top:1040px;background:var(--preto);color:var(--lima)}
 </style></head><body>
 <section class="s foto-s" id="s1"><img class="foto" src="fotos/capa_agachamento2.jpg" style="object-position:50% 80%;transform:scale(1.15);transform-origin:58% 52%">
 <div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.55) 0%,rgba(8,9,8,0) 16%),linear-gradient(180deg,rgba(8,9,8,0) 56%,rgba(8,9,8,.6) 68%,rgba(8,9,8,.88) 80%,rgba(8,9,8,.93) 100%)"></div>
@@ -135,11 +139,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 <section class="s claro" id="s6"><div class="moldura"></div><div class="topo"><div class="num">06</div><div class="fio"></div><div class="rot">EFICIÊNCIA</div></div><div class="tit">Muito mais <em>eficiente</em><div class="traco"></div></div>
 <div class="numero"><span class="n45">45</span><span class="min">MIN</span></div>
 <div class="nota" style="top:900px">Um treino que <b>queima mais calorias</b> em 45 minutos e prepara o seu corpo para a <b>vida real</b>.</div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">6 / 7 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
-<section class="s foto-s" id="s7"><img class="foto" src="fotos/final_academia.jpg" style="object-position:50% 40%">
-<div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.45) 0%,rgba(8,9,8,0) 14%),linear-gradient(180deg,rgba(8,9,8,0) 40%,rgba(8,9,8,.62) 54%,rgba(8,9,8,.88) 70%,rgba(8,9,8,.94) 100%)"></div>
-<img class="logo-capa" src="../../../.claude/skills/doctorfit/assets/logo_transparente.png">
-<div class="bloco-foto" style="top:780px"><div class="tfoto">Quer entender <em>na prática?</em></div><div class="traco"></div>
-<div class="sfoto" style="margin-top:22px">Comenta <span class="livre">LIVRE</span> que a gente te convida para uma aula experimental.</div></div>
-<div class="botao">AGENDE SUA AULA EXPERIMENTAL! ›</div></section>
+<section class="s claro" id="s7"><div class="moldura"></div><div class="topo"><div class="num">07</div><div class="fio"></div><div class="rot">AULA EXPERIMENTAL</div></div><div class="tit" style="font-size:96px">Quer entender <em>na prática?</em><div class="traco"></div></div>
+<div class="nota" style="top:560px;font-size:36px">Comenta a palavra abaixo que a gente te convida para uma <b>aula experimental</b>:</div>
+<div class="palavra"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>LIVRE</div>
+<div class="botao escuro-btn">AGENDE SUA AULA EXPERIMENTAL! ›</div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">7 / 7 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
 <script>document.getElementById("s" + (new URLSearchParams(location.search).get("s") || "1")).classList.add("on");</script>
 </body></html>

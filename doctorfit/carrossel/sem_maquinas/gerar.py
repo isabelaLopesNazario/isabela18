@@ -77,14 +77,12 @@ S[5] = topo(5, "TUDO JUNTO") + '''<div class="tit">Tudo ao <em>mesmo tempo</em><
 S[6] = topo(6, "EFICIÊNCIA") + '''<div class="tit">Muito mais <em>eficiente</em><div class="traco"></div></div>
 <div class="numero"><span class="n45">45</span><span class="min">MIN</span></div>
 <div class="nota" style="top:900px">Um treino que <b>queima mais calorias</b> em 45 minutos e prepara o seu corpo para a <b>vida real</b>.</div>''' + rodape(6)
-S[7] = f'''<img class="foto" src="fotos/final_academia.jpg" style="object-position:50% 40%">
-<div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.45) 0%,rgba(8,9,8,0) 14%),linear-gradient(180deg,rgba(8,9,8,0) 40%,rgba(8,9,8,.62) 54%,rgba(8,9,8,.88) 70%,rgba(8,9,8,.94) 100%)"></div>
-<img class="logo-capa" src="{LOGO}">
-<div class="bloco-foto" style="top:780px"><div class="tfoto">Quer entender <em>na prática?</em></div><div class="traco"></div>
-<div class="sfoto" style="margin-top:22px">Comenta <span class="livre">LIVRE</span> que a gente te convida para uma aula experimental.</div></div>
-<div class="botao">AGENDE SUA AULA EXPERIMENTAL! ›</div>'''
+S[7] = topo(7, "AULA EXPERIMENTAL") + '''<div class="tit" style="font-size:96px">Quer entender <em>na prática?</em><div class="traco"></div></div>
+<div class="nota" style="top:560px;font-size:36px">Comenta a palavra abaixo que a gente te convida para uma <b>aula experimental</b>:</div>
+<div class="palavra"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>LIVRE</div>
+<div class="botao escuro-btn">AGENDE SUA AULA EXPERIMENTAL! ›</div>''' + rodape(7)
 
-CLASSE = {1: "foto-s", 7: "foto-s", 2: "claro", 3: "claro", 4: "claro", 5: "claro", 6: "claro"}  # v2: fundo claro e mais limpo (pedido da cliente)
+CLASSE = {1: "foto-s", 2: "claro", 3: "claro", 4: "claro", 5: "claro", 6: "claro", 7: "claro"}  # v2: fundo claro e mais limpo (pedido da cliente)
 GRAO = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence "
         "type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")")
 CSS = """
@@ -201,6 +199,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 .claro .n45{color:var(--preto);background:linear-gradient(180deg,transparent 70%,var(--lima) 70%);padding:0 10px}
 .claro .min{color:var(--preto)}
 .claro .aspas{-webkit-text-stroke:0;color:var(--lima)}
+.palavra{position:absolute;left:96px;top:740px;display:flex;align-items:center;gap:30px;background:var(--lima);color:var(--preto);
+  font-family:Oswald,sans-serif;font-weight:700;font-size:150px;line-height:1;padding:26px 54px 34px 44px;border-radius:24px;letter-spacing:.04em}
+.palavra svg{width:96px;height:96px;fill:none;stroke:var(--preto);stroke-width:2.2;stroke-linejoin:round}
+.botao.escuro-btn{left:96px;right:96px;bottom:auto;top:1040px;background:var(--preto);color:var(--lima)}
 """
 secoes = "\n".join(f'<section class="s {CLASSE.get(i, "escuro")}" id="s{i}">{S[i]}</section>' for i in range(1, N + 1))
 (AQUI / "carrossel.html").write_text(f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
