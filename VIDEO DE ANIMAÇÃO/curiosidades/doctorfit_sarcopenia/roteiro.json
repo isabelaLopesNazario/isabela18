@@ -326,13 +326,13 @@
   },
   {
    "fala": "Subir uma *escada* vira um desafio: cada *degrau* pesa.",
-   "cenario": "sala_casa",
+   "cenario": "vila",
    "dur_min": 7.2,
    "atores": [
     {
      "tipo": "vovo",
      "pos": [
-      3.4,
+      16.4,
       0.2
      ],
      "rot": -1.5707963267948966,
@@ -341,11 +341,11 @@
        "em": "inicio",
        "mais": 0.2,
        "de": [
-        3.4,
+        16.4,
         0.2
        ],
        "para": [
-        1.45,
+        14.45,
         0.2
        ],
        "dur": 2.2,
@@ -356,11 +356,11 @@
        "em": "inicio",
        "mais": 2.6,
        "de": [
-        1.45,
+        14.45,
         0.2
        ],
        "para": [
-        0.5,
+        13.5,
         0.2
        ],
        "dur": 1.4,
@@ -373,11 +373,11 @@
        "em": "inicio",
        "mais": 4.3,
        "de": [
-        0.5,
+        13.5,
         0.2
        ],
        "para": [
-        -0.475,
+        12.525,
         0.2
        ],
        "dur": 1.8,
@@ -413,7 +413,7 @@
       "corrimao": false
      },
      "pos": [
-      0.5,
+      13.5,
       0,
       0.2
      ],
@@ -423,11 +423,22 @@
       0
      ],
      "escala": 1.3
+    },
+    {
+     "tipo": "arvore_lp",
+     "props": {
+      "escala": 1.4
+     },
+     "pos": [
+      7.5,
+      0,
+      -3.5
+     ]
     }
    ],
    "titulo": {
     "texto": "SUBIR ESCADA",
-    "sub": "cada degrau vira um esforço",
+    "sub": "a dificuldade do dia a dia",
     "cor": "#d63a3a",
     "em": "inicio"
    },
@@ -441,16 +452,16 @@
   },
   {
    "fala": "E carregar as *sacolas* do mercado fica *pesado* demais.",
-   "cenario": "sala_casa",
+   "cenario": "cidade_lp",
    "dur_min": 6.2,
    "atores": [
     {
      "tipo": "vovo",
      "pos": [
-      -3.6,
-      0.4
+      -0.6,
+      -3.5
      ],
-     "rot": 1.5707963267948966,
+     "rot": 0,
      "segura": [
       {
        "tipo": "sacola",
@@ -470,18 +481,18 @@
      "andar": [
       {
        "em": "inicio",
-       "mais": 0.2,
+       "mais": 0.3,
        "de": [
-        -3.6,
-        0.4
+        -0.6,
+        -3.5
        ],
        "para": [
-        0.2,
-        0.4
+        -0.6,
+        -1.4
        ],
-       "dur": 4.2,
+       "dur": 3.4,
        "lento": true,
-       "rotFinal": 0.15
+       "rotFinal": 0
       }
      ],
      "acoes": [
@@ -494,23 +505,27 @@
    ],
    "objetos": [
     {
-     "tipo": "poltrona",
+     "tipo": "sede_vidro",
+     "props": {
+      "nome": "MERCADO",
+      "cor": "#2f8f4e",
+      "moldura": "#ffffff",
+      "placa": "#f2c230",
+      "tinta": "#1b1b1b",
+      "andares": 1,
+      "alt": 4.2,
+      "larg": 7
+     },
      "pos": [
-      3.6,
+      -0.6,
       0,
-      -1.2
-     ],
-     "rot": [
-      0,
-      -0.5,
-      0
-     ],
-     "escala": 0.85
+      -5.5
+     ]
     }
    ],
    "titulo": {
     "texto": "CARREGAR PESO",
-    "sub": "as compras ficam pesadas",
+    "sub": "a dificuldade do dia a dia",
     "cor": "#d63a3a",
     "em": "inicio"
    },
