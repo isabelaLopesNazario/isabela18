@@ -80,7 +80,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#140f10; 
 #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Poppins, sans-serif; color:#fdf8f6; }}
 #base {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }}
 .sombra-baixo {{ position:absolute; left:0; right:0; bottom:0; height:820px; opacity:0;
-   background:linear-gradient(0deg, rgba(26,16,18,.72) 0%, rgba(26,16,18,.42) 45%, rgba(26,16,18,0) 100%); }}
+   background:linear-gradient(0deg, rgba(26,16,18,.82) 0%, rgba(26,16,18,.6) 50%, rgba(26,16,18,0) 100%); }}
 .laco {{ width:90px; height:3px; border-radius:2px; background:#F2B8C6; margin:0 auto 26px; transform-origin:center; }}
 .abre {{ position:absolute; left:0; right:0; top:1360px; text-align:center; }}
 .nome {{ font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:128px; line-height:1; }}
@@ -89,7 +89,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#140f10; 
    font-size:68px; line-height:1.18; text-shadow:0 3px 18px rgba(0,0,0,.35); }}
 .dest em, .msg em {{ font-style:italic; color:#F7C9D4; }}
 .frase {{ position:absolute; left:80px; right:80px; top:1180px; text-align:center; font-family:'Playfair Display', serif; font-weight:500;
-   font-size:64px; line-height:1.24; color:#fffaf8; opacity:0; text-shadow:0 3px 18px rgba(0,0,0,.45); }}
+   font-size:64px; line-height:1.24; color:#fffaf8; opacity:0; text-shadow:0 2px 14px rgba(0,0,0,.7), 0 0 3px rgba(0,0,0,.5); }}
 .frase em {{ font-style:italic; color:#F7C9D4; }}
 .leg {{ position:absolute; left:90px; right:90px; top:1470px; text-align:center; font-weight:400; font-size:44px; line-height:1.3;
    color:#fffaf8; text-shadow:0 2px 10px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.6); }}
