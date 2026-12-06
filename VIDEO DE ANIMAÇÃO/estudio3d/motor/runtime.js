@@ -331,6 +331,7 @@ function atualizarObjeto(O, t) {
       bs.forEach((b, j) => { const u = v * (bs.length + 1) - j; b.scale.y = Math.max(0.0001, back(Math.min(1, Math.max(0, u)))); });
       const lu = v * (bs.length + 1) - bs.length; O.obj.userData.linha.scale.setScalar(Math.max(0.0001, back(Math.min(1, Math.max(0, lu)))));
     }
+    if (a.tipo === "progresso" && O.obj.userData.progresso) O.obj.userData.progresso(Math.min(1, Math.max(0, (t - a.t) / (a.dur || 1.5))), a);
     if (a.tipo === "carimba" && t >= a.t) { const v = (t - a.t) / 0.5; dy += v < 1 ? (v < 0.5 ? -ease(v * 2) * 1.2 : -(1 - ease((v - 0.5) * 2)) * 1.2) : 0; }
   }
   dx += mx; dy += my; O._dz = (O._dz || 0) + mz;

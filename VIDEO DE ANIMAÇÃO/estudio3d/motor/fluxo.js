@@ -442,6 +442,10 @@ function texPiso(tipo) {
   } else if (tipo === "concreto") {
     x.fillStyle = "#b9b6b0"; x.fillRect(0, 0, 256, 256); for (let k = 0; k < 900; k++) { x.fillStyle = `rgba(${rnd(k) < 0.5 ? "80,80,80" : "240,240,240"},${0.04 + rnd(k + 5) * 0.06})`; x.fillRect(rnd(k + 1) * 256, rnd(k + 2) * 256, 4, 4); }
     x.fillStyle = "rgba(0,0,0,.15)"; x.fillRect(0, 0, 256, 2); x.fillRect(0, 0, 2, 256);
+  } else if (tipo === "borracha") { // piso de academia: borracha cinza com pontinhos e juntas
+    x.fillStyle = "#8a8f94"; x.fillRect(0, 0, 256, 256);
+    for (let k = 0; k < 1400; k++) { x.fillStyle = rnd(k) < 0.15 ? "rgba(204,242,0,.55)" : `rgba(${rnd(k) < 0.5 ? "60,62,66" : "200,204,208"},${0.25 + rnd(k + 5) * 0.3})`; x.fillRect(rnd(k + 1) * 256, rnd(k + 2) * 256, 2, 2); }
+    x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(0, 0, 256, 3); x.fillRect(0, 0, 3, 256);
   } else if (tipo === "palco") {
     for (let i = 0; i < 8; i++) { x.fillStyle = ["#3b2a20", "#433024", "#36261d", "#47332a"][i % 4]; x.fillRect(0, i * 32, 256, 32); x.fillStyle = "rgba(0,0,0,.3)"; x.fillRect(0, i * 32, 256, 2); }
   }
@@ -554,7 +558,7 @@ function estantePastas(g, x, z, { larg = 6, prat = 4, ry = 0 } = {}) {
 }
 function pendente(g, x, z, y = 9) { caixa(g, 0.04, 11 - y, 0.04, "#333", x, y + (11 - y) / 2, z); const l = new THREE.Mesh(new THREE.ConeGeometry(0.6, 0.6, 16, 1, true), MAT("#2f3440")); l.position.set(x, y, z); g.add(l); const b = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff3c4" })); b.position.set(x, y - 0.25, z); g.add(b); }
 // forro das salas: placa virada para baixo (some quando a câmera olha de cima), com quadriculado e luminárias
-const TETOS = { galpao: { h: 14, cor: "#d4d8dd", estilo: "metal" }, palco: { h: 13.4, cor: "#2a2230", estilo: "escuro" } };
+const TETOS = { academia: { h: 12, cor: "#eef0ea", estilo: "placas" }, galpao: { h: 14, cor: "#d4d8dd", estilo: "metal" }, palco: { h: 13.4, cor: "#2a2230", estilo: "escuro" } };
 function texForro(estilo, cor) {
   const c = document.createElement("canvas"); c.width = 512; c.height = 512; const x = c.getContext("2d");
   x.fillStyle = cor; x.fillRect(0, 0, 512, 512);
@@ -757,7 +761,7 @@ function casa({ nome = "SUA EMPRESA", cor = "#e08a2e", telhado = "#b8601f", larg
   return sombra(g);
 }
 // sede de vidro: fachada-cortina com montantes, lajes aparentes, marquise na entrada e letreiro dourado
-function sedeVidro({ nome = "PHCONT", cor = "#1f2b42", larg = 6, alt = 6.4, prof = 3.4, andares = 3 } = {}) {
+function sedeVidro({ nome = "PHCONT", cor = "#1f2b42", larg = 6, alt = 6.4, prof = 3.4, andares = 3, moldura = "#c9a13a", placa = "#e8c04a", tinta = "#1f2b42" } = {}) {
   const g = new THREE.Group(), fz = prof / 2;
   caixa(g, larg, alt, prof, cor, 0, alt / 2, 0, 0.6);
   const vidroM = new THREE.MeshStandardMaterial({ color: "#7fb2dc", roughness: 0.08, metalness: 0.45 });
@@ -777,8 +781,8 @@ function sedeVidro({ nome = "PHCONT", cor = "#1f2b42", larg = 6, alt = 6.4, prof
   caixa(g, larg + 0.3, 0.3, prof + 0.3, "#e9ecf0", 0, alt + 0.15, 0, 0.4); // platibanda
   // letreiro dourado com fundo
   const pw = larg * 0.82, ph = 0.9;
-  caixa(g, pw + 0.15, ph + 0.15, 0.18, "#c9a13a", 0, alt + 0.85, fz - 0.2, 0.35);
-  const p = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: texturaTexto(nome, { w: 1024, h: Math.round(1024 * ph / pw), fs: 150, bg: "#e8c04a", fg: "#1f2b42" }) }));
+  caixa(g, pw + 0.15, ph + 0.15, 0.18, moldura, 0, alt + 0.85, fz - 0.2, 0.35);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: texturaTexto(nome, { w: 1024, h: Math.round(1024 * ph / pw), fs: 150, bg: placa, fg: tinta }) }));
   p.position.set(0, alt + 0.85, fz - 0.1); g.add(p);
   return sombra(g);
 }
@@ -1111,3 +1115,134 @@ function livroBalanco() {
   return sombra(g);
 }
 registrarObjetos({ livro_balanco: () => livroBalanco() });
+
+
+// ================================================================ ACADEMIA (DoctorFit) e casa
+const LIMAO = "#ccf200";
+function halter({ cor = LIMAO, larg = 1.0, raio = 0.3 } = {}) {
+  const g = new THREE.Group();
+  const cromo = new THREE.MeshStandardMaterial({ color: "#d4d8dc", metalness: 0.9, roughness: 0.25 });
+  const pega = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, larg, 16), cromo); pega.rotation.z = Math.PI / 2; g.add(pega);
+  for (const s of [-1, 1]) {
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(raio, raio, 0.16, 28), MAT(cor, 0.5)); a.rotation.z = Math.PI / 2; a.position.x = s * (larg / 2 - 0.12); g.add(a);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(raio * 0.8, raio * 0.8, 0.12, 28), MAT("#2c302b", 0.6)); b.rotation.z = Math.PI / 2; b.position.x = s * (larg / 2 + 0.02); g.add(b);
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.08, 16), cromo); c.rotation.z = Math.PI / 2; c.position.x = s * (larg / 2 + 0.12); g.add(c);
+  }
+  return sombra(g);
+}
+function sacolas() {
+  const g = new THREE.Group();
+  [[-0.55, "#d9b27c", 0.1], [0.55, "#e6c999", -0.15]].forEach(([x, cor, ry], i) => {
+    const s = new THREE.Group(); s.position.x = x; s.rotation.y = ry; g.add(s);
+    caixa(s, 0.95, 1.25, 0.6, cor, 0, 0.63, 0, 0.95);
+    caixa(s, 0.97, 0.08, 0.62, escurece(cor, 0.85), 0, 1.24, 0);
+    for (const sx of [-0.22, 0.22]) { const al = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.03, 6, 16, Math.PI), MAT(escurece(cor, 0.7))); al.position.set(sx, 1.26, 0); s.add(al); }
+    // compras saindo da sacola
+    const fr = [["#e2552b", 0.16], ["#7ab648", 0.14], ["#f2c230", 0.15]];
+    fr.forEach(([c, r], k) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), MAT(c, 0.5)); m.position.set(-0.22 + k * 0.22, 1.3 + (k % 2) * 0.08, 0.05); s.add(m); });
+    if (i === 0) { const pao = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.6, 4, 10), MAT("#c98a3e", 0.7)); pao.position.set(0.2, 1.45, -0.1); pao.rotation.z = 0.5; s.add(pao); }
+    else { const lt = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.55, 14), MAT("#ffffff", 0.4)); lt.position.set(0.25, 1.4, -0.08); s.add(lt); }
+  });
+  return sombra(g);
+}
+function escada({ degraus = 4, larg = 2.6, alt = 0.45, prof = 0.75, cor = "#c9a27a" } = {}) {
+  const g = new THREE.Group();
+  for (let i = 0; i < degraus; i++) {
+    caixa(g, larg, alt * (i + 1), prof, i % 2 ? cor : escurece(cor, 0.94), 0, alt * (i + 1) / 2, -i * prof, 0.8);
+    caixa(g, larg + 0.04, 0.06, prof + 0.04, "#f4efe6", 0, alt * (i + 1) + 0.03, -i * prof, 0.6);
+  }
+  // corrimão
+  const top = alt * degraus, comp = Math.hypot(degraus * prof, top);
+  for (let i = 0; i <= degraus; i += 2) caixa(g, 0.08, 1.6, 0.08, "#3a3f48", larg / 2 + 0.1, alt * Math.max(1, i) + 0.8, -i * prof + prof / 2 - 0.1);
+  const cr = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, comp + 0.6, 10), MAT("#3a3f48", 0.4));
+  cr.position.set(larg / 2 + 0.1, top / 2 + 1.6, -(degraus - 1) * prof / 2); cr.rotation.x = Math.atan2(degraus * prof, top) - Math.PI; g.add(cr);
+  return sombra(g);
+}
+function poltrona({ cor = "#5d7fa8" } = {}) {
+  const g = new THREE.Group();
+  caixa(g, 2.0, 0.6, 1.7, cor, 0, 0.6, 0, 0.9);
+  caixa(g, 1.6, 0.25, 1.4, escurece(cor, 1.12), 0, 1.0, 0.1, 0.95);
+  caixa(g, 2.0, 1.4, 0.4, cor, 0, 1.3, -0.65, 0.9);
+  for (const s of [-1, 1]) caixa(g, 0.35, 0.65, 1.7, escurece(cor, 0.92), s * 0.85, 1.1, 0, 0.9);
+  for (const sx of [-0.8, 0.8]) for (const sz of [-0.65, 0.65]) caixa(g, 0.14, 0.3, 0.14, "#5a3c26", sx, 0.15, sz);
+  return sombra(g);
+}
+// músculo (bíceps) com fibras: barriga em fuso vermelha, tendões claros; "progresso" murcha ou cresce
+function texFibras() {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d");
+  x.fillStyle = "#c8443a"; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 64; i++) { x.fillStyle = `rgba(${i % 2 ? "120,20,20" : "240,120,110"},${0.18 + rnd(i) * 0.25})`; x.fillRect(i * 4, 0, 2 + rnd(i + 3) * 2, 256); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1); return t;
+}
+function musculo({ fino = false } = {}) {
+  const g = new THREE.Group(), barriga = new THREE.Group(); g.add(barriga);
+  const perfil = []; for (let i = 0; i <= 24; i++) { const v = i / 24; perfil.push(new THREE.Vector2(0.05 + Math.pow(Math.sin(Math.PI * v), 1.2) * 0.75, (v - 0.5) * 3.2)); }
+  const geo = new THREE.LatheGeometry(perfil, 48);
+  const mat = new THREE.MeshPhysicalMaterial({ map: texFibras(), roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.35 });
+  const m = new THREE.Mesh(geo, mat); m.rotation.z = Math.PI / 2; barriga.add(m);
+  for (const s of [-1, 1]) {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.9, 14), MAT("#f1e6d8", 0.5)); t.rotation.z = Math.PI / 2; t.position.x = s * 2.0; g.add(t);
+  }
+  const k0 = fino ? 0.62 : 1;
+  barriga.scale.set(1, k0, k0);
+  g.userData.progresso = (u, a) => { const de = a.de ?? 1, para = a.para ?? 0.62; const k = de + (para - de) * (u * u * (3 - 2 * u)); barriga.scale.set(1, k, k); };
+  return sombra(g);
+}
+function prato() {
+  const g = new THREE.Group();
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.75, 0.12, 40), MAT("#ffffff", 0.3)); p.position.y = 0.06; g.add(p);
+  const fil = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.18, 0.45), MAT("#f08a5d", 0.6)); fil.position.set(-0.3, 0.22, 0.1); fil.rotation.y = 0.3; g.add(fil);
+  for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 0), MAT(["#3f9b3a", "#4fae3f"][k % 2])); b.position.set(0.35 + (k % 3) * 0.16, 0.24, -0.25 + Math.floor(k / 3) * 0.25); g.add(b); }
+  const ovo = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), MAT("#fbf6ea", 0.4)); ovo.scale.set(1, 0.45, 1); ovo.position.set(0.05, 0.18, 0.45); g.add(ovo);
+  const gema = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), MAT("#f2b630", 0.4)); gema.position.set(0.05, 0.24, 0.45); g.add(gema);
+  const arroz = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), MAT("#f4f1e6", 0.8)); arroz.position.set(-0.15, 0.12, -0.4); g.add(arroz);
+  return sombra(g);
+}
+function suporteHalteres() {
+  const g = new THREE.Group();
+  for (const sx of [-1.7, 1.7]) caixa(g, 0.15, 1.6, 0.9, "#2c302b", sx, 0.8, 0);
+  for (let n = 0; n < 2; n++) {
+    caixa(g, 3.6, 0.1, 0.9, "#2c302b", 0, 0.7 + n * 0.75, 0);
+    for (let i = 0; i < 4; i++) { const h = halter({ cor: i % 2 ? LIMAO : "#2c302b", larg: 0.75, raio: 0.16 + n * 0.04 + i * 0.01 }); h.rotation.y = Math.PI / 2; h.position.set(-1.25 + i * 0.83, 0.92 + n * 0.75, 0); g.add(h); }
+  }
+  return sombra(g);
+}
+function banco(g, x, z, ry = 0) {
+  const b = new THREE.Group(); caixa(b, 0.75, 0.22, 2.6, "#1d201c", 0, 0.95, 0, 0.6); caixa(b, 0.12, 0.85, 0.12, "#3a3f48", 0, 0.45, -0.9); caixa(b, 0.12, 0.85, 0.12, "#3a3f48", 0, 0.45, 0.9);
+  caixa(b, 0.9, 0.08, 0.3, "#3a3f48", 0, 0.04, -0.9); caixa(b, 0.9, 0.08, 0.3, "#3a3f48", 0, 0.04, 0.9);
+  b.position.set(x, 0, z); b.rotation.y = ry; g.add(b);
+}
+function kettlebell(g, x, z, cor = LIMAO) {
+  const k = new THREE.Group(); const c = new THREE.Mesh(new THREE.SphereGeometry(0.35, 18, 14), MAT(cor, 0.45)); c.position.y = 0.35; k.add(c);
+  const a = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.06, 8, 18, Math.PI), MAT("#2c302b")); a.position.y = 0.66; k.add(a); k.position.set(x, 0, z); g.add(k);
+}
+registrarObjetos({
+  halter: (p) => halter(p), sacolas: () => sacolas(), escada: (p) => escada(p), poltrona: (p) => poltrona(p),
+  musculo: (p) => musculo(p), prato: () => prato(), suporte_halteres: () => suporteHalteres(),
+});
+registrarCenarios({
+  academia: interior("academia", (g) => {
+    piso(g, "borracha"); caixa(g, 44, 12, 0.4, "#f4f5f1", 0, 6, -11);
+    paredeLateral(g, -21, "#eef0ea", { h: 12 }); paredeLateral(g, 21, "#eef0ea", { h: 12 });
+    caixa(g, 44, 0.5, 0.45, LIMAO, 0, 2.6, -10.8); caixa(g, 44, 0.12, 0.45, "#1d201c", 0, 2.25, -10.8); // faixa limão
+    placaTexto(g, [{ t: "DOCTORFIT", fs: 230, cor: "#f8f8f8" }], 9, 2.0, 0, 8.4, -10.7, { bg: "#141613", raio: 24 });
+    caixa(g, 8.4, 0.16, 0.12, LIMAO, 0, 7.25, -10.65);
+    for (const x of [-12, 12]) { const e = new THREE.Mesh(new THREE.BoxGeometry(6.5, 5.2, 0.08), new THREE.MeshStandardMaterial({ color: "#dfe9f0", roughness: 0.05, metalness: 0.6 })); e.position.set(x, 5.4, -10.7); g.add(e); } // espelhos
+    const s1 = suporteHalteres(); s1.position.set(-12, 0, -9.3); g.add(s1); const s2 = suporteHalteres(); s2.position.set(12, 0, -9.3); g.add(s2);
+    banco(g, -16, -2, 0.4); banco(g, 16, -2, -0.4);
+    for (const [x, z] of [[-6.5, -8.8], [-5.6, -8.6], [5.6, -8.6], [6.5, -8.8]]) kettlebell(g, x, z, x < 0 ? LIMAO : "#2c302b");
+    planta(g, -19, -9, 1.2); planta(g, 19, -9, 1.2);
+    for (const x of [-10, 10]) pendente(g, x, -3, 9.4);
+  }, "#eef0ea"),
+  sala_casa: interior("sala_casa", (g) => {
+    piso(g, "madeira"); caixa(g, 44, 11, 0.4, "#f3e9da", 0, 5.5, -11); paredeLateral(g, -21, "#efe3d1"); paredeLateral(g, 21, "#efe3d1");
+    caixa(g, 44, 0.3, 0.45, "#ffffff", 0, 0.15, -10.8); // rodapé
+    caixa(g, 16, 0.05, 9, "#c9b79c", 0, 0.01, 0, 0.95); // tapete
+    const jan = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 0.1), new THREE.MeshStandardMaterial({ color: "#cfe6f5", roughness: 0.1 })); jan.position.set(-9, 5.6, -10.75); g.add(jan);
+    caixa(g, 7.4, 0.25, 0.3, "#ffffff", -9, 3.0, -10.65); caixa(g, 0.2, 5, 0.2, "#ffffff", -9, 5.6, -10.65);
+    for (const [x, c] of [[6, "#e0a526"], [10, "#5d7fa8"], [14, "#7ab648"]]) { caixa(g, 2.4, 1.8, 0.1, "#ffffff", x, 6.2, -10.75); caixa(g, 2.0, 1.4, 0.12, c, x, 6.2, -10.72); } // quadros
+    const sofa = poltrona({ cor: "#8aa3b8" }); sofa.scale.set(2.2, 1, 1); sofa.position.set(9, 0, -8.6); g.add(sofa);
+    planta(g, -18.5, -8.5, 1.3); planta(g, 18.5, -8.5, 1.3);
+    pendente(g, 0, -2, 8.2);
+  }, "#f3e9da"),
+});

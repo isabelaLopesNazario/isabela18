@@ -39,6 +39,8 @@ export const ELENCO_MUNDO = {
   seringueiro: { camisa: "#d8c7a2", calca: "#2b3140", sapato: "#4a2e1a", cabelo: "#2a1a10", pele: PELE.morena, chapeu: "palha" },
   cientista:   { camisa: "#ffffff", jaleco: true, gravata: "#3a7bd5", calca: "#2b3140", sapato: "#3a2a20", cabelo: "#9a9a9a", pele: PELE.clara, oculos: true, gola: true },
   menina:      { camisa: "#e0457b", calca: "#2b3140", sapato: "#5a3620", cabelo: "#3a2214", pele: PELE.media, longo: true },
+  professor:   { camisa: "#1a1c1a", calca: "#2a2d2a", sapato: "#ccf200", cabelo: "#2a1a10", pele: PELE.morena, cracha: true },
+  adulto:      { camisa: "#3a7bd5", calca: "#2b3140", sapato: "#4a3326", cabelo: "#3a2616", pele: PELE.clara },
   vovo:        { camisa: "#6f8f5a", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#e8e8e8", pele: PELE.clara, oculos: true },
   crianca:     { camisa: "#f2c230", calca: "#2f5fb0", sapato: "#c0392b", cabelo: "#4a2c1a", pele: PELE.media, escala: 0.72 },
   // roupa de escritório

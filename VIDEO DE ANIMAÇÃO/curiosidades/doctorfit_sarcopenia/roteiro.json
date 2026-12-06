@@ -1,0 +1,999 @@
+{
+ "titulo": "DoctorFit: perda de massa muscular na velhice",
+ "nome_saida": "doctorfit_sarcopenia.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.8
+ },
+ "final": {
+  "imagem": "final.png",
+  "segura": 2.8
+ },
+ "legenda": {
+  "palavras": 3,
+  "topo": 1300,
+  "tamanho": 92,
+  "cor_destaque": "#ccf200",
+  "brilho": true,
+  "fonte": "Nunito",
+  "peso": 900,
+  "caixa": "normal"
+ },
+ "musica": true,
+ "musica_lufs": -17,
+ "qualidade": "alta",
+ "vivo": true,
+ "max_plano": 4.5,
+ "cenas": [
+  {
+   "fala": "A partir dos *30* anos, o corpo começa a perder *músculo.*",
+   "cenario": "sala_casa",
+   "atores": [
+    {
+     "tipo": "adulto",
+     "pos": [
+      -1.4,
+      1.6
+     ],
+     "rot": 0.3,
+     "some": "começa",
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      }
+     ]
+    },
+    {
+     "tipo": "vovo",
+     "pos": [
+      -1.4,
+      1.6
+     ],
+     "rot": 0.3,
+     "surge": "começa",
+     "acoes": [
+      {
+       "em": "começa",
+       "pose": "pensando"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "placa_troca",
+     "props": {
+      "topo": "IDADE",
+      "textos": [
+       "30",
+       "40",
+       "50",
+       "60",
+       "70"
+      ],
+      "largura": 2.4
+     },
+     "pos": [
+      2.6,
+      0,
+      -0.4
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "entra": {
+      "modo": "surge",
+      "em": "inicio"
+     },
+     "anim": [
+      {
+       "tipo": "troca",
+       "em": "anos",
+       "dur": 2.2
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "PERDA DE MÚSCULO",
+    "sub": "começa mais cedo do que parece",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.1
+   }
+  },
+  {
+   "fala": "São de *3%* a *5%* a cada 10 anos. Depois dos *60,* a perda *acelera.*",
+   "cenario": "sala_casa",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -2.8,
+      1.8
+     ],
+     "rot": 0.45,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "acelera",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "grafico_pro",
+     "props": {
+      "valores": [
+       1.1,
+       1.0,
+       0.9,
+       0.78,
+       0.6,
+       0.42
+      ],
+      "rotulos": [
+       "30",
+       "40",
+       "50",
+       "60",
+       "70",
+       "80"
+      ],
+      "titulo": "MÚSCULO",
+      "cores": [
+       "#7ab648",
+       "#93c045",
+       "#b9c844",
+       "#e0b23a",
+       "#e07a3a",
+       "#d63a3a"
+      ]
+     },
+     "pos": [
+      1.4,
+      0,
+      -0.8
+     ],
+     "rot": [
+      0,
+      -0.25,
+      0
+     ],
+     "escala": 0.85,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio"
+     },
+     "anim": [
+      {
+       "tipo": "barras",
+       "em": "inicio",
+       "mais": 0.3,
+       "dur": 2.8
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "−3 A 5% POR DÉCADA",
+      "cor": "#d63a3a"
+     },
+     "pos": [
+      1.4,
+      6.0,
+      -0.6
+     ],
+     "escala": 0.75,
+     "entra": {
+      "modo": "surge",
+      "em": "5%",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "3 A 5% POR DÉCADA",
+    "sub": "e acelera depois dos 60",
+    "cor": "#d63a3a",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.1
+   }
+  },
+  {
+   "fala": "Isso tem nome: *sarcopenia.*",
+   "cenario": "sala_casa",
+   "dur_min": 4.2,
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -2.6,
+      1.8
+     ],
+     "rot": 0.45,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "musculo",
+     "pos": [
+      1.6,
+      3.0,
+      0.4
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0.15
+     ],
+     "escala": 1.4,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio"
+     },
+     "anim": [
+      {
+       "tipo": "progresso",
+       "em": "inicio",
+       "mais": 0.6,
+       "dur": 2.2,
+       "de": 1,
+       "para": 0.6
+      },
+      {
+       "tipo": "flutua",
+       "amp": 0.06
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "MÚSCULO PERDENDO FORÇA",
+      "cor": "#d63a3a"
+     },
+     "pos": [
+      1.6,
+      5.6,
+      0.4
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "sarcopenia",
+      "mais": 0.3
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "SARCOPENIA",
+    "sub": "perda de massa e força muscular",
+    "cor": "#d63a3a",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.1
+   }
+  },
+  {
+   "fala": "Com menos força, levantar da *cadeira,* subir *escada* e carregar *sacolas* fica difícil.",
+   "cenario": "sala_casa",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      0,
+      1.8
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "ombros"
+      },
+      {
+       "em": "difícil",
+       "pose": "triste"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "poltrona",
+     "pos": [
+      -2.9,
+      0,
+      0.4
+     ],
+     "rot": [
+      0,
+      0.5,
+      0
+     ],
+     "escala": 0.85
+    },
+    {
+     "tipo": "escada",
+     "pos": [
+      3.9,
+      0,
+      -1.0
+     ],
+     "rot": [
+      0,
+      -0.5,
+      0
+     ],
+     "escala": 0.65
+    },
+    {
+     "tipo": "sacolas",
+     "pos": [
+      2.6,
+      0,
+      1.8
+     ],
+     "escala": 0.75,
+     "entra": {
+      "modo": "cai",
+      "em": "sacolas"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✗ CADEIRA",
+      "cor": "#d63a3a"
+     },
+     "pos": [
+      -3.2,
+      2.5,
+      0.8
+     ],
+     "escala": 0.9,
+     "entra": {
+      "modo": "surge",
+      "em": "cadeira",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✗ ESCADA",
+      "cor": "#d63a3a"
+     },
+     "pos": [
+      4.2,
+      2.4,
+      -0.8
+     ],
+     "escala": 0.9,
+     "entra": {
+      "modo": "surge",
+      "em": "escada",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✗ SACOLAS",
+      "cor": "#d63a3a"
+     },
+     "pos": [
+      2.8,
+      1.8,
+      2.2
+     ],
+     "escala": 0.9,
+     "entra": {
+      "modo": "surge",
+      "em": "sacolas",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "MENOS FORÇA",
+    "sub": "o dia a dia fica pesado",
+    "cor": "#d63a3a",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0
+   }
+  },
+  {
+   "fala": "E o *equilíbrio* piora: o risco de *quedas* aumenta.",
+   "cenario": "sala_casa",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -1.4,
+      1.8
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "equilíbrio",
+       "pose": "confuso"
+      },
+      {
+       "em": "quedas",
+       "pose": "assustado"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "poltrona",
+     "pos": [
+      -4.0,
+      0,
+      -0.6
+     ],
+     "rot": [
+      0,
+      0.5,
+      0
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "⚠ RISCO DE QUEDA",
+      "cor": "#d63a3a"
+     },
+     "pos": [
+      2.6,
+      1.6,
+      1.4
+     ],
+     "escala": 1.0,
+     "entra": {
+      "modo": "surge",
+      "em": "quedas",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "RISCO DE QUEDA",
+    "sub": "o equilíbrio também depende do músculo",
+    "cor": "#d63a3a",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 0.9
+   }
+  },
+  {
+   "fala": "A boa notícia: o músculo responde ao *treino* em qualquer *idade.*",
+   "cenario": "academia",
+   "transicao": "clarao",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -1.4,
+      1.6
+     ],
+     "rot": 0.3,
+     "segura": {
+      "tipo": "halter",
+      "mao": "D",
+      "escala": 0.9
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "idade",
+       "pose": "comemora"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.6,
+      1.4
+     ],
+     "rot": -0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "treino",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "A BOA NOTÍCIA",
+    "sub": "o músculo responde ao treino",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.1
+   }
+  },
+  {
+   "fala": "Idosos de *90* anos ganharam *força* em só *8* semanas de musculação.",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -2.8,
+      1.8
+     ],
+     "rot": 0.45,
+     "segura": {
+      "tipo": "halter",
+      "mao": "D",
+      "escala": 0.9
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "força",
+       "pose": "discursa"
+      },
+      {
+       "em": "musculação",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "grafico_pro",
+     "props": {
+      "valores": [
+       0.35,
+       0.55,
+       0.8,
+       1.1
+      ],
+      "rotulos": [
+       "0",
+       "2",
+       "4",
+       "8 SEM."
+      ],
+      "titulo": "FORÇA",
+      "cores": [
+       "#9fb84a",
+       "#b5d12a",
+       "#c4e60a",
+       "#ccf200"
+      ]
+     },
+     "pos": [
+      1.4,
+      0,
+      -0.8
+     ],
+     "rot": [
+      0,
+      -0.25,
+      0
+     ],
+     "escala": 0.85,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio"
+     },
+     "anim": [
+      {
+       "tipo": "barras",
+       "em": "força",
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "+174% DE FORÇA",
+      "cor": "#b5dc00"
+     },
+     "pos": [
+      1.4,
+      6.0,
+      -0.6
+     ],
+     "escala": 0.8,
+     "entra": {
+      "modo": "surge",
+      "em": "semanas",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "90 ANOS",
+    "sub": "e a força quase triplicou",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.1
+   }
+  },
+  {
+   "fala": "Treino de *força,* boa *alimentação* e um *professor* acompanhando mantêm sua *autonomia.*",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -0.9,
+      1.8
+     ],
+     "rot": 0.2,
+     "segura": {
+      "tipo": "halter",
+      "mao": "D",
+      "escala": 0.9
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "força",
+       "pose": "discursa"
+      },
+      {
+       "em": "autonomia",
+       "pose": "comemora"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.8,
+      1.6
+     ],
+     "rot": -0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "professor",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "prato",
+     "pos": [
+      -3.8,
+      1.5,
+      1.6
+     ],
+     "rot": [
+      0.5,
+      0,
+      0
+     ],
+     "escala": 1.0,
+     "entra": {
+      "modo": "surge",
+      "em": "alimentação"
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ TREINO DE FORÇA",
+      "cor": "#b5dc00"
+     },
+     "pos": [
+      -3.6,
+      5.0,
+      0.8
+     ],
+     "escala": 0.85,
+     "entra": {
+      "modo": "surge",
+      "em": "força",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ ALIMENTAÇÃO",
+      "cor": "#b5dc00"
+     },
+     "pos": [
+      -3.8,
+      2.6,
+      1.6
+     ],
+     "escala": 0.85,
+     "entra": {
+      "modo": "surge",
+      "em": "alimentação",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ PROFESSOR",
+      "cor": "#b5dc00"
+     },
+     "pos": [
+      4.4,
+      1.9,
+      1.2
+     ],
+     "escala": 0.85,
+     "entra": {
+      "modo": "surge",
+      "em": "professor",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "AUTONOMIA",
+    "sub": "força, comida certa e acompanhamento",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 0.9,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "*Nunca* é tarde para começar. Agende sua *aula* *experimental!*",
+   "cenario": "cidade_real",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      -1.2,
+      1.8
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.2,
+      1.8
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "aula",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "sede_vidro",
+     "props": {
+      "nome": "DOCTORFIT",
+      "cor": "#1d201c",
+      "moldura": "#ccf200",
+      "placa": "#141613",
+      "tinta": "#ccf200"
+     },
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "escala": 1.6,
+     "entra": {
+      "modo": "sobe",
+      "em": "inicio"
+     }
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "AULA EXPERIMENTAL",
+      "cor": "#ccf200"
+     },
+     "pos": [
+      0,
+      5.0,
+      2.6
+     ],
+     "escala": 1.0,
+     "entra": {
+      "modo": "surge",
+      "em": "aula",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "NUNCA É TARDE",
+    "sub": "para começar",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.4
+   }
+  }
+ ]
+}

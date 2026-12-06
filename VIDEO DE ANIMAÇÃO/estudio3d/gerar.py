@@ -179,6 +179,21 @@ def respirar(R, toks, narr, proj):
     return saida, desl
 
 
+def tempos_leitura(R):
+    """Sem voz: cada cena dura o tempo de ler a fala (palavras por segundo) + uma folga; as palavras entram em ritmo fixo."""
+    N = R["narracao"]
+    ritmo, folga, minimo = N.get("ritmo", 2.4), N.get("folga", 1.0), N.get("minimo", 3.2)
+    toks, t = [], 0.0
+    for ci, c in enumerate(R["cenas"]):
+        ws = c.get("fala", "").split()
+        dc = max(c.get("dur_min", minimo), len(ws) / ritmo + folga)
+        for k, w in enumerate(ws):
+            t0 = t + 0.35 + k / ritmo
+            toks.append({"cena": ci, "txt": w.replace("*", ""), "dest": w.startswith("*") or w.endswith("*"), "t0": round(t0, 3), "t1": round(t0 + 0.8 / ritmo, 3)})
+        t += dc
+    return toks, round(t - 0.3, 3)
+
+
 def resolver(R, toks, D):
     """Converte 'em': 'palavra' / segundos relativos em tempos absolutos."""
     cenas = R["cenas"]
@@ -586,8 +601,15 @@ def final_marca(R, base, proj):
     F = R.get("final")
     if not F:
         return None
-    src = (base / F["video"]).resolve()
     card = proj / "assets" / "final.mp4"
+    if F.get("imagem"):  # cartela fixa (logo + chamada) com aproximação lenta
+        W, H, seg = R.get("largura", 1080), R.get("altura", 1920), F.get("segura", 2.6)
+        n = int(seg * 30)
+        sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str((base / F["imagem"]).resolve()), "-vf",
+            f"scale={W * 2}:{H * 2},zoompan=z='1+0.04*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps=30,format=yuv420p",
+            "-frames:v", str(n), "-c:v", "libx264", "-crf", "17", str(card)])
+        return card
+    src = (base / F["video"]).resolve()
     filtro = (f"[0:v]trim={F.get('inicio', 0)}:{F.get('fim', 999)},setpts=PTS-STARTPTS,scale={R.get('largura', 1080)}:{R.get('altura', 1920)},fps=30[c];"
               f"[c]split[a][b];[a]trim=0:{F.get('lento', 0.6)},setpts=2*(PTS-STARTPTS)[a2];[b]trim=start={F.get('lento', 0.6)},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={F.get('segura', 1.4)}[b2];[a2][b2]concat=n=2:v=1:a=0[v]")
     sh(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", filtro, "-map", "[v]", "-an", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", str(card)])
@@ -603,12 +625,17 @@ def main():
     proj = base / "projeto"; (proj / "assets").mkdir(parents=True, exist_ok=True)
     saida = base / "saida"; saida.mkdir(exist_ok=True)
 
-    narr = preparar_narracao(R, base, proj)
-    D_voz = dur(narr)
-    palavras = transcrever(narr, proj, R.get("whisper", "small"))
-    toks = alinhar(R, palavras, D_voz)
-    narr, extra = respirar(R, toks, narr, proj)
-    D_voz += extra
+    if R["narracao"].get("sem_voz"):  # vídeo sem narração: o tempo vem do ritmo de leitura da legenda
+        toks, D_voz = tempos_leitura(R)
+        narr = proj / "assets" / "narracao.wav"
+        grava_wav(narr, np.zeros(int((D_voz + 0.5) * SR)))
+    else:
+        narr = preparar_narracao(R, base, proj)
+        D_voz = dur(narr)
+        palavras = transcrever(narr, proj, R.get("whisper", "small"))
+        toks = alinhar(R, palavras, D_voz)
+        narr, extra = respirar(R, toks, narr, proj)
+        D_voz += extra
     cenas = resolver(R, toks, D_voz)
     D = round(cenas[-1]["t1"], 3)
     legs = legendas(toks, R)
