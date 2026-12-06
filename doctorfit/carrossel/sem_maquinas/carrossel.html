@@ -86,16 +86,42 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 .n45{font-family:Oswald,sans-serif;font-weight:700;font-size:420px;line-height:.82;color:var(--lima)}
 .min{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:90px;line-height:1;margin-bottom:12px}
 .livre{display:inline-block;background:var(--lima);color:var(--preto);font-family:Oswald,sans-serif;font-weight:700;padding:0 14px 2px;border-radius:8px;letter-spacing:.06em}
+
+/* versão clara e limpa: sem moldura, sem fio, sem granulado; destaques em marca-texto limão */
+.claro{background:#f7f7f2}
+.claro::after{display:none}
+.claro .moldura,.claro .fio{display:none}
+.claro .topo{justify-content:space-between}
+.claro .nota{color:#2a2a2a}
+.claro .dpre{color:#6a6a6a}
+.claro .dtit{color:var(--preto)}
+.claro .destaque{border-left-color:var(--lima)}
+.claro .dtit em,.claro .tit em{color:var(--preto);background:linear-gradient(180deg,transparent 60%,var(--lima) 60%);padding:0 6px}
+.claro .lado{background:#fff;border:1.5px solid rgba(12,12,12,.1)}
+.claro .lado.pos{border:2px solid var(--lima);box-shadow:0 10px 30px rgba(140,170,0,.18)}
+.claro .neg .selo{background:#e6e6e0;color:var(--preto)}
+.claro .ltit{color:var(--preto)}
+.claro .neg .ltit b{color:#8a8a8a}
+.claro .pos .ltit b{color:var(--preto);background:linear-gradient(180deg,transparent 60%,var(--lima) 60%)}
+.claro .ltx{color:#555}
+.claro .tit .x{color:#9a9a9a}
+.claro .card{background:#fff;border:1.5px solid rgba(12,12,12,.1)}
+.claro .card svg{stroke:var(--preto)}
+.claro .card span{color:var(--preto)}
+.claro .card .cn{color:#7d9400}
+.claro .n45{color:var(--preto);background:linear-gradient(180deg,transparent 70%,var(--lima) 70%);padding:0 10px}
+.claro .min{color:var(--preto)}
+.claro .aspas{-webkit-text-stroke:0;color:var(--lima)}
 </style></head><body>
 <section class="s foto-s" id="s1"><img class="foto" src="fotos/capa_agachamento2.jpg" style="object-position:50% 80%;transform:scale(1.15);transform-origin:58% 52%">
 <div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.55) 0%,rgba(8,9,8,0) 16%),linear-gradient(180deg,rgba(8,9,8,0) 56%,rgba(8,9,8,.6) 68%,rgba(8,9,8,.88) 80%,rgba(8,9,8,.93) 100%)"></div>
 <img class="logo-capa" src="../../../.claude/skills/doctorfit/assets/logo_transparente.png">
 <div class="bloco-foto" style="top:1000px"><div class="rot">// TREINO FUNCIONAL</div>
 <div class="tfoto" style="font-size:88px">Por que treinar com <em>peso livre?</em></div><div class="traco"></div></div></section>
-<section class="s escuro" id="s2"><div class="moldura"></div><div class="topo"><div class="num">02</div><div class="fio"></div><div class="rot">ALÉM DAS MÁQUINAS</div></div><div class="tit" style="font-size:84px">Nem todo treino precisa de <em>máquina</em><div class="traco"></div></div>
+<section class="s claro" id="s2"><div class="moldura"></div><div class="topo"><div class="num">02</div><div class="fio"></div><div class="rot">ALÉM DAS MÁQUINAS</div></div><div class="tit" style="font-size:84px">Nem todo treino precisa de <em>máquina</em><div class="traco"></div></div>
 <div class="nota" style="top:560px;font-size:38px">Na DoctorFit, além das máquinas, a gente usa muito o <b>peso livre</b> e o <b>treinamento funcional</b>.</div>
 <div class="destaque" style="top:880px"><div class="dpre">E isso não é por acaso:</div><div class="dtit">tem um motivo <em>científico.</em></div></div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">2 / 7 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
-<section class="s escuro" id="s3"><div class="moldura"></div><div class="topo"><div class="num">03</div><div class="fio"></div><div class="rot">A DIFERENÇA</div></div><div class="tit">Máquina <span class="x">x</span> <em>peso livre</em><div class="traco"></div></div>
+<section class="s claro" id="s3"><div class="moldura"></div><div class="topo"><div class="num">03</div><div class="fio"></div><div class="rot">A DIFERENÇA</div></div><div class="tit">Máquina <span class="x">x</span> <em>peso livre</em><div class="traco"></div></div>
 <div class="vs">
  <div class="lado neg"><div class="selo">MÁQUINA</div><div class="ltit">Guia o <b>movimento.</b></div><div class="ltx">O aparelho dá a estabilidade e você foca no músculo.</div></div>
  <div class="lado pos"><div class="selo">PESO LIVRE</div><div class="ltit">O seu corpo <b>trabalha.</b></div><div class="ltx">Ele estabiliza, controla e se move de verdade.</div></div>
@@ -103,10 +129,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 <div class="nota" style="top:1010px;font-size:30px">Os dois se <b>completam</b>: o peso livre soma o que a máquina não trabalha.</div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">3 / 7 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
 <section class="s claro" id="s4"><div class="moldura"></div><div class="topo"><div class="num">04</div><div class="fio"></div><div class="rot">TREINO FUNCIONAL</div></div><div class="tit">Seu corpo aprende a se mover de forma <em>inteligente</em><div class="traco"></div></div>
 <div class="aspas">“</div><div class="nota citacao">No nosso <b>treinamento funcional</b> e com <b>peso livre</b>, o corpo trabalha <b>como um todo</b>, do jeito que você se move no dia a dia.</div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">4 / 7 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
-<section class="s escuro" id="s5"><div class="moldura"></div><div class="topo"><div class="num">05</div><div class="fio"></div><div class="rot">TUDO JUNTO</div></div><div class="tit">Tudo ao <em>mesmo tempo</em><div class="traco"></div></div>
+<section class="s claro" id="s5"><div class="moldura"></div><div class="topo"><div class="num">05</div><div class="fio"></div><div class="rot">TUDO JUNTO</div></div><div class="tit">Tudo ao <em>mesmo tempo</em><div class="traco"></div></div>
 <div class="nota" style="top:420px">Em cada exercício você trabalha:</div>
 <div class="grade" style="top:520px"><div class="card alto"><div class="cn">01</div><svg viewBox="0 0 24 24"><path d="M6 9v6M18 9v6M3 10.5v3M21 10.5v3M6 12h12"/></svg><span>Força</span></div><div class="card alto"><div class="cn">02</div><svg viewBox="0 0 24 24"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/></svg><span>Equilíbrio</span></div><div class="card alto"><div class="cn">03</div><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="4"/><path d="M7 10h10M7 14h10M12 4v16"/></svg><span>Core</span></div><div class="card alto"><div class="cn">04</div><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L4 13.5a1.5 1.5 0 012.5-1.5L8 14"/></svg><span>Coordenação motora</span></div></div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">5 / 7 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
-<section class="s escuro" id="s6"><div class="moldura"></div><div class="topo"><div class="num">06</div><div class="fio"></div><div class="rot">EFICIÊNCIA</div></div><div class="tit">Muito mais <em>eficiente</em><div class="traco"></div></div>
+<section class="s claro" id="s6"><div class="moldura"></div><div class="topo"><div class="num">06</div><div class="fio"></div><div class="rot">EFICIÊNCIA</div></div><div class="tit">Muito mais <em>eficiente</em><div class="traco"></div></div>
 <div class="numero"><span class="n45">45</span><span class="min">MIN</span></div>
 <div class="nota" style="top:900px">Um treino que <b>queima mais calorias</b> em 45 minutos e prepara o seu corpo para a <b>vida real</b>.</div><div class="rodape"><img src="../../../.claude/skills/doctorfit/assets/logo_transparente.png"><div class="pag">6 / 7 <svg viewBox="0 0 46 14"><path d="M0 7h43M37 1l6 6-6 6" stroke="#CCF200" stroke-width="2" fill="none"/></svg></div></div></section>
 <section class="s foto-s" id="s7"><img class="foto" src="fotos/final_halteres.jpg" style="object-position:30% 50%">

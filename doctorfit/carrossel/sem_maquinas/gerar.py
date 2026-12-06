@@ -84,7 +84,7 @@ S[7] = f'''<img class="foto" src="{FINAL}" style="object-position:30% 50%">
 <div class="sfoto" style="margin-top:22px">Comenta <span class="livre">LIVRE</span> que a gente te convida para uma aula experimental.</div></div>
 <div class="botao">AGENDE SUA AULA EXPERIMENTAL! ›</div>'''
 
-CLASSE = {1: "foto-s", 7: "foto-s", 4: "claro"}
+CLASSE = {1: "foto-s", 7: "foto-s", 2: "claro", 3: "claro", 4: "claro", 5: "claro", 6: "claro"}  # v2: fundo claro e mais limpo (pedido da cliente)
 GRAO = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence "
         "type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")")
 CSS = """
@@ -175,6 +175,32 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 .n45{font-family:Oswald,sans-serif;font-weight:700;font-size:420px;line-height:.82;color:var(--lima)}
 .min{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:90px;line-height:1;margin-bottom:12px}
 .livre{display:inline-block;background:var(--lima);color:var(--preto);font-family:Oswald,sans-serif;font-weight:700;padding:0 14px 2px;border-radius:8px;letter-spacing:.06em}
+
+/* versão clara e limpa: sem moldura, sem fio, sem granulado; destaques em marca-texto limão */
+.claro{background:#f7f7f2}
+.claro::after{display:none}
+.claro .moldura,.claro .fio{display:none}
+.claro .topo{justify-content:space-between}
+.claro .nota{color:#2a2a2a}
+.claro .dpre{color:#6a6a6a}
+.claro .dtit{color:var(--preto)}
+.claro .destaque{border-left-color:var(--lima)}
+.claro .dtit em,.claro .tit em{color:var(--preto);background:linear-gradient(180deg,transparent 60%,var(--lima) 60%);padding:0 6px}
+.claro .lado{background:#fff;border:1.5px solid rgba(12,12,12,.1)}
+.claro .lado.pos{border:2px solid var(--lima);box-shadow:0 10px 30px rgba(140,170,0,.18)}
+.claro .neg .selo{background:#e6e6e0;color:var(--preto)}
+.claro .ltit{color:var(--preto)}
+.claro .neg .ltit b{color:#8a8a8a}
+.claro .pos .ltit b{color:var(--preto);background:linear-gradient(180deg,transparent 60%,var(--lima) 60%)}
+.claro .ltx{color:#555}
+.claro .tit .x{color:#9a9a9a}
+.claro .card{background:#fff;border:1.5px solid rgba(12,12,12,.1)}
+.claro .card svg{stroke:var(--preto)}
+.claro .card span{color:var(--preto)}
+.claro .card .cn{color:#7d9400}
+.claro .n45{color:var(--preto);background:linear-gradient(180deg,transparent 70%,var(--lima) 70%);padding:0 10px}
+.claro .min{color:var(--preto)}
+.claro .aspas{-webkit-text-stroke:0;color:var(--lima)}
 """
 secoes = "\n".join(f'<section class="s {CLASSE.get(i, "escuro")}" id="s{i}">{S[i]}</section>' for i in range(1, N + 1))
 (AQUI / "carrossel.html").write_text(f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>{CSS}</style></head><body>
