@@ -77,10 +77,10 @@ S[5] = topo(5, "TUDO JUNTO") + '''<div class="tit">Tudo ao <em>mesmo tempo</em><
 S[6] = topo(6, "EFICIÊNCIA") + '''<div class="tit">Muito mais <em>eficiente</em><div class="traco"></div></div>
 <div class="numero"><span class="n45">45</span><span class="min">MIN</span></div>
 <div class="nota" style="top:900px">Um treino que <b>queima mais calorias</b> em 45 minutos e prepara o seu corpo para a <b>vida real</b>.</div>''' + rodape(6)
-S[7] = f'''<img class="foto" src="{FINAL}" style="object-position:30% 50%">
-<div class="vinheta"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.25) 0%,rgba(8,9,8,0) 25%,rgba(8,9,8,.55) 52%,rgba(8,9,8,.9) 70%,rgba(8,9,8,.95) 100%)"></div>
+S[7] = f'''<img class="foto" src="fotos/final_academia.jpg" style="object-position:50% 40%">
+<div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.45) 0%,rgba(8,9,8,0) 14%),linear-gradient(180deg,rgba(8,9,8,0) 40%,rgba(8,9,8,.62) 54%,rgba(8,9,8,.88) 70%,rgba(8,9,8,.94) 100%)"></div>
 <img class="logo-capa" src="{LOGO}">
-<div class="bloco-foto" style="top:760px"><div class="tfoto">Quer entender <em>na prática?</em></div><div class="traco"></div>
+<div class="bloco-foto" style="top:780px"><div class="tfoto">Quer entender <em>na prática?</em></div><div class="traco"></div>
 <div class="sfoto" style="margin-top:22px">Comenta <span class="livre">LIVRE</span> que a gente te convida para uma aula experimental.</div></div>
 <div class="botao">AGENDE SUA AULA EXPERIMENTAL! ›</div>'''
 
