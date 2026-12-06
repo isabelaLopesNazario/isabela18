@@ -1216,6 +1216,59 @@ function kettlebell(g, x, z, cor = LIMAO) {
   const k = new THREE.Group(); const c = new THREE.Mesh(new THREE.SphereGeometry(0.35, 18, 14), MAT(cor, 0.45)); c.position.y = 0.35; k.add(c);
   const a = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.06, 8, 18, Math.PI), MAT("#2c302b")); a.position.y = 0.66; k.add(a); k.position.set(x, 0, z); g.add(k);
 }
+// ---- aparelhos de academia (preto/grafite com detalhes limão)
+const FERRO = "#2a2e2a", ESTOFADO = "#1b1d1a";
+function esteira(g, x, z, ry = 0) {
+  const e = new THREE.Group();
+  caixa(e, 1.5, 0.35, 3.6, FERRO, 0, 0.25, 0, 0.6);
+  caixa(e, 1.1, 0.06, 3.0, "#3c403c", 0, 0.45, 0.1, 0.9); // lona
+  caixa(e, 1.5, 0.05, 0.15, LIMAO, 0, 0.44, -1.75);
+  for (const sx of [-0.7, 0.7]) caixa(e, 0.12, 2.6, 0.14, FERRO, sx, 1.5, -1.5, 0.5); // colunas
+  for (const sx of [-0.7, 0.7]) caixa(e, 0.1, 0.1, 1.0, FERRO, sx, 2.2, -1.05);       // apoios das mãos
+  caixa(e, 1.5, 0.75, 0.3, FERRO, 0, 2.8, -1.55, 0.5);
+  caixa(e, 1.0, 0.45, 0.04, "#111", 0, 2.85, -1.39, 0.2); caixa(e, 0.8, 0.06, 0.05, LIMAO, 0, 2.66, -1.37);
+  e.position.set(x, 0, z); e.rotation.y = ry; g.add(e);
+}
+function bicicleta(g, x, z, ry = 0) {
+  const b = new THREE.Group();
+  caixa(b, 0.5, 0.15, 2.2, FERRO, 0, 0.08, 0);
+  const vol = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.25, 24), MAT(LIMAO, 0.5)); vol.rotation.z = Math.PI / 2; vol.position.set(0, 0.7, -0.6); b.add(vol);
+  caixa(b, 0.18, 1.3, 0.18, FERRO, 0, 0.85, 0.5); caixa(b, 0.6, 0.16, 0.8, ESTOFADO, 0, 1.55, 0.55);
+  caixa(b, 0.16, 1.5, 0.16, FERRO, 0, 1.05, -0.75); caixa(b, 0.9, 0.1, 0.1, FERRO, 0, 1.8, -0.75);
+  b.position.set(x, 0, z); b.rotation.y = ry; g.add(b);
+}
+function legPress(g, x, z, ry = 0) {
+  const l = new THREE.Group();
+  caixa(l, 1.6, 0.2, 3.6, FERRO, 0, 0.1, 0);
+  const trilho = new THREE.Group(); trilho.position.set(0, 0.3, -0.6); trilho.rotation.x = -0.75; l.add(trilho);
+  for (const sx of [-0.6, 0.6]) caixa(trilho, 0.14, 3.2, 0.14, FERRO, sx, 1.6, 0);
+  caixa(trilho, 1.4, 0.9, 0.12, "#3c403c", 0, 2.2, 0.15); // plataforma dos pés
+  for (const sx of [-0.85, 0.85]) { const a = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.12, 24), MAT(sx < 0 ? LIMAO : "#3c403c", 0.5)); a.rotation.z = Math.PI / 2; a.position.set(sx, 2.6, 0.1); trilho.add(a); }
+  caixa(l, 1.2, 0.25, 1.1, ESTOFADO, 0, 0.75, 1.1); caixa(l, 1.2, 1.2, 0.22, ESTOFADO, 0, 1.3, 1.65); // assento e encosto
+  caixa(l, 0.2, 0.6, 0.2, FERRO, 0, 0.4, 1.2);
+  l.position.set(x, 0, z); l.rotation.y = ry; g.add(l);
+}
+function polia(g, x, z, ry = 0) {
+  const p = new THREE.Group();
+  for (const sx of [-1.6, 1.6]) { caixa(p, 0.2, 4.6, 0.2, FERRO, sx, 2.3, 0); caixa(p, 0.6, 0.12, 0.9, FERRO, sx, 0.06, 0); }
+  caixa(p, 3.4, 0.2, 0.2, FERRO, 0, 4.6, 0);
+  for (const sx of [-1.6, 1.6]) { // torre de pesos
+    for (let i = 0; i < 10; i++) caixa(p, 0.55, 0.13, 0.35, i < 3 ? LIMAO : "#3c403c", sx * 0.8, 0.3 + i * 0.15, -0.1, 0.5);
+    caixa(p, 0.06, 2.6, 0.06, "#cfd3d6", sx * 0.8, 2.9, -0.1);
+  }
+  caixa(p, 1.0, 0.08, 0.08, "#cfd3d6", 0, 3.6, 0.3); // barra da puxada
+  caixa(p, 0.02, 1.0, 0.02, "#111", 0, 4.1, 0.3);
+  p.position.set(x, 0, z); p.rotation.y = ry; g.add(p);
+}
+function rackBarra(g, x, z, ry = 0) {
+  const r = new THREE.Group();
+  for (const sx of [-1.1, 1.1]) for (const sz of [-0.6, 0.6]) caixa(r, 0.16, 4.2, 0.16, FERRO, sx, 2.1, sz);
+  for (const sz of [-0.6, 0.6]) caixa(r, 2.4, 0.14, 0.14, FERRO, 0, 4.2, sz);
+  const barra = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.4, 12), MAT("#cfd3d6", 0.3)); barra.rotation.z = Math.PI / 2; barra.position.set(0, 2.6, 0.6); r.add(barra);
+  for (const sx of [-1, 1]) for (const k of [0, 1]) { const a = new THREE.Mesh(new THREE.CylinderGeometry(0.5 - k * 0.12, 0.5 - k * 0.12, 0.12, 24), MAT(k ? LIMAO : "#3c403c", 0.5)); a.rotation.z = Math.PI / 2; a.position.set(sx * (1.35 + k * 0.14), 2.6, 0.6); r.add(a); }
+  caixa(r, 2.6, 0.06, 2.0, "#5d6266", 0, 0.03, 0, 0.9); // plataforma
+  r.position.set(x, 0, z); r.rotation.y = ry; g.add(r);
+}
 registrarObjetos({
   halter: (p) => halter(p), sacolas: () => sacolas(), escada: (p) => escada(p), poltrona: (p) => poltrona(p),
   musculo: (p) => musculo(p), prato: () => prato(), suporte_halteres: () => suporteHalteres(),
@@ -1225,11 +1278,18 @@ registrarCenarios({
     piso(g, "borracha"); caixa(g, 44, 12, 0.4, "#f4f5f1", 0, 6, -11);
     paredeLateral(g, -21, "#eef0ea", { h: 12 }); paredeLateral(g, 21, "#eef0ea", { h: 12 });
     caixa(g, 44, 0.5, 0.45, LIMAO, 0, 2.6, -10.8); caixa(g, 44, 0.12, 0.45, "#1d201c", 0, 2.25, -10.8); // faixa limão
-    placaTexto(g, [{ t: "DOCTORFIT", fs: 230, cor: "#f8f8f8" }], 9, 2.0, 0, 8.4, -10.7, { bg: "#141613", raio: 24 });
-    caixa(g, 8.4, 0.16, 0.12, LIMAO, 0, 7.25, -10.65);
+    placaTexto(g, [{ t: "DOCTORFIT", fs: 230, cor: "#f8f8f8" }], 9, 2.0, 0, 9.7, -10.7, { bg: "#141613", raio: 24 });
+    caixa(g, 8.4, 0.16, 0.12, LIMAO, 0, 8.55, -10.65);
     for (const x of [-12, 12]) { const e = new THREE.Mesh(new THREE.BoxGeometry(6.5, 5.2, 0.08), new THREE.MeshStandardMaterial({ color: "#dfe9f0", roughness: 0.05, metalness: 0.6 })); e.position.set(x, 5.4, -10.7); g.add(e); } // espelhos
     const s1 = suporteHalteres(); s1.position.set(-12, 0, -9.3); g.add(s1); const s2 = suporteHalteres(); s2.position.set(12, 0, -9.3); g.add(s2);
     banco(g, -16, -2, 0.4); banco(g, 16, -2, -0.4);
+    // mais aparelhos: esteiras e bikes no fundo, polia, leg press e rack nas laterais
+    for (const x of [-4.2, -1.4]) esteira(g, x, -8.4, 0);
+    for (const x of [1.6, 3.4, 5.2]) bicicleta(g, x, -8.6, 0);
+    polia(g, -17.5, -6.5, 0.5); polia(g, 17.5, -6.5, -0.5);
+    legPress(g, -11, -3.5, 0.6); legPress(g, 11, -3.5, -0.6);
+    rackBarra(g, -8.5, -7.6, 0.15); rackBarra(g, 8.5, -7.6, -0.15);
+    banco(g, -7, 2.5, 0.9); banco(g, 7, 2.5, -0.9);
     for (const [x, z] of [[-6.5, -8.8], [-5.6, -8.6], [5.6, -8.6], [6.5, -8.8]]) kettlebell(g, x, z, x < 0 ? LIMAO : "#2c302b");
     planta(g, -19, -9, 1.2); planta(g, 19, -9, 1.2);
     for (const x of [-10, 10]) pendente(g, x, -3, 9.4);
