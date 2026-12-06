@@ -1,41 +1,22 @@
 {
  "inicios": [
   0.0,
-  7.5,
-  14.533,
-  31.367,
-  44.233,
-  62.0,
-  74.4,
-  83.767,
-  90.967,
-  97.933,
-  115.167,
-  121.267,
-  134.567
+  7.4,
+  13.267,
+  30.467,
+  88.333,
+  98.967,
+  124.541,
+  149.341,
+  161.442
  ],
- "duracoes": [
-  8.0,
-  7.533,
-  17.333,
-  13.367,
-  18.267,
-  12.9,
-  9.867,
-  7.7,
-  7.467,
-  17.733,
-  6.6,
-  13.8,
-  4.333
- ],
- "total": 138.9,
+ "total": 165.775,
  "trechos": [
   [
    5495,
    2.0,
    10.0,
-   "abertura (sem fala, só música)"
+   "abertura: ela chegando na DoctorFit (sem fala)"
   ],
   [
    5497,
@@ -44,64 +25,40 @@
    "Me chama Natália... tratamento de câncer"
   ],
   [
-   5499,
+   5498,
    0.0,
-   16.57,
-   "descobri de uma forma engraçada... identifiquei um caroço"
+   18.88,
+   "descobri de uma forma até engraçada... senti um caroço"
   ],
   [
    5499,
    25.64,
-   37.52,
-   "quando eu senti aquele caroço... um profissional que possa olhar"
-  ],
-  [
-   5499,
-   43.56,
-   60.33,
-   "fui super tranquila... era um carcinoma... a notícia... tristeza"
-  ],
-  [
-   5499,
-   66.31,
-   77.71,
-   "fui entendendo... tratamento pesado, mas hoje existe muita alternativa"
+   82.83,
+   "uai, isso é novo... carcinoma... tratamento pesado, mas existe alternativa... de olho no corpo"
   ],
   [
    5497,
-   73.12,
+   70.34,
    81.47,
-   "tem muitas etapas, quimioterapia, radioterapia, cirurgia... duas cirurgias"
+   "tratamento que precisa de muitos cuidados... quimio, radio, cirurgias"
   ],
   [
    5501,
    23.04,
-   29.24,
-   "professor Renan e professor Edu me acompanharam de perto"
-  ],
-  [
-   5501,
-   42.72,
    48.68,
-   "um acompanhamento muito, muito próximo... algo muito cuidadoso"
+   "professores Renan e Edu me acompanharam de perto... algo muito cuidadoso"
   ],
   [
    5499,
    97.64,
-   113.87,
-   "eu pensava que eu sou forte, que eu consigo... superar isso"
-  ],
-  [
-   5499,
-   77.73,
-   82.83,
-   "o quanto é importante a gente estar sempre de olho no nosso corpo"
+   122.44,
+   "eu sou forte, eu consigo... fez total diferença"
   ],
   [
    5497,
    81.47,
    93.77,
-   "ter o time da Dr. Fit junto comigo... sou muito grata"
+   "o time da Doctor Fit junto comigo... sou muito grata"
   ],
   [
    5501,
@@ -109,5 +66,123 @@
    62.84,
    "então eles são sensacionais, só venham!"
   ]
+ ],
+ "info": [
+  {
+   "n": 5495,
+   "a": 2.0,
+   "b": 10.0,
+   "ini_src": 2.0,
+   "fim_src": 10.0,
+   "src0": 2.0,
+   "dur": 8.0,
+   "pre": 0.6,
+   "post": 0.6,
+   "ini": 0.0
+  },
+  {
+   "n": 5497,
+   "a": 0.0,
+   "b": 6.8,
+   "ini_src": 0.6037100000000001,
+   "fim_src": 7.05352,
+   "src0": 0.6,
+   "dur": 6.466666666666667,
+   "pre": 0.6,
+   "post": 0.6,
+   "x": 0.6,
+   "ini": 7.4
+  },
+  {
+   "n": 5498,
+   "a": 0.0,
+   "b": 18.88,
+   "ini_src": 0.91325,
+   "fim_src": 18.7027,
+   "src0": 0.9,
+   "dur": 17.8,
+   "pre": 0.6,
+   "post": 0.4059999999999988,
+   "x": 0.6,
+   "ini": 13.267
+  },
+  {
+   "n": 5499,
+   "a": 25.64,
+   "b": 82.83,
+   "ini_src": 24.7707,
+   "fim_src": 82.83,
+   "src0": 24.766666666666666,
+   "dur": 58.06666666666667,
+   "pre": 0.41669999999999874,
+   "post": 0.0,
+   "x": 0.6,
+   "ini": 30.467
+  },
+  {
+   "n": 5497,
+   "a": 70.34,
+   "b": 81.47,
+   "ini_src": 70.1472,
+   "fim_src": 81.3641,
+   "src0": 70.13333333333334,
+   "dur": 11.233333333333333,
+   "pre": 0.19060000000000343,
+   "post": 0.12429999999999097,
+   "x": 0.2,
+   "ini": 88.333
+  },
+  {
+   "n": 5501,
+   "a": 23.04,
+   "b": 48.68,
+   "ini_src": 22.779999999999998,
+   "fim_src": 48.6207,
+   "src0": 22.766666666666666,
+   "dur": 25.866666666666667,
+   "pre": 0.6,
+   "post": 0.29240000000000066,
+   "x": 0.6,
+   "ini": 98.967
+  },
+  {
+   "n": 5499,
+   "a": 97.64,
+   "b": 122.44,
+   "ini_src": 97.64,
+   "fim_src": 123.02,
+   "src0": 97.63333333333334,
+   "dur": 25.4,
+   "pre": 0.0,
+   "post": 0.6,
+   "x": 0.292,
+   "ini": 124.541
+  },
+  {
+   "n": 5497,
+   "a": 81.47,
+   "b": 93.77,
+   "ini_src": 81.2398,
+   "fim_src": 93.77,
+   "src0": 81.23333333333333,
+   "dur": 12.533333333333333,
+   "pre": 0.12429999999999097,
+   "post": 0.0,
+   "x": 0.6,
+   "ini": 149.341
+  },
+  {
+   "n": 5501,
+   "a": 59.79,
+   "b": 62.84,
+   "ini_src": 59.0339,
+   "fim_src": 63.351000000000006,
+   "src0": 59.03333333333333,
+   "dur": 4.333333333333333,
+   "pre": 0.4334999999999951,
+   "post": 0.5109999999999999,
+   "x": 0.433,
+   "ini": 161.442
+  }
  ]
 }
