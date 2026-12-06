@@ -1,12 +1,11 @@
-"""Depoimento da Natália (câncer de mama), DoctorFit. Edição delicada: título suave na abertura, legenda discreta,
-4 frases em destaque (serifada itálica, detalhe rosa-claro), mensagem final e a tela da logo. Gera index.html."""
+"""Depoimento da Natália (câncer de mama), DoctorFit. v2 a pedido da cliente: só a legenda normal (sem título na abertura,
+sem frases em destaque e sem mensagem final) e a tela da logo no fim. Gera index.html."""
 import json, re
 from pathlib import Path
 AQUI = Path(__file__).parent
-T = json.load(open(AQUI / "assets/tempos.json")); INI, DUR, BASE, TRECHOS = T["inicios"], T["duracoes"], T["total"], T["trechos"]
+T = json.load(open(AQUI / "assets/tempos.json")); INI, BASE, TRECHOS, INFO = T["inicios"], T["total"], T["trechos"], T["info"]
 X = 0.5
-MSG_INI = round(BASE - 0.6, 2); MSG_DUR = 7.0
-LOGO_INI = round(MSG_INI + MSG_DUR - 0.6, 2); LOGO_DUR = 3.1
+LOGO_INI = round(BASE - 0.5, 2); LOGO_DUR = 3.1
 TOTAL = round(LOGO_INI + LOGO_DUR, 2)
 
 def palavras(n):
@@ -15,25 +14,14 @@ def palavras(n):
 PAL = []
 for i, (n, a, b, _) in enumerate(TRECHOS):
     if n == 5495: continue
-    src0 = max(0.0, a - X - 0.25)            # mesmo cálculo do montar.py
+    src0 = INFO[i]["src0"]
     for w in palavras(n):
         if a - 0.01 <= w["start"] < b - 0.02 and w["end"] <= b + 0.05:
             PAL.append({"t": round(INI[i] + w["start"] - src0, 2), "f": round(INI[i] + w["end"] - src0, 2), "txt": w["text"], "seg": i})
 CORRIGE = {"Dr.": "Doctor", "Fit": "Fit", "Fit.": "Fit.", "hemografia": "mamografia"}
 for p in PAL: p["txt"] = CORRIGE.get(p["txt"], p["txt"])
 
-# frases em destaque: (texto, 1ª palavra falada, nº da ocorrência, segundos na tela)
-def quando(palavra, n=1):
-    k = 0
-    for p in PAL:
-        if re.sub(r"[^\wà-ú]", "", p["txt"].lower()) == palavra:
-            k += 1
-            if k == n: return p["t"]
-    raise KeyError(palavra)
-DESTAQUES = [("Na dúvida, eu vou buscar<br><em>um profissional.</em>", quando("dúvida") - 0.3, 5.0),
-             ("Um acompanhamento<br><em>muito cuidadoso.</em>", quando("acompanhamento") - 0.2, 4.6),
-             ("Eu sou <em>forte.</em><br>Eu <em>consigo.</em>", quando("sou") - 0.2, 5.6),
-             ("Sempre de olho<br>no <em>nosso corpo.</em>", quando("olho") - 0.9, 3.2)]
+DESTAQUES = []
 
 # legenda discreta: grupos curtos (até 5 palavras, quebra na pontuação), some durante as frases em destaque
 LIGA = {"e", "a", "o", "de", "que", "com", "uma", "um", "da", "do", "no", "na", "os", "as", "por", "em"}
@@ -58,34 +46,11 @@ for k, g in enumerate(grupos):
 
 H, A = [], []
 def a(js): A.append("  " + js)
-# abertura
-H.append(f'<div id="abre" class="clip" data-start="0" data-duration="{INI[1] + X:.2f}" data-track-index="3">'
-         '<div class="sombra-baixo" id="abre-s"></div><div class="abre"><div class="laco" id="abre-l"></div>'
-         '<div class="nome" id="abre-n">Natália</div><div class="sub" id="abre-sub">uma história de força</div></div></div>')
-a('tl.fromTo("#abre-s", {opacity:0}, {opacity:1, duration:1.6, ease:"sine.inOut"}, 0.6);')
-a('tl.fromTo("#abre-l", {scaleX:0}, {scaleX:1, duration:1.4, ease:"power2.inOut"}, 1.4);')
-a('tl.fromTo("#abre-n", {opacity:0, y:14}, {opacity:1, y:0, duration:1.6, ease:"power2.out"}, 1.8);')
-a('tl.fromTo("#abre-sub", {opacity:0, y:10}, {opacity:1, y:0, duration:1.4, ease:"power2.out"}, 2.7);')
-a(f'tl.to("#abre .abre, #abre-s", {{opacity:0, duration:1.0, ease:"sine.inOut"}}, {INI[1] - 0.6:.2f});')
-# frases em destaque
-for k, (txt, q, d) in enumerate(DESTAQUES):
-    H.append(f'<div id="dq{k}" class="clip" data-start="{q:.2f}" data-duration="{d:.2f}" data-track-index="4">'
-             f'<div class="sombra-baixo" id="dqs{k}"></div><div class="dest" id="dqt{k}"><div class="laco"></div>{txt}</div></div>')
-    a(f'tl.fromTo("#dqs{k}", {{opacity:0}}, {{opacity:1, duration:.9, ease:"sine.inOut"}}, {q:.2f});')
-    a(f'tl.fromTo("#dqt{k}", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:1.1, ease:"power2.out"}}, {q + 0.15:.2f});')
-    a(f'tl.to("#dqt{k}, #dqs{k}", {{opacity:0, duration:.8, ease:"sine.inOut"}}, {q + d - 0.85:.2f});')
 # legenda
 for k, (s, d, txt) in enumerate(legs):
     H.append(f'<div id="lg{k}" class="clip leg" data-start="{s}" data-duration="{d}" data-track-index="5">{txt}</div>')
     a(f'tl.fromTo("#lg{k}", {{opacity:0}}, {{opacity:1, duration:.35, ease:"sine.out"}}, {s});')
-# mensagem final + logo
-H.append(f'<div id="msg" class="clip" data-start="{MSG_INI}" data-duration="{MSG_DUR}" data-track-index="6"><div class="fundo-msg" id="msg-f"></div>'
-         '<div class="msg" id="msg-t"><div class="laco"></div><div class="m1">Por trás de cada história,</div>'
-         '<div class="m2">existe uma <em>mulher,</em></div><div class="m2">uma <em>trajetória</em></div><div class="m2">e muita <em>força.</em></div></div></div>')
-a(f'tl.fromTo("#msg-f", {{opacity:0}}, {{opacity:1, duration:1.4, ease:"sine.inOut"}}, {MSG_INI});')
-a(f'tl.fromTo("#msg-t .laco", {{scaleX:0}}, {{scaleX:1, duration:1.2, ease:"power2.inOut"}}, {MSG_INI + 1.0:.2f});')
-for k, q in enumerate([1.3, 2.3, 3.1, 3.9]):
-    a(f'tl.fromTo("#msg-t > div:nth-child({k + 2})", {{opacity:0, y:12}}, {{opacity:1, y:0, duration:1.2, ease:"power2.out"}}, {MSG_INI + q:.2f});')
+# logo
 H.append(f'<video id="logo" class="clip" src="assets/logo_final.mp4" data-start="{LOGO_INI}" data-duration="{LOGO_DUR}" data-track-index="7" muted playsinline></video>')
 a(f'tl.fromTo("#logo", {{opacity:0}}, {{opacity:1, duration:.9, ease:"sine.inOut"}}, {LOGO_INI});')
 
@@ -130,4 +95,3 @@ window.__timelines["main"] = tl;
 (AQUI / "index.html").write_text(html)
 print("duração", TOTAL, "| legendas", len(legs))
 for s, d, t in legs: print(f"{s:6.2f} {d:4.2f} {t}")
-for t, q, d in DESTAQUES: print("DESTAQUE", round(q, 2), re.sub("<[^>]+>", " ", t))
