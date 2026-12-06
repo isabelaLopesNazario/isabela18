@@ -12,7 +12,7 @@ def palavras(n):
     d = json.load(open(AQUI / f"../trabalho/natalia/t{n}/transcript.json")); return d["words"] if isinstance(d, dict) else d
 # palavras no tempo do vídeo montado (cada trecho transcrito separado: palavras.py)
 PAL = json.load(open(AQUI / "assets/palavras.json"))
-CORRIGE = {"Dr.": "Doctor", "Dr": "Doctor", "Fit": "Fit", "Fit.": "Fit.", "hemografia": "mamografia", "Edo": "Edu", "Renã": "Renan"}
+CORRIGE = {"Dr.": "Doctor", "Dr": "Doctor", "Fit": "Fit", "Fit.": "Fit.", "hemografia": "mamografia", "Edo": "Edu", "Renã": "Renan", "Eaí,": "E aí,", "Eaí": "E aí", "Ea": "E a", "Fittin": "Fit", "Eeu": "E eu"}
 for p in PAL: p["txt"] = CORRIGE.get(p["txt"], p["txt"])
 
 DESTAQUES = []
@@ -30,6 +30,14 @@ if g: grupos.append(g)
 for k in range(len(grupos) - 1):   # não termina legenda em "e", "de", "que"...: passa para a próxima
     while len(grupos[k]) > 2 and grupos[k][-1]["txt"].lower() in LIGA and grupos[k + 1][0]["seg"] == grupos[k][-1]["seg"]:
         grupos[k + 1].insert(0, grupos[k].pop())
+# legenda curta demais (menos de 1 s falada) junta com a anterior, se couber
+k = 1
+while k < len(grupos):
+    g0, g1 = grupos[k - 1], grupos[k]
+    if g1[-1]["f"] - g1[0]["t"] < 1.0 and g1[0]["seg"] == g0[-1]["seg"] and len(g0) + len(g1) <= 7:
+        grupos[k - 1] = g0 + g1; del grupos[k]
+    else:
+        k += 1
 legs = []
 for k, g in enumerate(grupos):
     ini = g[0]["t"]; fim = max(g[-1]["f"] + 0.35, ini + 1.1)
