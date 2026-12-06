@@ -207,7 +207,8 @@ function montarCena(C, ci) {
   for (const o of objetos) if (!o.cenario) caixa.union(o.caixa);
   if (caixa.isEmpty()) caixa.set(new THREE.Vector3(-3, 0, -1), new THREE.Vector3(3, 5, 1));
   const geral = enquadrar(caixa, cam, C.camera?.margem ?? 1.06);
-  if (C.camera?.desloca) { geral.alvo = geral.alvo.clone(); geral.alvo.x += C.camera.desloca[0] || 0; geral.alvo.z += C.camera.desloca[1] || 0; } // ajuste fino do centro do quadro
+  if (C.camera?.desloca) { geral.alvo = geral.alvo.clone(); geral.alvo.x += C.camera.desloca[0] || 0; geral.alvo.z += C.camera.desloca[1] || 0; }
+  if (C.camera?.sobe) { geral.alvo = geral.alvo.clone(); geral.alvo.y += C.camera.sobe; geral.alt += C.camera.sobe; } // sobe o quadro (ex.: mostrar a placa de uma fachada acima do ator) // ajuste fino do centro do quadro
   return { C, ci, scene, fundo, cam, atores, objetos, fgMats, geral, ceu: CEU_FIXO ? CEU_PH : ceu, planos: planejar(C, ci, atores, objetos) };
 }
 

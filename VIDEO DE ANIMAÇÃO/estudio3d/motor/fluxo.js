@@ -1157,7 +1157,7 @@ function mercado({ nome = "MERCADO", cor = "#2f8f4e", larg = 10, alt = 5.4, prof
   const luz = new THREE.Mesh(new THREE.PlaneGeometry(larg - 1, prof - 1), new THREE.MeshBasicMaterial({ color: "#fffbe8" })); luz.rotation.x = Math.PI / 2; luz.position.set(0, alt - e - 0.01, 0); g.add(luz);
   // prateleiras com produtos no fundo
   const cores = ["#e2552b", "#f2c230", "#7ab648", "#3a7bd5", "#d63a8a", "#ffffff"];
-  for (const x of [-3, 0, 3]) {
+  for (let x = -Math.floor((larg - 2) / 6) * 3; x <= (larg - 2) / 2 - 1.3; x += 3) {
     caixa(g, 2.6, 2.6, 0.7, "#c9c2b4", x, 1.3, -fz + 0.6, 0.8);
     for (let r = 0; r < 3; r++) for (let k = 0; k < 5; k++) caixa(g, 0.38, 0.5, 0.3, cores[(k + r * 2 + x + 9) % 6], x - 1.0 + k * 0.5, 0.45 + r * 0.8, -fz + 0.98, 0.6);
   }
@@ -1181,10 +1181,10 @@ function mercado({ nome = "MERCADO", cor = "#2f8f4e", larg = 10, alt = 5.4, prof
   g.userData.progresso = (u) => { const k = u * u * (3 - 2 * u); for (const f of folhas) f.position.x = f.userData.x0 + f.userData.sx * k * (porta / 2 - 0.05); };
   // toldo listrado e letreiro
   for (let i = 0; i < 10; i++) caixa(g, larg / 10, 0.12, 1.4, i % 2 ? "#ffffff" : cor, -larg / 2 + larg / 20 + i * larg / 10, altPorta + 0.55, fz + 0.65, 0.7);
-  const pw = larg * 0.7, ph = 1.0;
-  caixa(g, pw + 0.2, ph + 0.2, 0.2, "#ffffff", 0, alt + 0.55, fz - 0.1, 0.4);
+  const pw = Math.min(larg * 0.6, 11), ph = pw / 7;
+  caixa(g, pw + 0.2, ph + 0.2, 0.2, "#ffffff", 0, alt + ph / 2 + 0.15, fz - 0.1, 0.4);
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: texturaTexto(nome, { w: 1024, h: Math.round(1024 * ph / pw), fs: 150, bg: placa, fg: tinta }) }));
-  pl.position.set(0, alt + 0.55, fz + 0.01); g.add(pl);
+  pl.position.set(0, alt + ph / 2 + 0.15, fz + 0.01); g.add(pl);
   return sombra(g);
 }
 function sacola({ cor = "#d9b27c", cheia = 0 } = {}) { // uma sacola só, com a alça em cima (origem na alça), para segurar na mão
