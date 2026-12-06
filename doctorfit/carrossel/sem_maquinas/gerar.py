@@ -54,12 +54,11 @@ def lista(itens, top, pad=24):
             '</div>')
 
 S = {}
-S[1] = f'''<img class="foto" src="{CAPA}" style="object-position:50% 30%">
-<div class="vinheta"></div><div class="topo-escuro"></div><div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,0) 48%,rgba(8,9,8,.62) 63%,rgba(8,9,8,.9) 80%,rgba(8,9,8,.94) 100%)"></div>
+S[1] = f'''<img class="foto" src="fotos/capa_agachamento2.jpg" style="object-position:50% 100%">
+<div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.93) 0%,rgba(8,9,8,.86) 24%,rgba(8,9,8,.55) 36%,rgba(8,9,8,0) 48%),linear-gradient(0deg,rgba(8,9,8,.35) 0%,rgba(8,9,8,0) 12%)"></div>
 <img class="logo-capa" src="{LOGO}">
-<div class="bloco-foto" style="top:860px"><div class="rot">// TREINO FUNCIONAL</div>
-<div class="tfoto" style="font-size:96px">Por que treinar com <em>peso livre?</em></div><div class="traco"></div>
-<div class="rodape-capa"><span>FORÇA</span><i></i><span>EQUILÍBRIO</span><i></i><span>COORDENAÇÃO</span></div></div>'''
+<div class="bloco-foto" style="top:170px"><div class="rot">// TREINO FUNCIONAL</div>
+<div class="tfoto" style="font-size:92px">Por que treinar com <em>peso livre?</em></div><div class="traco"></div></div>'''
 S[2] = topo(2, "ALÉM DAS MÁQUINAS") + '''<div class="tit" style="font-size:84px">Nem todo treino precisa de <em>máquina</em><div class="traco"></div></div>
 <div class="nota" style="top:560px;font-size:38px">Na DoctorFit, além das máquinas, a gente usa muito o <b>peso livre</b> e o <b>treinamento funcional</b>.</div>
 <div class="destaque" style="top:880px"><div class="dpre">E isso não é por acaso:</div><div class="dtit">tem um motivo <em>científico.</em></div></div>''' + rodape(2)
