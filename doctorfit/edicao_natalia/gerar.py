@@ -10,15 +10,9 @@ TOTAL = round(LOGO_INI + LOGO_DUR, 2)
 
 def palavras(n):
     d = json.load(open(AQUI / f"../trabalho/natalia/t{n}/transcript.json")); return d["words"] if isinstance(d, dict) else d
-# palavras no tempo do vídeo montado
-PAL = []
-for i, (n, a, b, _) in enumerate(TRECHOS):
-    if n == 5495: continue
-    src0 = INFO[i]["src0"]
-    for w in palavras(n):
-        if a - 0.01 <= w["start"] < b - 0.02 and w["end"] <= b + 0.05:
-            PAL.append({"t": round(INI[i] + w["start"] - src0, 2), "f": round(INI[i] + w["end"] - src0, 2), "txt": w["text"], "seg": i})
-CORRIGE = {"Dr.": "Doctor", "Fit": "Fit", "Fit.": "Fit.", "hemografia": "mamografia"}
+# palavras no tempo do vídeo montado (cada trecho transcrito separado: palavras.py)
+PAL = json.load(open(AQUI / "assets/palavras.json"))
+CORRIGE = {"Dr.": "Doctor", "Dr": "Doctor", "Fit": "Fit", "Fit.": "Fit.", "hemografia": "mamografia", "Edo": "Edu", "Renã": "Renan"}
 for p in PAL: p["txt"] = CORRIGE.get(p["txt"], p["txt"])
 
 DESTAQUES = []
