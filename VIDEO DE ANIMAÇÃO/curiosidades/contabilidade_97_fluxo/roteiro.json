@@ -27,8 +27,7 @@
   "caixa": "normal"
  },
  "musica": true,
- "musica_lufs": -26,
- "musica_estilo": "animada",
+ "musica_lufs": -31,
  "cenas": [
   {
    "fala": "Contabilidade não é só *guia* de *imposto.*",
