@@ -406,6 +406,48 @@ def musica(total, bpm=96):
     return y
 
 
+def musica_animada(total, bpm=118):
+    """Trilha animada gerada aqui (bateria, baixo em colcheias, acordes curtos e melodia), sem direitos de terceiros."""
+    n = int(total * SR); t = np.arange(n) / SR
+    y = np.zeros(n); rng = np.random.default_rng(7)
+    bat = 60 / bpm; comp = 4 * bat
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    prog = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]  # C G Am F
+    mel = [76, 74, 72, 74, 76, 79, 76, 72, 74, 72, 71, 72, 74, 76, 74, 72]
+    def put(i0, s):
+        i1 = min(n, i0 + len(s))
+        if 0 <= i0 < n:
+            y[i0:i1] += s[: i1 - i0]
+    tk = np.arange(int(0.25 * SR)) / SR
+    kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tk / 0.03)) * tk) * np.exp(-tk / 0.09) * 0.45
+    ts = np.arange(int(0.2 * SR)) / SR
+    clap = rng.standard_normal(len(ts)) * np.exp(-ts / 0.05) * 0.16
+    th = np.arange(int(0.05 * SR)) / SR
+    hat = np.diff(rng.standard_normal(len(th) + 1)) * np.exp(-th / 0.012) * 0.05
+    for i in range(int(total / comp) + 1):
+        ini = int(i * comp * SR); ac = prog[i % 4]
+        if ini >= n:
+            break
+        for b in range(4):
+            put(ini + int(b * bat * SR), kick)
+            if b in (1, 3):
+                put(ini + int(b * bat * SR), clap)
+        for k in range(8):
+            put(ini + int((k + 0.5) * bat / 2 * SR) - int(bat / 4 * SR) + int(bat / 4 * SR), hat * (1.3 if k % 2 else 0.8))
+            tb = np.arange(int(bat / 2 * 0.9 * SR)) / SR  # baixo em colcheias, oitava alternada
+            f = hz(ac[0] - 24 + (12 if k % 2 else 0))
+            put(ini + int(k * bat / 2 * SR), np.tanh(2 * np.sin(2 * np.pi * f * tb)) * np.exp(-tb / 0.15) * 0.09)
+        for k in (0, 3, 6):  # acordes curtos sincopados
+            ta = np.arange(int(0.22 * SR)) / SR
+            put(ini + int(k * bat / 2 * SR), sum(np.sign(np.sin(2 * np.pi * hz(m) * ta)) for m in ac) * np.exp(-ta / 0.07) * 0.018)
+        if i >= 2:  # melodia entra depois de 2 compassos
+            for k in range(4):
+                m = mel[(i * 4 + k) % len(mel)]
+                tm = np.arange(int(bat * 0.8 * SR)) / SR
+                put(ini + int(k * bat * SR), (np.sin(2 * np.pi * hz(m) * tm) + 0.3 * np.sin(4 * np.pi * hz(m) * tm)) * np.exp(-tm / 0.25) * 0.05)
+    return y
+
+
 def grava_wav(arq, y):
     y = np.clip(y, -1, 1)
     st = np.stack([y, y], axis=1)
@@ -590,7 +632,7 @@ def main():
         s = sfx(nome); i0 = int(max(0, t) * SR); i1 = min(len(fx), i0 + len(s)); fx[i0:i1] += s[: i1 - i0]
     grava_wav(proj / "assets" / "efeitos.wav", fx * R.get("volume_efeitos", 0.8))
     if R.get("musica", True):
-        mu = musica(total + 1)
+        mu = (musica_animada if R.get("musica_estilo") == "animada" else musica)(total + 1)
         fade = np.ones_like(mu); nf = int(2.0 * SR); fade[-nf:] = np.linspace(1, 0, nf)
         grava_wav(proj / "assets" / "musica.wav", mu * fade)
 
