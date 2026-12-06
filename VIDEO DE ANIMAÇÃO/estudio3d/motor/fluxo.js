@@ -1145,6 +1145,48 @@ function sacolas() {
   });
   return sombra(g);
 }
+// mercado de bairro: fachada oca com porta de vidro de correr (abre com anim "progresso"), interior com prateleiras
+function mercado({ nome = "MERCADO", cor = "#2f8f4e", larg = 10, alt = 5.4, prof = 5, porta = 3.4, altPorta = 3.9, placa = "#f2c230", tinta = "#1b1b1b" } = {}) {
+  const g = new THREE.Group(), fz = prof / 2, e = 0.25, lados = (larg - porta) / 2;
+  const vidroM = new THREE.MeshStandardMaterial({ color: "#9cc8e6", roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.45 });
+  // casca: fundo, laterais, teto, piso de dentro
+  caixa(g, larg, alt, e, "#f1ece2", 0, alt / 2, -fz + e / 2, 0.8);
+  for (const sx of [-1, 1]) caixa(g, e, alt, prof, cor, sx * (larg / 2 - e / 2), alt / 2, 0, 0.7);
+  caixa(g, larg, e, prof, "#e9e4da", 0, alt - e / 2, 0, 0.8);
+  caixa(g, larg - 2 * e, 0.04, prof - e, "#e8e2d4", 0, 0.02, 0, 0.6);
+  const luz = new THREE.Mesh(new THREE.PlaneGeometry(larg - 1, prof - 1), new THREE.MeshBasicMaterial({ color: "#fffbe8" })); luz.rotation.x = Math.PI / 2; luz.position.set(0, alt - e - 0.01, 0); g.add(luz);
+  // prateleiras com produtos no fundo
+  const cores = ["#e2552b", "#f2c230", "#7ab648", "#3a7bd5", "#d63a8a", "#ffffff"];
+  for (const x of [-3, 0, 3]) {
+    caixa(g, 2.6, 2.6, 0.7, "#c9c2b4", x, 1.3, -fz + 0.6, 0.8);
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 5; k++) caixa(g, 0.38, 0.5, 0.3, cores[(k + r * 2 + x + 9) % 6], x - 1.0 + k * 0.5, 0.45 + r * 0.8, -fz + 0.98, 0.6);
+  }
+  // fachada: dois panos com vitrine + verga em cima da porta
+  for (const sx of [-1, 1]) {
+    const cx = sx * (porta / 2 + lados / 2);
+    caixa(g, lados, alt, e, cor, cx, alt / 2, fz - e / 2, 0.7);
+    const v = new THREE.Mesh(new THREE.BoxGeometry(lados - 1.0, 2.2, 0.06), new THREE.MeshStandardMaterial({ color: "#7fb2dc", roughness: 0.08, metalness: 0.45 })); v.position.set(cx, 2.0, fz + 0.01); g.add(v);
+    caixa(g, lados - 0.8, 0.14, 0.2, "#ffffff", cx, 0.85, fz + 0.05);
+  }
+  caixa(g, porta, alt - altPorta, e, cor, 0, altPorta + (alt - altPorta) / 2, fz - e / 2, 0.7);
+  caixa(g, porta + 0.3, 0.16, 0.3, "#ffffff", 0, altPorta + 0.05, fz + 0.05); // batente
+  // portas de correr (abrem para os lados, por trás da fachada)
+  const folhas = [-1, 1].map((sx) => {
+    const f = new THREE.Group(), w = porta / 2;
+    const v = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, altPorta - 0.1, 0.05), vidroM); v.position.y = (altPorta - 0.1) / 2; f.add(v);
+    for (const [bw, bh, x, y] of [[w, 0.1, 0, 0.05], [w, 0.1, 0, altPorta - 0.1], [0.1, altPorta - 0.1, -w / 2 + 0.05, (altPorta - 0.1) / 2], [0.1, altPorta - 0.1, w / 2 - 0.05, (altPorta - 0.1) / 2]]) caixa(f, bw, bh, 0.08, "#d8dde3", x, y, 0, 0.4);
+    caixa(f, 0.08, 0.8, 0.12, "#9aa1a9", -sx * (w / 2 - 0.25), 1.7, 0.06, 0.3); // puxador
+    f.position.set(sx * w / 2, 0, fz - e - 0.08); f.userData.x0 = sx * w / 2; f.userData.sx = sx; g.add(f); return f;
+  });
+  g.userData.progresso = (u) => { const k = u * u * (3 - 2 * u); for (const f of folhas) f.position.x = f.userData.x0 + f.userData.sx * k * (porta / 2 - 0.05); };
+  // toldo listrado e letreiro
+  for (let i = 0; i < 10; i++) caixa(g, larg / 10, 0.12, 1.4, i % 2 ? "#ffffff" : cor, -larg / 2 + larg / 20 + i * larg / 10, altPorta + 0.55, fz + 0.65, 0.7);
+  const pw = larg * 0.7, ph = 1.0;
+  caixa(g, pw + 0.2, ph + 0.2, 0.2, "#ffffff", 0, alt + 0.55, fz - 0.1, 0.4);
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshBasicMaterial({ map: texturaTexto(nome, { w: 1024, h: Math.round(1024 * ph / pw), fs: 150, bg: placa, fg: tinta }) }));
+  pl.position.set(0, alt + 0.55, fz + 0.01); g.add(pl);
+  return sombra(g);
+}
 function sacola({ cor = "#d9b27c", cheia = 0 } = {}) { // uma sacola só, com a alça em cima (origem na alça), para segurar na mão
   const s = new THREE.Group(), g = new THREE.Group(); g.position.y = 0; s.add(g);
   caixa(g, 0.95, 1.25, 0.6, cor, 0, 0.63, 0, 0.95);
@@ -1280,7 +1322,7 @@ function rackBarra(g, x, z, ry = 0) {
   r.position.set(x, 0, z); r.rotation.y = ry; g.add(r);
 }
 registrarObjetos({
-  halter: (p) => halter(p), sacolas: () => sacolas(), sacola: (p) => sacola(p), escada: (p) => escada(p), poltrona: (p) => poltrona(p),
+  halter: (p) => halter(p), sacolas: () => sacolas(), sacola: (p) => sacola(p), mercado: (p) => mercado(p), escada: (p) => escada(p), poltrona: (p) => poltrona(p),
   musculo: (p) => musculo(p), prato: () => prato(), suporte_halteres: () => suporteHalteres(),
 });
 registrarCenarios({

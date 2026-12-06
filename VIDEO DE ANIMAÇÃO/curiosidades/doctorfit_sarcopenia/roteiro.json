@@ -446,13 +446,13 @@
   {
    "fala": "E carregar as *sacolas* do mercado fica *pesado* demais.",
    "cenario": "cidade_lp",
-   "dur_min": 6.2,
+   "dur_min": 6.6,
    "atores": [
     {
      "tipo": "vovo",
      "pos": [
       -0.6,
-      -3.5
+      -5.3
      ],
      "rot": 0,
      "segura": [
@@ -474,16 +474,16 @@
      "andar": [
       {
        "em": "inicio",
-       "mais": 0.3,
+       "mais": 1.0,
        "de": [
         -0.6,
-        -3.5
+        -5.3
        ],
        "para": [
         -0.6,
-        -1.4
+        -1.3
        ],
-       "dur": 3.4,
+       "dur": 4.0,
        "lento": true,
        "rotFinal": 0
       }
@@ -498,21 +498,19 @@
    ],
    "objetos": [
     {
-     "tipo": "sede_vidro",
-     "props": {
-      "nome": "MERCADO",
-      "cor": "#2f8f4e",
-      "moldura": "#ffffff",
-      "placa": "#f2c230",
-      "tinta": "#1b1b1b",
-      "andares": 1,
-      "alt": 4.2,
-      "larg": 7
-     },
+     "tipo": "mercado",
      "pos": [
       -0.6,
       0,
-      -5.5
+      -6.0
+     ],
+     "anim": [
+      {
+       "tipo": "progresso",
+       "em": "inicio",
+       "mais": 0.1,
+       "dur": 1.3
+      }
      ]
     }
    ],
@@ -527,7 +525,7 @@
      "geral",
      "geral"
     ],
-    "margem": 0.8
+    "margem": 0.78
    }
   },
   {
