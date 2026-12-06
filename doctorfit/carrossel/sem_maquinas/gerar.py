@@ -54,7 +54,7 @@ def lista(itens, top, pad=24):
             '</div>')
 
 S = {}
-S[1] = f'''<img class="foto" src="fotos/capa_agachamento2.jpg" style="object-position:50% 80%">
+S[1] = f'''<img class="foto" src="fotos/capa_agachamento2.jpg" style="object-position:50% 80%;transform:scale(1.15);transform-origin:58% 52%">
 <div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.55) 0%,rgba(8,9,8,0) 16%),linear-gradient(180deg,rgba(8,9,8,0) 56%,rgba(8,9,8,.6) 68%,rgba(8,9,8,.88) 80%,rgba(8,9,8,.93) 100%)"></div>
 <img class="logo-capa" src="{LOGO}">
 <div class="bloco-foto" style="top:1000px"><div class="rot">// TREINO FUNCIONAL</div>
