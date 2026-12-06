@@ -90,7 +90,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#0c0c0c}
 /* versão clara e limpa: sem moldura, sem fio, sem granulado; destaques em marca-texto limão */
 .claro{background:#f7f7f2}
 .claro::after{display:none}
-.claro .moldura,.claro .fio{display:none}
+.claro .fio{display:none}
+.claro .moldura{display:block;inset:40px;border:2.5px solid var(--preto)}  /* linhas pretas em volta (pedido da cliente: estava muito branco) */
 .claro .topo{justify-content:space-between}
 .claro .nota{color:#2a2a2a}
 .claro .dpre{color:#6a6a6a}
