@@ -77,12 +77,14 @@ S[5] = topo(5, "TUDO JUNTO") + '''<div class="tit">Tudo ao <em>mesmo tempo</em><
 S[6] = topo(6, "EFICIÊNCIA") + '''<div class="tit">Muito mais <em>eficiente</em><div class="traco"></div></div>
 <div class="numero"><span class="n45">45</span><span class="min">MIN</span></div>
 <div class="nota" style="top:900px">Um treino que <b>queima mais calorias</b> em 45 minutos e prepara o seu corpo para a <b>vida real</b>.</div>''' + rodape(6)
-S[7] = topo(7, "AULA EXPERIMENTAL") + '''<div class="tit" style="font-size:96px">Quer entender <em>na prática?</em><div class="traco"></div></div>
-<div class="nota" style="top:560px;font-size:36px">Comenta a palavra abaixo que a gente te convida para uma <b>aula experimental</b>:</div>
-<div class="palavra"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>LIVRE</div>
-<div class="botao escuro-btn">AGENDE SUA AULA EXPERIMENTAL! ›</div>''' + rodape(7)
+S[7] = f'''<img class="foto" src="fotos/final_maquina.jpg" style="object-position:50% 45%">
+<div class="baixo" style="background:linear-gradient(180deg,rgba(8,9,8,.4) 0%,rgba(8,9,8,0) 14%),linear-gradient(180deg,rgba(8,9,8,0) 46%,rgba(8,9,8,.6) 60%,rgba(8,9,8,.9) 76%,rgba(8,9,8,.95) 100%)"></div>
+<img class="logo-capa" src="{LOGO}">
+<div class="bloco-foto" style="top:800px"><div class="tfoto">Quer entender <em>na prática?</em></div><div class="traco"></div>
+<div class="sfoto" style="margin-top:22px">Comenta <span class="livre">LIVRE</span> que a gente te convida para uma aula experimental.</div></div>
+<div class="botao">AGENDE SUA AULA EXPERIMENTAL! ›</div>'''
 
-CLASSE = {1: "foto-s", 2: "claro", 3: "claro", 4: "claro", 5: "claro", 6: "claro", 7: "claro"}  # v2: fundo claro e mais limpo (pedido da cliente)
+CLASSE = {1: "foto-s", 2: "claro", 3: "claro", 4: "claro", 5: "claro", 6: "claro", 7: "foto-s"}  # v2: fundo claro e mais limpo (pedido da cliente)
 GRAO = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence "
         "type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")")
 CSS = """
