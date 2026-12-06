@@ -1,1 +1,7 @@
 assets/proxy/
+assets/trechos/
+render*.mp4
+.hyperframes/
+assets/base.mp4
+.render.hf-transaction-*/
+work-*/

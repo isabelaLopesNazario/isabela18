@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#140f10; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Poppins, sans-serif; color:#fdf8f6; }
+#base { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.sombra-baixo { position:absolute; left:0; right:0; bottom:0; height:820px; opacity:0;
+   background:linear-gradient(0deg, rgba(26,16,18,.72) 0%, rgba(26,16,18,.42) 45%, rgba(26,16,18,0) 100%); }
+.laco { width:90px; height:3px; border-radius:2px; background:#F2B8C6; margin:0 auto 26px; transform-origin:center; }
+.abre { position:absolute; left:0; right:0; top:1360px; text-align:center; }
+.nome { font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:128px; line-height:1; }
+.sub { font-weight:300; font-size:40px; letter-spacing:.08em; margin-top:18px; color:#f6e3e8; }
+.dest { position:absolute; left:60px; right:60px; top:1330px; text-align:center; font-family:'Playfair Display', serif; font-weight:500;
+   font-size:68px; line-height:1.18; text-shadow:0 3px 18px rgba(0,0,0,.35); }
+.dest em, .msg em { font-style:italic; color:#F7C9D4; }
+.leg { position:absolute; left:90px; right:90px; top:1620px; text-align:center; font-weight:400; font-size:44px; line-height:1.3;
+   color:#fffaf8; text-shadow:0 2px 10px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.6); }
+.fundo-msg { position:absolute; inset:0; background:radial-gradient(900px 700px at 50% 45%, #2a1d20 0%, #140f10 70%); }
+.msg { position:absolute; left:0; right:0; top:700px; text-align:center; font-family:'Playfair Display', serif; font-weight:500; }
+.msg .m1 { font-size:58px; color:#f6e3e8; margin-bottom:18px; font-style:italic; }
+.msg .m2 { font-size:76px; line-height:1.22; }
+#logo { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:20; opacity:0; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="147.8" data-width="1080" data-height="1920">
+  <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="138.9" data-track-index="1" muted playsinline></video>
+  <audio id="voz" class="clip" src="assets/base.mp4" data-start="0" data-duration="138.9" data-track-index="2" data-volume="1"></audio>
+    <div id="abre" class="clip" data-start="0" data-duration="8.00" data-track-index="3"><div class="sombra-baixo" id="abre-s"></div><div class="abre"><div class="laco" id="abre-l"></div><div class="nome" id="abre-n">Natália</div><div class="sub" id="abre-sub">uma história de força</div></div></div>
+  <div id="dq0" class="clip" data-start="37.64" data-duration="5.00" data-track-index="4"><div class="sombra-baixo" id="dqs0"></div><div class="dest" id="dqt0"><div class="laco"></div>Na dúvida, eu vou buscar<br><em>um profissional.</em></div></div>
+  <div id="dq1" class="clip" data-start="93.16" data-duration="4.60" data-track-index="4"><div class="sombra-baixo" id="dqs1"></div><div class="dest" id="dqt1"><div class="laco"></div>Um acompanhamento<br><em>muito cuidadoso.</em></div></div>
+  <div id="dq2" class="clip" data-start="102.36" data-duration="5.60" data-track-index="4"><div class="sombra-baixo" id="dqs2"></div><div class="dest" id="dqt2"><div class="laco"></div>Eu sou <em>forte.</em><br>Eu <em>consigo.</em></div></div>
+  <div id="dq3" class="clip" data-start="118.51" data-duration="3.20" data-track-index="4"><div class="sombra-baixo" id="dqs3"></div><div class="dest" id="dqt3"><div class="laco"></div>Sempre de olho<br>no <em>nosso corpo.</em></div></div>
+  <div id="lg0" class="clip leg" data-start="7.5" data-duration="2.56" data-track-index="5">Me chama Natália</div>
+  <div id="lg1" class="clip leg" data-start="10.08" data-duration="2.26" data-track-index="5">eu descobri a Doctor Fit</div>
+  <div id="lg2" class="clip leg" data-start="12.36" data-duration="0.92" data-track-index="5">no meio do meu tratamento</div>
+  <div id="lg3" class="clip leg" data-start="13.3" data-duration="1.21" data-track-index="5">de câncer.</div>
+  <div id="lg4" class="clip leg" data-start="14.53" data-duration="2.13" data-track-index="5">Eu descobri esse câncer</div>
+  <div id="lg5" class="clip leg" data-start="16.68" data-duration="2.33" data-track-index="5">de uma forma engraçada</div>
+  <div id="lg6" class="clip leg" data-start="19.03" data-duration="3.15" data-track-index="5">digamos assim, eu identifiquei</div>
+  <div id="lg7" class="clip leg" data-start="22.2" data-duration="1.12" data-track-index="5">um cravinho e aí eu fui</div>
+  <div id="lg8" class="clip leg" data-start="23.34" data-duration="1.96" data-track-index="5">experimentar esse cravinho</div>
+  <div id="lg9" class="clip leg" data-start="25.32" data-duration="1.53" data-track-index="5">e a forma como eu peguei</div>
+  <div id="lg10" class="clip leg" data-start="26.87" data-duration="1.33" data-track-index="5">no canto, assim por baixo</div>
+  <div id="lg11" class="clip leg" data-start="28.22" data-duration="3.23" data-track-index="5">do seio, eu identifiquei um caroço</div>
+  <div id="lg12" class="clip leg" data-start="32.12" data-duration="1.34" data-track-index="5">quando eu senti aquele caroço</div>
+  <div id="lg13" class="clip leg" data-start="33.48" data-duration="0.79" data-track-index="5">eu pensei assim</div>
+  <div id="lg14" class="clip leg" data-start="34.29" data-duration="1.07" data-track-index="5">uai, isso aqui é novo</div>
+  <div id="lg15" class="clip leg" data-start="35.38" data-duration="2.28" data-track-index="5">né, não tinha conhecimento disso</div>
+  <div id="lg16" class="clip leg" data-start="44.98" data-duration="1.47" data-track-index="5">eu fui super tranquila</div>
+  <div id="lg17" class="clip leg" data-start="46.47" data-duration="1.25" data-track-index="5">fiz todos os exames</div>
+  <div id="lg18" class="clip leg" data-start="47.74" data-duration="2.4" data-track-index="5">e no final de contas era</div>
+  <div id="lg19" class="clip leg" data-start="50.16" data-duration="2.49" data-track-index="5">realmente um carcinoma</div>
+  <div id="lg20" class="clip leg" data-start="52.67" data-duration="3.28" data-track-index="5">e a notícia sempre deixa a gente</div>
+  <div id="lg21" class="clip leg" data-start="55.97" data-duration="1.65" data-track-index="5">um pouco angustiado</div>
+  <div id="lg22" class="clip leg" data-start="57.64" data-duration="2.06" data-track-index="5">com uma certa tristeza, a gente fica</div>
+  <div id="lg23" class="clip leg" data-start="59.72" data-duration="2.38" data-track-index="5">questionando o que vai acontecer</div>
+  <div id="lg24" class="clip leg" data-start="62.75" data-duration="1.79" data-track-index="5">e eu fui entendendo ao</div>
+  <div id="lg25" class="clip leg" data-start="64.56" data-duration="1.24" data-track-index="5">longo desse ano como</div>
+  <div id="lg26" class="clip leg" data-start="65.82" data-duration="2.0" data-track-index="5">que funciona esse tratamento</div>
+  <div id="lg27" class="clip leg" data-start="67.84" data-duration="1.31" data-track-index="5">que muitas vezes ele é</div>
+  <div id="lg28" class="clip leg" data-start="69.17" data-duration="1.43" data-track-index="5">pesado, no meu caso é</div>
+  <div id="lg29" class="clip leg" data-start="70.62" data-duration="1.28" data-track-index="5">um tratamento pesado</div>
+  <div id="lg30" class="clip leg" data-start="71.92" data-duration="1.36" data-track-index="5">mas que hoje existe muita</div>
+  <div id="lg31" class="clip leg" data-start="73.3" data-duration="1.2" data-track-index="5">alternativa</div>
+  <div id="lg32" class="clip leg" data-start="75.15" data-duration="1.11" data-track-index="5">tem muitas etapas</div>
+  <div id="lg33" class="clip leg" data-start="76.28" data-duration="2.55" data-track-index="5">quimioterapia, radioterapia, cirurgia</div>
+  <div id="lg34" class="clip leg" data-start="78.85" data-duration="1.51" data-track-index="5">então esse ano eu passei</div>
+  <div id="lg35" class="clip leg" data-start="80.38" data-duration="1.25" data-track-index="5">por duas cirurgias</div>
+  <div id="lg36" class="clip leg" data-start="81.65" data-duration="2.2" data-track-index="5">passei por vários processos</div>
+  <div id="lg37" class="clip leg" data-start="84.52" data-duration="2.63" data-track-index="5">e aí nesse processo</div>
+  <div id="lg38" class="clip leg" data-start="87.17" data-duration="1.7" data-track-index="5">o professor Renan e o professor</div>
+  <div id="lg39" class="clip leg" data-start="88.89" data-duration="2.18" data-track-index="5">Edu me acompanharam de perto</div>
+  <div id="lg40" class="clip leg" data-start="91.72" data-duration="2.61" data-track-index="5">então eles fizeram um acompanhamento</div>
+  <div id="lg41" class="clip leg" data-start="98.68" data-duration="1.65" data-track-index="5">então todos os momentos</div>
+  <div id="lg42" class="clip leg" data-start="100.35" data-duration="1.84" data-track-index="5">que eu vinha treinar eu pensava</div>
+  <div id="lg43" class="clip leg" data-start="109.21" data-duration="1.25" data-track-index="5">isso e eu tenho certeza</div>
+  <div id="lg44" class="clip leg" data-start="110.48" data-duration="2.59" data-track-index="5">que toda essa mentalidade ajudou</div>
+  <div id="lg45" class="clip leg" data-start="113.09" data-duration="2.17" data-track-index="5">demais no tratamento</div>
+  <div id="lg46" class="clip leg" data-start="115.92" data-duration="1.85" data-track-index="5">então o quanto é importante</div>
+  <div id="lg47" class="clip leg" data-start="117.79" data-duration="1.54" data-track-index="5">a gente está sempre</div>
+  <div id="lg48" class="clip leg" data-start="122.02" data-duration="0.7" data-track-index="5">e ter o time</div>
+  <div id="lg49" class="clip leg" data-start="122.74" data-duration="2.07" data-track-index="5">da Doctor Fit junto comigo</div>
+  <div id="lg50" class="clip leg" data-start="124.83" data-duration="2.22" data-track-index="5">os professores, todo esse cuidado</div>
+  <div id="lg51" class="clip leg" data-start="127.07" data-duration="1.73" data-track-index="5">todo esse acompanhamento fez</div>
+  <div id="lg52" class="clip leg" data-start="128.82" data-duration="2.39" data-track-index="5">uma diferença gigante em todo esse</div>
+  <div id="lg53" class="clip leg" data-start="131.39" data-duration="1.11" data-track-index="5">processo, eu sou muito grata</div>
+  <div id="lg54" class="clip leg" data-start="132.52" data-duration="2.15" data-track-index="5">por ter conhecido esse pessoal</div>
+  <div id="lg55" class="clip leg" data-start="135.32" data-duration="2.06" data-track-index="5">então eles são sensacionais</div>
+  <div id="lg56" class="clip leg" data-start="137.4" data-duration="1.32" data-track-index="5">só venham!</div>
+  <div id="msg" class="clip" data-start="138.3" data-duration="7.0" data-track-index="6"><div class="fundo-msg" id="msg-f"></div><div class="msg" id="msg-t"><div class="laco"></div><div class="m1">Por trás de cada história,</div><div class="m2">existe uma <em>mulher,</em></div><div class="m2">uma <em>trajetória</em></div><div class="m2">e muita <em>força.</em></div></div></div>
+  <video id="logo" class="clip" src="assets/logo_final.mp4" data-start="144.7" data-duration="3.1" data-track-index="7" muted playsinline></video>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#abre-s", {opacity:0}, {opacity:1, duration:1.6, ease:"sine.inOut"}, 0.6);
+  tl.fromTo("#abre-l", {scaleX:0}, {scaleX:1, duration:1.4, ease:"power2.inOut"}, 1.4);
+  tl.fromTo("#abre-n", {opacity:0, y:14}, {opacity:1, y:0, duration:1.6, ease:"power2.out"}, 1.8);
+  tl.fromTo("#abre-sub", {opacity:0, y:10}, {opacity:1, y:0, duration:1.4, ease:"power2.out"}, 2.7);
+  tl.to("#abre .abre, #abre-s", {opacity:0, duration:1.0, ease:"sine.inOut"}, 6.90);
+  tl.fromTo("#dqs0", {opacity:0}, {opacity:1, duration:.9, ease:"sine.inOut"}, 37.64);
+  tl.fromTo("#dqt0", {opacity:0, y:12}, {opacity:1, y:0, duration:1.1, ease:"power2.out"}, 37.79);
+  tl.to("#dqt0, #dqs0", {opacity:0, duration:.8, ease:"sine.inOut"}, 41.79);
+  tl.fromTo("#dqs1", {opacity:0}, {opacity:1, duration:.9, ease:"sine.inOut"}, 93.16);
+  tl.fromTo("#dqt1", {opacity:0, y:12}, {opacity:1, y:0, duration:1.1, ease:"power2.out"}, 93.31);
+  tl.to("#dqt1, #dqs1", {opacity:0, duration:.8, ease:"sine.inOut"}, 96.91);
+  tl.fromTo("#dqs2", {opacity:0}, {opacity:1, duration:.9, ease:"sine.inOut"}, 102.36);
+  tl.fromTo("#dqt2", {opacity:0, y:12}, {opacity:1, y:0, duration:1.1, ease:"power2.out"}, 102.51);
+  tl.to("#dqt2, #dqs2", {opacity:0, duration:.8, ease:"sine.inOut"}, 107.11);
+  tl.fromTo("#dqs3", {opacity:0}, {opacity:1, duration:.9, ease:"sine.inOut"}, 118.51);
+  tl.fromTo("#dqt3", {opacity:0, y:12}, {opacity:1, y:0, duration:1.1, ease:"power2.out"}, 118.66);
+  tl.to("#dqt3, #dqs3", {opacity:0, duration:.8, ease:"sine.inOut"}, 120.86);
+  tl.fromTo("#lg0", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 7.5);
+  tl.fromTo("#lg1", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 10.08);
+  tl.fromTo("#lg2", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 12.36);
+  tl.fromTo("#lg3", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 13.3);
+  tl.fromTo("#lg4", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 14.53);
+  tl.fromTo("#lg5", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 16.68);
+  tl.fromTo("#lg6", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 19.03);
+  tl.fromTo("#lg7", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 22.2);
+  tl.fromTo("#lg8", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 23.34);
+  tl.fromTo("#lg9", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 25.32);
+  tl.fromTo("#lg10", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 26.87);
+  tl.fromTo("#lg11", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 28.22);
+  tl.fromTo("#lg12", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 32.12);
+  tl.fromTo("#lg13", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 33.48);
+  tl.fromTo("#lg14", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 34.29);
+  tl.fromTo("#lg15", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 35.38);
+  tl.fromTo("#lg16", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 44.98);
+  tl.fromTo("#lg17", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 46.47);
+  tl.fromTo("#lg18", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 47.74);
+  tl.fromTo("#lg19", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 50.16);
+  tl.fromTo("#lg20", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 52.67);
+  tl.fromTo("#lg21", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 55.97);
+  tl.fromTo("#lg22", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 57.64);
+  tl.fromTo("#lg23", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 59.72);
+  tl.fromTo("#lg24", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 62.75);
+  tl.fromTo("#lg25", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 64.56);
+  tl.fromTo("#lg26", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 65.82);
+  tl.fromTo("#lg27", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 67.84);
+  tl.fromTo("#lg28", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 69.17);
+  tl.fromTo("#lg29", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 70.62);
+  tl.fromTo("#lg30", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 71.92);
+  tl.fromTo("#lg31", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 73.3);
+  tl.fromTo("#lg32", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 75.15);
+  tl.fromTo("#lg33", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 76.28);
+  tl.fromTo("#lg34", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 78.85);
+  tl.fromTo("#lg35", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 80.38);
+  tl.fromTo("#lg36", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 81.65);
+  tl.fromTo("#lg37", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 84.52);
+  tl.fromTo("#lg38", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 87.17);
+  tl.fromTo("#lg39", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 88.89);
+  tl.fromTo("#lg40", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 91.72);
+  tl.fromTo("#lg41", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 98.68);
+  tl.fromTo("#lg42", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 100.35);
+  tl.fromTo("#lg43", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 109.21);
+  tl.fromTo("#lg44", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 110.48);
+  tl.fromTo("#lg45", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 113.09);
+  tl.fromTo("#lg46", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 115.92);
+  tl.fromTo("#lg47", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 117.79);
+  tl.fromTo("#lg48", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 122.02);
+  tl.fromTo("#lg49", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 122.74);
+  tl.fromTo("#lg50", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 124.83);
+  tl.fromTo("#lg51", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 127.07);
+  tl.fromTo("#lg52", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 128.82);
+  tl.fromTo("#lg53", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 131.39);
+  tl.fromTo("#lg54", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 132.52);
+  tl.fromTo("#lg55", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 135.32);
+  tl.fromTo("#lg56", {opacity:0}, {opacity:1, duration:.35, ease:"sine.out"}, 137.4);
+  tl.fromTo("#msg-f", {opacity:0}, {opacity:1, duration:1.4, ease:"sine.inOut"}, 138.3);
+  tl.fromTo("#msg-t .laco", {scaleX:0}, {scaleX:1, duration:1.2, ease:"power2.inOut"}, 139.30);
+  tl.fromTo("#msg-t > div:nth-child(2)", {opacity:0, y:12}, {opacity:1, y:0, duration:1.2, ease:"power2.out"}, 139.60);
+  tl.fromTo("#msg-t > div:nth-child(3)", {opacity:0, y:12}, {opacity:1, y:0, duration:1.2, ease:"power2.out"}, 140.60);
+  tl.fromTo("#msg-t > div:nth-child(4)", {opacity:0, y:12}, {opacity:1, y:0, duration:1.2, ease:"power2.out"}, 141.40);
+  tl.fromTo("#msg-t > div:nth-child(5)", {opacity:0, y:12}, {opacity:1, y:0, duration:1.2, ease:"power2.out"}, 142.20);
+  tl.fromTo("#logo", {opacity:0}, {opacity:1, duration:.9, ease:"sine.inOut"}, 144.7);
+tl.set({}, {}, 147.8);
+window.__timelines["main"] = tl;
+</script></body></html>

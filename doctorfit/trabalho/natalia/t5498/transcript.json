@@ -1,0 +1,398 @@
+[
+  {
+    "text": "Eu",
+    "start": 0,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "descobri",
+    "start": 0.25,
+    "end": 1.26,
+    "id": "w1"
+  },
+  {
+    "text": "esse",
+    "start": 1.52,
+    "end": 1.76,
+    "id": "w2"
+  },
+  {
+    "text": "câncer",
+    "start": 1.76,
+    "end": 2.48,
+    "id": "w3"
+  },
+  {
+    "text": "de",
+    "start": 2.64,
+    "end": 2.76,
+    "id": "w4"
+  },
+  {
+    "text": "uma",
+    "start": 2.76,
+    "end": 3.14,
+    "id": "w5"
+  },
+  {
+    "text": "forma",
+    "start": 3.14,
+    "end": 3.77,
+    "id": "w6"
+  },
+  {
+    "text": "até",
+    "start": 3.77,
+    "end": 4.14,
+    "id": "w7"
+  },
+  {
+    "text": "engraçada,",
+    "start": 4.14,
+    "end": 5.6,
+    "id": "w8"
+  },
+  {
+    "text": "digamos",
+    "start": 5.6,
+    "end": 6.17,
+    "id": "w9"
+  },
+  {
+    "text": "assim,",
+    "start": 6.17,
+    "end": 6.94,
+    "id": "w10"
+  },
+  {
+    "text": "eu",
+    "start": 6.94,
+    "end": 7.22,
+    "id": "w11"
+  },
+  {
+    "text": "fui",
+    "start": 7.34,
+    "end": 7.59,
+    "id": "w12"
+  },
+  {
+    "text": "espremer",
+    "start": 7.98,
+    "end": 8.39,
+    "id": "w13"
+  },
+  {
+    "text": "um",
+    "start": 8.52,
+    "end": 8.71,
+    "id": "w14"
+  },
+  {
+    "text": "cravo",
+    "start": 8.71,
+    "end": 9.19,
+    "id": "w15"
+  },
+  {
+    "text": "numa",
+    "start": 9.19,
+    "end": 9.58,
+    "id": "w16"
+  },
+  {
+    "text": "região",
+    "start": 10.03,
+    "end": 10.17,
+    "id": "w17"
+  },
+  {
+    "text": "para",
+    "start": 10.17,
+    "end": 10.4,
+    "id": "w18"
+  },
+  {
+    "text": "baixo",
+    "start": 10.56,
+    "end": 11,
+    "id": "w19"
+  },
+  {
+    "text": "um",
+    "start": 11.16,
+    "end": 11.24,
+    "id": "w20"
+  },
+  {
+    "text": "pouquinho",
+    "start": 11.24,
+    "end": 12.08,
+    "id": "w21"
+  },
+  {
+    "text": "do",
+    "start": 12.18,
+    "end": 12.31,
+    "id": "w22"
+  },
+  {
+    "text": "seio",
+    "start": 12.31,
+    "end": 12.66,
+    "id": "w23"
+  },
+  {
+    "text": "e",
+    "start": 12.66,
+    "end": 12.8,
+    "id": "w24"
+  },
+  {
+    "text": "aí",
+    "start": 12.8,
+    "end": 12.97,
+    "id": "w25"
+  },
+  {
+    "text": "do",
+    "start": 13.14,
+    "end": 13.16,
+    "id": "w26"
+  },
+  {
+    "text": "formato",
+    "start": 13.16,
+    "end": 13.84,
+    "id": "w27"
+  },
+  {
+    "text": "que",
+    "start": 13.84,
+    "end": 14.13,
+    "id": "w28"
+  },
+  {
+    "text": "eu",
+    "start": 14.13,
+    "end": 14.32,
+    "id": "w29"
+  },
+  {
+    "text": "peguei",
+    "start": 14.32,
+    "end": 15.04,
+    "id": "w30"
+  },
+  {
+    "text": "para",
+    "start": 15.04,
+    "end": 15.32,
+    "id": "w31"
+  },
+  {
+    "text": "retirar",
+    "start": 15.32,
+    "end": 15.92,
+    "id": "w32"
+  },
+  {
+    "text": "aquele",
+    "start": 15.92,
+    "end": 16.44,
+    "id": "w33"
+  },
+  {
+    "text": "cravinho,",
+    "start": 16.44,
+    "end": 17.2,
+    "id": "w34"
+  },
+  {
+    "text": "eu",
+    "start": 17.36,
+    "end": 17.47,
+    "id": "w35"
+  },
+  {
+    "text": "senti",
+    "start": 17.48,
+    "end": 17.9,
+    "id": "w36"
+  },
+  {
+    "text": "um",
+    "start": 17.96,
+    "end": 18.07,
+    "id": "w37"
+  },
+  {
+    "text": "caroço.",
+    "start": 18.07,
+    "end": 18.88,
+    "id": "w38"
+  },
+  {
+    "text": "Todos",
+    "start": 18.92,
+    "end": 19.34,
+    "id": "w39"
+  },
+  {
+    "text": "os",
+    "start": 19.34,
+    "end": 19.5,
+    "id": "w40"
+  },
+  {
+    "text": "anos",
+    "start": 19.5,
+    "end": 19.83,
+    "id": "w41"
+  },
+  {
+    "text": "eu",
+    "start": 19.83,
+    "end": 19.99,
+    "id": "w42"
+  },
+  {
+    "text": "ia,",
+    "start": 19.99,
+    "end": 20.3,
+    "id": "w43"
+  },
+  {
+    "text": "fazia",
+    "start": 20.43,
+    "end": 20.72,
+    "id": "w44"
+  },
+  {
+    "text": "os",
+    "start": 20.72,
+    "end": 20.8,
+    "id": "w45"
+  },
+  {
+    "text": "exames",
+    "start": 20.96,
+    "end": 21.37,
+    "id": "w46"
+  },
+  {
+    "text": "normais,",
+    "start": 21.37,
+    "end": 22.08,
+    "id": "w47"
+  },
+  {
+    "text": "eu",
+    "start": 22.17,
+    "end": 22.27,
+    "id": "w48"
+  },
+  {
+    "text": "ainda",
+    "start": 22.27,
+    "end": 22.69,
+    "id": "w49"
+  },
+  {
+    "text": "não",
+    "start": 22.69,
+    "end": 22.94,
+    "id": "w50"
+  },
+  {
+    "text": "fazia",
+    "start": 22.94,
+    "end": 23.35,
+    "id": "w51"
+  },
+  {
+    "text": "ultrassom",
+    "start": 23.54,
+    "end": 24.09,
+    "id": "w52"
+  },
+  {
+    "text": "ou",
+    "start": 24.09,
+    "end": 24.25,
+    "id": "w53"
+  },
+  {
+    "text": "mamografia",
+    "start": 24.25,
+    "end": 25.24,
+    "id": "w54"
+  },
+  {
+    "text": "porque",
+    "start": 25.24,
+    "end": 25.98,
+    "id": "w55"
+  },
+  {
+    "text": "ainda",
+    "start": 25.98,
+    "end": 26.59,
+    "id": "w56"
+  },
+  {
+    "text": "não",
+    "start": 26.76,
+    "end": 26.96,
+    "id": "w57"
+  },
+  {
+    "text": "estava",
+    "start": 26.96,
+    "end": 27.7,
+    "id": "w58"
+  },
+  {
+    "text": "no",
+    "start": 27.7,
+    "end": 27.94,
+    "id": "w59"
+  },
+  {
+    "text": "momento",
+    "start": 27.94,
+    "end": 28.8,
+    "id": "w60"
+  },
+  {
+    "text": "de",
+    "start": 28.8,
+    "end": 29.04,
+    "id": "w61"
+  },
+  {
+    "text": "idade",
+    "start": 29.04,
+    "end": 29.64,
+    "id": "w62"
+  },
+  {
+    "text": "para",
+    "start": 29.86,
+    "end": 30.14,
+    "id": "w63"
+  },
+  {
+    "text": "isso",
+    "start": 30.15,
+    "end": 30.68,
+    "id": "w64"
+  },
+  {
+    "text": "e...",
+    "start": 30.68,
+    "end": 30.98,
+    "id": "w65"
+  }
+]

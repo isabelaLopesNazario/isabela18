@@ -1,0 +1,113 @@
+{
+ "inicios": [
+  0.0,
+  7.5,
+  14.533,
+  31.367,
+  44.233,
+  62.0,
+  74.4,
+  83.767,
+  90.967,
+  97.933,
+  115.167,
+  121.267,
+  134.567
+ ],
+ "duracoes": [
+  8.0,
+  7.533,
+  17.333,
+  13.367,
+  18.267,
+  12.9,
+  9.867,
+  7.7,
+  7.467,
+  17.733,
+  6.6,
+  13.8,
+  4.333
+ ],
+ "total": 138.9,
+ "trechos": [
+  [
+   5495,
+   2.0,
+   10.0,
+   "abertura (sem fala, só música)"
+  ],
+  [
+   5497,
+   0.0,
+   6.8,
+   "Me chama Natália... tratamento de câncer"
+  ],
+  [
+   5499,
+   0.0,
+   16.57,
+   "descobri de uma forma engraçada... identifiquei um caroço"
+  ],
+  [
+   5499,
+   25.64,
+   37.52,
+   "quando eu senti aquele caroço... um profissional que possa olhar"
+  ],
+  [
+   5499,
+   43.56,
+   60.33,
+   "fui super tranquila... era um carcinoma... a notícia... tristeza"
+  ],
+  [
+   5499,
+   66.31,
+   77.71,
+   "fui entendendo... tratamento pesado, mas hoje existe muita alternativa"
+  ],
+  [
+   5497,
+   73.12,
+   81.47,
+   "tem muitas etapas, quimioterapia, radioterapia, cirurgia... duas cirurgias"
+  ],
+  [
+   5501,
+   23.04,
+   29.24,
+   "professor Renan e professor Edu me acompanharam de perto"
+  ],
+  [
+   5501,
+   42.72,
+   48.68,
+   "um acompanhamento muito, muito próximo... algo muito cuidadoso"
+  ],
+  [
+   5499,
+   97.64,
+   113.87,
+   "eu pensava que eu sou forte, que eu consigo... superar isso"
+  ],
+  [
+   5499,
+   77.73,
+   82.83,
+   "o quanto é importante a gente estar sempre de olho no nosso corpo"
+  ],
+  [
+   5497,
+   81.47,
+   93.77,
+   "ter o time da Dr. Fit junto comigo... sou muito grata"
+  ],
+  [
+   5501,
+   59.79,
+   62.84,
+   "então eles são sensacionais, só venham!"
+  ]
+ ]
+}
