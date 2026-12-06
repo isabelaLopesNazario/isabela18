@@ -1288,8 +1288,9 @@ registrarCenarios({
     piso(g, "borracha"); caixa(g, 44, 12, 0.4, "#f4f5f1", 0, 6, -11);
     paredeLateral(g, -21, "#eef0ea", { h: 12 }); paredeLateral(g, 21, "#eef0ea", { h: 12 });
     caixa(g, 44, 0.5, 0.45, LIMAO, 0, 2.6, -10.8); caixa(g, 44, 0.12, 0.45, "#1d201c", 0, 2.25, -10.8); // faixa limão
-    placaTexto(g, [{ t: "DOCTORFIT", fs: 230, cor: "#f8f8f8" }], 9, 2.0, 0, 9.7, -10.7, { bg: "#141613", raio: 24 });
-    caixa(g, 8.4, 0.16, 0.12, LIMAO, 0, 8.55, -10.65);
+    // (placa DOCTORFIT da parede tirada: ficava atrás dos títulos nos planos abertos)
+    // placaTexto(g, [{ t: "DOCTORFIT", fs: 230, cor: "#f8f8f8" }], 9, 2.0, 0, 9.7, -10.7, { bg: "#141613", raio: 24 });
+    // caixa(g, 8.4, 0.16, 0.12, LIMAO, 0, 8.55, -10.65);
     for (const x of [-12, 12]) { const e = new THREE.Mesh(new THREE.BoxGeometry(6.5, 5.2, 0.08), new THREE.MeshStandardMaterial({ color: "#dfe9f0", roughness: 0.05, metalness: 0.6 })); e.position.set(x, 5.4, -10.7); g.add(e); } // espelhos
     const s1 = suporteHalteres(); s1.position.set(-12, 0, -9.3); g.add(s1); const s2 = suporteHalteres(); s2.position.set(12, 0, -9.3); g.add(s2);
     banco(g, -16, -2, 0.4); banco(g, 16, -2, -0.4);
