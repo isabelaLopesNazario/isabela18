@@ -58,8 +58,7 @@ for k, (nome, t0, d) in enumerate(FOTOS):
     if nome == "podio":   # foto inteira (horizontal 3:4) sobre fundo desfocado da mesma foto, aluna marcada
         H.append(f'<div id="f{k}" class="clip foto-box" style="z-index:{z}" data-start="{t0}" data-duration="{round(d, 2)}" data-track-index="{5 + k}">'
                  '<img class="fundo-desf" src="assets/podio.jpg"><img class="podio" src="assets/podio.jpg">'
-                 '<div class="anel"></div><div class="marca">IVONE</div><div class="linha"></div>'
-                 f'<div class="bloco" style="top:80px">{TXT[nome]}</div></div>')
+                                  f'<div class="bloco" style="top:80px">{TXT[nome]}</div></div>')
     else:
         pos = {"medalhas": "50% 40%", "prof1": "50% 35%", "prof2": "52% 40%"}[nome]
         H.append(f'<div id="f{k}" class="clip foto-box" style="z-index:{z}" data-start="{t0}" data-duration="{round(d, 2)}" data-track-index="{5 + k}">'
@@ -70,10 +69,6 @@ for k, (nome, t0, d) in enumerate(FOTOS):
     filhos = ["rot", "t1", "t2", "selo", "sub"]
     for j, c in enumerate(filhos):
         entra(f"#f{k} .bloco .{c}", t0 + 0.45 + j * 0.22, 20, 0.8)
-    if nome == "podio":
-        a(f'tl.fromTo("#f{k} .anel", {{opacity:0, scale:1.4}}, {{opacity:1, scale:1, duration:0.8, ease:"pouso"}}, {t0 + 0.6:.2f});')
-        a(f'tl.fromTo("#f{k} .linha", {{scaleY:0}}, {{scaleY:1, duration:0.6, ease:"ee80"}}, {t0 + 1.0:.2f});')
-        entra(f"#f{k} .marca", t0 + 1.2, 12, 0.7)
 # logo + botão
 H.append(f'<video id="logo" class="clip" src="assets/logo_final.mp4" data-start="{LOGO_INI}" data-duration="{LOGO_DUR + 0.4}" data-track-index="20" muted playsinline></video>')
 H.append(f'<div id="btn" class="clip botao" data-start="{LOGO_INI}" data-duration="{LOGO_DUR + 0.4}" data-track-index="21">AGENDE SUA AULA EXPERIMENTAL!</div>')
