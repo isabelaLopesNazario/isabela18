@@ -19,8 +19,8 @@ def sai(sel, t0, d=0.5): a(f'tl.to("{sel}", {{opacity:0, y:-10, duration:{d}, ea
 # vídeo base
 H.append(f'<video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="{BASE}" data-track-index="1" muted playsinline></video>')
 # 1) abertura
-H.append(f'<div id="som-topo" class="clip sombra-topo" data-start="0" data-duration="{INI[1] + 0.6}" data-track-index="3"></div>')
-H.append(f'<div id="ab" class="clip bloco" style="top:250px" data-start="0" data-duration="{INI[1] + 0.3}" data-track-index="4">'
+H.append(f'<div id="som-topo" class="clip sombra-baixo" data-start="0" data-duration="{INI[1] + 0.6}" data-track-index="3"></div>')
+H.append(f'<div id="ab" class="clip bloco" style="top:1230px" data-start="0" data-duration="{INI[1] + 0.3}" data-track-index="4">'
          '<div class="rot">// DOCTORFIT NA TRILHA</div><div class="t1">1º Desafio MTB</div><div class="t2">Vila Mundéus</div>'
          '<div class="traco"></div><div class="sub">ANGELINA/SC · 06.12.2026</div></div>')
 a('tl.fromTo("#som-topo", {opacity:0}, {opacity:1, duration:0.8, ease:"sine.inOut"}, 0);')
