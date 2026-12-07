@@ -5,3 +5,5 @@ edicao_mtb/assets/proxy/
 edicao_mtb/assets/base.mp4
 edicao_mtb/.hyperframes/
 edicao_mtb/render*.mp4
+edicao_mtb/.render.hf-transaction-*/
+edicao_mtb/work-*/
