@@ -12,9 +12,10 @@ TRECHOS = [("WA0031", 5.4, 8, "abertura: ela vindo na trilha dupla"),
            ("WA0043", 4.0, 8, "ela subindo a estrada ao lado do marido"),
            ("WA0042", 5.7, 4, "ela passando de perto"),
            ("WA0028", 5.2, 2, "ela na trilha com o morro"),
-           ("WA0031", 13.0, 2, "ela de perto na trilha"),
+           ("WA0031", 13.12, 2, "ela de perto na trilha (o arquivo tem uma emenda em 13,07 s)"),
            ("WA0043", 22.0, 6, "o marido sorrindo (selfie): deu a maior força"),
            ("WA0042", 7.6, 6, "ela seguindo na estrada (fim)")]
+PRE = "fps=30"
 COR = "eq=contrast=1.06:saturation=1.12:gamma=0.98"
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 beats = [0]
@@ -23,9 +24,10 @@ cortes = [round(k * BAT * FPS) for k in beats]            # quadro exato de cada
 for i, (n, a, b, _) in enumerate(TRECHOS):
     nq = cortes[i + 1] - cortes[i]; d = nq / FPS + 0.3
     src = str(B / f"VID-20261206-{n}.mp4"); trf = str(P / f"t{i}.trf")
-    run("-ss", str(a), "-t", str(d), "-i", src, "-vf", f"vidstabdetect=shakiness=8:accuracy=15:result={trf}", "-f", "null", "-")
+    run("-ss", str(a), "-t", str(d), "-i", src, "-vf", f"{PRE},vidstabdetect=shakiness=8:accuracy=15:result={trf}", "-f", "null", "-")
     run("-ss", str(a), "-t", str(d), "-i", src, "-vf",
-        f"vidstabtransform=input={trf}:smoothing=20:zoom=4:optzoom=0,fps={FPS},scale=1080:1920:flags=lanczos,{COR},format=yuv420p",
+        f"{PRE},vidstabtransform=input={trf}:smoothing=20:zoom=4:optzoom=0,scale=1080:1920:flags=lanczos,{COR},trim=start_frame=1,setpts=PTS-STARTPTS,format=yuv420p",   # o 1º quadro saía repetido (travadinha no corte)
+       
         "-frames:v", str(nq), "-an", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", str(P / f"t{i}.mp4"))
 lst = P / "lista.txt"; lst.write_text("".join(f"file 't{i}.mp4'\n" for i in range(len(TRECHOS))))
 run("-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", "-r", str(FPS), str(AQUI / "assets/base.mp4"))
