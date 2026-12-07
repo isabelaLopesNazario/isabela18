@@ -5,12 +5,10 @@ import json
 from pathlib import Path
 AQUI = Path(__file__).parent
 T = json.load(open(AQUI / "assets/tempos.json")); INI, BASE = T["inicios"], T["total"]
-X = 0.6                       # dissolvência entre as fotos
-F = [("medalhas", 4.4), ("podio", 4.6), ("prof1", 3.8), ("prof2", 4.2)]
-t = BASE - X; FOTOS = []
-for nome, d in F:
-    FOTOS.append((nome, round(t, 2), d)); t += d - X
-LOGO_INI = round(t, 2); LOGO_DUR = 3.1; TOTAL = round(LOGO_INI + LOGO_DUR + 0.4, 2)
+BAT = T["bat"]; X = 0.3       # fotos trocam NA BATIDA (8 batidas cada), dissolvência curta centrada no tempo forte
+F = ["medalhas", "podio", "prof1", "prof2"]
+FOTOS = [(nome, round(BASE + k * 8 * BAT - X / 2, 3), round(8 * BAT + X, 3)) for k, nome in enumerate(F)]
+LOGO_INI = round(BASE + 32 * BAT - X / 2, 3); LOGO_DUR = 3.1; TOTAL = round(LOGO_INI + LOGO_DUR + 0.5, 2)
 H, A = [], []
 def a(js): A.append("  " + js)
 def entra(sel, t0, y=18, d=0.9): a(f'tl.fromTo("{sel}", {{opacity:0, y:{y}}}, {{opacity:1, y:0, duration:{d}, ease:"pouso"}}, {t0:.2f});')
@@ -21,16 +19,16 @@ H.append(f'<video id="base" class="clip" src="assets/base.mp4" data-start="0" da
 # 1) abertura
 H.append(f'<div id="som-topo" class="clip sombra-baixo" data-start="0" data-duration="{INI[1] + 0.6}" data-track-index="3"></div>')
 H.append(f'<div id="ab" class="clip bloco" style="top:1230px" data-start="0" data-duration="{INI[1] + 0.3}" data-track-index="4">'
-         '<div class="rot">// DOCTORFIT NA TRILHA</div><div class="t1">1º Desafio MTB</div><div class="t2">Vila Mundéus</div>'
-         '<div class="traco"></div><div class="sub">ANGELINA/SC · 06.12.2026</div></div>')
+         '<div class="rot">// DOCTORFIT NA TRILHA</div><div class="t1 m">Ivone encarou o</div><div class="t2 m">1º Desafio MTB</div>'
+         '<div class="traco"></div><div class="sub">VILA MUNDÉUS · ANGELINA/SC</div></div>')
 a('tl.fromTo("#som-topo", {opacity:0}, {opacity:1, duration:0.8, ease:"sine.inOut"}, 0);')
 entra("#ab .rot", 0.3); entra("#ab .t1", 0.5, 24, 1.0); entra("#ab .t2", 0.8, 24, 1.0)
 a('tl.fromTo("#ab .traco", {scaleX:0}, {scaleX:1, duration:0.9, ease:"ee80"}, 1.2);'); entra("#ab .sub", 1.4)
 sai("#ab", INI[1] - 0.3); a(f'tl.to("#som-topo", {{opacity:0, duration:0.8, ease:"sine.inOut"}}, {INI[1]:.2f});')
 # 2-4) números da prova (contadores)
-NUM = [(1, 29, "KM", "de percurso", "km"), (2, 480, "M", "de elevação", "m"), (4, 143, "", "de prova", "tempo")]
+NUM = [(1, 29, "KM", "de trilha", "km"), (3, 480, "M", "de subida", "m"), (4, 143, "", "de pura garra", "tempo")]
 for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
-    t0 = INI[seg] + 0.4; t1 = (INI[seg + 1] - 0.1) if seg < 4 else BASE - 0.5   # 2h23 fica nos dois últimos trechos
+    t0 = INI[seg] + 0.4; t1 = (INI[seg + 1] - 0.1) if seg != 4 else INI[7] - 0.1   # 2h23 fica nos três cortes rápidos   # 2h23 fica nos dois últimos trechos
     H.append(f'<div id="sb{k}" class="clip sombra-baixo" data-start="{INI[seg]}" data-duration="{round(t1 - INI[seg] + 0.6, 2)}" data-track-index="3"></div>')
     H.append(f'<div id="n{k}" class="clip cartao" data-start="{round(t0 - 0.1, 2)}" data-duration="{round(t1 - t0 + 0.6, 2)}" data-track-index="4">'
              f'<div class="rot">// A PROVA</div><div class="num"><span class="v" id="v{k}">0</span><span class="u">{uni}</span></div>'
@@ -40,19 +38,19 @@ for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
     fmt = "Math.floor(o.v/60) + 'h' + String(Math.round(o.v%60)).padStart(2,'0')" if tipo == "tempo" else "Math.round(o.v)"
     a(f'(() => {{ const o = {{v:0}}; tl.to(o, {{v:{val}, duration:1.6, ease:"power1.inOut", onUpdate:() => {{ document.getElementById("v{k}").textContent = {fmt}; }}}}, {t0 + 0.2:.2f}); }})();')
     sai(f"#n{k}", t1 - 0.4); a(f'tl.to("#sb{k}", {{opacity:0, duration:0.6, ease:"sine.inOut"}}, {t1 - 0.2:.2f});')
-# selfie do marido (trecho 3)
-t0 = INI[3] + 0.4
-H.append(f'<div id="mar" class="clip bloco" style="top:1330px" data-start="{t0:.2f}" data-duration="{INI[4] - t0 + 0.2:.2f}" data-track-index="5">'
-         '<div class="rot">// PARCEIRO DE PROVA</div><div class="t1 m">O marido,</div><div class="t2 m">a maior força.</div></div>')
-entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[4] - 0.35)
-H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[3]}" data-duration="{INI[4] - INI[3] + 0.4:.2f}" data-track-index="3"></div>')
-a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[3]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[4] - 0.1:.2f});')
+# selfie do marido (trecho 7)
+t0 = INI[7] + 0.4
+H.append(f'<div id="mar" class="clip bloco" style="top:1520px" data-start="{t0:.2f}" data-duration="{INI[8] - t0 + 0.2:.2f}" data-track-index="5">'
+         '<div class="rot">// PARCEIRO DE PROVA</div><div class="t1 m">Com quem mais apoia</div><div class="t2 m">sempre ao lado.</div></div>')
+entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[8] - 0.35)
+H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[7]}" data-duration="{INI[8] - INI[7] + 0.4:.2f}" data-track-index="3"></div>')
+a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[7]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[8] - 0.1:.2f});')
 # fotos
 TXT = {
- "medalhas": '<div class="rot">// NOSSA ALUNA</div><div class="t1">Ivone</div><div class="selo">5º LUGAR</div><div class="sub">AMADOR · DUPLA MISTA, AO LADO DO MARIDO, QUE DEU A MAIOR FORÇA</div>',
- "podio": '<div class="t1 m">No pódio,</div><div class="t2 m">com muito orgulho.</div>',
- "prof1": '<div class="rot">// DE VOLTA À DOCTORFIT</div><div class="t1 m">Conquista</div><div class="t2 m">comemorada em casa!</div>',
- "prof2": '<div class="t1 m">Parabéns,</div><div class="t2">Ivone!</div><div class="sub">ORGULHO DE TODA A EQUIPE DOCTORFIT</div>'}
+ "medalhas": '<div class="rot">// NOSSA ALUNA</div><div class="t1">Ivone</div><div class="selo">5º LUGAR</div><div class="t2 m" style="margin-top:14px">na dupla mista amador</div>',
+ "podio": '<div class="t1 m">O treino</div><div class="t2 m">virou pódio!</div>',
+ "prof1": '<div class="rot">// DE VOLTA À DOCTORFIT</div><div class="t1 m">Da DoctorFit</div><div class="t2 m">para o pódio.</div>',
+ "prof2": '<div class="t1 m">Parabéns,</div><div class="t2">Ivone!</div><div class="sub">VOCÊ É INSPIRAÇÃO PARA TODOS NÓS</div>'}
 for k, (nome, t0, d) in enumerate(FOTOS):
     z = 10 + k
     if nome == "podio":   # foto inteira (horizontal 3:4) sobre fundo desfocado da mesma foto, aluna marcada
@@ -66,7 +64,7 @@ for k, (nome, t0, d) in enumerate(FOTOS):
                  f'<div class="bloco" style="top:{1300 if nome != "medalhas" else 1270}px">{TXT[nome]}</div></div>')
     a(f'tl.fromTo("#f{k}", {{opacity:0}}, {{opacity:1, duration:{X}, ease:"sine.inOut"}}, {t0:.2f});')
     a(f'tl.fromTo("#f{k} img:not(.fundo-desf)", {{scale:1.0}}, {{scale:1.04, duration:{d}, ease:"none"}}, {t0:.2f});')
-    filhos = ["rot", "t1", "t2", "selo", "sub"]
+    filhos = ["rot", "t1", "selo", "t2", "sub"]
     for j, c in enumerate(filhos):
         entra(f"#f{k} .bloco .{c}", t0 + 0.45 + j * 0.22, 20, 0.8)
 # logo + botão

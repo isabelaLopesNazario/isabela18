@@ -1,57 +1,83 @@
 {
  "inicios": [
   0.0,
-  3.733,
-  9.233,
-  13.967,
-  17.0,
-  19.367
+  4.067,
+  8.133,
+  10.167,
+  14.233,
+  16.267,
+  17.3,
+  18.3,
+  21.367
  ],
- "durs": [
-  4.233333,
-  6.0,
-  5.233333,
-  3.533333,
-  2.866667,
-  5.666667
+ "total": 24.4,
+ "bat": 0.5084745762711864,
+ "beats": [
+  0,
+  8,
+  16,
+  20,
+  28,
+  32,
+  34,
+  36,
+  42,
+  48
  ],
- "total": 25.033,
  "trechos": [
   [
    "WA0031",
-   5.5,
-   9.7,
-   "abertura: ela na trilha entre os morros"
+   5.4,
+   8,
+   "abertura: ela vindo na trilha dupla"
   ],
   [
    "WA0042",
-   1.5,
-   7.5,
-   "ela vindo na estrada de terra"
-  ],
-  [
-   "WA0043",
-   3.5,
-   8.7,
-   "ela subindo a estrada"
-  ],
-  [
-   "WA0043",
-   21.6,
-   25.1,
-   "o marido sorrindo (selfie): deu a maior força"
+   1.6,
+   8,
+   "ela chegando perto na estrada de terra"
   ],
   [
    "WA0028",
-   8.8,
-   11.6,
+   9.4,
+   4,
    "ela subindo a trilha"
   ],
   [
+   "WA0043",
+   4.0,
+   8,
+   "ela subindo a estrada ao lado do marido"
+  ],
+  [
+   "WA0042",
+   5.7,
+   4,
+   "ela passando de perto"
+  ],
+  [
+   "WA0028",
+   5.2,
+   2,
+   "ela na trilha com o morro"
+  ],
+  [
    "WA0031",
-   26.0,
-   31.6,
-   "ela ao longe na trilha"
+   13.0,
+   2,
+   "ela de perto na trilha"
+  ],
+  [
+   "WA0043",
+   22.0,
+   6,
+   "o marido sorrindo (selfie): deu a maior força"
+  ],
+  [
+   "WA0042",
+   7.6,
+   6,
+   "ela seguindo na estrada (fim)"
   ]
  ]
 }

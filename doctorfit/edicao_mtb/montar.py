@@ -1,32 +1,35 @@
 """Vídeo DoctorFit: a aluna Ivone no 1º Desafio MTB Vila Mundéus (Angelina/SC, 06/12/2026), 5º lugar Amador dupla mista.
-Montagem sem fala: trechos dela e do marido, que pedalou junto e deu a maior força (a cliente pediu para ele aparecer), estabilizados, 1080x1920 30 fps,
-dissolvência suave entre os trechos. Gera assets/base.mp4 (sem áudio) e assets/tempos.json."""
+v2: só os MELHORES trechos dela (perto, sem céu/paisagem vazia) e o marido sorrindo (ele deu a maior força),
+CORTES SECOS NA BATIDA da trilha (118 bpm): cada trecho dura um número inteiro de batidas e o corte cai no quadro exato.
+Gera assets/base.mp4 (sem áudio) e assets/tempos.json."""
 import json, subprocess
 from pathlib import Path
 AQUI = Path(__file__).parent; B = AQUI / "../bruto/mtb_angelina"; P = AQUI / "assets/proxy"; P.mkdir(parents=True, exist_ok=True)
-FPS, X = 30, 0.5
-TRECHOS = [("WA0031", 5.5, 9.7, "abertura: ela na trilha entre os morros"),
-           ("WA0042", 1.5, 7.5, "ela vindo na estrada de terra"),
-           ("WA0043", 3.5, 8.7, "ela subindo a estrada"),
-           ("WA0043", 21.6, 25.1, "o marido sorrindo (selfie): deu a maior força"),
-           ("WA0028", 8.8, 11.6, "ela subindo a trilha"),
-           ("WA0031", 26.0, 31.6, "ela ao longe na trilha")]
+FPS, BPM = 30, 118; BAT = 60 / BPM
+TRECHOS = [("WA0031", 5.4, 8, "abertura: ela vindo na trilha dupla"),
+           ("WA0042", 1.6, 8, "ela chegando perto na estrada de terra"),
+           ("WA0028", 9.4, 4, "ela subindo a trilha"),
+           ("WA0043", 4.0, 8, "ela subindo a estrada ao lado do marido"),
+           ("WA0042", 5.7, 4, "ela passando de perto"),
+           ("WA0028", 5.2, 2, "ela na trilha com o morro"),
+           ("WA0031", 13.0, 2, "ela de perto na trilha"),
+           ("WA0043", 22.0, 6, "o marido sorrindo (selfie): deu a maior força"),
+           ("WA0042", 7.6, 6, "ela seguindo na estrada (fim)")]
 COR = "eq=contrast=1.06:saturation=1.12:gamma=0.98"
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
-dur = []
+beats = [0]
+for _, _, b, _ in TRECHOS: beats.append(beats[-1] + b)
+cortes = [round(k * BAT * FPS) for k in beats]            # quadro exato de cada corte
 for i, (n, a, b, _) in enumerate(TRECHOS):
-    src = str(B / f"VID-20261206-{n}.mp4"); trf = str(P / f"t{i}.trf"); d = b - a
+    nq = cortes[i + 1] - cortes[i]; d = nq / FPS + 0.3
+    src = str(B / f"VID-20261206-{n}.mp4"); trf = str(P / f"t{i}.trf")
     run("-ss", str(a), "-t", str(d), "-i", src, "-vf", f"vidstabdetect=shakiness=8:accuracy=15:result={trf}", "-f", "null", "-")
     run("-ss", str(a), "-t", str(d), "-i", src, "-vf",
         f"vidstabtransform=input={trf}:smoothing=20:zoom=4:optzoom=0,fps={FPS},scale=1080:1920:flags=lanczos,{COR},format=yuv420p",
-        "-an", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", str(P / f"t{i}.mp4"))
-    dur.append(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(P / f"t{i}.mp4")],
-                                    capture_output=True, text=True).stdout))
-ent = sum([["-i", str(P / f"t{i}.mp4")] for i in range(len(TRECHOS))], [])
-fc, uv, t, ini = [], "0:v", dur[0], [0.0]
-for i in range(1, len(TRECHOS)):
-    ini.append(round(t - X, 3)); fc.append(f"[{uv}][{i}:v]xfade=transition=fade:duration={X}:offset={t - X:.3f}[v{i}]"); uv = f"v{i}"; t += dur[i] - X
-run(*ent, "-filter_complex", ";".join(fc), "-map", f"[{uv}]", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", "-r", str(FPS),
-    str(AQUI / "assets/base.mp4"))
-json.dump({"inicios": ini, "durs": dur, "total": round(t, 3), "trechos": TRECHOS}, open(AQUI / "assets/tempos.json", "w"), indent=1, ensure_ascii=False)
-print("total", round(t, 2), "inicios", ini)
+        "-frames:v", str(nq), "-an", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", str(P / f"t{i}.mp4"))
+lst = P / "lista.txt"; lst.write_text("".join(f"file 't{i}.mp4'\n" for i in range(len(TRECHOS))))
+run("-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", "-r", str(FPS), str(AQUI / "assets/base.mp4"))
+ini = [round(c / FPS, 3) for c in cortes]
+json.dump({"inicios": ini[:-1], "total": ini[-1], "bat": BAT, "beats": beats, "trechos": TRECHOS}, open(AQUI / "assets/tempos.json", "w"), indent=1, ensure_ascii=False)
+q = int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(AQUI / "assets/base.mp4")], capture_output=True, text=True).stdout)
+print("total", ini[-1], "quadros", q, "esperado", cortes[-1], "inicios", ini)
