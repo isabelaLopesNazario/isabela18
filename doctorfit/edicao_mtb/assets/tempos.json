@@ -1,0 +1,57 @@
+{
+ "inicios": [
+  0.0,
+  3.733,
+  9.233,
+  13.967,
+  17.0,
+  19.367
+ ],
+ "durs": [
+  4.233333,
+  6.0,
+  5.233333,
+  3.533333,
+  2.866667,
+  5.666667
+ ],
+ "total": 25.033,
+ "trechos": [
+  [
+   "WA0031",
+   5.5,
+   9.7,
+   "abertura: ela na trilha entre os morros"
+  ],
+  [
+   "WA0042",
+   1.5,
+   7.5,
+   "ela vindo na estrada de terra"
+  ],
+  [
+   "WA0043",
+   3.5,
+   8.7,
+   "ela subindo a estrada"
+  ],
+  [
+   "WA0043",
+   21.6,
+   25.1,
+   "o marido sorrindo (selfie): deu a maior força"
+  ],
+  [
+   "WA0028",
+   8.8,
+   11.6,
+   "ela subindo a trilha"
+  ],
+  [
+   "WA0031",
+   26.0,
+   31.6,
+   "ela ao longe na trilha"
+  ]
+ ]
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@1,500;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/CustomEase.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Poppins, sans-serif; color:#F8F8F8; }
+#base { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.sombra-topo { position:absolute; left:0; right:0; top:0; height:900px; opacity:0;
+  background:linear-gradient(180deg, rgba(8,9,8,.78) 0%, rgba(8,9,8,.5) 45%, rgba(8,9,8,0) 100%); }
+.sombra-baixo { position:absolute; left:0; right:0; bottom:0; height:900px; opacity:0;
+  background:linear-gradient(0deg, rgba(8,9,8,.85) 0%, rgba(8,9,8,.55) 45%, rgba(8,9,8,0) 100%); }
+.bloco { position:absolute; left:110px; right:110px; }
+.rot { font-weight:600; font-size:26px; letter-spacing:.28em; color:#CCF200; margin-bottom:18px; opacity:0; }
+.t1 { font-family:Oswald, sans-serif; font-weight:700; text-transform:uppercase; font-size:118px; line-height:1.0; opacity:0;
+  text-shadow:0 4px 24px rgba(0,0,0,.35); }
+.t2 { font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:118px; line-height:1.05; color:#CCF200; opacity:0;
+  text-shadow:0 4px 24px rgba(0,0,0,.35); }
+.t1.m { font-size:88px; } .t2.m { font-size:86px; }
+.traco { width:110px; height:7px; border-radius:4px; background:#CCF200; margin:26px 0 22px; transform-origin:left center; }
+.sub { font-weight:500; font-size:30px; letter-spacing:.18em; color:rgba(248,248,248,.9); opacity:0; margin-top:14px; }
+.cartao { position:absolute; left:110px; bottom:420px; padding:34px 46px 38px; border-radius:28px; opacity:0;
+  background:rgba(20,22,18,.42); border:1.5px solid rgba(204,242,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.cartao .rot { opacity:1; margin-bottom:6px; }
+.num { display:flex; align-items:flex-end; gap:14px; }
+.num .v { font-family:Oswald, sans-serif; font-weight:700; font-size:190px; line-height:.95; color:#CCF200; }
+.num .u { font-family:Oswald, sans-serif; font-weight:700; font-size:70px; line-height:1; margin-bottom:20px; }
+.cartao .txt { font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:54px; margin-top:4px; }
+.foto-box { position:absolute; inset:0; opacity:0; overflow:hidden; background:#0c0c0c; }
+.foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:50% 40%; }
+.sombra-foto { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,9,8,0) 52%, rgba(8,9,8,.6) 66%, rgba(8,9,8,.9) 82%, rgba(8,9,8,.94) 100%); }
+.selo { display:inline-block; background:#CCF200; color:#0c0c0c; font-family:Oswald, sans-serif; font-weight:700; font-size:64px; padding:6px 26px 10px;
+  border-radius:12px; margin-top:16px; opacity:0; }
+.fundo-desf { position:absolute; inset:-40px; width:1160px; height:2000px; object-fit:cover; filter:blur(36px) brightness(.45); }
+.podio { position:absolute; left:0; top:300px; width:1080px; height:1440px; object-fit:cover; transform-origin:75% 50%; }
+.anel { position:absolute; left:723px; top:896px; width:160px; height:160px; border-radius:50%; border:6px solid #CCF200; opacity:0;
+  box-shadow:0 0 0 4px rgba(12,12,12,.35); }
+.linha { position:absolute; left:801px; top:1056px; width:4px; height:300px; background:#CCF200; transform-origin:top center; }
+.marca { position:absolute; left:700px; top:1356px; width:206px; text-align:center; background:#CCF200; color:#0c0c0c; font-family:Oswald, sans-serif;
+  font-weight:700; font-size:44px; letter-spacing:.08em; padding:4px 0 8px; border-radius:10px; opacity:0; }
+#logo { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; z-index:30; opacity:0; }
+.botao { position:absolute; left:110px; right:110px; top:1480px; z-index:31; text-align:center; background:#CCF200; color:#0c0c0c; font-family:Oswald, sans-serif;
+  font-weight:700; font-size:50px; padding:20px 0 24px; border-radius:16px; opacity:0; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="42.53" data-width="1080" data-height="1920">
+  <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="25.033" data-track-index="1" muted playsinline></video>
+  <div id="som-topo" class="clip sombra-topo" data-start="0" data-duration="4.333" data-track-index="3"></div>
+  <div id="ab" class="clip bloco" style="top:250px" data-start="0" data-duration="4.033" data-track-index="4"><div class="rot">// DOCTORFIT NA TRILHA</div><div class="t1">1º Desafio MTB</div><div class="t2">Vila Mundéus</div><div class="traco"></div><div class="sub">ANGELINA/SC · 06.12.2026</div></div>
+  <div id="sb0" class="clip sombra-baixo" data-start="3.733" data-duration="6.0" data-track-index="3"></div>
+  <div id="n0" class="clip cartao" data-start="4.03" data-duration="5.6" data-track-index="4"><div class="rot">// A PROVA</div><div class="num"><span class="v" id="v0">0</span><span class="u">KM</span></div><div class="txt">de percurso</div></div>
+  <div id="sb1" class="clip sombra-baixo" data-start="9.233" data-duration="5.23" data-track-index="3"></div>
+  <div id="n1" class="clip cartao" data-start="9.53" data-duration="4.83" data-track-index="4"><div class="rot">// A PROVA</div><div class="num"><span class="v" id="v1">0</span><span class="u">M</span></div><div class="txt">de elevação</div></div>
+  <div id="sb2" class="clip sombra-baixo" data-start="17.0" data-duration="8.13" data-track-index="3"></div>
+  <div id="n2" class="clip cartao" data-start="17.3" data-duration="7.73" data-track-index="4"><div class="rot">// A PROVA</div><div class="num"><span class="v" id="v2">0</span><span class="u"></span></div><div class="txt">de prova</div></div>
+  <div id="mar" class="clip bloco" style="top:1330px" data-start="14.37" data-duration="2.83" data-track-index="5"><div class="rot">// PARCEIRO DE PROVA</div><div class="t1 m">O marido,</div><div class="t2 m">a maior força.</div></div>
+  <div id="sbm" class="clip sombra-baixo" data-start="13.967" data-duration="3.43" data-track-index="3"></div>
+  <div id="f0" class="clip foto-box" style="z-index:10" data-start="24.43" data-duration="4.4" data-track-index="5"><img class="foto" src="assets/medalhas.jpg" style="object-position:50% 40%"><div class="sombra-foto"></div><div class="bloco" style="top:1270px"><div class="rot">// NOSSA ALUNA</div><div class="t1">Ivone</div><div class="selo">5º LUGAR</div><div class="sub">AMADOR · DUPLA MISTA, AO LADO DO MARIDO, QUE DEU A MAIOR FORÇA</div></div></div>
+  <div id="f1" class="clip foto-box" style="z-index:11" data-start="28.23" data-duration="4.6" data-track-index="6"><img class="fundo-desf" src="assets/podio.jpg"><img class="podio" src="assets/podio.jpg"><div class="anel"></div><div class="marca">IVONE</div><div class="linha"></div><div class="bloco" style="top:80px"><div class="t1 m">No pódio,</div><div class="t2 m">com muito orgulho.</div></div></div>
+  <div id="f2" class="clip foto-box" style="z-index:12" data-start="32.23" data-duration="3.8" data-track-index="7"><img class="foto" src="assets/prof1.jpg" style="object-position:50% 35%"><div class="sombra-foto"></div><div class="bloco" style="top:1300px"><div class="rot">// DE VOLTA À DOCTORFIT</div><div class="t1 m">Conquista</div><div class="t2 m">comemorada em casa!</div></div></div>
+  <div id="f3" class="clip foto-box" style="z-index:13" data-start="35.43" data-duration="4.2" data-track-index="8"><img class="foto" src="assets/prof2.jpg" style="object-position:52% 40%"><div class="sombra-foto"></div><div class="bloco" style="top:1300px"><div class="t1 m">Parabéns,</div><div class="t2">Ivone!</div><div class="sub">ORGULHO DE TODA A EQUIPE DOCTORFIT</div></div></div>
+  <video id="logo" class="clip" src="assets/logo_final.mp4" data-start="39.03" data-duration="3.5" data-track-index="20" muted playsinline></video>
+  <div id="btn" class="clip botao" data-start="39.03" data-duration="3.5" data-track-index="21">AGENDE SUA AULA EXPERIMENTAL!</div>
+</div>
+<script>
+gsap.registerPlugin(CustomEase);
+const curva = (n, o, i) => CustomEase.create(n, `M0,0 C${o},0 ${1 - i},1 1,1`);
+curva("ee80", .8, .8); curva("pouso", .33, .85); curva("arranque", .85, .33);
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#som-topo", {opacity:0}, {opacity:1, duration:0.8, ease:"sine.inOut"}, 0);
+  tl.fromTo("#ab .rot", {opacity:0, y:18}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 0.30);
+  tl.fromTo("#ab .t1", {opacity:0, y:24}, {opacity:1, y:0, duration:1.0, ease:"pouso"}, 0.50);
+  tl.fromTo("#ab .t2", {opacity:0, y:24}, {opacity:1, y:0, duration:1.0, ease:"pouso"}, 0.80);
+  tl.fromTo("#ab .traco", {scaleX:0}, {scaleX:1, duration:0.9, ease:"ee80"}, 1.2);
+  tl.fromTo("#ab .sub", {opacity:0, y:18}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 1.40);
+  tl.to("#ab", {opacity:0, y:-10, duration:0.5, ease:"arranque"}, 3.43);
+  tl.to("#som-topo", {opacity:0, duration:0.8, ease:"sine.inOut"}, 3.73);
+  tl.fromTo("#sb0", {opacity:0}, {opacity:1, duration:0.7, ease:"sine.inOut"}, 3.73);
+  tl.fromTo("#n0", {opacity:0, y:22}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 4.13);
+  (() => { const o = {v:0}; tl.to(o, {v:29, duration:1.6, ease:"power1.inOut", onUpdate:() => { document.getElementById("v0").textContent = Math.round(o.v); }}, 4.33); })();
+  tl.to("#n0", {opacity:0, y:-10, duration:0.5, ease:"arranque"}, 8.73);
+  tl.to("#sb0", {opacity:0, duration:0.6, ease:"sine.inOut"}, 8.93);
+  tl.fromTo("#sb1", {opacity:0}, {opacity:1, duration:0.7, ease:"sine.inOut"}, 9.23);
+  tl.fromTo("#n1", {opacity:0, y:22}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 9.63);
+  (() => { const o = {v:0}; tl.to(o, {v:480, duration:1.6, ease:"power1.inOut", onUpdate:() => { document.getElementById("v1").textContent = Math.round(o.v); }}, 9.83); })();
+  tl.to("#n1", {opacity:0, y:-10, duration:0.5, ease:"arranque"}, 13.47);
+  tl.to("#sb1", {opacity:0, duration:0.6, ease:"sine.inOut"}, 13.67);
+  tl.fromTo("#sb2", {opacity:0}, {opacity:1, duration:0.7, ease:"sine.inOut"}, 17.00);
+  tl.fromTo("#n2", {opacity:0, y:22}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 17.40);
+  (() => { const o = {v:0}; tl.to(o, {v:143, duration:1.6, ease:"power1.inOut", onUpdate:() => { document.getElementById("v2").textContent = Math.floor(o.v/60) + 'h' + String(Math.round(o.v%60)).padStart(2,'0'); }}, 17.60); })();
+  tl.to("#n2", {opacity:0, y:-10, duration:0.5, ease:"arranque"}, 24.13);
+  tl.to("#sb2", {opacity:0, duration:0.6, ease:"sine.inOut"}, 24.33);
+  tl.fromTo("#mar .rot", {opacity:0, y:18}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 14.37);
+  tl.fromTo("#mar .t1", {opacity:0, y:22}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 14.57);
+  tl.fromTo("#mar .t2", {opacity:0, y:22}, {opacity:1, y:0, duration:0.9, ease:"pouso"}, 14.82);
+  tl.to("#mar", {opacity:0, y:-10, duration:0.5, ease:"arranque"}, 16.65);
+  tl.fromTo("#sbm", {opacity:0}, {opacity:1, duration:0.6, ease:"sine.inOut"}, 13.97); tl.to("#sbm", {opacity:0, duration:0.5}, 16.90);
+  tl.fromTo("#f0", {opacity:0}, {opacity:1, duration:0.6, ease:"sine.inOut"}, 24.43);
+  tl.fromTo("#f0 img:not(.fundo-desf)", {scale:1.0}, {scale:1.04, duration:4.4, ease:"none"}, 24.43);
+  tl.fromTo("#f0 .bloco .rot", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 24.88);
+  tl.fromTo("#f0 .bloco .t1", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 25.10);
+  tl.fromTo("#f0 .bloco .t2", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 25.32);
+  tl.fromTo("#f0 .bloco .selo", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 25.54);
+  tl.fromTo("#f0 .bloco .sub", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 25.76);
+  tl.fromTo("#f1", {opacity:0}, {opacity:1, duration:0.6, ease:"sine.inOut"}, 28.23);
+  tl.fromTo("#f1 img:not(.fundo-desf)", {scale:1.0}, {scale:1.04, duration:4.6, ease:"none"}, 28.23);
+  tl.fromTo("#f1 .bloco .rot", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 28.68);
+  tl.fromTo("#f1 .bloco .t1", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 28.90);
+  tl.fromTo("#f1 .bloco .t2", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 29.12);
+  tl.fromTo("#f1 .bloco .selo", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 29.34);
+  tl.fromTo("#f1 .bloco .sub", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 29.56);
+  tl.fromTo("#f1 .anel", {opacity:0, scale:1.4}, {opacity:1, scale:1, duration:0.8, ease:"pouso"}, 28.83);
+  tl.fromTo("#f1 .linha", {scaleY:0}, {scaleY:1, duration:0.6, ease:"ee80"}, 29.23);
+  tl.fromTo("#f1 .marca", {opacity:0, y:12}, {opacity:1, y:0, duration:0.7, ease:"pouso"}, 29.43);
+  tl.fromTo("#f2", {opacity:0}, {opacity:1, duration:0.6, ease:"sine.inOut"}, 32.23);
+  tl.fromTo("#f2 img:not(.fundo-desf)", {scale:1.0}, {scale:1.04, duration:3.8, ease:"none"}, 32.23);
+  tl.fromTo("#f2 .bloco .rot", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 32.68);
+  tl.fromTo("#f2 .bloco .t1", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 32.90);
+  tl.fromTo("#f2 .bloco .t2", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 33.12);
+  tl.fromTo("#f2 .bloco .selo", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 33.34);
+  tl.fromTo("#f2 .bloco .sub", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 33.56);
+  tl.fromTo("#f3", {opacity:0}, {opacity:1, duration:0.6, ease:"sine.inOut"}, 35.43);
+  tl.fromTo("#f3 img:not(.fundo-desf)", {scale:1.0}, {scale:1.04, duration:4.2, ease:"none"}, 35.43);
+  tl.fromTo("#f3 .bloco .rot", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 35.88);
+  tl.fromTo("#f3 .bloco .t1", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 36.10);
+  tl.fromTo("#f3 .bloco .t2", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 36.32);
+  tl.fromTo("#f3 .bloco .selo", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 36.54);
+  tl.fromTo("#f3 .bloco .sub", {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 36.76);
+  tl.fromTo("#logo", {opacity:0}, {opacity:1, duration:0.8, ease:"sine.inOut"}, 39.03);
+  tl.fromTo("#btn", {opacity:0, y:16}, {opacity:1, y:0, duration:0.8, ease:"pouso"}, 39.93);
+tl.set({}, {}, 42.53);
+window.__timelines["main"] = tl;
+</script></body></html>
