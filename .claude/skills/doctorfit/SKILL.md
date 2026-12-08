@@ -124,7 +124,7 @@ automático. Guarde o crédito num `CREDITOS.txt` ao lado da capa. Nunca use as 
 
 - **Sempre a estética da DoctorFit**, mesmo em datas comemorativas: fundo preto/grafite, títulos em verde-limão e branco, título Anton inclinado. Cores do tema (azul do Novembro Azul, marrom/dourado etc.) entram só como detalhe, nunca como paleta principal.
 
-## Vídeo de prova/conquista de aluno (aprovado: Ivone MTB v9, `doctorfit/edicao_mtb`)
+## Vídeo de prova/conquista de aluno (aprovado: Katiara MTB v13, `doctorfit/edicao_mtb`)
 
 - Cortes secos no ritmo, só trechos bons: cortar antes de a câmera abaixar ou virar (nada de "câmera descendo" no fim do take).
 - **Zoom leve que acompanha a aluna** (`enquadrar.py`): ela sempre em destaque, zoom 1,3–1,6 (vídeos de celular 720p não aguentam mais).

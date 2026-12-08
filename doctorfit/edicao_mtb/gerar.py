@@ -1,4 +1,4 @@
-"""Vídeo DoctorFit: Ivone no 1º Desafio MTB Vila Mundéus. Visual editorial DoctorFit (Oswald + Playfair itálico limão,
+"""Vídeo DoctorFit: Katiara no 1º Desafio MTB Vila Mundéus. Visual editorial DoctorFit (Oswald + Playfair itálico limão,
 rótulo "//", traço limão, cartão de vidro), contadores dos números da prova, fotos no final com dissolvência,
 logo do bruto + botão. Gera index.html."""
 import json
@@ -19,7 +19,7 @@ H.append(f'<video id="base" class="clip" src="assets/base.mp4" data-start="0" da
 # 1) abertura
 H.append(f'<div id="som-topo" class="clip sombra-baixo" data-start="0" data-duration="{INI[1] + 0.6}" data-track-index="3"></div>')
 H.append(f'<div id="ab" class="clip bloco" style="top:1230px" data-start="0" data-duration="{INI[1] + 0.3}" data-track-index="4">'
-         '<div class="rot">// DOCTORFIT NA TRILHA</div><div class="t1 m">Ivone encarou o</div><div class="t2 m">1º Desafio MTB</div>'
+         '<div class="rot">// DOCTORFIT NA TRILHA</div><div class="t1 m">Katiara encarou o</div><div class="t2 m">1º Desafio MTB</div>'
          '<div class="traco"></div><div class="sub">VILA MUNDÉUS · ANGELINA/SC</div></div>')
 a('tl.fromTo("#som-topo", {opacity:0}, {opacity:1, duration:0.8, ease:"sine.inOut"}, 0);')
 entra("#ab .rot", 0.3); entra("#ab .t1", 0.5, 24, 1.0); entra("#ab .t2", 0.8, 24, 1.0)
@@ -48,10 +48,10 @@ H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[6]}" data-du
 a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[6]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[7] - 0.1:.2f});')
 # fotos
 TXT = {
- "medalhas": '<div class="rot">// NOSSA ALUNA</div><div class="t1">Ivone</div><div class="selo">5º LUGAR</div><div class="t2 m" style="margin-top:14px">na dupla mista amador</div>',
+ "medalhas": '<div class="rot">// NOSSA ALUNA</div><div class="t1">Katiara</div><div class="selo">5º LUGAR</div><div class="t2 m" style="margin-top:14px">na dupla mista amador</div>',
  "podio": '<div class="t1 m">O treino</div><div class="t2 m">virou pódio!</div>',
  "prof1": '<div class="rot">// DE VOLTA À DOCTORFIT</div><div class="t1 m">Da DoctorFit</div><div class="t2 m">para o pódio.</div>',
- "prof2": '<div class="t1 m">Parabéns,</div><div class="t2">Ivone!</div><div class="sub">VOCÊ É INSPIRAÇÃO PARA TODOS NÓS</div>'}
+ "prof2": '<div class="t1 m">Parabéns,</div><div class="t2">Katiara!</div><div class="sub">VOCÊ É INSPIRAÇÃO PARA TODOS NÓS</div>'}
 for k, (nome, t0, d) in enumerate(FOTOS):
     z = 10 + k
     if nome == "podio":   # foto inteira (horizontal 3:4) sobre fundo desfocado da mesma foto, aluna marcada
