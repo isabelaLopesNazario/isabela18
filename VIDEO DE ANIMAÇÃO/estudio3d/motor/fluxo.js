@@ -1350,7 +1350,17 @@ registrarCenarios({
   sala_casa: interior("sala_casa", (g) => {
     piso(g, "madeira"); caixa(g, 44, 11, 0.4, "#f3e9da", 0, 5.5, -11); paredeLateral(g, -21, "#efe3d1"); paredeLateral(g, 21, "#efe3d1");
     caixa(g, 44, 0.3, 0.45, "#ffffff", 0, 0.15, -10.8); // rodapé
-    caixa(g, 16, 0.05, 9, "#c9b79c", 0, 0.01, 0, 0.95); // tapete
+    { // tapete com textura: fundo bege com trama suave, faixa de borda e losangos no meio (contraste baixo: não cintila)
+      const c = document.createElement("canvas"); c.width = 1024; c.height = 576; const x = c.getContext("2d");
+      x.fillStyle = "#cdb99a"; x.fillRect(0, 0, 1024, 576);
+      for (let k = 0; k < 2600; k++) { x.fillStyle = rnd(k) < 0.5 ? "rgba(255,255,255,.07)" : "rgba(120,90,60,.07)"; x.fillRect(rnd(k + 1) * 1024, rnd(k + 2) * 576, 6, 6); } // trama
+      x.strokeStyle = "#a9805a"; x.lineWidth = 26; x.strokeRect(40, 40, 944, 496); // borda
+      x.strokeStyle = "#e9dcc6"; x.lineWidth = 10; x.strokeRect(80, 80, 864, 416);
+      x.fillStyle = "#b98f66"; for (let i = 0; i < 5; i++) { const cx = 232 + i * 140, cy = 288; x.beginPath(); x.moveTo(cx, cy - 70); x.lineTo(cx + 50, cy); x.lineTo(cx, cy + 70); x.lineTo(cx - 50, cy); x.closePath(); x.fill(); }
+      x.fillStyle = "#efe3cf"; for (let i = 0; i < 5; i++) { const cx = 232 + i * 140, cy = 288; x.beginPath(); x.moveTo(cx, cy - 32); x.lineTo(cx + 23, cy); x.lineTo(cx, cy + 32); x.lineTo(cx - 23, cy); x.closePath(); x.fill(); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+      const tp = new THREE.Mesh(new THREE.BoxGeometry(16, 0.05, 9), [MAT("#c9b79c", 0.95), MAT("#c9b79c", 0.95), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }), MAT("#c9b79c", 0.95), MAT("#c9b79c", 0.95), MAT("#c9b79c", 0.95)]);
+      tp.position.set(0, 0.03, 0); g.add(tp); }
     const jan = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 0.1), new THREE.MeshStandardMaterial({ color: "#cfe6f5", roughness: 0.1 })); jan.position.set(-9, 5.6, -10.75); g.add(jan);
     caixa(g, 7.4, 0.25, 0.3, "#ffffff", -9, 3.0, -10.65); caixa(g, 0.2, 5, 0.2, "#ffffff", -9, 5.6, -10.65);
     for (const [x, c] of [[6, "#e0a526"], [10, "#5d7fa8"], [14, "#7ab648"]]) { const q = new THREE.Group(); q.userData.mobilia = true; g.add(q); caixa(q, 2.4, 1.8, 0.1, "#ffffff", x, 6.2, -10.75); caixa(q, 2.0, 1.4, 0.12, c, x, 6.2, -10.72); } // quadros (mobília: some com "sem_mobilia")

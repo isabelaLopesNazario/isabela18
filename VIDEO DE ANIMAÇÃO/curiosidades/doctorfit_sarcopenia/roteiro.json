@@ -684,11 +684,11 @@
       "cor": "#d63a3a"
      },
      "pos": [
-      1.9,
-      2.6,
+      0.6,
+      3.4,
       1.4
      ],
-     "escala": 0.85,
+     "escala": 0.75,
      "entra": {
       "modo": "surge",
       "em": "quedas",
@@ -713,7 +713,8 @@
      "geral",
      "geral"
     ],
-    "margem": 0.6
+    "margem": 0.85,
+    "frontal": true
    }
   },
   {
