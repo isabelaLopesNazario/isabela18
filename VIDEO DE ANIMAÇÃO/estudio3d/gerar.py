@@ -238,7 +238,7 @@ def resolver(R, toks, D):
             novo = []
             for w in a.get("andar", []):
                 t0 = quando(w.get("em"), c["t0"]) + w.get("mais", 0)
-                novo.append({"t0": t0, "t1": t0 + w.get("dur", 1.5), "de": w.get("de", a.get("pos", [0, 0])), "para": w["para"], "rotFinal": w.get("rotFinal", a.get("rot", 0)), **({"y0": w["alt_de"]} if "alt_de" in w else {}), **({"y1": w["alt_para"]} if "alt_para" in w else {}), **({"lento": True} if w.get("lento") else {})})
+                novo.append({"t0": t0, "t1": t0 + w.get("dur", 1.5), "de": w.get("de", a.get("pos", [0, 0])), "para": w["para"], "rotFinal": w.get("rotFinal", a.get("rot", 0)), **({"y0": w["alt_de"]} if "alt_de" in w else {}), **({"y1": w["alt_para"]} if "alt_para" in w else {}), **({"lento": True} if w.get("lento") else {}), **({"degrau": True, "perna": w.get("perna", 0)} if w.get("degrau") else {})})
             a["andar"] = novo
             if isinstance(a.get("envelhece"), dict):  # envelhecimento gradual: {"em": palavra, "mais", "dur"}
                 v = a["envelhece"]; v["t"] = round(quando(v.get("em"), c["t0"]) + v.get("mais", 0), 3)

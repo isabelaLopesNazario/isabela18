@@ -113,13 +113,14 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   const { ant, atual, k, tAtual } = poseEm(acoes, t);
   const mix = (c, i) => lerp(ant[c][i], atual[c][i], k);
   // deslocamento (andar): [{t0, t1, de:[x,z], para:[x,z]}]
-  let x = base.x, z = base.z, rot = base.rot, andando = false, correndo = false, yAnd = base.y || 0, lento = false;
+  let x = base.x, z = base.z, rot = base.rot, andando = false, correndo = false, yAnd = base.y || 0, lento = false; let degrau = null;
   for (const w of andar) {
     if (t >= w.t0) {
       const u = Math.min(1, (t - w.t0) / Math.max(0.01, w.t1 - w.t0));
       x = lerp(w.de[0], w.para[0], u); z = lerp(w.de[1], w.para[1], u);
       if (w.y1 !== undefined) { const uy = Math.min(1, Math.max(0, (u - 0.25) / 0.5)); yAnd = lerp(w.y0 ?? yAnd, w.y1, uy * uy * (3 - 2 * uy)); } // degrau: sobe no meio do passo
-      if (u < 1) { andando = true; lento = !!w.lento; rot = Math.atan2(w.para[0] - w.de[0], w.para[1] - w.de[1]);
+      if (u < 1 && w.degrau) { degrau = { u, perna: w.perna || 0 }; }
+      if (u < 1 && !w.degrau) { andando = true; lento = !!w.lento; rot = Math.atan2(w.para[0] - w.de[0], w.para[1] - w.de[1]);
         correndo = Math.hypot(w.para[0] - w.de[0], w.para[1] - w.de[1]) / Math.max(0.01, w.t1 - w.t0) > 2.5; } // rápido = corre
       else rot = w.rotFinal ?? base.rot;
     }
@@ -127,6 +128,11 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   A.g.position.x = x; A.g.position.z = z; A.g.rotation.y = rot;
   const passo = andando ? Math.sin(t * (correndo ? 16 : lento ? 4.5 : 9)) : 0, amp = correndo ? 0.95 : lento ? 0.38 : 0.55;
   A.pernas[0].rotation.x = passo * amp; A.pernas[1].rotation.x = -passo * amp;
+  if (degrau) { // subir um degrau: a perna da frente levanta e apoia, a de trás empurra
+    const lev = Math.sin(Math.PI * Math.min(1, degrau.u / 0.7));
+    const emp = Math.sin(Math.PI * Math.max(0, (degrau.u - 0.35) / 0.65));
+    A.pernas[degrau.perna].rotation.x = -0.95 * lev; A.pernas[1 - degrau.perna].rotation.x = 0.35 * emp;
+  }
 
   const desdeAcao = t - tAtual;
   let salto = lerp(ant.salto, atual.salto, k) * Math.sin(Math.PI * Math.min(1, Math.max(0, desdeAcao / 0.45)));
