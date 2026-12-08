@@ -42,10 +42,10 @@
       "cheinho": 0.24
      },
      "pos": [
-      -1.4,
-      1.6
+      -2.0,
+      -7.0
      ],
-     "rot": 0.3,
+     "rot": 0.35,
      "envelhece": {
       "em": "anos",
       "dur": 4.2
@@ -71,16 +71,18 @@
     {
      "tipo": "linha_idades",
      "props": {
-      "larg": 3.4
+      "larg": 5.0,
+      "parede": true,
+      "centro": 4.8
      },
      "pos": [
-      1.7,
+      1.3,
       0,
-      -0.6
+      -10.55
      ],
      "rot": [
       0,
-      -0.15,
+      0,
       0
      ],
      "entra": {
@@ -94,7 +96,7 @@
        "dur": 4.2
       }
      ],
-     "escala": 1.25
+     "escala": 1.0
     }
    ],
    "titulo": {
@@ -108,10 +110,15 @@
      "geral",
      "geral"
     ],
-    "margem": 0.95,
-    "frontal": true
+    "margem": 0.85,
+    "frontal": true,
+    "desloca": [
+     -1.3,
+     0
+    ]
    },
-   "dur_min": 7.0
+   "dur_min": 7.0,
+   "sem_mobilia": true
   },
   {
    "fala": "São de *3%* a *5%* a cada 10 anos. Depois dos *60,* a perda *acelera.*",

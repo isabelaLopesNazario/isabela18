@@ -1353,7 +1353,7 @@ registrarCenarios({
     caixa(g, 16, 0.05, 9, "#c9b79c", 0, 0.01, 0, 0.95); // tapete
     const jan = new THREE.Mesh(new THREE.BoxGeometry(7, 5, 0.1), new THREE.MeshStandardMaterial({ color: "#cfe6f5", roughness: 0.1 })); jan.position.set(-9, 5.6, -10.75); g.add(jan);
     caixa(g, 7.4, 0.25, 0.3, "#ffffff", -9, 3.0, -10.65); caixa(g, 0.2, 5, 0.2, "#ffffff", -9, 5.6, -10.65);
-    for (const [x, c] of [[6, "#e0a526"], [10, "#5d7fa8"], [14, "#7ab648"]]) { caixa(g, 2.4, 1.8, 0.1, "#ffffff", x, 6.2, -10.75); caixa(g, 2.0, 1.4, 0.12, c, x, 6.2, -10.72); } // quadros
+    for (const [x, c] of [[6, "#e0a526"], [10, "#5d7fa8"], [14, "#7ab648"]]) { const q = new THREE.Group(); q.userData.mobilia = true; g.add(q); caixa(q, 2.4, 1.8, 0.1, "#ffffff", x, 6.2, -10.75); caixa(q, 2.0, 1.4, 0.12, c, x, 6.2, -10.72); } // quadros (mobília: some com "sem_mobilia")
     const sofa = poltrona({ cor: "#8aa3b8" }); sofa.scale.set(2.2, 1, 1); sofa.position.set(9, 0, -8.6); g.add(sofa);
     planta(g, -18.5, -8.5, 1.3); planta(g, 18.5, -8.5, 1.3);
     pendente(g, 0, -2, 8.2);
@@ -1548,12 +1548,13 @@ function vasoPlanta({ cor = "#d9cbb3", s = 1.3 } = {}) {
 registrarObjetos({ banco_praca: (p) => bancoPraca(p), vaso_planta: (p) => vasoPlanta(p) });
 // linha do tempo das idades: as idades (30, 40, ... 70) deslizam numa faixa e param uma a uma no anel lima do centro;
 // embaixo, uma linha com uma bolinha por idade enche de lima. anim "progresso" (u 0→1).
-function linhaIdades({ idades = [30, 40, 50, 60, 70], larg = 3.6 } = {}) {
+function linhaIdades({ idades = [30, 40, 50, 60, 70], larg = 3.6, parede = false, centro = 5.8 } = {}) { // parede: quadro pendurado (sem pé), centro = altura do meio
   const g = new THREE.Group(), LIMA = "#a9d400", F = (p, s) => `${p} ${s}px Poppins, "Arial Black", Arial, sans-serif`;
   const tex = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); f(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
-  const H = larg * 0.78, y0 = 1.8 + H / 2, zf = 0.19, n = idades.length;
-  const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.16, 28), MAT("#cfd3d6", 0.5)); pe.position.y = 0.08; g.add(pe);
-  caixa(g, 0.22, 1.8, 0.22, "#b9bec2", 0, 0.9, 0, 0.4);
+  const H = larg * 0.78, y0 = parede ? centro : 1.8 + H / 2, zf = 0.19, n = idades.length;
+  if (!parede) { const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.16, 28), MAT("#cfd3d6", 0.5)); pe.position.y = 0.08; g.add(pe);
+  caixa(g, 0.22, 1.8, 0.22, "#b9bec2", 0, 0.9, 0, 0.4); }
+  else caixa(g, larg + 0.5, H + 0.5, 0.22, "#4a4f55", 0, y0, -0.08, 0.5); // moldura do quadro
   caixa(g, larg + 0.14, H + 0.14, 0.3, LIMA, 0, y0, -0.02, 0.5);
   caixa(g, larg, H, 0.34, "#fbfbf8", 0, y0, 0, 0.6);
   const cab = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.6, H * 0.15), new THREE.MeshBasicMaterial({ transparent: true, map: tex(600, 120, (x, w, h) => { x.fillStyle = "#3a3f45"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 84); x.fillText("IDADE", w / 2, h / 2 + 4); }) }));
