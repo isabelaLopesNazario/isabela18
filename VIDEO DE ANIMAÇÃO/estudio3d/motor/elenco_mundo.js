@@ -385,7 +385,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
         bracos.forEach((b, i) => { if (b.userData.x0 === undefined) b.userData.x0 = b.position.x; b.position.x = b.userData.x0 * (1 + (f - 1) * 0.9); b.children.forEach((m) => { if (m !== b.userData.mao) { m.scale.x = f; m.scale.z = f; } }); });
         pernas.forEach((pp) => { if (pp.userData.x0 === undefined) pp.userData.x0 = pp.position.x; pp.position.x = pp.userData.x0 * (1 + (f - 1) * 0.8); pp.scale.x = 1 + (f - 1) * 0.8; pp.scale.z = 1 + (f - 1) * 0.8; });
       }
-      if (barbaG) { const kg = Math.min(1, Math.max(0, (u - 0.12) / 0.18)); barbaG.visible = kg > 0.01; barbaG.scale.setScalar(0.955 + 0.045 * kg); MBarba.color.copy(cb0).lerp(cb1, kc); }
+      if (barbaG) { const kg = Math.min(1, Math.max(0, (u - 0.68) / 0.14)); // bigode só na velhice (~60 anos) barbaG.visible = kg > 0.01; barbaG.scale.setScalar(0.955 + 0.045 * kg); MBarba.color.copy(cb0).lerp(cb1, kc); }
       const ko = Math.min(1, Math.max(0, (u - 0.55) / 0.3)); oculosG.visible = ko > 0.01; oculosG.scale.setScalar(0.6 + 0.4 * ko);
       const ang = (P.curva ?? 0) * Math.max(0, (u - 0.25) / 0.75) ** 1.2; // curvatura opcional ("curva": ex. 0.4 rad), a partir dos 40
       corpo.rotation.x = ang; corpo.position.set(0, BASE * (1 - Math.cos(ang)), -BASE * Math.sin(ang));
