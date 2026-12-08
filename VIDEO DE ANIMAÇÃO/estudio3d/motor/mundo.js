@@ -503,7 +503,7 @@ registrarCenarios({
     for (const z of [-0.6, 8.6]) { const c = piso({ tipo: "calcada", larg: 200, prof: 3.2 }); c.position.z = z; g.add(c); }
     const cores = ["#e8c9a0", "#cfe0e6", "#f1e4c6", "#e7b98b", "#d6dfe8"];
     for (let i = 0; i < 6; i++) { const b = predioLP({ cor: cores[i % 5], andares: 3 + Math.floor(rnd() * 4), larg: 10 }); b.position.set(-70 + i * 28, 0, -14); g.add(b); }
-    for (const [o, x] of [[posteLuz(), -6], [banco(), -2.5], [lixeira(), 1.2], [vaso({ grande: true }), 3.5], [posteLuz(), 8]]) { o.position.set(x, 0.18, -1.2); g.add(o); }
+    for (const [o, x] of [[posteLuz(), -6], [banco(), -2.5], [lixeira(), 1.2], [vaso({ grande: true }), 3.5], [posteLuz(), 8]]) { o.position.set(x, 0.18, -1.2); o.userData.mobilia = true; g.add(o); }
     const car = carroLP({ cor: "#2f63d8" }); car.position.set(-9, 0.1, 2.6); g.add(car);
     montes(g, "#5fb04a", 7, 120); g.userData.ceu = ["#8fc8ef", "#dff0fa"]; return sombra(g);
   },

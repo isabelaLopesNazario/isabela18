@@ -133,6 +133,7 @@ const caixaDe = (obj) => {
 function montarCena(C, ci) {
   const scene = new THREE.Scene();
   const cen = criarCenario(C.cenario || "praca", R.marca || {});
+  if (C.sem_mobilia) cen.traverse((o) => { if (o.userData.mobilia) o.visible = false; }); // tira banco, lixeira e vaso do cenário (a cena traz os seus)
   const ceuDef = C.ceu || R.ceu || cen.userData.ceu;
   const gradiente = Array.isArray(ceuDef);
   const horizonte = gradiente ? ceuDef[1] : ceuDef;

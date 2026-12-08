@@ -1549,29 +1549,29 @@ registrarObjetos({ banco_praca: (p) => bancoPraca(p), vaso_planta: (p) => vasoPl
 // linha do tempo das idades: as idades (30, 40, ... 70) deslizam numa faixa e param uma a uma no anel lima do centro;
 // embaixo, uma linha com uma bolinha por idade enche de lima. anim "progresso" (u 0→1).
 function linhaIdades({ idades = [30, 40, 50, 60, 70], larg = 3.6 } = {}) {
-  const g = new THREE.Group(), LIMA = "#c6ee00", F = (p, s) => `${p} ${s}px Poppins, "Arial Black", Arial, sans-serif`;
+  const g = new THREE.Group(), LIMA = "#a9d400", F = (p, s) => `${p} ${s}px Poppins, "Arial Black", Arial, sans-serif`;
   const tex = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); f(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
   const H = larg * 0.78, y0 = 1.8 + H / 2, zf = 0.19, n = idades.length;
-  const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.16, 28), MAT("#2c302e", 0.5)); pe.position.y = 0.08; g.add(pe);
-  caixa(g, 0.22, 1.8, 0.22, "#3a3d42", 0, 0.9, 0, 0.4);
-  caixa(g, larg + 0.22, H + 0.22, 0.3, LIMA, 0, y0, -0.02, 0.5);
-  caixa(g, larg, H, 0.34, "#26292c", 0, y0, 0, 0.6);
-  const cab = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.6, H * 0.15), new THREE.MeshBasicMaterial({ transparent: true, map: tex(600, 120, (x, w, h) => { x.fillStyle = LIMA; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 84); x.fillText("IDADE", w / 2, h / 2 + 4); }) }));
+  const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.16, 28), MAT("#cfd3d6", 0.5)); pe.position.y = 0.08; g.add(pe);
+  caixa(g, 0.22, 1.8, 0.22, "#b9bec2", 0, 0.9, 0, 0.4);
+  caixa(g, larg + 0.14, H + 0.14, 0.3, LIMA, 0, y0, -0.02, 0.5);
+  caixa(g, larg, H, 0.34, "#fbfbf8", 0, y0, 0, 0.6);
+  const cab = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.6, H * 0.15), new THREE.MeshBasicMaterial({ transparent: true, map: tex(600, 120, (x, w, h) => { x.fillStyle = "#3a3f45"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 84); x.fillText("IDADE", w / 2, h / 2 + 4); }) }));
   cab.position.set(0, y0 + H * 0.37, zf); g.add(cab);
   // anel fixo no centro
   const cy = y0 + H * 0.04, R0 = H * 0.25;
   const anel = new THREE.Mesh(new THREE.RingGeometry(R0 * 0.9, R0, 48), new THREE.MeshBasicMaterial({ color: LIMA })); anel.position.set(0, cy, zf + 0.01); g.add(anel);
-  const disco = new THREE.Mesh(new THREE.CircleGeometry(R0 * 0.9, 48), new THREE.MeshBasicMaterial({ color: "#1a1c1e" })); disco.position.set(0, cy, zf); g.add(disco);
+  const disco = new THREE.Mesh(new THREE.CircleGeometry(R0 * 0.9, 48), new THREE.MeshBasicMaterial({ color: "#f1f9d2" })); disco.position.set(0, cy, zf); g.add(disco);
   // fichas das idades (deslizam)
   const sp = larg * 0.36;
-  const fichas = idades.map((a) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(R0 * 1.6, R0 * 1.0), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(320, 200, (x, w, h) => { x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 170); x.fillText(String(a), w / 2, h / 2 + 10); }) })); m.position.set(0, cy, zf + 0.03); g.add(m); return m; });
-  const anos = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.4, H * 0.09), new THREE.MeshBasicMaterial({ transparent: true, map: tex(400, 90, (x, w, h) => { x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(700, 60); x.fillText("ANOS", w / 2, h / 2 + 3); }) }));
+  const fichas = idades.map((a) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(R0 * 1.6, R0 * 1.0), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(320, 200, (x, w, h) => { x.fillStyle = "#2c3136"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 170); x.fillText(String(a), w / 2, h / 2 + 10); }) })); m.position.set(0, cy, zf + 0.03); g.add(m); return m; });
+  const anos = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.4, H * 0.09), new THREE.MeshBasicMaterial({ transparent: true, map: tex(400, 90, (x, w, h) => { x.fillStyle = "#6a7178"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(700, 60); x.fillText("ANOS", w / 2, h / 2 + 3); }) }));
   anos.position.set(0, cy - R0 - H * 0.07, zf); g.add(anos);
   // linha de baixo com bolinhas
   const lw = larg * 0.8, ly = y0 - H * 0.36;
-  caixa(g, lw, 0.08, 0.05, "#4a4e54", 0, ly, zf, 0.6);
+  caixa(g, lw, 0.08, 0.05, "#dfe2e5", 0, ly, zf, 0.6);
   const ench = new THREE.Group(); ench.position.set(-lw / 2, ly, zf + 0.01); g.add(ench); caixa(ench, lw, 0.1, 0.05, LIMA, lw / 2, 0, 0, 0.4);
-  const bolas = idades.map((a, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), MAT("#4a4e54", 0.4)); b.position.set(-lw / 2 + lw * i / (n - 1), ly, zf + 0.05); g.add(b); return b; });
+  const bolas = idades.map((a, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), MAT("#d3d7db", 0.4)); b.position.set(-lw / 2 + lw * i / (n - 1), ly, zf + 0.05); g.add(b); return b; });
   const limaM = MAT(LIMA, 0.4), cinzaM = bolas[0].material;
   g.userData.progresso = (u) => {
     const seg = u * (n - 1), i = Math.min(n - 2, Math.floor(seg)), f = seg - i;

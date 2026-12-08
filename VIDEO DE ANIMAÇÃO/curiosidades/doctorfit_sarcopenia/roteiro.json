@@ -571,7 +571,7 @@
     {
      "tipo": "banco_praca",
      "pos": [
-      3.4,
+      3.1,
       0,
       -2.2
      ],
@@ -579,7 +579,10 @@
       0,
       0,
       0
-     ]
+     ],
+     "props": {
+      "larg": 2.6
+     }
     },
     {
      "tipo": "vaso_planta",
@@ -588,17 +591,6 @@
       0,
       -2.8
      ]
-    },
-    {
-     "tipo": "vaso_planta",
-     "pos": [
-      1.6,
-      0,
-      -2.8
-     ],
-     "props": {
-      "s": 1.0
-     }
     }
    ],
    "titulo": {
@@ -613,7 +605,8 @@
      "geral"
     ],
     "margem": 0.55
-   }
+   },
+   "sem_mobilia": true
   },
   {
    "fala": "E o *equilíbrio* piora: o risco de *quedas* aumenta.",
