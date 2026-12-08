@@ -10,14 +10,14 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 #base { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
 .sombra-topo { position:absolute; left:0; right:0; top:0; height:900px; opacity:0;
   background:linear-gradient(180deg, rgba(8,9,8,.78) 0%, rgba(8,9,8,.5) 45%, rgba(8,9,8,0) 100%); }
-.sombra-baixo { position:absolute; left:0; right:0; bottom:0; height:900px; opacity:0;
-  background:linear-gradient(0deg, rgba(8,9,8,.85) 0%, rgba(8,9,8,.55) 45%, rgba(8,9,8,0) 100%); }
+.sombra-baixo { position:absolute; left:0; right:0; bottom:0; height:620px; opacity:0;
+  background:linear-gradient(0deg, rgba(8,9,8,.38) 0%, rgba(8,9,8,.18) 50%, rgba(8,9,8,0) 100%); }   /* sombra leve (a forte ficou feia) */
 .bloco { position:absolute; left:110px; right:110px; }
 .rot { font-weight:600; font-size:26px; letter-spacing:.28em; color:#CCF200; margin-bottom:18px; opacity:0; }
 .t1 { font-family:Oswald, sans-serif; font-weight:700; text-transform:uppercase; font-size:118px; line-height:1.0; opacity:0;
-  text-shadow:0 4px 24px rgba(0,0,0,.35); }
+  text-shadow:0 2px 8px rgba(0,0,0,.6), 0 4px 28px rgba(0,0,0,.45); }
 .t2 { font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:118px; line-height:1.05; color:#CCF200; opacity:0;
-  text-shadow:0 4px 24px rgba(0,0,0,.35); }
+  text-shadow:0 2px 8px rgba(0,0,0,.6), 0 4px 28px rgba(0,0,0,.45); }
 .t1.m { font-size:88px; } .t2.m { font-size:86px; }
 .bloco.centro { text-align:center; }
 .traco { width:110px; height:7px; border-radius:4px; background:#CCF200; margin:26px 0 22px; transform-origin:left center; }
@@ -31,10 +31,10 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 .cartao .txt { font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:40px; margin-top:2px; }
 .foto-box { position:absolute; inset:0; opacity:0; overflow:hidden; background:#0c0c0c; }
 .foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:50% 40%; }
-.sombra-foto { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,9,8,0) 52%, rgba(8,9,8,.6) 66%, rgba(8,9,8,.9) 82%, rgba(8,9,8,.94) 100%); }
+.sombra-foto { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,9,8,0) 62%, rgba(8,9,8,.22) 80%, rgba(8,9,8,.38) 100%); }
 .selo { display:inline-block; background:#CCF200; color:#0c0c0c; font-family:Oswald, sans-serif; font-weight:700; font-size:64px; padding:6px 26px 10px;
   border-radius:12px; margin-top:16px; opacity:0; }
-.fundo-desf { position:absolute; inset:-40px; width:1160px; height:2000px; object-fit:cover; filter:blur(36px) brightness(.45); }
+.fundo-desf { position:absolute; inset:-40px; width:1160px; height:2000px; object-fit:cover; filter:blur(36px) brightness(.75); }
 .podio { position:absolute; left:0; top:130px; width:1080px; height:1440px; object-fit:cover; transform-origin:75% 50%; }
 .anel { position:absolute; left:723px; top:896px; width:160px; height:160px; border-radius:50%; border:6px solid #CCF200; opacity:0;
   box-shadow:0 0 0 4px rgba(12,12,12,.35); }
