@@ -44,11 +44,11 @@ for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
     sai(f"#n{k}", t1 - 0.4); a(f'tl.to("#sb{k}", {{opacity:0, duration:0.6, ease:"sine.inOut"}}, {t1 - 0.2:.2f});')
 # selfie do marido (trecho 7)
 t0 = INI[6] + 0.3
-H.append(f'<div id="mar" class="clip bloco" style="top:1520px" data-start="{t0:.2f}" data-duration="{INI[7] - t0 + 0.2:.2f}" data-track-index="5">'
+H.append(f'<div id="mar" class="clip bloco" style="top:1520px" data-start="{t0:.2f}" data-duration="{INI[7] + 1.0 - t0:.2f}" data-track-index="5">'
          '<div class="rot">// PARCEIRO DE PROVA</div><div class="t1 m">Com quem mais apoia</div><div class="t2 m">sempre ao lado.</div></div>')
-entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[7] - 0.35)
-H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[6]}" data-duration="{INI[7] - INI[6] + 0.4:.2f}" data-track-index="3"></div>')
-a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[6]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[7] - 0.1:.2f});')
+entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[7] + 0.6)
+H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[6]}" data-duration="{INI[7] - INI[6] + 1.3:.2f}" data-track-index="3"></div>')
+a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[6]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[7] + 0.7:.2f});')
 # fotos
 TXT = {
  "medalhas": '<div class="rot">// NOSSA ALUNA</div><div class="t1">Katiara</div><div class="selo">5º LUGAR</div><div class="t2 m" style="margin-top:14px">na dupla mista amador</div>',

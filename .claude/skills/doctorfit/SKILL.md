@@ -132,3 +132,4 @@ automático. Guarde o crédito num `CREDITOS.txt` ao lado da capa. Nunca use as 
 - Foto do pódio no lugar natural, título centralizado embaixo podendo sobrepor a foto. Títulos das fotos com professores centralizados embaixo.
 - Ela preferiu **sem música** (a trilha gerada ficou repetitiva). Visual "clean" demais foi recusado: manter limão itálico + rótulos "//".
 - Transições: **nada de fundo desfocado** atrás de foto (vira "retângulo borrado"); foto que não preenche a tela vai sobre preto. **Sem piscada preta**: a 1ª foto fica inteira antes de o vídeo acabar, e a última fica embaixo até a logo cobrir tudo.
+- Estabilização: `vidstabtransform smoothing=12:optzoom=2` (zoom automático). Com `optzoom=0` a borda vira uma faixa esticada/borrada quando a câmera vira rápido.

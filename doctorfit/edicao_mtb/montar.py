@@ -12,7 +12,7 @@ TRECHOS = [("WA0031", 5.5, 6, "abertura: ela vindo na trilha dupla (corta antes 
            ("WA0043", 4.0, 8, "ela subindo a estrada ao lado do marido"),
            ("WA0042", 3.65, 3, "ela passando de perto, só enquanto aparece inteira (depois de 5,2 s ela sai da tela)"),
            ("WA0028", 5.6, 3, "ela na trilha com o morro"),
-           ("WA0043", 22.8, 4, "o marido sorrindo (selfie), sem o começo com a câmera subindo"),
+           ("WA0043", 22.4, 5, "o marido sorrindo (selfie): mais tempo para a frase dele"),
            ("WA0042", 8.6, 9, "ela seguindo na estrada (fim)")]
 PRE = "fps=30"
 COR = "eq=contrast=1.06:saturation=1.12:gamma=0.98"
@@ -25,7 +25,7 @@ for i, (n, a, b, _) in enumerate(TRECHOS):
     src = str(B / f"VID-20261206-{n}.mp4"); trf = str(P / f"t{i}.trf")
     run("-ss", str(a), "-t", str(d), "-i", src, "-vf", f"{PRE},vidstabdetect=shakiness=8:accuracy=15:result={trf}", "-f", "null", "-")
     run("-ss", str(a), "-t", str(d), "-i", src, "-vf",
-        f"{PRE},vidstabtransform=input={trf}:smoothing=20:zoom=4:optzoom=0,scale=1080:1920:flags=lanczos,{COR},trim=start_frame=1,setpts=PTS-STARTPTS,format=yuv420p",   # o 1º quadro saía repetido (travadinha no corte)
+        f"{PRE},vidstabtransform=input={trf}:smoothing=12:optzoom=2:zoomspeed=0.5:interpol=bicubic,scale=1080:1920:flags=lanczos,{COR},trim=start_frame=1,setpts=PTS-STARTPTS,format=yuv420p",   # o 1º quadro saía repetido (travadinha no corte)
        
         "-frames:v", str(nq), "-an", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "30", str(P / f"t{i}.mp4"))
 lst = P / "lista.txt"; lst.write_text("".join(f"file 't{i}.mp4'\n" for i in range(len(TRECHOS))))
