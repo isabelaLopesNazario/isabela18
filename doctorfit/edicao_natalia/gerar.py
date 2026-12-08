@@ -48,6 +48,15 @@ for k, g in enumerate(grupos):
 
 H, A = [], []
 def a(js): A.append("  " + js)
+# cenas dela treinando (vídeos enviados depois) por cima da fala, a voz continua; entram e saem com dissolvência curta
+COB = [("cadeira", 111.9, 3.9, "quais movimentos eu já podia executar"),
+       ("afundo", 127.9, 4.4, "eu sou forte, eu consigo"),
+       ("agacha", 132.4, 4.4, "me movimentar, superar isso"),
+       ("parede", 140.8, 4.4, "de se manter em movimento")]
+for k, (nome, t0, d, _) in enumerate(COB):
+    H.append(f'<video id="cb{k}" class="clip cob" src="assets/treino/{nome}.mp4" data-start="{t0}" data-duration="{d}" data-track-index="{10 + k}" muted playsinline></video>')
+    a(f'tl.fromTo("#cb{k}", {{opacity:0}}, {{opacity:1, duration:0.35, ease:"sine.inOut"}}, {t0});')
+    a(f'tl.to("#cb{k}", {{opacity:0, duration:0.35, ease:"sine.inOut"}}, {t0 + d - 0.35:.2f});')
 # frase de abertura (pedido da cliente), sobre ela chegando na academia: branco + rosa claro, Playfair, entra e sai suave
 F1 = 0.6; F2 = round(INI[1] / 2 + 0.45, 2); FIM_AB = round(INI[1] - 0.2, 2)
 H.append('<div id="ab-s" class="clip sombra-baixo" data-start="0" data-duration="%s" data-track-index="3"></div>' % (FIM_AB + 0.6))
@@ -79,6 +88,7 @@ html = f"""<!doctype html>
 html, body {{ width:1080px; height:1920px; overflow:hidden; background:#140f10; }}
 #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Poppins, sans-serif; color:#fdf8f6; }}
 #base {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }}
+.cob {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; opacity:0; }}
 .sombra-baixo {{ position:absolute; left:0; right:0; bottom:0; height:820px; opacity:0;
    background:linear-gradient(0deg, rgba(26,16,18,.82) 0%, rgba(26,16,18,.6) 50%, rgba(26,16,18,0) 100%); }}
 .laco {{ width:90px; height:3px; border-radius:2px; background:#F2B8C6; margin:0 auto 26px; transform-origin:center; }}

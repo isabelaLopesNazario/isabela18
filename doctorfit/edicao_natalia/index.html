@@ -8,6 +8,7 @@
 html, body { width:1080px; height:1920px; overflow:hidden; background:#140f10; }
 #root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Poppins, sans-serif; color:#fdf8f6; }
 #base { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.cob { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; opacity:0; }
 .sombra-baixo { position:absolute; left:0; right:0; bottom:0; height:820px; opacity:0;
    background:linear-gradient(0deg, rgba(26,16,18,.82) 0%, rgba(26,16,18,.6) 50%, rgba(26,16,18,0) 100%); }
 .laco { width:90px; height:3px; border-radius:2px; background:#F2B8C6; margin:0 auto 26px; transform-origin:center; }
@@ -31,7 +32,11 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#140f10; }
 <div id="root" data-composition-id="main" data-start="0" data-duration="169.38" data-width="1080" data-height="1920">
   <video id="base" class="clip" src="assets/base.mp4" data-start="0" data-duration="166.775" data-track-index="1" muted playsinline></video>
   <audio id="voz" class="clip" src="assets/base.mp4" data-start="0" data-duration="166.775" data-track-index="2" data-volume="1"></audio>
-    <div id="ab-s" class="clip sombra-baixo" data-start="0" data-duration="11.1" data-track-index="3"></div>
+    <video id="cb0" class="clip cob" src="assets/treino/cadeira.mp4" data-start="111.9" data-duration="3.9" data-track-index="10" muted playsinline></video>
+  <video id="cb1" class="clip cob" src="assets/treino/afundo.mp4" data-start="127.9" data-duration="4.4" data-track-index="11" muted playsinline></video>
+  <video id="cb2" class="clip cob" src="assets/treino/agacha.mp4" data-start="132.4" data-duration="4.4" data-track-index="12" muted playsinline></video>
+  <video id="cb3" class="clip cob" src="assets/treino/parede.mp4" data-start="140.8" data-duration="4.4" data-track-index="13" muted playsinline></video>
+  <div id="ab-s" class="clip sombra-baixo" data-start="0" data-duration="11.1" data-track-index="3"></div>
   <div id="ab1" class="clip frase" data-start="0" data-duration="5.8" data-track-index="4"><div class="laco"></div>Algumas histórias nos ensinam que a vida é feita de <em>batalhas, recomeços e conquistas.</em></div>
   <div id="ab2" class="clip frase" data-start="5.2" data-duration="5.9" data-track-index="4"><div class="laco"></div>Hoje, queremos apresentar uma mulher que tem uma história <em>muito especial</em> para compartilhar.</div>
   <div id="lg0" class="clip leg" data-start="10.71" data-duration="1.97" data-track-index="5">Me chama Natália</div>
@@ -130,6 +135,14 @@ gsap.registerPlugin(CustomEase);
 const curva = (n, o, i) => CustomEase.create(n, `M0,0 C${o},0 ${1 - i},1 1,1`);
 curva("ee80", .8, .8); curva("pouso", .33, .85); curva("arranque", .85, .33);
 const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#cb0", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.inOut"}, 111.9);
+  tl.to("#cb0", {opacity:0, duration:0.35, ease:"sine.inOut"}, 115.45);
+  tl.fromTo("#cb1", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.inOut"}, 127.9);
+  tl.to("#cb1", {opacity:0, duration:0.35, ease:"sine.inOut"}, 131.95);
+  tl.fromTo("#cb2", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.inOut"}, 132.4);
+  tl.to("#cb2", {opacity:0, duration:0.35, ease:"sine.inOut"}, 136.45);
+  tl.fromTo("#cb3", {opacity:0}, {opacity:1, duration:0.35, ease:"sine.inOut"}, 140.8);
+  tl.to("#cb3", {opacity:0, duration:0.35, ease:"sine.inOut"}, 144.85);
   tl.fromTo("#ab-s", {opacity:0}, {opacity:1, duration:1.4, ease:"sine.inOut"}, 0.2);
   tl.fromTo("#ab1", {opacity:0, y:16}, {opacity:1, y:0, duration:1.2, ease:"pouso"}, 0.6);
   tl.fromTo("#ab1 .laco", {scaleX:0}, {scaleX:1, duration:1.2, ease:"ee80"}, 0.80);
