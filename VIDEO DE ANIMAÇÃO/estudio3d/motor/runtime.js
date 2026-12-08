@@ -74,7 +74,7 @@ function aplicarToon(obj, rim, lista) {
 }
 
 // ------------------------------------------------------------------ desfoque do fundo (2 passadas, 1/4 da resolução)
-const FUNDO_DIV = R.camera_estavel ? 2 : 4; // fundo em meia resolução quando estável: linhas finas do chão não cintilam
+const FUNDO_DIV = R.sem_desfoque ? 1 : R.camera_estavel ? 2 : 4; // sem_desfoque: fundo nítido, na resolução cheia // fundo em meia resolução quando estável: linhas finas do chão não cintilam
 const BW = Math.round(W / FUNDO_DIV), BH = Math.round(H / FUNDO_DIV);
 const rtA = new THREE.WebGLRenderTarget(BW, BH), rtB = new THREE.WebGLRenderTarget(BW, BH);
 const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -279,6 +279,7 @@ function atualizarObjeto(O, t) {
   if (s && t >= s.t) {
     const v = (t - s.t) / (s.dur || 0.35);
     if (s.modo === "some" || s.modo === "encolhe") k = Math.max(0.0001, 1 - ease(v)); // "encolhe": some sem fumacinha
+    else if (s.modo === "tomba") { const kk = Math.min(1, v); rz = (kk * kk) * 1.52 * (d.lado || 1); } // tomba em volta da base e fica deitado (ex.: bengala)
     else if (s.modo === "cai") { rz = ease(v) * 1.4 * (d.lado || 1); dy = -ease(v) * 0.4; k = Math.max(0.0001, 1 - ease((v - 0.6) * 2.5)); }
     const w = (t - s.t) / 0.6;
     O.poeira.children.forEach((m) => {
@@ -428,6 +429,13 @@ function prepararCena(S, t) {
   for (const a of S.atores) {
     atualizarAtor(a.A, t, { acoes: a.def.acoes || [], andar: a.def.andar || [], olharPara: a.def.olhar || null, base: { x: a.def.pos?.[0] || 0, z: a.def.pos?.[1] || 0, rot: a.def.rot || 0, y: a.def.alt || 0 } });
     if (a.A.envelhecer && a.def.envelhece) { const e = a.def.envelhece; a.A.envelhecer(e.de0 !== undefined && t < e.t ? e.de0 : (e.ate ?? 1) * Math.min(1, Math.max(0, (t - e.t) / (e.dur || 3))) + (e.de0 || 0) * (1 - Math.min(1, Math.max(0, (t - e.t) / (e.dur || 3))))); }
+      if (a.def.queda && t < a.def.queda.t) a.A.g.rotation.x = 0;
+      if (a.def.queda && t >= a.def.queda.t) { // queda: as pernas vão para a frente e o corpo desce até sentar no chão (com um tranco para a frente no começo)
+        const q = a.def.queda, v = Math.min(1, (t - q.t) / (q.dur || 0.7)), k = v * v * (3 - 2 * v), sc = a.A.g.scale.y;
+        a.A.g.position.y -= k * ((a.A.quadril || 3.05) - 0.4) * sc;
+        a.A.pernas.forEach((pp) => { pp.rotation.x = -1.5 * k; const j = pp.userData.joelho; if (j) j.rotation.x = 0.12 * k; });
+        a.A.g.rotation.x = Math.sin(Math.PI * Math.min(1, v * 1.4)) * 0.35 - 0.12 * k; // tropeça para a frente e assenta um pouco para trás
+      }
     const d = a.def; // aparece / some com um "pop" (troca de pessoa)
     let k = 1;
     if (d.surge != null) k = t < d.surge ? 0 : Math.min(1, back(Math.min(1, (t - d.surge) / 0.35)));
@@ -531,8 +539,8 @@ function renderAt(t) {
   S.fundo.visible = true; S.scene.background = S.ceu;
   renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
   const forcaDe = (P) => MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : VIVO ? (P.tipo === "geral" ? 0.25 : 0.8) : P.tipo === "geral" ? 0.8 : 1.6;
-  const forca0 = P.mistura ? forcaDe(P.mistura.ant) + (forcaDe(P) - forcaDe(P.mistura.ant)) * P.mistura.e : forcaDe(P), forca = forca0 * 4 / FUNDO_DIV; // maquete: a cidade aparece nítida no plano geral
-  for (let i = 0; i < 2; i++) {
+  const forca0 = P.mistura ? forcaDe(P.mistura.ant) + (forcaDe(P) - forcaDe(P.mistura.ant)) * P.mistura.e : forcaDe(P), forca = R.sem_desfoque ? 0 : forca0 * 4 / FUNDO_DIV; // maquete: a cidade aparece nítida no plano geral
+  for (let i = 0; i < (forca > 0 ? 2 : 0); i++) {
     blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(forca / BW, 0); passar(blurMat, rtB);
     blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(0, forca / BH); passar(blurMat, rtA);
   }

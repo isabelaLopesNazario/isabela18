@@ -243,6 +243,8 @@ def resolver(R, toks, D):
             if isinstance(a.get("envelhece"), dict):  # envelhecimento gradual: {"em": palavra, "mais", "dur"}
                 v = a["envelhece"]; v["t"] = round(quando(v.get("em"), c["t0"]) + v.get("mais", 0), 3)
                 a.setdefault("cores", {})["envelhece"] = True
+            if isinstance(a.get("queda"), dict):  # queda: {"em": palavra, "mais", "dur"} → senta no chão
+                v = a["queda"]; v["t"] = round(quando(v.get("em"), c["t0"]) + v.get("mais", 0), 3)
             for chave in ("surge", "some"):  # ator que aparece/some (ex.: troca de pessoa no atendimento)
                 if chave in a:
                     v = a[chave] if isinstance(a[chave], dict) else {"em": a[chave]}

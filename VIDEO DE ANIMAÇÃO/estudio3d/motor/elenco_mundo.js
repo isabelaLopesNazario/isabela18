@@ -398,5 +398,5 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
       cab.rotation.x -= ang * 0.7; // a cabeça compensa e continua olhando para a frente
     };
   }
-  return { g, corpo, cab, bracos, pernas, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, envelhecer, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
+  return { g, corpo, cab, bracos, pernas, quadril: QUADRIL, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, envelhecer, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
 }

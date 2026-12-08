@@ -1462,3 +1462,87 @@ function fachadaDoctorfit({ larg = 9.4, vao = 8.0, altVao = 5.2, faixa = 3.4, vi
   return sombra(g);
 }
 registrarObjetos({ fachada_doctorfit: (p) => fachadaDoctorfit(p) });
+// bengala de madeira (origem na ponta de baixo, no chão): haste, ponteira de borracha e cabo curvo
+function bengala({ cor = "#8a5a32", alt = 1.95 } = {}) {
+  const g = new THREE.Group();
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, alt, 12), MAT(cor, 0.5)); h.position.y = alt / 2; g.add(h);
+  const pt = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.12, 12), MAT("#222", 0.8)); pt.position.y = 0.06; g.add(pt);
+  const cabo = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.055, 10, 18, Math.PI), MAT(cor, 0.5)); cabo.position.set(0.2, alt, 0); g.add(cabo);
+  return sombra(g);
+}
+// placar de idade elaborado: totem grafite com cabeçalho lima, dois cartões de virar (flip) que contam
+// a idade de um em um, "ANOS", e uma linha do tempo 30→70 que enche em lima com um marcador.
+// anim "progresso" (u 0→1) conta de "de" até "ate".
+function placarIdade({ de = 30, ate = 70, larg = 3.0 } = {}) {
+  const g = new THREE.Group(), LIMA = "#c6ee00", F = (p, s) => `${p} ${s}px Poppins, "Arial Black", Arial, sans-serif`;
+  const H = larg * 1.18, y0 = 1.9 + H / 2;
+  const tex = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); f(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t; };
+  // pé e poste
+  const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.16, 28), MAT("#2c2f33", 0.5)); pe.position.y = 0.08; g.add(pe);
+  caixa(g, 0.22, 1.9, 0.22, "#3a3d42", 0, 0.95, 0, 0.4);
+  // painel com borda lima
+  caixa(g, larg + 0.22, H + 0.22, 0.3, LIMA, 0, y0, -0.02, 0.5);
+  caixa(g, larg, H, 0.34, "#26292c", 0, y0, 0, 0.6);
+  const zf = 0.18;
+  const cab = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.9, H * 0.17), new THREE.MeshBasicMaterial({ transparent: true, map: tex(640, 140, (x, w, h) => { x.fillStyle = LIMA; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(900, 96); x.fillText("IDADE", w / 2, h / 2 + 4); }) }));
+  cab.position.set(0, y0 + H * 0.38, zf); g.add(cab);
+  // dígitos: textura por algarismo, cartão escuro com vinco no meio
+  const dig = []; for (let n = 0; n < 10; n++) dig.push(tex(256, 352, (x, w, h) => { x.fillStyle = "#111315"; x.beginPath(); x.roundRect(0, 0, w, h, 26); x.fill(); x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 300); x.fillText(String(n), w / 2, h / 2 + 14); x.fillStyle = "rgba(0,0,0,.55)"; x.fillRect(0, h / 2 - 3, w, 6); }));
+  const cw = larg * 0.33, ch = cw * 352 / 256, cy = y0 + H * 0.06;
+  const cartoes = [-1, 1].map((sx) => {
+    const base = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), new THREE.MeshBasicMaterial({ map: dig[0] })); base.position.set(sx * cw * 0.56, cy, zf); g.add(base);
+    // aba que vira (metade de cima caindo sobre o número novo)
+    const piv = new THREE.Group(); piv.position.set(sx * cw * 0.56, cy, zf + 0.02); g.add(piv);
+    const aba = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch / 2), new THREE.MeshBasicMaterial({ map: dig[0].clone() })); aba.position.y = ch / 4; piv.add(aba);
+    aba.material.map.repeat.set(1, 0.5); aba.material.map.offset.set(0, 0.5); aba.material.map.needsUpdate = true;
+    return { base, piv, aba };
+  });
+  const anos = new THREE.Mesh(new THREE.PlaneGeometry(larg * 0.5, H * 0.1), new THREE.MeshBasicMaterial({ transparent: true, map: tex(400, 90, (x, w, h) => { x.fillStyle = "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(700, 62); x.fillText("ANOS", w / 2, h / 2 + 3); }) }));
+  anos.position.set(0, y0 - H * 0.2, zf); g.add(anos);
+  // linha do tempo
+  const lw = larg * 0.82, ly = y0 - H * 0.33;
+  caixa(g, lw, 0.12, 0.06, "#4a4e54", 0, ly, zf, 0.6);
+  const ench = new THREE.Group(); ench.position.set(-lw / 2, ly, zf + 0.02); g.add(ench);
+  const barra = caixa(ench, lw, 0.14, 0.06, LIMA, lw / 2, 0, 0, 0.4);
+  const marca = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), MAT("#ffffff", 0.3)); marca.position.set(-lw / 2, ly, zf + 0.06); g.add(marca);
+  const rot = new THREE.Mesh(new THREE.PlaneGeometry(lw * 1.12, H * 0.08), new THREE.MeshBasicMaterial({ transparent: true, map: tex(800, 70, (x, w, h) => { x.fillStyle = "#c8ccd2"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(700, 40); for (let k = 0; k <= 4; k++) x.fillText(String(de + k * (ate - de) / 4), w * (0.054 + k * 0.223), h / 2); }) }));
+  rot.position.set(0, ly - 0.24, zf); g.add(rot);
+  const mostra = (c, n, flip) => {
+    c.base.material.map = dig[n]; // número novo embaixo
+    const velho = flip > 0 ? (n + 9) % 10 : n; // a aba de cima ainda mostra o número velho caindo
+    c.aba.material.map.image = dig[flip > 0 ? velho : n].image; c.aba.material.map.needsUpdate = true;
+    c.piv.rotation.x = flip > 0 ? (1 - flip) * 1.5 : 0; // flip: 1 → aba reta (número velho), 0 → caiu para a frente
+    c.piv.visible = flip > 0;
+  };
+  g.userData.progresso = (u) => {
+    const a = de + (ate - de) * u, n = Math.min(ate, Math.floor(a + 1e-6));
+    const fr = a - n, fl = u > 0 && u < 1 && fr < 0.45 && n > de ? 1 - fr / 0.45 : 0;
+    const dez = Math.floor(n / 10), un = n % 10;
+    const mudouDez = un === 0 && fl > 0;
+    mostra(cartoes[0], dez % 10, mudouDez ? fl : 0);
+    mostra(cartoes[1], un, fl);
+    ench.scale.x = Math.max(0.0001, u); marca.position.x = -lw / 2 + lw * u;
+  };
+  g.userData.progresso(0);
+  return sombra(g);
+}
+registrarObjetos({ bengala: (p) => bengala(p), placar_idade: (p) => placarIdade(p) });
+// banco de praça: ripas de madeira no assento e no encosto, pés de ferro
+function bancoPraca({ larg = 3.2, cor = "#b8743e" } = {}) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 4; i++) caixa(g, larg, 0.1, 0.22, i % 2 ? cor : escurece(cor, 0.9), 0, 1.0, -0.36 + i * 0.25, 0.7); // assento
+  for (let i = 0; i < 3; i++) { const r = caixa(g, larg, 0.22, 0.08, i % 2 ? cor : escurece(cor, 0.9), 0, 1.35 + i * 0.3, -0.55 - i * 0.04, 0.7); r.rotation.x = -0.15; } // encosto
+  for (const sx of [-1, 1]) { const x = sx * (larg / 2 - 0.25);
+    caixa(g, 0.1, 1.0, 0.1, "#2e3136", x, 0.5, 0.35, 0.4); caixa(g, 0.1, 2.05, 0.1, "#2e3136", x, 1.02, -0.5, 0.4); caixa(g, 0.1, 0.1, 1.0, "#2e3136", x, 0.92, -0.05, 0.4);
+    caixa(g, 0.1, 0.1, 0.9, "#2e3136", x, 1.25, -0.05, 0.4); } // pés e braços
+  return sombra(g);
+}
+// vaso grande com planta (folhas em cone)
+function vasoPlanta({ cor = "#d9cbb3", s = 1.3 } = {}) {
+  const g = new THREE.Group();
+  const v = new THREE.Mesh(new THREE.CylinderGeometry(0.55 * s, 0.42 * s, 1.0 * s, 18), MAT(cor, 0.7)); v.position.y = 0.5 * s; g.add(v);
+  const terra = new THREE.Mesh(new THREE.CylinderGeometry(0.5 * s, 0.5 * s, 0.05, 18), MAT("#5a3d26")); terra.position.y = 0.98 * s; g.add(terra);
+  for (let k = 0; k < 7; k++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.22 * s, 1.5 * s, 6), MAT(["#3f8f4a", "#4fa358", "#2f7d3d"][k % 3], 0.7)); f.position.set(Math.sin(k * 0.9) * 0.22 * s, 1.65 * s, Math.cos(k * 0.9) * 0.22 * s); f.rotation.set(Math.cos(k * 0.9) * 0.35, 0, -Math.sin(k * 0.9) * 0.35); g.add(f); }
+  return sombra(g);
+}
+registrarObjetos({ banco_praca: (p) => bancoPraca(p), vaso_planta: (p) => vasoPlanta(p) });

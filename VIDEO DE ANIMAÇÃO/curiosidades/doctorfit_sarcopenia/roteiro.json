@@ -69,17 +69,11 @@
    ],
    "objetos": [
     {
-     "tipo": "placa_troca",
+     "tipo": "placar_idade",
      "props": {
-      "topo": "IDADE",
-      "textos": [
-       "30",
-       "40",
-       "50",
-       "60",
-       "70"
-      ],
-      "largura": 2.4
+      "de": 30,
+      "ate": 70,
+      "larg": 2.6
      },
      "pos": [
       2.6,
@@ -97,7 +91,7 @@
      },
      "anim": [
       {
-       "tipo": "troca",
+       "tipo": "progresso",
        "em": "anos",
        "dur": 4.2
       }
@@ -573,6 +567,38 @@
       "porta": 3.6,
       "altPorta": 4.1
      }
+    },
+    {
+     "tipo": "banco_praca",
+     "pos": [
+      3.4,
+      0,
+      -2.2
+     ],
+     "rot": [
+      0,
+      -0.25,
+      0
+     ]
+    },
+    {
+     "tipo": "vaso_planta",
+     "pos": [
+      -3.4,
+      0,
+      -2.8
+     ]
+    },
+    {
+     "tipo": "vaso_planta",
+     "pos": [
+      1.6,
+      0,
+      -2.8
+     ],
+     "props": {
+      "s": 1.0
+     }
     }
    ],
    "titulo": {
@@ -603,19 +629,23 @@
      "acoes": [
       {
        "em": "inicio",
-       "pose": "parado"
+       "pose": "bengala"
       },
       {
        "em": "equilíbrio",
-       "pose": "confuso"
+       "pose": "esforco"
       },
       {
-       "em": "quedas",
-       "pose": "assustado"
+       "em": "risco",
+       "pose": "caido"
       }
      ],
      "cores": {
       "barba_branca": true
+     },
+     "queda": {
+      "em": "risco",
+      "dur": 0.75
      }
     }
    ],
@@ -634,17 +664,31 @@
      ]
     },
     {
+     "tipo": "bengala",
+     "pos": [
+      -2.35,
+      0,
+      1.95
+     ],
+     "lado": -1,
+     "sai": {
+      "modo": "tomba",
+      "em": "risco",
+      "dur": 0.6
+     }
+    },
+    {
      "tipo": "etiqueta",
      "props": {
       "texto": "⚠ RISCO DE QUEDA",
       "cor": "#d63a3a"
      },
      "pos": [
+      1.9,
       2.6,
-      1.6,
       1.4
      ],
-     "escala": 1.0,
+     "escala": 0.85,
      "entra": {
       "modo": "surge",
       "em": "quedas",
@@ -669,7 +713,7 @@
      "geral",
      "geral"
     ],
-    "margem": 0.9
+    "margem": 0.6
    }
   },
   {
@@ -1121,5 +1165,6 @@
   }
  ],
  "grama": "lisa",
- "camera_estavel": true
+ "camera_estavel": true,
+ "sem_desfoque": true
 }

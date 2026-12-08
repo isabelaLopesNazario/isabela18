@@ -86,6 +86,8 @@ export const POSES = {
   aponta:    { bE: [0, -0.18], bD: [0, 1.4], cab: [0, 0.25], boca: "aberta", olhos: 1, salto: 0 },
   explica:   { bE: [-0.7, -0.35], bD: [-0.7, 0.35], cab: [0, 0], boca: "aberta", olhos: 1, salto: 0 },
   acena:     { bE: [0, -0.12], bD: [0, 2.6], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, aceno: 1 },
+  bengala:   { bE: [0.05, -0.12], bD: [-0.25, 0.42], cab: [0.12, 0], boca: "sorriso", olhos: 1, salto: 0, sob: 0.1 }, // apoiado na bengala
+  caido:     { bE: [0.75, -0.5], bD: [0.75, 0.5], cab: [-0.12, 0], boca: "o", olhos: 1.3, salto: 0, sob: 0.3 }, // sentado no chão depois da queda, mãos apoiadas atrás
   assustado: { bE: [-0.3, -2.4], bD: [-0.3, 2.4], cab: [-0.1, 0], boca: "o", olhos: 1.4, salto: 0.35, sob: 0.2, palp: -0.3 },
   pensando:  { bE: [0, -0.15], bD: [-2.1, 0.55], cab: [0.18, -0.25], boca: "preocupado", olhos: 1, salto: 0, sob: 0.3, palp: 0.25 },
   comemora:  { bE: [0, -2.8], bD: [0, 2.8], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.5, pulo: 1, sob: -0.15 },
