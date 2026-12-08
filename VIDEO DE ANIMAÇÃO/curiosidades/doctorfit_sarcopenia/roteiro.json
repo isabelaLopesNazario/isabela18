@@ -138,7 +138,10 @@
        "em": "acelera",
        "pose": "aponta"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     }
    ],
    "objetos": [
@@ -251,7 +254,10 @@
        "em": "inicio",
        "pose": "pensando"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     }
    ],
    "objetos": [
@@ -404,7 +410,10 @@
        "mais": 6.1,
        "pose": "cansado"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     }
    ],
    "objetos": [
@@ -495,7 +504,10 @@
        "em": "inicio",
        "pose": "esforco"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     }
    ],
    "objetos": [
@@ -561,7 +573,10 @@
        "em": "quedas",
        "pose": "assustado"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     }
    ],
    "objetos": [
@@ -643,7 +658,10 @@
        "em": "idade",
        "pose": "comemora"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     },
     {
      "tipo": "professor",
@@ -707,7 +725,10 @@
        "em": "musculação",
        "pose": "comemora"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     }
    ],
    "objetos": [
@@ -825,7 +846,10 @@
        "em": "autonomia",
        "pose": "comemora"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     },
     {
      "tipo": "professor",
@@ -975,7 +999,10 @@
        "em": "inicio",
        "pose": "acena"
       }
-     ]
+     ],
+     "cores": {
+      "barba_branca": true
+     }
     },
     {
      "tipo": "professor",
