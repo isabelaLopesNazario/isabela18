@@ -69,20 +69,18 @@
    ],
    "objetos": [
     {
-     "tipo": "placar_idade",
+     "tipo": "linha_idades",
      "props": {
-      "de": 30,
-      "ate": 70,
-      "larg": 2.6
+      "larg": 3.4
      },
      "pos": [
-      2.6,
+      1.7,
       0,
-      -0.4
+      -0.6
      ],
      "rot": [
       0,
-      -0.3,
+      -0.15,
       0
      ],
      "entra": {
@@ -95,7 +93,8 @@
        "em": "anos",
        "dur": 4.2
       }
-     ]
+     ],
+     "escala": 1.25
     }
    ],
    "titulo": {
@@ -109,7 +108,8 @@
      "geral",
      "geral"
     ],
-    "margem": 1.1
+    "margem": 0.95,
+    "frontal": true
    },
    "dur_min": 7.0
   },
