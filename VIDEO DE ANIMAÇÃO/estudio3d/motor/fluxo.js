@@ -1377,3 +1377,79 @@ registrarCenarios({
     pendente(g, 6, -2, 9.6);
   }, "#efe0cc"),
 });
+// fachada da DoctorFit (a partir da foto da usuária): cortina de vidro em cima, placa grafite com a logo,
+// vão aberto com moldura bronze; dentro, grama verde com faixas brancas, parede preta com a frase em lima,
+// parede lima no fundo, balcão de atendimento, tapete preto com bosu, kettlebell e halteres
+function canvasTex(w, h, desenho) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); desenho(x, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
+}
+function fachadaDoctorfit({ larg = 9.4, vao = 8.0, altVao = 5.2, faixa = 3.4, vidro = 3.0, prof = 9 } = {}) {
+  const g = new THREE.Group(), fz = prof / 2, e = 0.25, LIMA = "#b8e000", GRAF = "#45484c";
+  const F = (p, s, it = "") => `${it}${p} ${s}px Poppins, "Arial Black", Arial, sans-serif`;
+  const yF = altVao + 0.35, alt = yF + faixa + vidro;
+  // --- interior (caixa oca) ---
+  caixa(g, larg - 0.2, 0.06, prof, "#2f9e3c", 0, 0.03, 0, 0.95); // grama sintética
+  for (const lx of [-0.9, 1.3]) caixa(g, 0.12, 0.02, prof - 0.4, "#f4f4f0", lx, 0.07, 0, 0.6); // faixas brancas
+  for (let k = 0; k < 8; k++) caixa(g, 0.75, 0.025, 0.06, "#f2c400", 0.2, 0.075, fz - 0.9 - k * 0.75, 0.5); // escada de agilidade
+  for (const sx of [-0.38, 0.38]) caixa(g, 0.04, 0.025, 6, "#111111", 0.2 + sx, 0.073, fz - 3.5, 0.5);
+  caixa(g, larg, yF + faixa, e, "#d9f53a", 0, (yF + faixa) / 2, -fz, 0.8); // fundo lima
+  // parede esquerda preta, com a frase e duas faixas lima
+  const pe = caixa(g, e, altVao + 0.4, prof, "#1d1e1d", -larg / 2 + 0.6, (altVao + 0.4) / 2, 0, 0.85);
+  const frase = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.4), new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.6, map: canvasTex(920, 480, (x) => {
+    x.fillStyle = LIMA; x.textBaseline = "top"; x.textAlign = "left";
+    [["SEJA MAIS ", "FORTE"], ["QUE ", "SUA MELHOR"], ["", "DESCULPA"]].forEach(([a, b], i) => { x.font = F(600, 118); x.fillText(a, 10, 10 + i * 152); const w = x.measureText(a).width; x.font = F(800, 118); x.fillText(b, 10 + w, 10 + i * 152); });
+  }) }));
+  frase.rotation.y = Math.PI / 2; frase.position.set(-larg / 2 + 0.6 + e / 2 + 0.01, 3.6, -0.6); g.add(frase);
+  for (const yy of [1.55, 1.85]) { const s = caixa(g, 0.02, 0.14, prof - 0.4, LIMA, -larg / 2 + 0.6 + e / 2 + 0.01, yy, 0, 0.6); }
+  caixa(g, e, altVao + 0.4, prof, "#ecedee", larg / 2 - 0.6, (altVao + 0.4) / 2, 0, 0.85); // parede direita clara
+  caixa(g, larg, e, prof, "#f4f5f6", 0, altVao + 0.4, 0, 0.8); // teto
+  const luz = new THREE.Mesh(new THREE.PlaneGeometry(larg - 2, prof - 1), new THREE.MeshBasicMaterial({ color: "#fdfdf8" })); luz.rotation.x = Math.PI / 2; luz.position.set(0, altVao + 0.27, 0); g.add(luz);
+  caixa(g, 0.08, 0.08, prof - 1.5, "#1a1a1a", -2.2, altVao + 0.22, 0, 0.5); // trilho de spots
+  for (let k = 0; k < 6; k++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.32, 12), MAT("#151515", 0.4)); s.position.set(-2.2, altVao + 0.02, fz - 1.2 - k * 1.3); s.rotation.x = 0.4; g.add(s); }
+  // balcão de atendimento (cinza) com o nome
+  const bx = -larg / 2 + 1.9, bz = fz - 1.6;
+  caixa(g, 2.1, 2.1, 1.0, "#5c6066", bx, 1.05, bz, 0.7);
+  const bt = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.62), new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.6, map: canvasTex(640, 200, (x) => {
+    x.textAlign = "center"; x.textBaseline = "middle"; x.font = F(800, 62, "italic "); x.fillStyle = "#ffffff"; x.fillText("ATENDIMENTO", 320, 55); x.fillStyle = LIMA; x.fillText("DOCTORFIT", 320, 140);
+  }) })); bt.position.set(bx, 1.55, bz + 0.51); g.add(bt);
+  caixa(g, 1.1, 0.9, 0.9, "#c8955a", bx + 0.6, 0.45, bz - 1.6, 0.8); // caixote de madeira
+  // tapete preto com bosu, kettlebell e halteres; rack no fundo
+  caixa(g, 2.6, 0.05, 4.2, "#222326", 2.6, 0.08, fz - 3.2, 0.9);
+  const bosu = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), MAT("#2f7fe0", 0.4)); bosu.position.set(2.5, 0.1, fz - 4.0); g.add(bosu);
+  caixa(g, 1.3, 0.08, 1.3, "#222", 2.5, 0.12, fz - 4.0, 0.6);
+  const kb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), MAT("#1b1b1b", 0.5)); kb.position.set(2.7, 0.42, fz - 2.8); g.add(kb);
+  const al = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.05, 8, 16, Math.PI), MAT("#1b1b1b", 0.5)); al.position.set(2.7, 0.68, fz - 2.8); g.add(al);
+  for (const dz of [0, 0.5]) { caixa(g, 0.5, 0.08, 0.08, "#333", 3.2, 0.3, fz - 1.7 - dz, 0.5); for (const sx of [-0.25, 0.25]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.14, 14), MAT("#1b1b1b", 0.5)); p.rotation.z = Math.PI / 2; p.position.set(3.2 + sx, 0.3, fz - 1.7 - dz); g.add(p); } }
+  for (const sx of [-1, 1]) caixa(g, 0.14, 3.6, 0.14, "#2a2a2a", 2.4 + sx * 0.9, 1.8, -fz + 1.2, 0.5); // rack
+  caixa(g, 2.0, 0.12, 0.12, "#2a2a2a", 2.4, 3.5, -fz + 1.2, 0.5);
+  // halteres no suporte, junto à parede preta
+  caixa(g, 0.5, 0.8, 1.6, "#2a2a2a", -larg / 2 + 1.1, 0.4, -1.0, 0.6);
+  // --- frente ---
+  const vidroM = new THREE.MeshStandardMaterial({ color: "#9cc3dd", roughness: 0.1, metalness: 0.3 });
+  for (const sx of [-1, 1]) caixa(g, (larg - vao) / 2, yF, e, GRAF, sx * (vao / 2 + (larg - vao) / 4), yF / 2, fz - e / 2, 0.7); // pilares
+  caixa(g, larg, 0.35, e, GRAF, 0, altVao + 0.175, fz - e / 2, 0.7);
+  for (const [w, h, x, y] of [[vao + 0.3, 0.18, 0, altVao + 0.09], [0.18, altVao, -vao / 2 - 0.09, altVao / 2], [0.18, altVao, vao / 2 + 0.09, altVao / 2]]) caixa(g, w, h, 0.35, "#8a7656", x, y, fz, 0.35); // moldura bronze
+  // placa grafite em dois painéis, com a logo e os textos
+  caixa(g, larg + 0.2, faixa, 0.4, GRAF, 0, yF + faixa / 2, fz, 0.6);
+  caixa(g, 0.05, faixa, 0.42, "#2c2e31", 0.6, yF + faixa / 2, fz, 0.6);
+  const lw = larg * 0.66, lh = lw * 148 / 586, logo = new THREE.TextureLoader().load("motor/lib/logo_doctorfit.png"); logo.colorSpace = THREE.SRGBColorSpace; logo.anisotropy = 16;
+  const ly = yF + faixa * 0.64;
+  const sLogo = new THREE.Mesh(new THREE.PlaneGeometry(lw, lh), new THREE.MeshBasicMaterial({ map: logo, transparent: true, color: "#1f2022" })); sLogo.position.set(0.3 + 0.07, ly - 0.07, fz + 0.21); g.add(sLogo); // sombra da letra (relevo)
+  const fLogo = new THREE.Mesh(new THREE.PlaneGeometry(lw, lh), new THREE.MeshBasicMaterial({ map: logo, transparent: true })); fLogo.position.set(0.3, ly, fz + 0.26); g.add(fLogo);
+  const txt = new THREE.Mesh(new THREE.PlaneGeometry(larg, faixa * 0.42), new THREE.MeshBasicMaterial({ transparent: true, map: canvasTex(1440, Math.round(1440 * faixa * 0.42 / larg), (x, w, h) => {
+    x.textBaseline = "middle"; x.font = F(800, 62, "italic "); x.fillStyle = LIMA; x.textAlign = "left";
+    x.fillText("TREINAMENTO", 70, h * 0.36); x.fillText("PERSONALIZADO", 70, h * 0.72);
+    x.textAlign = "right"; x.fillStyle = "#ffffff"; x.fillText("AGENDE SUA AULA", w - 70, h * 0.3); x.fillStyle = LIMA; x.fillText("(48) 99169-6941", w - 70, h * 0.68);
+  }) })); txt.position.set(0, yF + faixa * 0.23, fz + 0.21); g.add(txt);
+  // cortina de vidro em cima, com montantes
+  caixa(g, larg, vidro, 0.3, "#3b4f60", 0, yF + faixa + vidro / 2, fz - 0.1, 0.3).material = vidroM;
+  for (let i = 0; i <= 4; i++) caixa(g, 0.1, vidro, 0.36, "#2a2c2f", -larg / 2 + i * larg / 4, yF + faixa + vidro / 2, fz - 0.05, 0.4);
+  caixa(g, larg, 0.1, 0.36, "#2a2c2f", 0, yF + faixa + vidro * 0.55, fz - 0.05, 0.4);
+  caixa(g, larg, 0.2, 0.4, "#2a2c2f", 0, alt, fz - 0.05, 0.4);
+  for (const sx of [-1, 1]) caixa(g, e, alt, prof, GRAF, sx * (larg / 2 - e / 2), alt / 2, 0, 0.7); // laterais
+  // degrau / calçada de entrada
+  caixa(g, larg + 1, 0.14, 1.2, "#c9c4ba", 0, 0.07, fz + 0.6, 0.9);
+  return sombra(g);
+}
+registrarObjetos({ fachada_doctorfit: (p) => fachadaDoctorfit(p) });

@@ -1064,20 +1064,14 @@
    ],
    "objetos": [
     {
-     "tipo": "sede_vidro",
-     "props": {
-      "nome": "DOCTORFIT",
-      "cor": "#1d201c",
-      "moldura": "#ccf200",
-      "placa": "#141613",
-      "tinta": "#ccf200"
-     },
+     "tipo": "fachada_doctorfit",
+     "props": {},
      "pos": [
       0,
       0,
-      -3.2
+      -4.0
      ],
-     "escala": 1.6,
+     "escala": 1.0,
      "entra": {
       "modo": "sobe",
       "em": "inicio"
@@ -1119,7 +1113,9 @@
      "geral",
      "geral"
     ],
-    "margem": 1.4
+    "margem": 1.1,
+    "frontal": true,
+    "sobe": -1.8
    }
   }
  ],
