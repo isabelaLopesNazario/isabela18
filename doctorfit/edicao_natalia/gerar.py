@@ -12,8 +12,11 @@ def palavras(n):
     d = json.load(open(AQUI / f"../trabalho/natalia/t{n}/transcript.json")); return d["words"] if isinstance(d, dict) else d
 # palavras no tempo do vídeo montado (cada trecho transcrito separado: palavras.py)
 PAL = json.load(open(AQUI / "assets/palavras.json"))
-CORRIGE = {"Dr.": "Doctor", "Dr": "Doctor", "Fit": "Fit", "Fit.": "Fit.", "hemografia": "mamografia", "Edo": "Edu", "Renã": "Renan", "Eaí,": "E aí,", "Eaí": "E aí", "Ea": "E a", "Fittin": "Fit", "Eeu": "E eu"}
-for p in PAL: p["txt"] = CORRIGE.get(p["txt"], p["txt"])
+CORRIGE = {"Dr.": "Doctor", "Dr": "Doctor", "Fit": "Fit", "Fit.": "Fit.", "hemografia": "mamografia", "Edo": "Edu", "Renã": "Renan", "Eaí,": "E aí,", "Eaí": "E aí", "Ea": "E a", "Fittin": "Fit", "Eeu": "E eu", "Eeles": "e eles", "Eter": "E ter", "Dr.Fit.": "Doctor Fit.", "FIT.": "Fit.", "venham.": "venham!",
+            "importante?": "importante", "Se": "se", "Estava": "Eu estava"}
+for k, p in enumerate(PAL):
+    if p["txt"] == "A" and k and PAL[k - 1]["txt"] == "importante?": p["txt"] = "a"   # "o quanto é importante a gente estar..."
+    p["txt"] = CORRIGE.get(p["txt"], p["txt"])
 
 DESTAQUES = []
 
@@ -49,10 +52,10 @@ for k, g in enumerate(grupos):
 H, A = [], []
 def a(js): A.append("  " + js)
 # cenas dela treinando (vídeos enviados depois) por cima da fala, a voz continua; entram e saem com dissolvência curta
-COB = [("cadeira", 111.9, 3.9, "quais movimentos eu já podia executar"),
-       ("afundo", 127.9, 4.4, "eu sou forte, eu consigo"),
-       ("agacha", 132.4, 4.4, "me movimentar, superar isso"),
-       ("parede", 140.8, 4.4, "de se manter em movimento")]
+COB = [("agacha", 56.0, 4.4, "super dinâmico, com movimentos... toda essa força"),
+       ("cadeira", 88.4, 3.9, "quais os movimentos eu já podia executar"),
+       ("afundo", 103.6, 4.4, "eu sou forte, eu consigo"),
+       ("parede", 108.3, 4.4, "me movimentar, superar isso")]
 for k, (nome, t0, d, _) in enumerate(COB):
     H.append(f'<video id="cb{k}" class="clip cob" src="assets/treino/{nome}.mp4" data-start="{t0}" data-duration="{d}" data-track-index="{10 + k}" muted playsinline></video>')
     a(f'tl.fromTo("#cb{k}", {{opacity:0}}, {{opacity:1, duration:0.35, ease:"sine.inOut"}}, {t0});')

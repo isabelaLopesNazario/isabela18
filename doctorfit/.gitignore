@@ -13,3 +13,4 @@ bruto/natalia_treino/*.mov
 edicao_natalia/assets/treino/
 edicao_natalia/.render*.hf-transaction-*/
 edicao_natalia/render*.mp4
+__pycache__/
