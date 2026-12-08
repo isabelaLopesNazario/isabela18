@@ -366,7 +366,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   if ((P.envelhece && P.barba_idade !== false) || P.barba_branca) {
     MBarba = M(P.barba_branca ? "#fafaf7" : P.cabelo, 0.85); barbaG = new THREE.Group(); cab.add(barbaG);
     // só bigode (a usuária preferiu sem barba): duas metades levemente caídas
-    for (const sx of [-1, 1]) { const bg = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.2, 4, 10), MBarba); bg.rotation.z = Math.PI / 2 + sx * 0.28; bg.position.set(0.03 + sx * 0.13, -0.2, 0.975); barbaG.add(bg); }
+    { const bg = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.24, 4, 10), MBarba); bg.rotation.z = Math.PI / 2; bg.scale.z = 0.6; bg.position.set(0.03, -0.205, 0.985); barbaG.add(bg); } // traço fino, minimalista
     barbaG.visible = !!P.barba_branca && !P.envelhece;
   }
   // envelhecer(u): 0 = como foi criado, 1 = idoso (cabelo e sobrancelhas brancos, óculos, tronco curvado para a frente a partir do quadril)
