@@ -74,7 +74,8 @@ function aplicarToon(obj, rim, lista) {
 }
 
 // ------------------------------------------------------------------ desfoque do fundo (2 passadas, 1/4 da resolução)
-const BW = Math.round(W / 4), BH = Math.round(H / 4);
+const FUNDO_DIV = R.camera_estavel ? 2 : 4; // fundo em meia resolução quando estável: linhas finas do chão não cintilam
+const BW = Math.round(W / FUNDO_DIV), BH = Math.round(H / FUNDO_DIV);
 const rtA = new THREE.WebGLRenderTarget(BW, BH), rtB = new THREE.WebGLRenderTarget(BW, BH);
 const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const blurMat = new THREE.ShaderMaterial({
@@ -176,7 +177,7 @@ function montarCena(C, ci) {
     const grupo = new THREE.Group();
     const obj = criarObjeto(o.tipo, o.props || {});
     grupo.add(obj);
-    const ehFundo = o.fora || o.fundo;
+    const ehFundo = (o.fora && !o.nitido) || o.fundo; // "nitido": fora do enquadramento, mas desenhado nítido (não vai para o fundo desfocado)
     if (PH && !ehFundo && o.contorno !== false) contornar(obj, 0.03);
     aplicarToon(obj, !ehFundo, ehFundo ? null : fgMats);
     (ehFundo ? fundo : scene).add(grupo);
@@ -390,10 +391,12 @@ function poseDoPlano(S, P, t, comSoco = true) {
   // movimento contínuo: aproxima, gira e sobe um pouco ao longo do plano + "soco" leve no corte
   let giro = -P.lado * 0.22 * (u - 0.5);
   if (S.C.camera?.frontal) { ang = 0; giro *= 0.2; } // câmera de frente e centralizada (nada cortado nas bordas)
-  const dolly = VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
-  const soco = comSoco ? (1 - ease((t - P.t0) / 0.35)) * 0.05 : 0;
+  const EST = !!R.camera_estavel; // câmera estável: sem giro, sem "soco" no corte, sem subir; só uma aproximação bem lenta
+  if (EST) giro = 0;
+  const dolly = EST ? 1.06 - 0.04 * u : VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
+  const soco = comSoco && !EST ? (1 - ease((t - P.t0) / 0.35)) * 0.05 : 0;
   const dd = dist * (dolly + soco);
-  return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (u - 0.5) * dist * 0.04, alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };
+  return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (EST ? 0 : (u - 0.5) * dist * 0.04), alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };
 }
 // troca de plano dentro da cena: com "voo", a câmera desliza do plano anterior para o novo (sem pulo seco)
 const TROCA = 2.0;
@@ -528,7 +531,7 @@ function renderAt(t) {
   S.fundo.visible = true; S.scene.background = S.ceu;
   renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
   const forcaDe = (P) => MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : VIVO ? (P.tipo === "geral" ? 0.25 : 0.8) : P.tipo === "geral" ? 0.8 : 1.6;
-  const forca = P.mistura ? forcaDe(P.mistura.ant) + (forcaDe(P) - forcaDe(P.mistura.ant)) * P.mistura.e : forcaDe(P); // maquete: a cidade aparece nítida no plano geral
+  const forca0 = P.mistura ? forcaDe(P.mistura.ant) + (forcaDe(P) - forcaDe(P.mistura.ant)) * P.mistura.e : forcaDe(P), forca = forca0 * 4 / FUNDO_DIV; // maquete: a cidade aparece nítida no plano geral
   for (let i = 0; i < 2; i++) {
     blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(forca / BW, 0); passar(blurMat, rtB);
     blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(0, forca / BH); passar(blurMat, rtA);

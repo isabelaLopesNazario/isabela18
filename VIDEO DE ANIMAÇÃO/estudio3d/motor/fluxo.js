@@ -1151,8 +1151,8 @@ function mercado({ nome = "MERCADO", cor = "#2f8f4e", larg = 10, alt = 5.4, prof
   const vidroM = new THREE.MeshStandardMaterial({ color: "#9cc8e6", roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.45 });
   // casca: fundo, laterais, teto, piso de dentro
   caixa(g, larg, alt, e, "#f1ece2", 0, alt / 2, -fz + e / 2, 0.8);
-  for (const sx of [-1, 1]) caixa(g, e, alt, prof, cor, sx * (larg / 2 - e / 2), alt / 2, 0, 0.7);
-  caixa(g, larg, e, prof, "#e9e4da", 0, alt - e / 2, 0, 0.8);
+  for (const sx of [-1, 1]) caixa(g, e, alt, prof - 2 * e, cor, sx * (larg / 2 - e / 2), alt / 2, -e / 2, 0.7);
+  caixa(g, larg - 2 * e, e, prof - 2 * e, "#e9e4da", 0, alt - e / 2 - 0.01, -e / 2, 0.8); // recuados: nada coincide com a fachada (sem pisca)
   caixa(g, larg - 2 * e, 0.04, prof - e, "#e8e2d4", 0, 0.02, 0, 0.6);
   const luz = new THREE.Mesh(new THREE.PlaneGeometry(larg - 1, prof - 1), new THREE.MeshBasicMaterial({ color: "#fffbe8" })); luz.rotation.x = Math.PI / 2; luz.position.set(0, alt - e - 0.01, 0); g.add(luz);
   // prateleiras com produtos no fundo
@@ -1393,17 +1393,17 @@ function fachadaDoctorfit({ larg = 9.4, vao = 8.0, altVao = 5.2, faixa = 3.4, vi
   for (const lx of [-0.9, 1.3]) caixa(g, 0.12, 0.02, prof - 0.4, "#f4f4f0", lx, 0.07, 0, 0.6); // faixas brancas
   for (let k = 0; k < 8; k++) caixa(g, 0.75, 0.025, 0.06, "#f2c400", 0.2, 0.075, fz - 0.9 - k * 0.75, 0.5); // escada de agilidade
   for (const sx of [-0.38, 0.38]) caixa(g, 0.04, 0.025, 6, "#111111", 0.2 + sx, 0.073, fz - 3.5, 0.5);
-  caixa(g, larg, yF + faixa, e, "#d9f53a", 0, (yF + faixa) / 2, -fz, 0.8); // fundo lima
+  caixa(g, larg - 0.6, yF + faixa, e, "#d9f53a", 0, (yF + faixa) / 2, -fz, 0.8); // fundo lima
   // parede esquerda preta, com a frase e duas faixas lima
-  const pe = caixa(g, e, altVao + 0.4, prof, "#1d1e1d", -larg / 2 + 0.6, (altVao + 0.4) / 2, 0, 0.85);
+  const pe = caixa(g, e, altVao + 0.4, prof - 1, "#1d1e1d", -larg / 2 + 0.6, (altVao + 0.4) / 2, 0, 0.85);
   const frase = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.4), new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.6, map: canvasTex(920, 480, (x) => {
     x.fillStyle = LIMA; x.textBaseline = "top"; x.textAlign = "left";
     [["SEJA MAIS ", "FORTE"], ["QUE ", "SUA MELHOR"], ["", "DESCULPA"]].forEach(([a, b], i) => { x.font = F(600, 118); x.fillText(a, 10, 10 + i * 152); const w = x.measureText(a).width; x.font = F(800, 118); x.fillText(b, 10 + w, 10 + i * 152); });
   }) }));
   frase.rotation.y = Math.PI / 2; frase.position.set(-larg / 2 + 0.6 + e / 2 + 0.01, 3.6, -0.6); g.add(frase);
   for (const yy of [1.55, 1.85]) { const s = caixa(g, 0.02, 0.14, prof - 0.4, LIMA, -larg / 2 + 0.6 + e / 2 + 0.01, yy, 0, 0.6); }
-  caixa(g, e, altVao + 0.4, prof, "#ecedee", larg / 2 - 0.6, (altVao + 0.4) / 2, 0, 0.85); // parede direita clara
-  caixa(g, larg, e, prof, "#f4f5f6", 0, altVao + 0.4, 0, 0.8); // teto
+  caixa(g, e, altVao + 0.4, prof - 1, "#ecedee", larg / 2 - 0.6, (altVao + 0.4) / 2, 0, 0.85); // parede direita clara
+  caixa(g, larg - 2.2, e, prof - 1, "#f4f5f6", 0, altVao + 0.4, -0.5, 0.8); // teto (recuado da fachada)
   const luz = new THREE.Mesh(new THREE.PlaneGeometry(larg - 2, prof - 1), new THREE.MeshBasicMaterial({ color: "#fdfdf8" })); luz.rotation.x = Math.PI / 2; luz.position.set(0, altVao + 0.27, 0); g.add(luz);
   caixa(g, 0.08, 0.08, prof - 1.5, "#1a1a1a", -2.2, altVao + 0.22, 0, 0.5); // trilho de spots
   for (let k = 0; k < 6; k++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.32, 12), MAT("#151515", 0.4)); s.position.set(-2.2, altVao + 0.02, fz - 1.2 - k * 1.3); s.rotation.x = 0.4; g.add(s); }
@@ -1447,7 +1447,7 @@ function fachadaDoctorfit({ larg = 9.4, vao = 8.0, altVao = 5.2, faixa = 3.4, vi
   for (let i = 0; i <= 4; i++) caixa(g, 0.1, vidro, 0.36, "#2a2c2f", -larg / 2 + i * larg / 4, yF + faixa + vidro / 2, fz - 0.05, 0.4);
   caixa(g, larg, 0.1, 0.36, "#2a2c2f", 0, yF + faixa + vidro * 0.55, fz - 0.05, 0.4);
   caixa(g, larg, 0.2, 0.4, "#2a2c2f", 0, alt, fz - 0.05, 0.4);
-  for (const sx of [-1, 1]) caixa(g, e, alt, prof, GRAF, sx * (larg / 2 - e / 2), alt / 2, 0, 0.7); // laterais
+  for (const sx of [-1, 1]) caixa(g, e, alt, prof - 0.6, GRAF, sx * (larg / 2 - e / 2), alt / 2, -0.3, 0.7); // laterais (recuadas)
   // degrau / calçada de entrada
   caixa(g, larg + 1, 0.14, 1.2, "#c9c4ba", 0, 0.07, fz + 0.6, 0.9);
   return sombra(g);

@@ -476,7 +476,8 @@
       0
      ],
      "escala": 1,
-     "fora": true
+     "fora": true,
+     "nitido": true
     }
    ],
    "titulo": {
@@ -1119,5 +1120,6 @@
    }
   }
  ],
- "grama": "lisa"
+ "grama": "lisa",
+ "camera_estavel": true
 }
