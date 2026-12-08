@@ -8,13 +8,12 @@ AQUI = Path(__file__).parent; B = AQUI / "../bruto/mtb_angelina"; P = AQUI / "as
 FPS, BPM = 30, 118; BAT = 60 / BPM
 TRECHOS = [("WA0031", 5.5, 6, "abertura: ela vindo na trilha dupla (corta antes da câmera virar para o mato)"),
            ("WA0042", 1.6, 4, "ela chegando perto na estrada de terra"),
-           ("WA0028", 8.6, 4, "ela subindo a trilha (corta antes da câmera descer para o chão)"),
+           ("WA0028", 9.2, 3, "ela subindo a trilha (corta antes da câmera descer para o chão)"),
            ("WA0043", 4.0, 8, "ela subindo a estrada ao lado do marido"),
            ("WA0042", 3.65, 3, "ela passando de perto, só enquanto aparece inteira (depois de 5,2 s ela sai da tela)"),
-           ("WA0028", 5.2, 2, "ela na trilha com o morro"),
-           ("WA0031", 13.12, 2, "ela de perto na trilha (o arquivo tem uma emenda em 13,07 s)"),
+           ("WA0028", 5.6, 2, "ela na trilha com o morro"),
            ("WA0043", 22.8, 4, "o marido sorrindo (selfie), sem o começo com a câmera subindo"),
-           ("WA0042", 7.6, 10, "ela seguindo na estrada (fim)")]
+           ("WA0042", 8.6, 9, "ela seguindo na estrada (fim)")]
 PRE = "fps=30"
 COR = "eq=contrast=1.06:saturation=1.12:gamma=0.98"
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)

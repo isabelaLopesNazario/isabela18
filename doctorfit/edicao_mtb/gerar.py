@@ -28,7 +28,7 @@ sai("#ab", INI[1] - 0.3); a(f'tl.to("#som-topo", {{opacity:0, duration:0.8, ease
 # 2-4) números da prova (contadores)
 NUM = [(1, 29, "KM", "de trilha", "km"), (3, 480, "M", "de subida", "m"), (4, 143, "", "de pura garra", "tempo")]
 for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
-    t0 = INI[seg] + 0.4; t1 = (INI[seg + 1] - 0.1) if seg != 4 else INI[7] - 0.1   # 2h23 fica nos três cortes rápidos   # 2h23 fica nos dois últimos trechos
+    t0 = INI[seg] + 0.4; t1 = (INI[seg + 1] - 0.1) if seg != 4 else INI[6] - 0.1   # 2h23 fica nos três cortes rápidos   # 2h23 fica nos dois últimos trechos
     H.append(f'<div id="sb{k}" class="clip sombra-baixo" data-start="{INI[seg]}" data-duration="{round(t1 - INI[seg] + 0.6, 2)}" data-track-index="3"></div>')
     H.append(f'<div id="n{k}" class="clip cartao" data-start="{round(t0 - 0.1, 2)}" data-duration="{round(t1 - t0 + 0.6, 2)}" data-track-index="4">'
              f'<div class="rot">// A PROVA</div><div class="num"><span class="v" id="v{k}">0</span><span class="u">{uni}</span></div>'
@@ -39,12 +39,12 @@ for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
     a(f'(() => {{ const o = {{v:0}}; tl.to(o, {{v:{val}, duration:1.6, ease:"power1.inOut", onUpdate:() => {{ document.getElementById("v{k}").textContent = {fmt}; }}}}, {t0 + 0.2:.2f}); }})();')
     sai(f"#n{k}", t1 - 0.4); a(f'tl.to("#sb{k}", {{opacity:0, duration:0.6, ease:"sine.inOut"}}, {t1 - 0.2:.2f});')
 # selfie do marido (trecho 7)
-t0 = INI[7] + 0.3
-H.append(f'<div id="mar" class="clip bloco" style="top:1520px" data-start="{t0:.2f}" data-duration="{INI[8] - t0 + 0.2:.2f}" data-track-index="5">'
+t0 = INI[6] + 0.3
+H.append(f'<div id="mar" class="clip bloco" style="top:1520px" data-start="{t0:.2f}" data-duration="{INI[7] - t0 + 0.2:.2f}" data-track-index="5">'
          '<div class="rot">// PARCEIRO DE PROVA</div><div class="t1 m">Com quem mais apoia</div><div class="t2 m">sempre ao lado.</div></div>')
-entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[8] - 0.35)
-H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[7]}" data-duration="{INI[8] - INI[7] + 0.4:.2f}" data-track-index="3"></div>')
-a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[7]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[8] - 0.1:.2f});')
+entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[7] - 0.35)
+H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[6]}" data-duration="{INI[7] - INI[6] + 0.4:.2f}" data-track-index="3"></div>')
+a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[6]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[7] - 0.1:.2f});')
 # fotos
 TXT = {
  "medalhas": '<div class="rot">// NOSSA ALUNA</div><div class="t1">Ivone</div><div class="selo">5º LUGAR</div><div class="t2 m" style="margin-top:14px">na dupla mista amador</div>',
