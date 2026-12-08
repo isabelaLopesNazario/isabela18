@@ -31,7 +31,7 @@ for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
     t0 = INI[seg] + 0.4; t1 = (INI[seg + 1] - 0.1) if seg != 4 else INI[7] - 0.1   # 2h23 fica nos três cortes rápidos   # 2h23 fica nos dois últimos trechos
     H.append(f'<div id="sb{k}" class="clip sombra-baixo" data-start="{INI[seg]}" data-duration="{round(t1 - INI[seg] + 0.6, 2)}" data-track-index="3"></div>')
     H.append(f'<div id="n{k}" class="clip cartao" data-start="{round(t0 - 0.1, 2)}" data-duration="{round(t1 - t0 + 0.6, 2)}" data-track-index="4">'
-             f'<div class="rot">// A PROVA</div><div class="num"><span class="v" id="v{k}">0</span><span class="u">{uni}</span></div>'
+             f'<div class="num"><span class="v" id="v{k}">0</span><span class="u">{uni}</span></div>'
              f'<div class="txt">{txt}</div></div>')
     a(f'tl.fromTo("#sb{k}", {{opacity:0}}, {{opacity:1, duration:0.7, ease:"sine.inOut"}}, {INI[seg]:.2f});')
     entra(f"#n{k}", t0, 22, 0.9)
@@ -41,22 +41,22 @@ for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
 # selfie do marido (trecho 7)
 t0 = INI[7] + 0.4
 H.append(f'<div id="mar" class="clip bloco" style="top:1520px" data-start="{t0:.2f}" data-duration="{INI[8] - t0 + 0.2:.2f}" data-track-index="5">'
-         '<div class="rot">// PARCEIRO DE PROVA</div><div class="t1 m">Com quem mais apoia</div><div class="t2 m">sempre ao lado.</div></div>')
+         '<div class="t1 m">Com quem mais apoia</div><div class="t2 m">sempre ao lado.</div></div>')
 entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[8] - 0.35)
 H.append(f'<div id="sbm" class="clip sombra-baixo" data-start="{INI[7]}" data-duration="{INI[8] - INI[7] + 0.4:.2f}" data-track-index="3"></div>')
 a(f'tl.fromTo("#sbm", {{opacity:0}}, {{opacity:1, duration:0.6, ease:"sine.inOut"}}, {INI[7]:.2f}); tl.to("#sbm", {{opacity:0, duration:0.5}}, {INI[8] - 0.1:.2f});')
 # fotos
 TXT = {
- "medalhas": '<div class="rot">// NOSSA ALUNA</div><div class="t1">Ivone</div><div class="selo">5º LUGAR</div><div class="t2 m" style="margin-top:14px">na dupla mista amador</div>',
+ "medalhas": '<div class="t1">Ivone</div><div class="selo">5º LUGAR</div><div class="t2 m" style="margin-top:14px">na dupla mista amador</div>',
  "podio": '<div class="t1 m">O treino</div><div class="t2 m">virou pódio!</div>',
- "prof1": '<div class="rot">// DE VOLTA À DOCTORFIT</div><div class="t1 m">Da DoctorFit</div><div class="t2 m">para o pódio.</div>',
+ "prof1": '<div class="t1 m">Da DoctorFit</div><div class="t2 m">para o pódio.</div>',
  "prof2": '<div class="t1 m">Parabéns,</div><div class="t2">Ivone!</div><div class="sub">VOCÊ É INSPIRAÇÃO PARA TODOS NÓS</div>'}
 for k, (nome, t0, d) in enumerate(FOTOS):
     z = 10 + k
     if nome == "podio":   # foto inteira (horizontal 3:4) sobre fundo desfocado da mesma foto, aluna marcada
         H.append(f'<div id="f{k}" class="clip foto-box" style="z-index:{z}" data-start="{t0}" data-duration="{round(d, 2)}" data-track-index="{5 + k}">'
                  '<img class="fundo-desf" src="assets/podio.jpg"><img class="podio" src="assets/podio.jpg">'
-                                  f'<div class="bloco" style="top:80px">{TXT[nome]}</div></div>')
+                                  f'<div class="bloco centro" style="top:1650px">{TXT[nome]}</div></div>')
     else:
         pos = {"medalhas": "50% 40%", "prof1": "50% 35%", "prof2": "52% 40%"}[nome]
         H.append(f'<div id="f{k}" class="clip foto-box" style="z-index:{z}" data-start="{t0}" data-duration="{round(d, 2)}" data-track-index="{5 + k}">'
@@ -81,30 +81,31 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 .sombra-topo { position:absolute; left:0; right:0; top:0; height:900px; opacity:0;
   background:linear-gradient(180deg, rgba(8,9,8,.78) 0%, rgba(8,9,8,.5) 45%, rgba(8,9,8,0) 100%); }
 .sombra-baixo { position:absolute; left:0; right:0; bottom:0; height:900px; opacity:0;
-  background:linear-gradient(0deg, rgba(8,9,8,.85) 0%, rgba(8,9,8,.55) 45%, rgba(8,9,8,0) 100%); }
+  background:linear-gradient(0deg, rgba(8,9,8,.6) 0%, rgba(8,9,8,.3) 45%, rgba(8,9,8,0) 100%); }
 .bloco { position:absolute; left:110px; right:110px; }
 .rot { font-weight:600; font-size:26px; letter-spacing:.28em; color:#CCF200; margin-bottom:18px; opacity:0; }
 .t1 { font-family:Oswald, sans-serif; font-weight:700; text-transform:uppercase; font-size:118px; line-height:1.0; opacity:0;
   text-shadow:0 4px 24px rgba(0,0,0,.35); }
-.t2 { font-family:'Playfair Display', serif; font-style:italic; font-weight:700; font-size:118px; line-height:1.05; color:#CCF200; opacity:0;
+.t2 { font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:118px; line-height:1.05; color:#FFFFFF; opacity:0;
   text-shadow:0 4px 24px rgba(0,0,0,.35); }
-.t1.m { font-size:88px; } .t2.m { font-size:86px; }
+.t1.m { font-size:84px; } .t2.m { font-size:80px; }
+.bloco.centro { text-align:center; }
 .traco { width:110px; height:7px; border-radius:4px; background:#CCF200; margin:26px 0 22px; transform-origin:left center; }
 .sub { font-weight:500; font-size:30px; letter-spacing:.18em; color:rgba(248,248,248,.9); opacity:0; margin-top:14px; }
-.cartao { position:absolute; left:110px; bottom:420px; padding:34px 46px 38px; border-radius:28px; opacity:0;
-  background:rgba(20,22,18,.42); border:1.5px solid rgba(204,242,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.cartao { position:absolute; left:110px; bottom:430px; padding:20px 34px 24px; border-radius:22px; opacity:0;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.38); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
 .cartao .rot { opacity:1; margin-bottom:6px; }
 .num { display:flex; align-items:flex-end; gap:14px; }
-.num .v { font-family:Oswald, sans-serif; font-weight:700; font-size:190px; line-height:.95; color:#CCF200; }
-.num .u { font-family:Oswald, sans-serif; font-weight:700; font-size:70px; line-height:1; margin-bottom:20px; }
-.cartao .txt { font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:54px; margin-top:4px; }
+.num .v { font-family:Oswald, sans-serif; font-weight:700; font-size:128px; line-height:.95; color:#FFFFFF; text-shadow:0 2px 14px rgba(0,0,0,.35); }
+.num .u { font-family:Oswald, sans-serif; font-weight:700; font-size:48px; line-height:1; margin-bottom:14px; color:#CCF200; }
+.cartao .txt { font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:38px; margin-top:2px; text-shadow:0 2px 10px rgba(0,0,0,.4); }
 .foto-box { position:absolute; inset:0; opacity:0; overflow:hidden; background:#0c0c0c; }
 .foto { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:50% 40%; }
 .sombra-foto { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,9,8,0) 52%, rgba(8,9,8,.6) 66%, rgba(8,9,8,.9) 82%, rgba(8,9,8,.94) 100%); }
 .selo { display:inline-block; background:#CCF200; color:#0c0c0c; font-family:Oswald, sans-serif; font-weight:700; font-size:64px; padding:6px 26px 10px;
   border-radius:12px; margin-top:16px; opacity:0; }
 .fundo-desf { position:absolute; inset:-40px; width:1160px; height:2000px; object-fit:cover; filter:blur(36px) brightness(.45); }
-.podio { position:absolute; left:0; top:300px; width:1080px; height:1440px; object-fit:cover; transform-origin:75% 50%; }
+.podio { position:absolute; left:0; top:150px; width:1080px; height:1440px; object-fit:cover; transform-origin:75% 50%; }
 .anel { position:absolute; left:723px; top:896px; width:160px; height:160px; border-radius:50%; border:6px solid #CCF200; opacity:0;
   box-shadow:0 0 0 4px rgba(12,12,12,.35); }
 .linha { position:absolute; left:801px; top:1056px; width:4px; height:300px; background:#CCF200; transform-origin:top center; }
