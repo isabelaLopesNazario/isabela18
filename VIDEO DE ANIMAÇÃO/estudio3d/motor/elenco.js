@@ -131,7 +131,13 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   if (degrau) { // subir um degrau: a perna da frente levanta e apoia, a de trás empurra
     const lev = Math.sin(Math.PI * Math.min(1, degrau.u / 0.7));
     const emp = Math.sin(Math.PI * Math.max(0, (degrau.u - 0.35) / 0.65));
-    A.pernas[degrau.perna].rotation.x = -0.95 * lev; A.pernas[1 - degrau.perna].rotation.x = 0.35 * emp;
+    A.pernas[degrau.perna].rotation.x = -1.05 * lev; A.pernas[1 - degrau.perna].rotation.x = 0.3 * emp;
+    const jf = A.pernas[degrau.perna].userData.joelho, jt = A.pernas[1 - degrau.perna].userData.joelho;
+    if (jf) jf.rotation.x = 1.25 * lev; // joelho da frente dobra: o pé sobe e desce em cima do degrau
+    if (jt) jt.rotation.x = 0.55 * emp; // a de trás dobra ao sair do degrau de baixo
+  } else {
+    // andando: o joelho dobra quando a perna vai para trás e passa para a frente; parado, perna reta
+    A.pernas.forEach((pp, i) => { const j = pp.userData.joelho; if (!j) return; const ph = i ? -passo : passo; j.rotation.x = andando ? Math.max(0, ph) * amp * 1.3 + 0.06 : 0; });
   }
 
   const desdeAcao = t - tAtual;

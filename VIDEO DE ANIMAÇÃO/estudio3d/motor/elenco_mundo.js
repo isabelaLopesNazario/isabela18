@@ -168,9 +168,15 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   for (const sx of [-0.43, 0.43]) {
     const p = new THREE.Group(); p.position.set(sx, QUADRIL, 0);
     const corPerna = P.saia ? (P.meia || P.pele) : P.calca;
-    const m = new THREE.Mesh(RB(P.saia ? 0.5 : 0.66, PERNA - 0.25, P.saia ? 0.54 : 0.7, 0.32, 6, 0.25), M(corPerna)); m.position.y = -(PERNA - 0.25) / 2; p.add(m);
-    if (ROUPA !== "comum" && !P.saia) { const vinco = new THREE.Mesh(new THREE.BoxGeometry(0.03, PERNA - 0.4, 0.02), M(escurecer(P.calca, 0.75))); vinco.position.set(0, -(PERNA - 0.25) / 2, 0.36); p.add(vinco); }
-    const pe = new THREE.Mesh(RB(0.72, 0.34, 1.02, 0.3, 6, 0.16), M(P.sapato, 0.6)); pe.position.set(0, -(PERNA - 0.12), 0.14); p.add(pe);
+    // perna com joelho: coxa presa no quadril e canela (com o pé) num grupo "joelho" que dobra
+    const LP = PERNA - 0.25, L1 = LP * 0.5, wP = P.saia ? 0.5 : 0.66, dP = P.saia ? 0.54 : 0.7, matP = M(corPerna);
+    const coxa = new THREE.Mesh(RB(wP, L1 + 0.32, dP, 0.32, 6, 0.25), matP); coxa.position.y = -(L1 + 0.32) / 2 + 0.02; p.add(coxa);
+    const joelho = new THREE.Group(); joelho.position.y = -L1; p.add(joelho); p.userData.joelho = joelho;
+    const canela = new THREE.Mesh(RB(wP * 0.97, LP - L1 + 0.2, dP * 0.97, 0.31, 6, 0.25), matP); canela.position.y = -(LP - L1 + 0.2) / 2 + 0.2; joelho.add(canela);
+    if (ROUPA !== "comum" && !P.saia) { const vm = M(escurecer(P.calca, 0.75));
+      const v1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, L1 - 0.1, 0.02), vm); v1.position.set(0, -L1 / 2, 0.36); p.add(v1);
+      const v2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, LP - L1 - 0.15, 0.02), vm); v2.position.set(0, -(LP - L1) / 2, 0.36); joelho.add(v2); }
+    const pe = new THREE.Mesh(RB(0.72, 0.34, 1.02, 0.3, 6, 0.16), M(P.sapato, 0.6)); pe.position.set(0, -(PERNA - 0.12) + L1, 0.14); joelho.add(pe);
     g.add(p); pernas.push(p);
   }
   if (P.saia) { // saia social (lápis) até o joelho
