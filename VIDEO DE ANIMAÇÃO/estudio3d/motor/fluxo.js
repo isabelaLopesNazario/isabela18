@@ -130,7 +130,7 @@ function texGrama() {
     gr.addColorStop(0, tons[(i + 4) % tons.length]); gr.addColorStop(1, "rgba(60,120,40,0)");
     x.fillStyle = gr; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16;
   _texGrama = t; return t;
 }
 function texGramaLisa() {
@@ -142,7 +142,7 @@ function texGramaLisa() {
   for (let i = 0; i < 180; i++) { const r = 20 + rnd(i) * 60, cx = rnd(i + 1) * N, cy = rnd(i + 2) * N; const g2 = x.createRadialGradient(cx, cy, 0, cx, cy, r);
     g2.addColorStop(0, rnd(i + 3) < 0.5 ? "rgba(60,130,40,0.10)" : "rgba(190,230,130,0.12)"); g2.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g2; x.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
   for (let i = 0; i < 14000; i++) { const px = rnd(i * 3 + 11) * N, py = rnd(i * 3 + 12) * N; x.fillStyle = i % 2 ? "rgba(70,140,45,0.25)" : "rgba(200,240,150,0.25)"; x.fillRect(px, py, 1.5, 1.5); }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; return t;
 }
 function chaoGramado(tam = 500, rep = 90) {
   const t = texGrama().clone(); t.needsUpdate = true; t.repeat.set(rep, rep);
@@ -208,7 +208,7 @@ function texJanelas(cor, vidro = "#9fd0f0", moldura = "#ffffff") {
   x.fillStyle = vidro; x.fillRect(32, 36, 64, 54);
   x.fillStyle = "rgba(255,255,255,.45)"; x.beginPath(); x.moveTo(36, 86); x.lineTo(60, 40); x.lineTo(74, 40); x.lineTo(50, 86); x.fill();
   x.fillStyle = moldura; x.fillRect(62, 36, 4, 54);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16;
   cacheJanela.set(k, t); return t;
 }
 const ANDAR = 2.6, VAO = 2.4; // altura de um andar e largura de uma janela (bonecos têm ~2,6 de altura)
@@ -444,12 +444,12 @@ function texPiso(tipo) {
     x.fillStyle = "rgba(0,0,0,.15)"; x.fillRect(0, 0, 256, 2); x.fillRect(0, 0, 2, 256);
   } else if (tipo === "borracha") { // piso de academia: borracha cinza com pontinhos e juntas
     x.fillStyle = "#8a8f94"; x.fillRect(0, 0, 256, 256);
-    for (let k = 0; k < 1400; k++) { x.fillStyle = rnd(k) < 0.15 ? "rgba(204,242,0,.55)" : `rgba(${rnd(k) < 0.5 ? "60,62,66" : "200,204,208"},${0.25 + rnd(k + 5) * 0.3})`; x.fillRect(rnd(k + 1) * 256, rnd(k + 2) * 256, 2, 2); }
+    for (let k = 0; k < 520; k++) { x.fillStyle = rnd(k) < 0.15 ? "rgba(204,242,0,.28)" : `rgba(${rnd(k) < 0.5 ? "100,104,108" : "170,174,178"},${0.18 + rnd(k + 5) * 0.15})`; x.fillRect(rnd(k + 1) * 256, rnd(k + 2) * 256, 3, 3); } // pontinhos suaves (sem cintilar)
     x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(0, 0, 256, 3); x.fillRect(0, 0, 3, 256);
   } else if (tipo === "palco") {
     for (let i = 0; i < 8; i++) { x.fillStyle = ["#3b2a20", "#433024", "#36261d", "#47332a"][i % 4]; x.fillRect(0, i * 32, 256, 32); x.fillStyle = "rgba(0,0,0,.3)"; x.fillRect(0, i * 32, 256, 2); }
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; return t;
 }
 function piso(g, tipo, w = 44, d = 34, rep = 8) {
   const t = texPiso(tipo); t.repeat.set(rep, rep * d / w);
@@ -577,7 +577,7 @@ function texForro(estilo, cor) {
       x.fillStyle = gr; x.fillRect(i * 64 + 10, j * 64 + 10, 108, 44);
     }
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; return t;
 }
 function forro(g, nome) {
   const cfg = TETOS[nome] || { h: 11, cor: "#f3f1ec", estilo: "placas" };

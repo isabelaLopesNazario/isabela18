@@ -609,7 +609,7 @@ def final_marca(R, base, proj):
         W, H, seg = R.get("largura", 1080), R.get("altura", 1920), F.get("segura", 2.6)
         n = int(seg * 30)
         sh(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str((base / F["imagem"]).resolve()), "-vf",
-            f"scale={W * 2}:{H * 2},zoompan=z='1+0.04*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps=30,format=yuv420p",
+            (f"scale={W * 2}:{H * 2},zoompan=z='1+0.04*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps=30,format=yuv420p" if F.get("zoom") else f"scale={W}:{H},fps=30,format=yuv420p"),  # parada por padrão: o zoompan treme
             "-frames:v", str(n), "-c:v", "libx264", "-crf", "17", str(card)])
         return card
     src = (base / F["video"]).resolve()
