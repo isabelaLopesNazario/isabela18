@@ -2,27 +2,27 @@
  "inicios": [
   0.0,
   3.067,
+  5.1,
   7.133,
-  9.167,
-  13.233,
-  15.267,
-  16.267,
-  17.3,
-  19.333
+  11.2,
+  12.7,
+  13.733,
+  14.733,
+  16.767
  ],
- "total": 24.4,
+ "total": 21.867,
  "bat": 0.5084745762711864,
  "beats": [
   0,
   6,
+  10,
   14,
-  18,
-  26,
-  30,
-  32,
-  34,
-  38,
-  48
+  22,
+  25,
+  27,
+  29,
+  33,
+  43
  ],
  "trechos": [
   [
@@ -34,7 +34,7 @@
   [
    "WA0042",
    1.6,
-   8,
+   4,
    "ela chegando perto na estrada de terra"
   ],
   [
@@ -51,9 +51,9 @@
   ],
   [
    "WA0042",
-   5.7,
-   4,
-   "ela passando de perto"
+   3.65,
+   3,
+   "ela passando de perto, só enquanto aparece inteira (depois de 5,2 s ela sai da tela)"
   ],
   [
    "WA0028",
