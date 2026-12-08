@@ -304,6 +304,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const branco = new THREE.MeshStandardMaterial({ color: "#fbfbf8", roughness: 0.25 });
   const iris = M(P.iris || "#5b3a22", 0.3), preto = B(P.pupila || "#0e0e0e"), brilho = B("#ffffff");
   const corSob = P.cabelo === "#e8e8e8" ? "#bdbdbd" : escurecer(P.cabelo || "#2a1a10", 0.8);
+  const matsSob = [];
   for (const sx of [-0.33, 0.33]) {
     // olho mais contido: globo menor e achatado, embutido na cabeça; pálpebra e cílios acompanham o tamanho do olho
     const og = new THREE.Group(); og.position.set(sx, 0.12, 0.9); og.scale.setScalar(tamOlho); cab.add(og);
@@ -325,7 +326,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
         c.rotation.z = -lado * a; lw.parent.add(c);
       }
     }
-    const sob = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.24, 4, 10), M(corSob, 0.8));
+    const sob = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.24, 4, 10), M(corSob, 0.8)); matsSob.push(sob.material);
     sob.rotation.z = Math.PI / 2 + (sx < 0 ? 0.12 : -0.12); sob.position.set(sx, 0.47, 0.9);
     const sobG = new THREE.Group(); sobG.add(sob); sob.position.set(0, 0, 0); sobG.position.set(sx, 0.47, 0.9); sobG.rotation.z = sx < 0 ? 0.12 : -0.12; cab.add(sobG);
     olhos.push({ og, base: tamOlho, br, pu, sob: sobG, sx, sobY: 0.47, palp });
@@ -335,9 +336,12 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const bo = new THREE.Mesh(new THREE.CircleGeometry(0.15, 20), new THREE.MeshBasicMaterial({ color: "#f08b80", transparent: true, opacity: 0.32, depthWrite: false }));
     bo.position.set(sx, -0.2, 0.86); bo.lookAt(sx * 3, -0.6, 3.5); cab.add(bo);
   }
-  if (P.oculos) {
-    for (const sx of [-0.33, 0.33]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.04, 8, 28), B("#151515")); a.position.set(sx, 0.12, 1.0); cab.add(a); }
-    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.035, 0.035), B("#151515")); pt.position.set(0, 0.16, 1.03); cab.add(pt);
+  let oculosG = null;
+  if (P.oculos || P.envelhece) {
+    oculosG = new THREE.Group(); cab.add(oculosG);
+    for (const sx of [-0.33, 0.33]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.04, 8, 28), B("#151515")); a.position.set(sx, 0.12, 1.0); oculosG.add(a); }
+    const pt = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.035, 0.035), B("#151515")); pt.position.set(0, 0.16, 1.03); oculosG.add(pt);
+    if (!P.oculos) oculosG.visible = false;
   }
   if (P.bigode) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.38, 4, 8), B(P.cabelo)); b.rotation.z = Math.PI / 2; b.position.set(0, -0.22, 0.95); cab.add(b); }
   // bocas: sorriso, aberta (sorriso aberto com dentes e língua), triste, "o" (surpresa) e preocupado (boca torta)
@@ -357,5 +361,20 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   if (P.cabeca) cab.scale.setScalar(P.cabeca);
 
   g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; } });
-  return { g, corpo, cab, bracos, pernas, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
+  // envelhecer(u): 0 = como foi criado, 1 = idoso (cabelo e sobrancelhas brancos, óculos, tronco curvado para a frente a partir do quadril)
+  let envelhecer = null;
+  if (P.envelhece) {
+    const c0 = new THREE.Color(P.cabelo), c1 = new THREE.Color("#ececea"), s0 = new THREE.Color(corSob), s1 = new THREE.Color("#c4c4c4");
+    envelhecer = (u) => {
+      u = Math.min(1, Math.max(0, u));
+      const k = u * u * (3 - 2 * u);
+      MC.color.copy(c0).lerp(c1, Math.min(1, k * 1.15));
+      for (const m of matsSob) m.color.copy(s0).lerp(s1, k);
+      const ko = Math.min(1, Math.max(0, (u - 0.55) / 0.3)); oculosG.visible = ko > 0.01; oculosG.scale.setScalar(0.6 + 0.4 * ko);
+      const ang = 0.4 * Math.max(0, (u - 0.25) / 0.75) ** 1.2; // curva a partir dos 40
+      corpo.rotation.x = ang; corpo.position.set(0, BASE * (1 - Math.cos(ang)), -BASE * Math.sin(ang));
+      cab.rotation.x -= ang * 0.7; // a cabeça compensa e continua olhando para a frente
+    };
+  }
+  return { g, corpo, cab, bracos, pernas, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, envelhecer, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
 }

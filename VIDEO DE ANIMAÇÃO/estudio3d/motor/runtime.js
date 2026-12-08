@@ -424,6 +424,7 @@ function atualizarCamera(S, t) {
 function prepararCena(S, t) {
   for (const a of S.atores) {
     atualizarAtor(a.A, t, { acoes: a.def.acoes || [], andar: a.def.andar || [], olharPara: a.def.olhar || null, base: { x: a.def.pos?.[0] || 0, z: a.def.pos?.[1] || 0, rot: a.def.rot || 0, y: a.def.alt || 0 } });
+    if (a.A.envelhecer && a.def.envelhece) { const e = a.def.envelhece; a.A.envelhecer(e.de0 !== undefined && t < e.t ? e.de0 : (e.ate ?? 1) * Math.min(1, Math.max(0, (t - e.t) / (e.dur || 3))) + (e.de0 || 0) * (1 - Math.min(1, Math.max(0, (t - e.t) / (e.dur || 3))))); }
     const d = a.def; // aparece / some com um "pop" (troca de pessoa)
     let k = 1;
     if (d.surge != null) k = t < d.surge ? 0 : Math.min(1, back(Math.min(1, (t - d.surge) / 0.35)));

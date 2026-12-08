@@ -36,30 +36,31 @@
    "atores": [
     {
      "tipo": "adulto",
+     "cores": {
+      "camisa": "#6f8f5a",
+      "calca": "#3a3f4c"
+     },
      "pos": [
       -1.4,
       1.6
      ],
-     "rot": 0.3,
-     "some": "começa",
+     "rot": 0.85,
+     "envelhece": {
+      "em": "anos",
+      "dur": 4.2
+     },
      "acoes": [
       {
        "em": "inicio",
        "pose": "explica"
-      }
-     ]
-    },
-    {
-     "tipo": "vovo",
-     "pos": [
-      -1.4,
-      1.6
-     ],
-     "rot": 0.3,
-     "surge": "começa",
-     "acoes": [
+      },
       {
-       "em": "começa",
+       "em": "anos",
+       "mais": 2.2,
+       "pose": "parado"
+      },
+      {
+       "em": "músculo",
        "pose": "pensando"
       }
      ]
@@ -97,7 +98,7 @@
       {
        "tipo": "troca",
        "em": "anos",
-       "dur": 2.2
+       "dur": 4.2
       }
      ]
     }
@@ -114,7 +115,8 @@
      "geral"
     ],
     "margem": 1.1
-   }
+   },
+   "dur_min": 7.0
   },
   {
    "fala": "São de *3%* a *5%* a cada 10 anos. Depois dos *60,* a perda *acelera.*",

@@ -240,6 +240,9 @@ def resolver(R, toks, D):
                 t0 = quando(w.get("em"), c["t0"]) + w.get("mais", 0)
                 novo.append({"t0": t0, "t1": t0 + w.get("dur", 1.5), "de": w.get("de", a.get("pos", [0, 0])), "para": w["para"], "rotFinal": w.get("rotFinal", a.get("rot", 0)), **({"y0": w["alt_de"]} if "alt_de" in w else {}), **({"y1": w["alt_para"]} if "alt_para" in w else {}), **({"lento": True} if w.get("lento") else {})})
             a["andar"] = novo
+            if isinstance(a.get("envelhece"), dict):  # envelhecimento gradual: {"em": palavra, "mais", "dur"}
+                v = a["envelhece"]; v["t"] = round(quando(v.get("em"), c["t0"]) + v.get("mais", 0), 3)
+                a.setdefault("cores", {})["envelhece"] = True
             for chave in ("surge", "some"):  # ator que aparece/some (ex.: troca de pessoa no atendimento)
                 if chave in a:
                     v = a[chave] if isinstance(a[chave], dict) else {"em": a[chave]}
