@@ -11,7 +11,7 @@ TRECHOS = [("WA0031", 5.5, 6, "abertura: ela vindo na trilha dupla (corta antes 
            ("WA0028", 9.2, 3, "ela subindo a trilha (corta antes da câmera descer para o chão)"),
            ("WA0043", 4.0, 8, "ela subindo a estrada ao lado do marido"),
            ("WA0042", 3.65, 3, "ela passando de perto, só enquanto aparece inteira (depois de 5,2 s ela sai da tela)"),
-           ("WA0028", 5.6, 2, "ela na trilha com o morro"),
+           ("WA0028", 5.6, 3, "ela na trilha com o morro"),
            ("WA0043", 22.8, 4, "o marido sorrindo (selfie), sem o começo com a câmera subindo"),
            ("WA0042", 8.6, 9, "ela seguindo na estrada (fim)")]
 PRE = "fps=30"

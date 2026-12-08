@@ -28,7 +28,8 @@ sai("#ab", INI[1] - 0.3); a(f'tl.to("#som-topo", {{opacity:0, duration:0.8, ease
 # 2-4) números da prova (contadores)
 NUM = [(1, 29, "KM", "de trilha", "km"), (3, 480, "M", "de subida", "m"), (4, 143, "", "de pura garra", "tempo")]
 for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
-    t0 = INI[seg] + 0.4; t1 = (INI[seg + 1] - 0.1) if seg != 4 else INI[6] - 0.1   # 2h23 fica nos três cortes rápidos   # 2h23 fica nos dois últimos trechos
+    t0 = INI[seg] + 0.25; t1 = {1: INI[3], 3: INI[4], 4: INI[6]}[seg] - 0.1   # cada número fica mais tempo (29 km atravessa 2 trechos; 2h23 os 2 antes do marido)
+    dc = max(1.8, min(2.6, t1 - t0 - 1.0))   # contagem mais devagar (antes 1,6 s e passava rápido demais)
     H.append(f'<div id="sb{k}" class="clip sombra-baixo" data-start="{INI[seg]}" data-duration="{round(t1 - INI[seg] + 0.6, 2)}" data-track-index="3"></div>')
     H.append(f'<div id="n{k}" class="clip cartao" data-start="{round(t0 - 0.1, 2)}" data-duration="{round(t1 - t0 + 0.6, 2)}" data-track-index="4">'
              f'<div class="rot">// A PROVA</div><div class="num"><span class="v" id="v{k}">0</span><span class="u">{uni}</span></div>'
@@ -36,7 +37,7 @@ for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
     a(f'tl.fromTo("#sb{k}", {{opacity:0}}, {{opacity:1, duration:0.7, ease:"sine.inOut"}}, {INI[seg]:.2f});')
     entra(f"#n{k}", t0, 22, 0.9)
     fmt = "Math.floor(o.v/60) + 'h' + String(Math.round(o.v%60)).padStart(2,'0')" if tipo == "tempo" else "Math.round(o.v)"
-    a(f'(() => {{ const o = {{v:0}}; tl.to(o, {{v:{val}, duration:1.6, ease:"power1.inOut", onUpdate:() => {{ document.getElementById("v{k}").textContent = {fmt}; }}}}, {t0 + 0.2:.2f}); }})();')
+    a(f'(() => {{ const o = {{v:0}}; tl.to(o, {{v:{val}, duration:{dc:.2f}, ease:"power2.out", onUpdate:() => {{ document.getElementById("v{k}").textContent = {fmt}; }}}}, {t0 + 0.2:.2f}); }})();')
     sai(f"#n{k}", t1 - 0.4); a(f'tl.to("#sb{k}", {{opacity:0, duration:0.6, ease:"sine.inOut"}}, {t1 - 0.2:.2f});')
 # selfie do marido (trecho 7)
 t0 = INI[6] + 0.3
