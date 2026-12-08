@@ -21,7 +21,12 @@ html, body { width:1080px; height:1350px; background:#0C0C0C; overflow:hidden; }
   background:radial-gradient(circle, rgba(204,242,0,.30) 0%, rgba(204,242,0,.10) 45%, rgba(204,242,0,0) 70%); }
 .chao { position:absolute; right:40px; bottom:0; width:640px; height:90px; border-radius:50%;
   background:radial-gradient(ellipse, rgba(0,0,0,.65), rgba(0,0,0,0) 70%); }
-.angela { position:absolute; right:10px; bottom:0; height:1150px; filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)); }
+.angela { position:absolute; right:0; top:0; height:1350px; width:auto; filter:brightness(.92) contrast(1.04);
+  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 22%, #000 45%);
+          mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 22%, #000 45%); }   /* foto inteira, sem recorte, sumindo no fundo */
+.sombra { position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(12,12,12,.55) 0%, rgba(12,12,12,0) 18%, rgba(12,12,12,0) 80%, rgba(12,12,12,.6) 100%),
+             linear-gradient(90deg, rgba(12,12,12,.85) 0%, rgba(12,12,12,.35) 45%, rgba(12,12,12,0) 70%); }
 .col { position:absolute; left:80px; top:180px; width:470px; }
 .titulo .rot { margin-bottom:10px; }
 .titulo h1 { font-family:Oswald, sans-serif; font-weight:700; font-size:92px; line-height:1.1; text-transform:uppercase; }
@@ -48,10 +53,8 @@ html, body { width:1080px; height:1350px; background:#0C0C0C; overflow:hidden; }
   </svg>
   <div class="grao"></div>
   <div class="moldura"></div>
-  <div class="marca11">11</div>
-  <div class="brilho"></div>
-  <div class="chao"></div>
-  <img class="angela" src="angela_recorte.png" alt="">
+  <img class="angela" src="foto_angela.png" alt="">
+  <div class="sombra"></div>
   <div class="topo"><img src="logo.png" alt="DoctorFit"></div>
   <div class="col">
     <div class="titulo"><div class="rot">// TROFÉU DOCTORFIT</div><h1>Desafio<br>do mês<em>11</em></h1><div class="traco"></div></div>
