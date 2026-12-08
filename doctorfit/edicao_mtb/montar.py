@@ -1,5 +1,4 @@
-"""v2 aprovada pela cliente (cortes na batida); ajuste: cortar os finais em que a câmera desce.
-Vídeo DoctorFit: a aluna Ivone no 1º Desafio MTB Vila Mundéus (Angelina/SC, 06/12/2026), 5º lugar Amador dupla mista.
+"""Vídeo DoctorFit: a aluna Ivone no 1º Desafio MTB Vila Mundéus (Angelina/SC, 06/12/2026), 5º lugar Amador dupla mista.
 v2: só os MELHORES trechos dela (perto, sem céu/paisagem vazia) e o marido sorrindo (ele deu a maior força),
 CORTES SECOS NA BATIDA da trilha (118 bpm): cada trecho dura um número inteiro de batidas e o corte cai no quadro exato.
 Gera assets/base.mp4 (sem áudio) e assets/tempos.json."""
@@ -7,15 +6,15 @@ import json, subprocess
 from pathlib import Path
 AQUI = Path(__file__).parent; B = AQUI / "../bruto/mtb_angelina"; P = AQUI / "assets/proxy"; P.mkdir(parents=True, exist_ok=True)
 FPS, BPM = 30, 118; BAT = 60 / BPM
-TRECHOS = [("WA0031", 5.5, 6, "abertura: ela vindo na trilha dupla (corta antes da câmera virar para o mato)"),
+TRECHOS = [("WA0031", 5.4, 8, "abertura: ela vindo na trilha dupla"),
            ("WA0042", 1.6, 8, "ela chegando perto na estrada de terra"),
-           ("WA0028", 8.6, 4, "ela subindo a trilha (corta antes da câmera descer para o chão)"),
+           ("WA0028", 9.4, 4, "ela subindo a trilha"),
            ("WA0043", 4.0, 8, "ela subindo a estrada ao lado do marido"),
            ("WA0042", 5.7, 4, "ela passando de perto"),
            ("WA0028", 5.2, 2, "ela na trilha com o morro"),
            ("WA0031", 13.12, 2, "ela de perto na trilha (o arquivo tem uma emenda em 13,07 s)"),
-           ("WA0043", 22.8, 4, "o marido sorrindo (selfie), sem o começo com a câmera subindo"),
-           ("WA0042", 7.6, 10, "ela seguindo na estrada (fim)")]
+           ("WA0043", 22.0, 6, "o marido sorrindo (selfie): deu a maior força"),
+           ("WA0042", 7.6, 6, "ela seguindo na estrada (fim)")]
 PRE = "fps=30"
 COR = "eq=contrast=1.06:saturation=1.12:gamma=0.98"
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
