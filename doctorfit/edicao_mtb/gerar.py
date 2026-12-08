@@ -8,6 +8,9 @@ T = json.load(open(AQUI / "assets/tempos.json")); INI, BASE = T["inicios"], T["t
 BAT = T["bat"]; X = 0.3       # fotos trocam NA BATIDA (8 batidas cada), dissolvência curta centrada no tempo forte
 F = ["medalhas", "podio", "prof1", "prof2"]
 FOTOS = [(nome, round(BASE + k * 8 * BAT - X / 2, 3), round(8 * BAT + X, 3)) for k, nome in enumerate(F)]
+# sem piscada preta: a 1ª foto fica inteira ANTES do vídeo acabar; a última fica embaixo até a logo cobrir tudo
+FOTOS[0] = (F[0], round(BASE - X - 0.05, 3), round(8 * BAT + X / 2 + X + 0.05, 3))
+FOTOS[-1] = (F[-1], FOTOS[-1][1], round(FOTOS[-1][2] + 1.0, 3))
 LOGO_INI = round(BASE + 32 * BAT - X / 2, 3); LOGO_DUR = 3.1; TOTAL = round(LOGO_INI + LOGO_DUR + 0.5, 2)
 H, A = [], []
 def a(js): A.append("  " + js)
@@ -56,7 +59,7 @@ for k, (nome, t0, d) in enumerate(FOTOS):
     z = 10 + k
     if nome == "podio":   # foto inteira (horizontal 3:4) sobre fundo desfocado da mesma foto, aluna marcada
         H.append(f'<div id="f{k}" class="clip foto-box" style="z-index:{z}" data-start="{t0}" data-duration="{round(d, 2)}" data-track-index="{5 + k}">'
-                 '<img class="fundo-desf" src="assets/podio.jpg"><img class="podio" src="assets/podio.jpg">'
+                 '<img class="podio" src="assets/podio.jpg">'
                                   f'<div class="bloco centro" style="top:1440px">{TXT[nome]}</div></div>')
     else:
         pos = {"medalhas": "50% 40%", "prof1": "50% 35%", "prof2": "52% 40%"}[nome]

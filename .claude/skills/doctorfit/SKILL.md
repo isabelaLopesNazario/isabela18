@@ -131,3 +131,4 @@ automático. Guarde o crédito num `CREDITOS.txt` ao lado da capa. Nunca use as 
 - **Sem sombra preta forte embaixo**: gradiente leve (máx. ~0,38) e contorno suave no texto. Cartão dos números pequeno, fundo escuro transparente **sem desfoque** (o blur vira retângulo borrado na troca de cena).
 - Foto do pódio no lugar natural, título centralizado embaixo podendo sobrepor a foto. Títulos das fotos com professores centralizados embaixo.
 - Ela preferiu **sem música** (a trilha gerada ficou repetitiva). Visual "clean" demais foi recusado: manter limão itálico + rótulos "//".
+- Transições: **nada de fundo desfocado** atrás de foto (vira "retângulo borrado"); foto que não preenche a tela vai sobre preto. **Sem piscada preta**: a 1ª foto fica inteira antes de o vídeo acabar, e a última fica embaixo até a logo cobrir tudo.
