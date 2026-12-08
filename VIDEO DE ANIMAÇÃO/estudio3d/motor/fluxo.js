@@ -1374,6 +1374,15 @@ registrarCenarios({
     for (const [x, y, c] of [[-1, 4.0, "#e0a526"], [1.6, 3.0, "#5d7fa8"]]) { caixa(g, 1.8, 1.4, 0.1, "#ffffff", x, y, -10.75); caixa(g, 1.5, 1.1, 0.12, c, x, y, -10.72); }
     // térreo: aparador com vaso, planta
     caixa(g, 3.2, 1.6, 1.0, "#a8744a", 10, 0.8, -9.8, 0.8); planta(g, 14, -8.5, 1.3);
+    // TV em cima do aparador (tela clara: paisagem com céu, morro e sol)
+    caixa(g, 0.9, 0.12, 0.5, "#2a2a2a", 10, 1.66, -9.9, 0.4); caixa(g, 0.18, 0.45, 0.14, "#2a2a2a", 10, 1.9, -10.0, 0.4);
+    caixa(g, 3.6, 2.15, 0.14, "#1b1c1e", 10, 3.15, -10.05, 0.35);
+    { const tela = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.95), new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 294; const x = c.getContext("2d");
+        const gr = x.createLinearGradient(0, 0, 0, 294); gr.addColorStop(0, "#7cc4f0"); gr.addColorStop(1, "#d8eefa"); x.fillStyle = gr; x.fillRect(0, 0, 512, 294);
+        x.fillStyle = "#ffd85a"; x.beginPath(); x.arc(400, 80, 34, 0, 7); x.fill();
+        x.fillStyle = "#7cc36a"; x.beginPath(); x.ellipse(150, 300, 260, 110, 0, 0, 7); x.fill(); x.fillStyle = "#5aa84f"; x.beginPath(); x.ellipse(420, 310, 230, 90, 0, 0, 7); x.fill();
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() }));
+      tela.position.set(10, 3.15, -9.97); g.add(tela); }
     pendente(g, 6, -2, 9.6);
   }, "#efe0cc"),
 });
