@@ -39,7 +39,7 @@ for k, (seg, val, uni, txt, tipo) in enumerate(NUM):
     a(f'(() => {{ const o = {{v:0}}; tl.to(o, {{v:{val}, duration:1.6, ease:"power1.inOut", onUpdate:() => {{ document.getElementById("v{k}").textContent = {fmt}; }}}}, {t0 + 0.2:.2f}); }})();')
     sai(f"#n{k}", t1 - 0.4); a(f'tl.to("#sb{k}", {{opacity:0, duration:0.6, ease:"sine.inOut"}}, {t1 - 0.2:.2f});')
 # selfie do marido (trecho 7)
-t0 = INI[7] + 0.4
+t0 = INI[7] + 0.3
 H.append(f'<div id="mar" class="clip bloco" style="top:1520px" data-start="{t0:.2f}" data-duration="{INI[8] - t0 + 0.2:.2f}" data-track-index="5">'
          '<div class="rot">// PARCEIRO DE PROVA</div><div class="t1 m">Com quem mais apoia</div><div class="t2 m">sempre ao lado.</div></div>')
 entra("#mar .rot", t0); entra("#mar .t1", t0 + 0.2, 22, 0.9); entra("#mar .t2", t0 + 0.45, 22, 0.9); sai("#mar", INI[8] - 0.35)
@@ -56,7 +56,7 @@ for k, (nome, t0, d) in enumerate(FOTOS):
     if nome == "podio":   # foto inteira (horizontal 3:4) sobre fundo desfocado da mesma foto, aluna marcada
         H.append(f'<div id="f{k}" class="clip foto-box" style="z-index:{z}" data-start="{t0}" data-duration="{round(d, 2)}" data-track-index="{5 + k}">'
                  '<img class="fundo-desf" src="assets/podio.jpg"><img class="podio" src="assets/podio.jpg">'
-                                  f'<div class="bloco centro" style="top:1600px">{TXT[nome]}</div></div>')
+                                  f'<div class="bloco centro" style="top:1520px">{TXT[nome]}</div></div>')
     else:
         pos = {"medalhas": "50% 40%", "prof1": "50% 35%", "prof2": "52% 40%"}[nome]
         H.append(f'<div id="f{k}" class="clip foto-box" style="z-index:{z}" data-start="{t0}" data-duration="{round(d, 2)}" data-track-index="{5 + k}">'
@@ -93,7 +93,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 .traco { width:110px; height:7px; border-radius:4px; background:#CCF200; margin:26px 0 22px; transform-origin:left center; }
 .sub { font-weight:500; font-size:30px; letter-spacing:.18em; color:rgba(248,248,248,.9); opacity:0; margin-top:14px; }
 .cartao { position:absolute; left:110px; bottom:420px; padding:24px 34px 28px; border-radius:22px; opacity:0;
-  background:rgba(20,22,18,.42); border:1.5px solid rgba(204,242,0,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  background:rgba(12,12,12,.5); border:1.5px solid rgba(204,242,0,.55); }   /* sem desfoque: o blur virava um retângulo borrado na troca de cena */
 .cartao .rot { opacity:1; margin-bottom:6px; }
 .num { display:flex; align-items:flex-end; gap:14px; }
 .num .v { font-family:Oswald, sans-serif; font-weight:700; font-size:140px; line-height:.95; color:#CCF200; }
@@ -105,7 +105,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 .selo { display:inline-block; background:#CCF200; color:#0c0c0c; font-family:Oswald, sans-serif; font-weight:700; font-size:64px; padding:6px 26px 10px;
   border-radius:12px; margin-top:16px; opacity:0; }
 .fundo-desf { position:absolute; inset:-40px; width:1160px; height:2000px; object-fit:cover; filter:blur(36px) brightness(.45); }
-.podio { position:absolute; left:0; top:130px; width:1080px; height:1440px; object-fit:cover; transform-origin:75% 50%; }
+.podio { position:absolute; left:0; top:60px; width:1080px; height:1440px; object-fit:cover; transform-origin:75% 50%; }
 .anel { position:absolute; left:723px; top:896px; width:160px; height:160px; border-radius:50%; border:6px solid #CCF200; opacity:0;
   box-shadow:0 0 0 4px rgba(12,12,12,.35); }
 .linha { position:absolute; left:801px; top:1056px; width:4px; height:300px; background:#CCF200; transform-origin:top center; }
