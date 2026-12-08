@@ -365,11 +365,8 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   let barbaG = null, MBarba = null;
   if ((P.envelhece && P.barba_idade !== false) || P.barba_branca) {
     MBarba = M(P.barba_branca ? "#fafaf7" : P.cabelo, 0.85); barbaG = new THREE.Group(); cab.add(barbaG);
-    const H = Math.PI / 2, casca = (ps, pl, ts, tl) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1.045, 40, 20, ps, pl, ts, tl), MBarba); barbaG.add(m); };
-    casca(H - 1.02, 2.04, Math.PI * 0.7, Math.PI * 0.23);           // queixo e mandíbula
-    casca(H + 0.78, 0.46, Math.PI * 0.47, Math.PI * 0.24);          // costeleta
-    casca(H - 1.24, 0.46, Math.PI * 0.47, Math.PI * 0.24);          // costeleta
-    const bg = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.34, 4, 10), MBarba); bg.rotation.z = Math.PI / 2; bg.position.set(0.03, -0.19, 0.97); barbaG.add(bg);
+    // só bigode (a usuária preferiu sem barba): duas metades levemente caídas
+    for (const sx of [-1, 1]) { const bg = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.2, 4, 10), MBarba); bg.rotation.z = Math.PI / 2 + sx * 0.28; bg.position.set(0.03 + sx * 0.13, -0.2, 0.975); barbaG.add(bg); }
     barbaG.visible = !!P.barba_branca && !P.envelhece;
   }
   // envelhecer(u): 0 = como foi criado, 1 = idoso (cabelo e sobrancelhas brancos, óculos, tronco curvado para a frente a partir do quadril)
@@ -382,6 +379,12 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
       const kb = Math.min(1, Math.max(0, (u - 0.3) / 0.65)), kc = kb * kb * (3 - 2 * kb); // fios brancos a partir dos ~45
       MC.color.copy(c0).lerp(c1, kc);
       for (const m of matsSob) m.color.copy(s0).lerp(s1, kc);
+      if (P.cheinho) { // mais cheinho quando jovem; afina ao perder músculo
+        const f = 1 + P.cheinho * (1 - k);
+        for (const ch of corpo.children) if (ch !== cab && !bracos.includes(ch)) { ch.scale.x = f; ch.scale.z = f; }
+        bracos.forEach((b, i) => { if (b.userData.x0 === undefined) b.userData.x0 = b.position.x; b.position.x = b.userData.x0 * (1 + (f - 1) * 0.9); b.children.forEach((m) => { if (m !== b.userData.mao) { m.scale.x = f; m.scale.z = f; } }); });
+        pernas.forEach((pp) => { if (pp.userData.x0 === undefined) pp.userData.x0 = pp.position.x; pp.position.x = pp.userData.x0 * (1 + (f - 1) * 0.8); pp.scale.x = 1 + (f - 1) * 0.8; pp.scale.z = 1 + (f - 1) * 0.8; });
+      }
       if (barbaG) { const kg = Math.min(1, Math.max(0, (u - 0.12) / 0.18)); barbaG.visible = kg > 0.01; barbaG.scale.setScalar(0.955 + 0.045 * kg); MBarba.color.copy(cb0).lerp(cb1, kc); }
       const ko = Math.min(1, Math.max(0, (u - 0.55) / 0.3)); oculosG.visible = ko > 0.01; oculosG.scale.setScalar(0.6 + 0.4 * ko);
       const ang = (P.curva ?? 0) * Math.max(0, (u - 0.25) / 0.75) ** 1.2; // curvatura opcional ("curva": ex. 0.4 rad), a partir dos 40

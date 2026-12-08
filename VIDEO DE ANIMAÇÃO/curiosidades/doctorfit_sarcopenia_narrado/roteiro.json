@@ -35,7 +35,8 @@
      "tipo": "adulto",
      "cores": {
       "camisa": "#6f8f5a",
-      "calca": "#3a3f4c"
+      "calca": "#3a3f4c",
+      "cheinho": 0.24
      },
      "pos": [
       -1.4,
