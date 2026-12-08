@@ -371,7 +371,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
       MC.color.copy(c0).lerp(c1, Math.min(1, k * 1.15));
       for (const m of matsSob) m.color.copy(s0).lerp(s1, k);
       const ko = Math.min(1, Math.max(0, (u - 0.55) / 0.3)); oculosG.visible = ko > 0.01; oculosG.scale.setScalar(0.6 + 0.4 * ko);
-      const ang = 0.4 * Math.max(0, (u - 0.25) / 0.75) ** 1.2; // curva a partir dos 40
+      const ang = (P.curva ?? 0) * Math.max(0, (u - 0.25) / 0.75) ** 1.2; // curvatura opcional ("curva": ex. 0.4 rad), a partir dos 40
       corpo.rotation.x = ang; corpo.position.set(0, BASE * (1 - Math.cos(ang)), -BASE * Math.sin(ang));
       cab.rotation.x -= ang * 0.7; // a cabeça compensa e continua olhando para a frente
     };
