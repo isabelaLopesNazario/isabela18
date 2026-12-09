@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Libre+Caslon+Text:wght@400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e9e9ea}
+.f{position:absolute;inset:0;background:url(foto_nova.png) center/cover}
+/* clareia só o alto, para o título marinho ler bem (fundo claro como nos posts do feed) */
+.luz{position:absolute;inset:0;background:radial-gradient(ellipse 620px 300px at 28% 19%,rgba(240,240,242,.85) 0%,rgba(240,240,242,.7) 45%,rgba(240,240,242,0) 100%)}
