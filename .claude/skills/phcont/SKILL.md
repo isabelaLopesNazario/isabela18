@@ -157,6 +157,11 @@ título no **alto**, alinhado à esquerda, **Poppins 800 azul-marinho** e a part
 (como "Café primeiro. / Depois, os números."). Modelo: `phcont/capas/video3/capa_feed.html`. **Não mexer na foto** (nem luz,
 nem cor, nem nitidez): usar a original no tamanho nativo (`foto_nativa.cjs` com escala = largura da foto / 1080), sem reduzir nem recomprimir.
 
+**Padrão atual de títulos das capas (pedido em dez/2026, ref. `phcont/estilo/referencias/feed_instagram_2026-12.jpg`):** "quero legendas
+nesse padrão". Cada linha do título numa **caixa reta**: as primeiras em **marinho `#1F2B42` com texto branco**, a parte-chave em
+**bordô `#7A2A33`** deslocada um pouco para a direita (como "Conheça a / PHcont", "Lucro no papel e / caixa vazio?"); Poppins 700,
+no alto à esquerda, dentro do recorte 3:4. Modelo: `phcont/capas/video4/capa_feed.html` (Departamento Pessoal).
+
 ## Telas animadas (estilo A, o primeiro aprovado)
 
 Estilo das referências 5 e 6 (`phcont/estilo/referencias/ref5_explicador_cartoes.mp4`, `ref6_explicador_lista.mp4`):
