@@ -154,7 +154,7 @@ modelos em `capas/` desta skill (põem a foto `foto_capa.jpg` ao lado do HTML e 
 
 **Estilo do feed (ref. `phcont/estilo/referencias/feed_instagram_2026-11.jpg`)**, pedido no vídeo 3: foto clara e **sem sombra/escurecimento**,
 título no **alto**, alinhado à esquerda, **Poppins 800 azul-marinho** e a parte-chave numa **caixa bordô com texto branco**
-(como "Café primeiro. / Depois, os números."). Modelo: `phcont/capas/video3/capa_feed.html`. **Não mexer na foto** (nem luz,
+(como "Café primeiro. / Depois, os números."). Modelo: `phcont/capas/video3/capa_feed.html`. **Gerar com `phcont/capas/planejamento/sobrepor.cjs <capa.html> <foto> <saída>`**: renderiza só o título e cola sobre a foto original (rosto com diferença 0; o Chromium reamostrava a foto e a cliente reclamou "mexeu muito no rosto"). **Não mexer na foto** (nem luz,
 nem cor, nem nitidez): usar a original no tamanho nativo (`foto_nativa.cjs` com escala = largura da foto / 1080), sem reduzir nem recomprimir.
 
 **Padrão atual de títulos das capas (pedido em dez/2026, ref. `phcont/estilo/referencias/feed_instagram_2026-12.jpg`):** "quero legendas
