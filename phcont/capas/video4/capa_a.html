@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@1,400;1,700&family=Montserrat:wght@400;500;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#222}
+.f{position:absolute;inset:0;background:url(foto.png) center/cover}
+/* escurece só o alto, onde fica o título (como na referência) */
+.g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,24,.78) 0%,rgba(16,18,24,.62) 16%,rgba(16,18,24,.3) 25%,rgba(16,18,24,0) 31%)}
+.bloco{position:absolute;left:110px;top:270px}
+.titulo{position:relative;padding-left:34px}
+.titulo::before{content:"";position:absolute;left:0;top:18px;bottom:14px;width:3px;background:linear-gradient(180deg,#d8bf86,#a98c52)}
+.t{font-family:'Libre Caslon Text',serif;font-style:italic;font-weight:400;font-size:96px;line-height:1.05;color:#fff;letter-spacing:-.01em;
+   text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.t.ouro{background:linear-gradient(180deg,#efdcae 0%,#c9a866 55%,#a8884c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+   filter:drop-shadow(0 3px 10px rgba(0,0,0,.35))}
+.t.peq{font-size:64px;line-height:1.08;margin-bottom:6px}
+.sub{margin:22px 0 0 34px;font-family:Montserrat;font-weight:400;font-size:31px;line-height:1.2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.sub b{font-weight:800}
+.barra{margin:22px 0 0 34px;width:170px;height:9px;background:#6e1e2a;border-radius:2px}
+</style></head><body><div class="f"></div><div class="g"></div>
+<div class="bloco"><div class="titulo"><div class="t peq">Um erro na Folha</div><div class="t ouro">pode custar caro.</div></div><div class="barra"></div></div>
+</body></html>
