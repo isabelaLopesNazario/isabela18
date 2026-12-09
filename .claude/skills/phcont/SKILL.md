@@ -161,7 +161,7 @@ nem cor, nem nitidez): usar a original no tamanho nativo (`foto_nativa.cjs` com 
 nesse padrão". Cada linha do título numa **caixa reta**: as primeiras em **marinho `#1F2B42` com texto branco**, a parte-chave em
 **bordô `#7A2A33`** deslocada um pouco para a direita (como "Conheça a / PHcont", "Lucro no papel e / caixa vazio?"); Poppins 700,
 no alto à esquerda, dentro do recorte 3:4. **Nada do título em cima do rosto/cabeça dela** (pedido da cliente): título compacto em 2 linhas,
-todo acima da cabeça. Modelo aprovado: `phcont/capas/video4/capa_feed_final.html` (Departamento Pessoal).
+ou embaixo do rosto cobrindo o microfone de lapela (pedido no Departamento Pessoal). Modelo: `phcont/capas/video4/capa_feed_final.html` (Departamento Pessoal).
 
 ## Telas animadas (estilo A, o primeiro aprovado)
 
