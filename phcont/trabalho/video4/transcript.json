@@ -1,0 +1,440 @@
+[
+  {
+    "text": "Um",
+    "start": 0.02,
+    "end": 0.15,
+    "id": "w0"
+  },
+  {
+    "text": "erro",
+    "start": 0.15,
+    "end": 0.45,
+    "id": "w1"
+  },
+  {
+    "text": "na",
+    "start": 0.45,
+    "end": 0.51,
+    "id": "w2"
+  },
+  {
+    "text": "Folha",
+    "start": 0.61,
+    "end": 0.91,
+    "id": "w3"
+  },
+  {
+    "text": "pode",
+    "start": 1.07,
+    "end": 1.25,
+    "id": "w4"
+  },
+  {
+    "text": "virar",
+    "start": 1.25,
+    "end": 1.55,
+    "id": "w5"
+  },
+  {
+    "text": "um",
+    "start": 1.55,
+    "end": 1.67,
+    "id": "w6"
+  },
+  {
+    "text": "processo",
+    "start": 1.67,
+    "end": 2.06,
+    "id": "w7"
+  },
+  {
+    "text": "trabalhista",
+    "start": 2.21,
+    "end": 2.88,
+    "id": "w8"
+  },
+  {
+    "text": "O",
+    "start": 2.9,
+    "end": 2.95,
+    "id": "w9"
+  },
+  {
+    "text": "nosso",
+    "start": 2.95,
+    "end": 3.31,
+    "id": "w10"
+  },
+  {
+    "text": "Departamento",
+    "start": 3.31,
+    "end": 4.19,
+    "id": "w11"
+  },
+  {
+    "text": "Pessoal",
+    "start": 4.19,
+    "end": 4.72,
+    "id": "w12"
+  },
+  {
+    "text": "cuida",
+    "start": 4.72,
+    "end": 5.19,
+    "id": "w13"
+  },
+  {
+    "text": "da",
+    "start": 5.19,
+    "end": 5.38,
+    "id": "w14"
+  },
+  {
+    "text": "admissão,",
+    "start": 5.38,
+    "end": 6.36,
+    "id": "w15"
+  },
+  {
+    "text": "da",
+    "start": 6.36,
+    "end": 6.56,
+    "id": "w16"
+  },
+  {
+    "text": "Folha,",
+    "start": 6.56,
+    "end": 7.23,
+    "id": "w17"
+  },
+  {
+    "text": "férias,",
+    "start": 7.24,
+    "end": 7.95,
+    "id": "w18"
+  },
+  {
+    "text": "rescisão",
+    "start": 7.95,
+    "end": 8.64,
+    "id": "w19"
+  },
+  {
+    "text": "e",
+    "start": 8.64,
+    "end": 8.74,
+    "id": "w20"
+  },
+  {
+    "text": "do",
+    "start": 8.75,
+    "end": 8.99,
+    "id": "w21"
+  },
+  {
+    "text": "E-Social",
+    "start": 9.01,
+    "end": 9.68,
+    "id": "w22"
+  },
+  {
+    "text": "Nossa",
+    "start": 10.02,
+    "end": 10.35,
+    "id": "w23"
+  },
+  {
+    "text": "equipe",
+    "start": 10.35,
+    "end": 10.77,
+    "id": "w24"
+  },
+  {
+    "text": "tem",
+    "start": 10.77,
+    "end": 10.9,
+    "id": "w25"
+  },
+  {
+    "text": "um",
+    "start": 11,
+    "end": 11.12,
+    "id": "w26"
+  },
+  {
+    "text": "time",
+    "start": 11.12,
+    "end": 11.4,
+    "id": "w27"
+  },
+  {
+    "text": "de",
+    "start": 11.4,
+    "end": 11.54,
+    "id": "w28"
+  },
+  {
+    "text": "especialistas",
+    "start": 11.54,
+    "end": 12.45,
+    "id": "w29"
+  },
+  {
+    "text": "em",
+    "start": 12.45,
+    "end": 12.59,
+    "id": "w30"
+  },
+  {
+    "text": "Direito",
+    "start": 12.59,
+    "end": 13.08,
+    "id": "w31"
+  },
+  {
+    "text": "Trabalhista",
+    "start": 13.08,
+    "end": 13.84,
+    "id": "w32"
+  },
+  {
+    "text": "e",
+    "start": 13.84,
+    "end": 13.9,
+    "id": "w33"
+  },
+  {
+    "text": "Previdenciário",
+    "start": 13.95,
+    "end": 14.96,
+    "id": "w34"
+  },
+  {
+    "text": "Hoje",
+    "start": 14.98,
+    "end": 15.27,
+    "id": "w35"
+  },
+  {
+    "text": "são",
+    "start": 15.27,
+    "end": 15.47,
+    "id": "w36"
+  },
+  {
+    "text": "mais",
+    "start": 15.49,
+    "end": 15.81,
+    "id": "w37"
+  },
+  {
+    "text": "de",
+    "start": 15.81,
+    "end": 15.88,
+    "id": "w38"
+  },
+  {
+    "text": "1.200",
+    "start": 16.03,
+    "end": 17.02,
+    "id": "w39"
+  },
+  {
+    "text": "vidas",
+    "start": 17.18,
+    "end": 17.49,
+    "id": "w40"
+  },
+  {
+    "text": "na",
+    "start": 17.49,
+    "end": 17.64,
+    "id": "w41"
+  },
+  {
+    "text": "Folha",
+    "start": 17.65,
+    "end": 18.03,
+    "id": "w42"
+  },
+  {
+    "text": "processadas",
+    "start": 18.03,
+    "end": 18.86,
+    "id": "w43"
+  },
+  {
+    "text": "pela",
+    "start": 18.91,
+    "end": 19.19,
+    "id": "w44"
+  },
+  {
+    "text": "PH",
+    "start": 19.19,
+    "end": 19.31,
+    "id": "w45"
+  },
+  {
+    "text": "Comics",
+    "start": 19.34,
+    "end": 19.88,
+    "id": "w46"
+  },
+  {
+    "text": "Você",
+    "start": 19.9,
+    "end": 20.19,
+    "id": "w47"
+  },
+  {
+    "text": "fica",
+    "start": 20.19,
+    "end": 20.5,
+    "id": "w48"
+  },
+  {
+    "text": "tranquilo",
+    "start": 20.5,
+    "end": 21.2,
+    "id": "w49"
+  },
+  {
+    "text": "e",
+    "start": 21.2,
+    "end": 21.28,
+    "id": "w50"
+  },
+  {
+    "text": "a",
+    "start": 21.28,
+    "end": 21.36,
+    "id": "w51"
+  },
+  {
+    "text": "sua",
+    "start": 21.36,
+    "end": 21.62,
+    "id": "w52"
+  },
+  {
+    "text": "equipe",
+    "start": 21.62,
+    "end": 22.14,
+    "id": "w53"
+  },
+  {
+    "text": "recebe",
+    "start": 22.14,
+    "end": 22.64,
+    "id": "w54"
+  },
+  {
+    "text": "certo",
+    "start": 22.75,
+    "end": 23.07,
+    "id": "w55"
+  },
+  {
+    "text": "e",
+    "start": 23.12,
+    "end": 23.25,
+    "id": "w56"
+  },
+  {
+    "text": "em",
+    "start": 23.32,
+    "end": 23.55,
+    "id": "w57"
+  },
+  {
+    "text": "dia",
+    "start": 23.55,
+    "end": 23.9,
+    "id": "w58"
+  },
+  {
+    "text": "Quer",
+    "start": 24.02,
+    "end": 24.27,
+    "id": "w59"
+  },
+  {
+    "text": "tirar",
+    "start": 24.27,
+    "end": 24.51,
+    "id": "w60"
+  },
+  {
+    "text": "esse",
+    "start": 24.61,
+    "end": 24.88,
+    "id": "w61"
+  },
+  {
+    "text": "peso",
+    "start": 24.88,
+    "end": 25.13,
+    "id": "w62"
+  },
+  {
+    "text": "das",
+    "start": 25.16,
+    "end": 25.35,
+    "id": "w63"
+  },
+  {
+    "text": "suas",
+    "start": 25.35,
+    "end": 25.62,
+    "id": "w64"
+  },
+  {
+    "text": "costas?",
+    "start": 25.62,
+    "end": 26.28,
+    "id": "w65"
+  },
+  {
+    "text": "Chame",
+    "start": 26.28,
+    "end": 26.62,
+    "id": "w66"
+  },
+  {
+    "text": "a",
+    "start": 26.62,
+    "end": 26.7,
+    "id": "w67"
+  },
+  {
+    "text": "gente",
+    "start": 26.7,
+    "end": 27.06,
+    "id": "w68"
+  },
+  {
+    "text": "no",
+    "start": 27.06,
+    "end": 27.16,
+    "id": "w69"
+  },
+  {
+    "text": "WhatsApp",
+    "start": 27.24,
+    "end": 27.8,
+    "id": "w70"
+  },
+  {
+    "text": "e",
+    "start": 30.02,
+    "end": 30.16,
+    "id": "w71"
+  },
+  {
+    "text": "aí",
+    "start": 30.16,
+    "end": 30.5,
+    "id": "w72"
+  }
+]
