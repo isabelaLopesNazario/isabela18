@@ -1752,9 +1752,9 @@ registrarCenarios({
   telhado: () => {
     const g = new THREE.Group();
     const cidade = criarCenario("cidade_real"); cidade.position.y = -15; g.add(cidade);
-    caixa(g, 18, 15, 40, "#2a2d2a", 0, -7.55, 12, 0.8); // prédio da academia (laje comprida para a frente: a câmera só vê telhado)
-    caixa(g, 18.2, 0.1, 40.2, "#cfd2cc", 0, 0.0, 12, 0.95); // laje
-    for (const [w, d, x, z] of [[18.4, 0.4, 0, -8.0], [0.4, 40.4, 9.0, 12], [0.4, 40.4, -9.0, 12]]) caixa(g, w, 0.7, d, "#ccf200", x, 0.35, z, 0.5); // mureta limão (sem a da frente: não corta o quadro)
+    caixa(g, 60, 15, 40, "#2a2d2a", 0, -7.55, 12, 0.8); // prédio da academia (laje comprida para a frente: a câmera só vê telhado)
+    caixa(g, 60.2, 0.1, 40.2, "#cfd2cc", 0, 0.0, 12, 0.95); // laje
+    for (const [w, d, x, z] of [[60.4, 0.4, 0, -8.0], [0.4, 40.4, 30.0, 12], [0.4, 40.4, -30.0, 12]]) caixa(g, w, 0.7, d, "#ccf200", x, 0.35, z, 0.5); // mureta limão (sem a da frente: não corta o quadro)
     for (let k = 0; k < 4; k++) caixa(g, 1.6, 1.0, 1.2, "#e6e8e4", -6 + k * 0.1, 0.5, -6.5 + k * 1.6, 0.6); // ar-condicionado
     caixa(g, 2.5, 2.4, 2.5, "#e6e8e4", 6.5, 1.2, -6.0, 0.7); caixa(g, 2.7, 0.3, 2.7, "#c4c9d0", 6.5, 2.55, -6.0); // caixa-d'água
     const t = texturaTexto(["DOCTORFIT"], { bg: "#141613", fg: "#ccf200", w: 1024, h: 200, fs: 150 });

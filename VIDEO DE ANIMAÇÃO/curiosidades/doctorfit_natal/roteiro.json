@@ -218,7 +218,7 @@
     {
      "tipo": "noel",
      "pos": [
-      2.4,
+      2.2,
       1.4
      ],
      "rot": -1.4,
@@ -234,19 +234,20 @@
      ],
      "segura": {
       "tipo": "saco_noel",
-      "mao": "E",
-      "escala": 0.6
+      "mao": "D",
+      "escala": 0.8,
+      "costas": true
      },
      "andar": [
       {
        "em": "inicio",
        "de": [
-        2.6,
+        2.2,
         1.4
        ],
        "para": [
-        -1.4,
-        1.0
+        0.0,
+        1.2
        ],
        "dur": 2.6,
        "lento": true,
@@ -309,9 +310,9 @@
       "cor": "#ff5a3c"
      },
      "pos": [
-      -1.4,
       1.6,
-      2.8
+      1.0,
+      2.4
      ],
      "escala": 0.7,
      "entra": {
@@ -339,25 +340,25 @@
      "geral",
      "geral"
     ],
-    "margem": 1.0,
+    "margem": 0.95,
     "frontal": true
    }
   },
   {
    "fala": "A coluna *sustenta* nosso corpo e permite nossos *movimentos.*",
-   "cenario": "telhado",
+   "cenario": "sala_casa",
    "atores": [
     {
      "tipo": "noel",
      "pos": [
-      0.3,
-      1.6
+      1.4,
+      1.8
      ],
-     "rot": -1.3207963267948966,
+     "rot": 0.15,
      "acoes": [
       {
        "em": "inicio",
-       "pose": "parado"
+       "pose": "explica"
       },
       {
        "em": "movimentos",
@@ -368,14 +369,35 @@
    ],
    "objetos": [
     {
-     "tipo": "chamine_doctorfit",
+     "tipo": "arvore_natal",
      "pos": [
-      3.2,
+      4.6,
       0,
-      -2.6
+      -3.4
      ],
-     "fora": true,
-     "nitido": true
+     "escala": 1.0
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      3.6,
+      0,
+      -2.2
+     ]
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      5.4,
+      0,
+      -2.0
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     }
     }
    ],
    "titulo": {
@@ -390,19 +412,19 @@
      "geral",
      "geral"
     ],
-    "margem": 1.9,
+    "margem": 1.0,
     "frontal": true
    }
   },
   {
    "fala": "Uma postura *inadequada* e a falta de *fortalecimento* podem causar *dores* e sobrecargas.",
-   "cenario": "telhado",
+   "cenario": "sala_casa",
    "atores": [
     {
      "tipo": "noel",
      "pos": [
-      0.3,
-      1.6
+      1.4,
+      1.8
      ],
      "rot": -1.3207963267948966,
      "acoes": [
@@ -425,9 +447,9 @@
       "cor": "#ff5a3c"
      },
      "pos": [
-      -1.6,
-      1.1,
-      2.6
+      -1.0,
+      1.2,
+      2.4
      ],
      "escala": 0.7,
      "entra": {
@@ -443,14 +465,35 @@
      ]
     },
     {
-     "tipo": "chamine_doctorfit",
+     "tipo": "arvore_natal",
      "pos": [
-      3.2,
+      4.6,
       0,
-      -2.6
+      -3.4
      ],
-     "fora": true,
-     "nitido": true
+     "escala": 1.0
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      3.6,
+      0,
+      -2.2
+     ]
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      5.4,
+      0,
+      -2.0
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     }
     }
    ],
    "titulo": {
@@ -465,22 +508,22 @@
      "geral",
      "geral"
     ],
-    "margem": 1.9,
+    "margem": 1.0,
     "frontal": true
    }
   },
   {
-   "fala": "Por isso, ele foi direto para a *DoctorFit!*",
+   "fala": "Por isso, ele foi de trenó direto para a *DoctorFit!*",
    "cenario": "telhado",
-   "dur_min": 4.4,
+   "dur_min": 7.6,
    "atores": [
     {
      "tipo": "noel",
      "pos": [
-      -2.0,
-      1.4
+      -3.0,
+      -3.9
      ],
-     "rot": 0.6,
+     "rot": 0.9,
      "acoes": [
       {
        "em": "inicio",
@@ -488,7 +531,12 @@
       },
       {
        "em": "inicio",
-       "mais": 1.2,
+       "mais": 2.4,
+       "pose": "ereto"
+      },
+      {
+       "em": "inicio",
+       "mais": 5.5,
        "pose": "comemora"
       }
      ],
@@ -501,27 +549,27 @@
      "andar": [
       {
        "em": "inicio",
-       "mais": 0.3,
+       "mais": 2.6,
        "de": [
-        -2.0,
-        1.4
+        -3.0,
+        -3.9
        ],
        "para": [
-        3.2,
-        0.9
+        1.0,
+        0.19999999999999996
        ],
-       "dur": 1.5
+       "dur": 2.86
       },
       {
        "em": "inicio",
-       "mais": 1.85,
+       "mais": 5.55,
        "de": [
-        3.2,
-        0.9
+        1.0,
+        0.19999999999999996
        ],
        "para": [
-        3.2,
-        0.9
+        1.0,
+        0.19999999999999996
        ],
        "dur": 0.4,
        "alt_de": 0,
@@ -529,39 +577,43 @@
       },
       {
        "em": "inicio",
-       "mais": 2.25,
+       "mais": 5.95,
        "de": [
-        3.2,
-        0.9
+        1.0,
+        0.19999999999999996
        ],
        "para": [
-        3.2,
-        -2.6
+        1.0,
+        -1.8
        ],
-       "dur": 0.5,
+       "dur": 0.8,
        "alt_de": 3.2,
        "alt_para": 3.2
       },
       {
        "em": "inicio",
-       "mais": 2.8,
+       "mais": 6.75,
        "de": [
-        3.2,
-        -2.6
+        1.0,
+        -1.8
        ],
        "para": [
-        3.2,
-        -2.6
+        1.0,
+        -1.8
        ],
        "dur": 0.3,
-       "rotFinal": 0,
        "alt_de": 3.2,
-       "alt_para": 2.5
+       "alt_para": 2.5,
+       "rotFinal": 0
       }
      ],
      "some": {
       "em": "inicio",
-      "mais": 2.9
+      "mais": 6.85
+     },
+     "surge": {
+      "em": "inicio",
+      "mais": 2.4
      }
     }
    ],
@@ -569,10 +621,58 @@
     {
      "tipo": "chamine_doctorfit",
      "pos": [
-      3.2,
+      1.0,
       0,
-      -2.6
+      -1.8
      ]
+    },
+    {
+     "pos": [
+      -5.0,
+      0,
+      -5.5
+     ],
+     "rot": [
+      0,
+      1.5707963267948966,
+      0
+     ],
+     "escala": 0.7,
+     "tipo": "treno_renas",
+     "props": {
+      "noel": true
+     },
+     "entra": {
+      "modo": "desce",
+      "em": "inicio",
+      "mais": 0.0,
+      "dur": 2.0
+     },
+     "sai": {
+      "modo": "corte",
+      "em": "inicio",
+      "mais": 2.4
+     }
+    },
+    {
+     "pos": [
+      -5.0,
+      0,
+      -5.5
+     ],
+     "rot": [
+      0,
+      1.5707963267948966,
+      0
+     ],
+     "escala": 0.7,
+     "tipo": "treno_renas",
+     "props": {},
+     "entra": {
+      "modo": "corte",
+      "em": "inicio",
+      "mais": 2.4
+     }
     }
    ],
    "titulo": {
@@ -584,16 +684,17 @@
    "camera": {
     "planos": [
      "geral",
+     "geral",
      "geral"
     ],
-    "margem": 1.15,
+    "margem": 1.05,
     "frontal": true
    }
   },
   {
    "fala": "*Fortalecer* a musculatura,",
    "cenario": "academia",
-   "dur_min": 4.6,
+   "dur_min": 6.4,
    "atores": [
     {
      "tipo": "noel",
@@ -609,22 +710,22 @@
       },
       {
        "em": "inicio",
-       "mais": 1.6,
+       "mais": 3.8,
        "pose": "segura"
       },
       {
        "em": "inicio",
-       "mais": 2.2,
+       "mais": 4.3,
        "pose": "rosca"
       },
       {
        "em": "inicio",
-       "mais": 2.9,
+       "mais": 4.9,
        "pose": "segura"
       },
       {
        "em": "inicio",
-       "mais": 3.5,
+       "mais": 5.4,
        "pose": "rosca"
       }
      ],
@@ -666,7 +767,7 @@
         -1.2,
         1.4
        ],
-       "dur": 1.0,
+       "dur": 3.13,
        "rotFinal": 0.3
       }
      ]
@@ -685,7 +786,7 @@
       },
       {
        "em": "inicio",
-       "mais": 1.6,
+       "mais": 3.0,
        "pose": "explica"
       }
      ],
@@ -931,7 +1032,7 @@
       0.4,
       1.4
      ],
-     "rot": 0.2,
+     "rot": 0.85,
      "acoes": [
       {
        "em": "inicio",
@@ -960,7 +1061,7 @@
         1.4
        ],
        "dur": 1.8,
-       "rotFinal": 0.2
+       "rotFinal": 0.85
       }
      ]
     }
@@ -987,7 +1088,9 @@
       -2.0,
       0,
       -3.6
-     ]
+     ],
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "presente",
@@ -1001,7 +1104,9 @@
       "fita": "#ffffff",
       "lado": 0.7,
       "alt": 0.6
-     }
+     },
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "arvore_natal",
@@ -1010,7 +1115,9 @@
       0,
       -5.5
      ],
-     "escala": 1.0
+     "escala": 1.0,
+     "fora": true,
+     "nitido": true
     }
    ],
    "titulo": {
@@ -1022,9 +1129,10 @@
    "camera": {
     "planos": [
      "geral",
-     "medio"
+     "geral",
+     "geral"
     ],
-    "margem": 1.05,
+    "margem": 1.0,
     "frontal": true
    }
   },

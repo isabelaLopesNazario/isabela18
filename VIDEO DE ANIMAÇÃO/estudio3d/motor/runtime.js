@@ -281,9 +281,11 @@ function atualizarObjeto(O, t) {
   let ky = 1;
   if (e.modo === "cresce") { ky = t < e.t ? 0.0001 : Math.max(0.0001, back(u)); k = t < e.t ? 0.0001 : Math.min(1, 0.4 + u * 2); }
   if (e.modo === "desce") { dy = (1 - ease(u)) * 9; }
+  if (e.modo === "corte") k = t < e.t ? 0.0001 : 1; // aparece de uma vez (troca de objeto sem efeito)
   if (s && t >= s.t) {
     const v = (t - s.t) / (s.dur || 0.35);
     if (s.modo === "some" || s.modo === "encolhe") k = Math.max(0.0001, 1 - ease(v)); // "encolhe": some sem fumacinha
+    else if (s.modo === "corte") k = 0.0001; // some de uma vez
     else if (s.modo === "tomba") { const kk = Math.min(1, v); rz = (kk * kk) * 1.52 * (d.lado || 1); } // tomba em volta da base e fica deitado (ex.: bengala)
     else if (s.modo === "cai") { rz = ease(v) * 1.4 * (d.lado || 1); dy = -ease(v) * 0.4; k = Math.max(0.0001, 1 - ease((v - 0.6) * 2.5)); }
     const w = (t - s.t) / 0.6;

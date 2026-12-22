@@ -93,13 +93,13 @@ export const POSES = {
   comemora:  { bE: [0, -2.8], bD: [0, 2.8], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.5, pulo: 1, sob: -0.15 },
   triste:    { bE: [0, -0.05], bD: [0, 0.05], cab: [0.35, 0], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   rosca:     { bE: [-1.55, -0.18], bD: [-1.55, 0.18], cab: [0.05, 0], boca: "aberta", olhos: 1, salto: 0 }, // halteres para cima (rosca)
-  vitoria:   { bE: [0, -2.8], bD: [0, 0.14], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.4, pulo: 1, sob: -0.15 }, // um braço para cima, o outro segura o saco
+  vitoria:   { bE: [0, -2.8], bD: [0.05, 0.14], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.4, pulo: 1, sob: -0.15 }, // um braço para cima, o outro segura o saco
   pega:      { bE: [-1.2, -0.2], bD: [-1.2, 0.2], cab: [0.1, 0], boca: "preocupado", olhos: 0.95, salto: 0, sob: 0.4, curva: 1.0, treme: 1 }, // abaixa com a coluna dobrada para pegar o saco do chão
-  curvado:   { bE: [0.1, -0.15], bD: [-2.75, 0.25], cab: [0.3, 0], boca: "triste", olhos: 0.85, salto: 0, sob: 0.5, curva: 0.55 }, // carregando peso com a coluna curvada (mão no saco)
+  curvado:   { bE: [0.1, -0.15], bD: [0.05, 0.14], cab: [0.3, 0], boca: "triste", olhos: 0.85, salto: 0, sob: 0.5, curva: 0.55 }, // carregando peso com a coluna curvada (mão no saco)
   dor_costas:{ bE: [0.95, -0.35], bD: [0.95, 0.35], cab: [0.25, 0.1], boca: "preocupado", olhos: 0.9, salto: 0, sob: 0.5, curva: 0.35, treme: 1 }, // mãos na lombar
   alonga:    { bE: [0, -2.95], bD: [0, 2.95], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, lado: 0.32, ladoOnda: 1 }, // braços para cima, inclina de um lado para o outro
   equilibrio:{ bE: [0, -1.5], bD: [0, 1.5], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, ergue: 1 }, // num pé só, braços abertos
-  ereto:     { bE: [0.05, -0.12], bD: [-2.75, 0.25], cab: [-0.08, 0], boca: "aberta", olhos: 1.05, salto: 0 }, // carrega o saco com a postura alinhada
+  ereto:     { bE: [0.05, -0.12], bD: [0.05, 0.14], cab: [-0.08, 0], boca: "aberta", olhos: 1.05, salto: 0 }, // carrega o saco com a postura alinhada
   segura:    { bE: [0, -0.12], bD: [-1.3, 0.2], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 },
   desespero: { bE: [-0.9, -0.5], bD: [-2.5, -0.45], cab: [0.42, 0.1], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },
