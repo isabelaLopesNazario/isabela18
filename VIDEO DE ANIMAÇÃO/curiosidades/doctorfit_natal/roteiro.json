@@ -34,16 +34,87 @@
  "sem_desfoque": true,
  "cenas": [
   {
-   "fala": "Você sabe qual é a importância de cuidar da sua *coluna?*",
+   "fala": "Você sabe qual é a importância de cuidar da sua *coluna* e, principalmente, da sua região *lombar?*",
+   "cenario": "noite",
+   "dur_min": 6.5,
+   "atores": [],
+   "objetos": [
+    {
+     "tipo": "lua",
+     "props": {
+      "r": 6
+     },
+     "pos": [
+      0,
+      8.5,
+      -30
+     ]
+    },
+    {
+     "tipo": "treno_renas",
+     "props": {
+      "noel": true,
+      "silhueta": true
+     },
+     "pos": [
+      17,
+      8.4,
+      -18
+     ],
+     "rot": [
+      0,
+      -1.5707963267948966,
+      0.08
+     ],
+     "escala": 0.75,
+     "anim": [
+      {
+       "tipo": "move",
+       "em": "inicio",
+       "mais": 0.0,
+       "para": [
+        -7,
+        9.8,
+        -18
+       ],
+       "dur": 9.0
+      },
+      {
+       "tipo": "balanca",
+       "vel": 2.2,
+       "amp": 0.05
+      }
+     ],
+     "fora": true,
+     "nitido": true
+    }
+   ],
+   "titulo": {
+    "texto": "CUIDE DA SUA COLUNA",
+    "sub": "e da região lombar",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral"
+    ],
+    "margem": 0.8,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Até o *Papai* *Noel* precisa ficar *atento!*",
    "cenario": "polo_norte",
+   "dur_min": 6.0,
    "atores": [
     {
      "tipo": "noel",
      "pos": [
-      0.6,
-      1.0
+      0.0,
+      1.2
      ],
-     "rot": 1.25,
+     "rot": 1.5708,
      "acoes": [
       {
        "em": "inicio",
@@ -51,30 +122,31 @@
       },
       {
        "em": "inicio",
-       "mais": 0.5,
+       "mais": 0.4,
        "pose": "pega"
       },
       {
-       "em": "coluna",
-       "pose": "dor_costas"
+       "em": "atento",
+       "pose": "curvado"
       }
      ]
     }
    ],
    "objetos": [
     {
-     "tipo": "treno",
+     "tipo": "treno_renas",
      "pos": [
-      -4.6,
+      -3.0,
       0,
-      -2.5
+      -4.0
      ],
      "rot": [
       0,
-      0.5,
+      -1.5707963267948966,
       0
      ],
-     "escala": 1.0
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "presente",
@@ -82,7 +154,9 @@
       -2.0,
       0,
       -3.6
-     ]
+     ],
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "presente",
@@ -96,7 +170,9 @@
       "fita": "#ffffff",
       "lado": 0.7,
       "alt": 0.6
-     }
+     },
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "arvore_natal",
@@ -105,35 +181,38 @@
       0,
       -5.5
      ],
-     "escala": 1.0
+     "escala": 1.0,
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "saco_noel",
      "pos": [
-      2.6,
+      2.7,
       0,
-      1.15
+      1.2
      ],
-     "escala": 0.8
+     "escala": 0.7
     }
    ],
    "titulo": {
-    "texto": "CUIDE DA SUA COLUNA",
-    "sub": "até o Papai Noel precisa",
+    "texto": "ATÉ O PAPAI NOEL",
+    "sub": "precisa ficar atento",
     "cor": "#b5dc00",
     "em": "inicio"
    },
    "camera": {
     "planos": [
      "geral",
-     "medio"
+     "geral",
+     "geral"
     ],
     "margem": 1.0,
     "frontal": true
    }
   },
   {
-   "fala": "E, principalmente, da sua região *lombar?*",
+   "fala": "Ele carrega muito peso nas costas.",
    "cenario": "polo_norte",
    "atores": [
     {
@@ -149,15 +228,14 @@
        "pose": "curvado"
       },
       {
-       "em": "lombar",
+       "em": "costas",
        "pose": "dor_costas"
       }
      ],
      "segura": {
       "tipo": "saco_noel",
-      "mao": "D",
-      "escala": 0.8,
-      "costas": true
+      "mao": "E",
+      "escala": 0.6
      },
      "andar": [
       {
@@ -179,18 +257,19 @@
    ],
    "objetos": [
     {
-     "tipo": "treno",
+     "tipo": "treno_renas",
      "pos": [
-      -4.6,
+      -3.0,
       0,
-      -2.5
+      -4.0
      ],
      "rot": [
       0,
-      0.5,
+      -1.5707963267948966,
       0
      ],
-     "escala": 1.0
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "presente",
@@ -237,7 +316,7 @@
      "escala": 0.7,
      "entra": {
       "modo": "surge",
-      "em": "lombar",
+      "em": "costas",
       "mais": 0
      },
      "anim": [
@@ -256,77 +335,9 @@
    },
    "camera": {
     "planos": [
-     "medio",
-     "geral"
-    ],
-    "margem": 1.0
-   }
-  },
-  {
-   "fala": "Até o *Papai* *Noel* precisa ficar *atento!*",
-   "cenario": "telhado",
-   "atores": [
-    {
-     "tipo": "noel",
-     "pos": [
-      -1.0,
-      1.6
-     ],
-     "rot": 0.4,
-     "acoes": [
-      {
-       "em": "inicio",
-       "pose": "curvado"
-      },
-      {
-       "em": "atento",
-       "pose": "dor_costas"
-      }
-     ],
-     "segura": {
-      "tipo": "saco_noel",
-      "mao": "D",
-      "escala": 0.8,
-      "costas": true
-     },
-     "andar": [
-      {
-       "em": "inicio",
-       "de": [
-        -3.6,
-        2.4
-       ],
-       "para": [
-        -1.0,
-        1.6
-       ],
-       "dur": 2.4,
-       "lento": true,
-       "rotFinal": 1.1
-      }
-     ]
-    }
-   ],
-   "objetos": [
-    {
-     "tipo": "chamine_doctorfit",
-     "pos": [
-      3.2,
-      0,
-      -2.6
-     ]
-    }
-   ],
-   "titulo": {
-    "texto": "FIQUE ATENTO",
-    "sub": "no telhado da DoctorFit",
-    "cor": "#b5dc00",
-    "em": "inicio"
-   },
-   "camera": {
-    "planos": [
      "geral",
-     "medio"
+     "geral",
+     "geral"
     ],
     "margem": 1.0,
     "frontal": true
@@ -339,14 +350,14 @@
     {
      "tipo": "noel",
      "pos": [
-      2.0,
+      0.3,
       1.6
      ],
-     "rot": -0.45,
+     "rot": -1.3207963267948966,
      "acoes": [
       {
        "em": "inicio",
-       "pose": "explica"
+       "pose": "parado"
       },
       {
        "em": "movimentos",
@@ -356,29 +367,6 @@
     }
    ],
    "objetos": [
-    {
-     "tipo": "coluna",
-     "pos": [
-      -1.0,
-      0.2,
-      1.2
-     ],
-     "props": {
-      "estado": "normal"
-     },
-     "escala": 0.7,
-     "entra": {
-      "modo": "surge",
-      "em": "inicio",
-      "mais": 0.2
-     },
-     "anim": [
-      {
-       "tipo": "gira",
-       "vel": 0.6
-      }
-     ]
-    },
     {
      "tipo": "chamine_doctorfit",
      "pos": [
@@ -397,9 +385,10 @@
    "camera": {
     "planos": [
      "geral",
-     "medio"
+     "geral",
+     "geral"
     ],
-    "margem": 0.95,
+    "margem": 1.0,
     "frontal": true
    }
   },
@@ -410,10 +399,10 @@
     {
      "tipo": "noel",
      "pos": [
-      2.0,
+      0.3,
       1.6
      ],
-     "rot": -1.0,
+     "rot": -1.3207963267948966,
      "acoes": [
       {
        "em": "inicio",
@@ -423,38 +412,10 @@
        "em": "dores",
        "pose": "dor_costas"
       }
-     ],
-     "segura": {
-      "tipo": "saco_noel",
-      "mao": "D",
-      "escala": 0.8,
-      "costas": true
-     }
+     ]
     }
    ],
    "objetos": [
-    {
-     "tipo": "coluna",
-     "pos": [
-      -1.0,
-      0.2,
-      1.2
-     ],
-     "props": {
-      "estado": "dor"
-     },
-     "escala": 0.7,
-     "anim": [
-      {
-       "tipo": "gira",
-       "vel": 0.6
-      },
-      {
-       "tipo": "pulsa",
-       "em": "dores"
-      }
-     ]
-    },
     {
      "tipo": "etiqueta",
      "props": {
@@ -462,8 +423,8 @@
       "cor": "#ff5a3c"
      },
      "pos": [
-      -1.0,
-      1.4,
+      -1.6,
+      1.1,
       2.6
      ],
      "escala": 0.7,
@@ -497,9 +458,10 @@
    "camera": {
     "planos": [
      "geral",
+     "geral",
      "geral"
     ],
-    "margem": 0.95,
+    "margem": 1.0,
     "frontal": true
    }
   },
@@ -880,10 +842,10 @@
     {
      "tipo": "noel",
      "pos": [
-      2.0,
+      0.3,
       1.6
      ],
-     "rot": -0.4,
+     "rot": -1.3207963267948966,
      "acoes": [
       {
        "em": "inicio",
@@ -898,32 +860,22 @@
    ],
    "objetos": [
     {
-     "tipo": "coluna",
+     "tipo": "arvore_natal",
      "pos": [
-      -1.0,
-      0.2,
-      1.2
-     ],
-     "props": {
-      "estado": "ok"
-     },
-     "escala": 0.7,
-     "anim": [
-      {
-       "tipo": "gira",
-       "vel": 0.6
-      }
+      5.2,
+      0,
+      -5.0
      ]
     },
     {
      "tipo": "etiqueta",
      "props": {
-      "texto": "✓ LOMBAR FORTE",
+      "texto": "✓ COLUNA ALINHADA",
       "cor": "#b5dc00"
      },
      "pos": [
-      -1.0,
-      1.4,
+      -1.6,
+      1.1,
       2.6
      ],
      "escala": 0.7,
@@ -938,14 +890,6 @@
        "amp": 0.08
       }
      ]
-    },
-    {
-     "tipo": "arvore_natal",
-     "pos": [
-      5.2,
-      0,
-      -5.0
-     ]
     }
    ],
    "titulo": {
@@ -957,9 +901,10 @@
    "camera": {
     "planos": [
      "geral",
-     "medio"
+     "geral",
+     "geral"
     ],
-    "margem": 0.95,
+    "margem": 1.0,
     "frontal": true
    }
   },
@@ -1009,18 +954,19 @@
    ],
    "objetos": [
     {
-     "tipo": "treno",
+     "tipo": "treno_renas",
      "pos": [
-      -4.6,
+      -3.0,
       0,
-      -2.5
+      -4.0
      ],
      "rot": [
       0,
-      0.5,
+      -1.5707963267948966,
       0
      ],
-     "escala": 1.0
+     "fora": true,
+     "nitido": true
     },
     {
      "tipo": "presente",

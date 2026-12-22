@@ -3,6 +3,7 @@
 import * as THREE from "./lib/three.module.js";
 import { MAT } from "./elenco.js";
 import { registrarObjetos, registrarCenarios, texturaTexto, criarCenario } from "./objetos.js";
+import { criarMundo } from "./elenco_mundo.js";
 
 const sombra = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 const rnd = (i) => { const x = Math.sin(i * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); };
@@ -1645,33 +1646,27 @@ registrarObjetos({ arvore_natal: (p) => arvoreNatal(p), presente: (p) => present
 
 // ---- coluna vertebral 3D (modelo anatômico flutuando): cervical, torácica, lombar destacada, sacro
 // props: estado "normal" | "dor" (lombar vermelha brilhando) | "ok" (lombar limão)
-function colunaVertebral({ estado = "normal" } = {}) {
+function colunaVertebral({ estado = "normal", curva = 0 } = {}) {
+  // vértebras encadeadas: cada uma é filha da de baixo, então "curva" (rad no total) dobra a coluna inteira para a frente
   const g = new THREE.Group(), osso = MAT("#f1e6cf", 0.55), disco = MAT("#9fd0e8", 0.4);
   const corL = estado === "dor" ? "#e8453c" : estado === "ok" ? "#b8e000" : "#f1e6cf";
   const ossoL = new THREE.MeshStandardMaterial({ color: corL, roughness: 0.45, emissive: estado === "normal" ? "#000000" : corL, emissiveIntensity: estado === "dor" ? 0.45 : estado === "ok" ? 0.3 : 0 });
-  const n = [7, 12, 5]; let y = 1.4; const vs = [];
-  const tam = (i) => i < 7 ? 0.2 + i * 0.008 : i < 19 ? 0.27 + (i - 7) * 0.008 : 0.4 + (i - 19) * 0.015;
-  const total = 24;
-  for (let i = total - 1; i >= 0; i--) { // de baixo (lombar) para cima (cervical)
-    const r = tam(i), h = r * 0.62, lomb = i >= 19;
-    const curv = Math.sin(((total - 1 - i) / (total - 1)) * Math.PI * 2) * 0.22; // curva em S de lado
-    const v = new THREE.Group(); v.position.set(0, y + h / 2, curv); g.add(v);
-    const m = lomb ? ossoL : osso;
-    const corpoV = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.05, h, 20), m); v.add(corpoV);
-    const esp = new THREE.Mesh(new THREE.BoxGeometry(r * 0.35, h * 0.7, r * 1.4), m); esp.position.set(0, -h * 0.15, -r * 1.35); esp.rotation.x = -0.35; v.add(esp);
-    for (const s of [-1, 1]) { const tr = new THREE.Mesh(new THREE.BoxGeometry(r * 1.1, h * 0.45, r * 0.35), m); tr.position.set(s * r * 1.15, 0, -r * 0.7); tr.rotation.z = s * 0.15; v.add(tr); }
-    y += h;
-    if (i > 0) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r * 0.92, h * 0.32, 18), disco); d.position.set(0, y + h * 0.16, curv); g.add(d); y += h * 0.32; }
-    vs.push(v);
-  }
-  // sacro (triângulo) e um pedaço da bacia
+  const total = 24, tam = (i) => i < 7 ? 0.2 + i * 0.008 : i < 19 ? 0.27 + (i - 7) * 0.008 : 0.4 + (i - 19) * 0.015;
+  // sacro e bacia na base
   const sacro = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.1, 3), osso); sacro.rotation.x = Math.PI; sacro.scale.z = 0.5; sacro.position.set(0, 0.95, -0.05); g.add(sacro);
   for (const s of [-1, 1]) { const il = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 14), osso); il.scale.set(0.9, 0.85, 0.32); il.position.set(s * 0.9, 1.05, -0.05); il.rotation.z = s * 0.4; g.add(il); }
-  // crânio pequeno no topo (lembra que é a coluna inteira)
-  const cr = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 18), osso); cr.position.set(0, y + 0.55, 0.1); cr.scale.set(0.9, 1, 1.05); g.add(cr);
-  if (estado !== "normal") { // anel de brilho em volta da lombar
-    const yl = 1.4 + 0.9; const anel = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.05, 10, 40), new THREE.MeshBasicMaterial({ color: corL, transparent: true, opacity: 0.85 }));
-    anel.rotation.x = Math.PI / 2; anel.position.y = yl; g.add(anel); }
+  let pai = new THREE.Group(); pai.position.y = 1.4; g.add(pai); let alt = 0;
+  for (let n = 0; n < total; n++) {
+    const i = total - 1 - n, r = tam(i), h = r * 0.62, lomb = i >= 19, m = lomb ? ossoL : osso;
+    const v = new THREE.Group(); v.position.y = alt; v.rotation.x = curva / total + Math.cos((n / (total - 1)) * Math.PI * 2) * 0.035; pai.add(v);
+    const corpoV = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.05, h, 20), m); corpoV.position.y = h / 2; v.add(corpoV);
+    const esp = new THREE.Mesh(new THREE.BoxGeometry(r * 0.35, h * 0.7, r * 1.4), m); esp.position.set(0, h * 0.35, -r * 1.35); esp.rotation.x = -0.35; v.add(esp);
+    for (const s of [-1, 1]) { const tr = new THREE.Mesh(new THREE.BoxGeometry(r * 1.1, h * 0.45, r * 0.35), m); tr.position.set(s * r * 1.15, h / 2, -r * 0.7); tr.rotation.z = s * 0.15; v.add(tr); }
+    if (n < total - 1) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r * 0.92, h * 0.32, 18), disco); d.position.y = h + h * 0.16; v.add(d); }
+    if (n === 2 && estado !== "normal") { const anel = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.05, 10, 40), new THREE.MeshBasicMaterial({ color: corL, transparent: true, opacity: 0.85 })); anel.rotation.x = Math.PI / 2; anel.position.y = h / 2; v.add(anel); }
+    pai = v; alt = h * 1.32;
+  }
+  const cr = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 18), osso); cr.position.set(0, alt + 0.55, 0.1); cr.scale.set(0.9, 1, 1.05); pai.add(cr);
   return sombra(g);
 }
 
@@ -1767,3 +1762,92 @@ registrarCenarios({
     sombra(g); g.userData.ceu = ["#4d9fe0", "#d5ecf8"]; return g;
   },
 });
+
+// ---- rena (a da frente pode ter o nariz vermelho brilhante)
+function rena({ nariz = false } = {}) {
+  const g = new THREE.Group(), pelo = MAT("#8a5a34", 0.85), claro = MAT("#e9d6b8", 0.85), casco = MAT("#2a2018", 0.6), chif = MAT("#e2cfa6", 0.7);
+  const corpo = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), pelo); corpo.scale.set(0.62, 0.62, 1.15); corpo.position.y = 1.75; g.add(corpo);
+  const barriga = new THREE.Mesh(new THREE.SphereGeometry(0.9, 20, 14), claro); barriga.scale.set(0.5, 0.45, 0.95); barriga.position.set(0, 1.5, 0.05); g.add(barriga);
+  for (const [x, z] of [[-0.32, 0.75], [0.32, 0.75], [-0.32, -0.75], [0.32, -0.75]]) {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 1.35, 10), pelo); p.position.set(x, 0.75, z); g.add(p);
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.13, 0.16, 10), casco); c.position.set(x, 0.08, z); g.add(c); }
+  const pesc = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.32, 1.0, 12), pelo); pesc.position.set(0, 2.35, 0.95); pesc.rotation.x = 0.55; g.add(pesc);
+  const cab = new THREE.Group(); cab.position.set(0, 2.85, 1.3); g.add(cab);
+  const cr = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 14), pelo); cr.scale.set(0.9, 0.9, 1.1); cab.add(cr);
+  const foc = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 12), claro); foc.scale.set(0.95, 0.8, 1.2); foc.position.set(0, -0.1, 0.38); cab.add(foc);
+  const nz = new THREE.Mesh(new THREE.SphereGeometry(nariz ? 0.14 : 0.09, 14, 10), nariz ? new THREE.MeshStandardMaterial({ color: "#ff2a2a", emissive: "#ff1a1a", emissiveIntensity: 0.8, roughness: 0.3 }) : casco); nz.position.set(0, -0.05, 0.68); cab.add(nz);
+  for (const s of [-1, 1]) {
+    const o = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: "#111" })); o.position.set(s * 0.2, 0.1, 0.3); cab.add(o);
+    const or = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.32, 8), pelo); or.position.set(s * 0.38, 0.15, -0.05); or.rotation.z = -s * 1.2; cab.add(or);
+    const ch = new THREE.Group(); ch.position.set(s * 0.18, 0.35, -0.05); ch.rotation.z = -s * 0.35; cab.add(ch);
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.8, 8), chif); h.position.y = 0.4; ch.add(h);
+    for (const [y, a] of [[0.3, 0.9], [0.55, -0.8], [0.75, 0.7]]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.35, 6), chif); r.position.set(Math.sin(a) * 0.14 * s, y + 0.08, 0); r.rotation.z = -a * s; ch.add(r); }
+  }
+  const rabo = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), claro); rabo.position.set(0, 2.0, -1.15); g.add(rabo);
+  // arreio vermelho com sininhos dourados
+  const arr = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.07, 8, 24), MAT("#c8202a", 0.5)); arr.position.set(0, 1.78, 0.3); g.add(arr);
+  for (let k = -2; k <= 2; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), MAT("#e6b93a", 0.25)); const a = Math.PI + k * 0.35; b.position.set(Math.sin(a) * 0.66 * 0.0 + k * 0.18, 1.12 + Math.abs(k) * 0.04, 0.42); g.add(b); }
+  return sombra(g);
+}
+
+// ---- trenó com 4 renas (2 pares) na frente; "noel": o Papai Noel sentado segurando as rédeas
+function trenoRenas({ noel = false, pares = 2, silhueta = false } = {}) {
+  const g = new THREE.Group();
+  const t = treno(); g.add(t);
+  for (let k = 0; k < pares; k++) for (const s of [-1, 1]) {
+    const r = rena({ nariz: k === pares - 1 && s === -1 }); r.position.set(s * 0.85, 0, 4.6 + k * 3.0); g.add(r); }
+  if (pares) { const r = rena({ nariz: true }); r.position.set(0, 0, 4.6 + pares * 3.0); g.add(r); } // Rudolph na frente
+  const corda = MAT("#c8202a", 0.5);
+  for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 3.4 + pares * 3, 6), corda); c.rotation.x = Math.PI / 2; c.position.set(s * 0.85, 1.6, 2.3 + (3.4 + pares * 3) / 2 - 0.2); g.add(c); }
+  if (noel) {
+    const A = criarMundo("noel"); const s = 0.62; A.g.scale.setScalar(s); A.g.position.set(0, 1.85 - 2.9 * s, -0.7); g.add(A.g);
+    A.bracos[0].rotation.x = -1.2; A.bracos[1].rotation.x = -1.2; // segura as rédeas
+    A.pernas.forEach((p) => { p.rotation.x = -1.5; });
+  }
+  if (silhueta) { const sm = new THREE.MeshBasicMaterial({ color: "#0b1226" }); g.traverse((m) => { if (m.isMesh) { m.material = sm; m.castShadow = false; } }); return g; } // só a sombra recortada na lua
+  return sombra(g);
+}
+// lua cheia grande com halo (para a noite estrelada)
+function lua({ r = 6 } = {}) {
+  const g = new THREE.Group();
+  const d = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ color: "#fff4d2", fog: false })); g.add(d);
+  for (const [x, y, rr] of [[-0.3, 0.25, 0.18], [0.35, -0.1, 0.12], [-0.1, -0.4, 0.1], [0.2, 0.42, 0.07]]) { const c = new THREE.Mesh(new THREE.CircleGeometry(r * rr, 32), new THREE.MeshBasicMaterial({ color: "#efe2bd", fog: false })); c.position.set(x * r, y * r, 0.01); g.add(c); }
+  for (const [k, op] of [[1.15, 0.22], [1.35, 0.12], [1.7, 0.06]]) { const h = new THREE.Mesh(new THREE.CircleGeometry(r * k, 64), new THREE.MeshBasicMaterial({ color: "#fff1c4", transparent: true, opacity: op, fog: false, depthWrite: false })); h.position.z = -0.05 * k; g.add(h); }
+  return g;
+}
+registrarObjetos({ rena: (p) => rena(p), treno_renas: (p) => trenoRenas(p), lua: (p) => lua(p) });
+registrarCenarios({
+  // noite estrelada azul (não preta): estrelas, morros de neve azulados e pinheiros recortados
+  noite: () => {
+    const g = new THREE.Group(), B = (c) => new THREE.MeshBasicMaterial({ color: c });
+    const chao = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), B("#3c5a92")); chao.rotation.x = -Math.PI / 2; g.add(chao);
+    for (let k = 0; k < 12; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(16 + (k % 4) * 6, 24, 12), B(k % 2 ? "#33508a" : "#2c4880")); m.scale.y = 0.3; m.position.set(-110 + k * 20, -2, -70 - (k % 3) * 15); g.add(m); }
+    for (let k = 0; k < 16; k++) { const x = -40 + k * 5.3 + Math.sin(k * 7) * 2, z = -22 - (k % 3) * 6, s = 1.3 + (k % 4) * 0.35;
+      for (let j = 0; j < 3; j++) { const c = new THREE.Mesh(new THREE.ConeGeometry((1.6 - j * 0.4) * s, 1.8 * s, 8), B("#172a55")); c.position.set(x, (1.4 + j * 1.1) * s, z); g.add(c); } }
+    const n = 900, pos = new Float32Array(n * 3); let r = 7;
+    const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, el = 0.08 + rnd() * 1.3, R = 220; pos[i * 3] = Math.cos(a) * Math.cos(el) * R; pos[i * 3 + 1] = Math.sin(el) * R; pos[i * 3 + 2] = -Math.abs(Math.sin(a)) * Math.cos(el) * R - 20; }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: "#ffffff", size: 1.1, sizeAttenuation: true, fog: false })));
+    g.userData.ceu = ["#0c1d45", "#2c4f8c"]; g.userData.semNevoa = true; return g;
+  },
+});
+
+// ---- curva desenhada nas costas da roupa indicando a coluna (vermelha e curvada = postura ruim; reta e limão = postura boa)
+function curvaColuna({ alt = 2.3, bojo = 0.35, cor = "#ff2020" } = {}) {
+  const g = new THREE.Group();
+  const curva = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, alt / 2, -bojo * 2), new THREE.Vector3(0, alt, 0));
+  const borda = new THREE.Mesh(new THREE.TubeGeometry(curva, 40, 0.15, 12), new THREE.MeshBasicMaterial({ color: "#ffffff" })); g.add(borda);
+  const linha = new THREE.Mesh(new THREE.TubeGeometry(curva, 40, 0.1, 12), new THREE.MeshStandardMaterial({ color: cor, emissive: cor, emissiveIntensity: 0.6, roughness: 0.3 })); linha.position.z = -0.04; g.add(linha);
+  for (const y of [0, alt]) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), new THREE.MeshStandardMaterial({ color: cor, emissive: cor, emissiveIntensity: 0.6 })); p.position.set(0, y, -0.03); g.add(p); }
+  return g;
+}
+registrarObjetos({ curva_coluna: (p) => curvaColuna(p) });
+
+// ---- corcunda nas costas do Papai Noel (mesmo tecido e formato da barriga), para mostrar a coluna curvada
+function corcunda({ cor = "#d3242b" } = {}) {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.95, 28, 20), MAT(cor, 0.7)); m.scale.set(0.9, 1.05, 0.55); g.add(m);
+  return sombra(g);
+}
+registrarObjetos({ corcunda: (p) => corcunda(p) });

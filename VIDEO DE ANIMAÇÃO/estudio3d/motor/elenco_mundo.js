@@ -101,6 +101,27 @@ function chapeu(tipo, cab) {
   return g;
 }
 
+// tronco do Papai Noel numa peça só: bloco arredondado com a barriga moldada na frente e, como morph, as costas arqueadas
+const barrigaNoel = (x, y) => 0.55 * Math.exp(-(((y + 0.2) / 0.95) ** 2)) * Math.exp(-((x / 0.8) ** 2));
+const corcundaNoel = (x, y) => 0.8 * Math.exp(-(((y - 0.35) / 0.85) ** 2)) * Math.exp(-((x / 0.8) ** 2));
+function frenteNoel(y, PROF) { return PROF / 2 + barrigaNoel(0, y); }
+function troncoNoel(LARG, TR, PROF) {
+  const geo = new THREE.SphereGeometry(1, 64, 48), pos = geo.attributes.position, n = pos.count;
+  const f = (v) => Math.sign(v) * Math.abs(v) ** 0.45; // superelipsoide: quase um bloco, com cantos bem redondos
+  const base = new Float32Array(n * 3), corc = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const ux = pos.getX(i), uy = pos.getY(i), uz = pos.getZ(i);
+    const x = f(ux) * LARG / 2, y = f(uy) * TR / 2; let z = f(uz) * PROF / 2;
+    const zb = z + (uz > 0 ? barrigaNoel(x, y) * Math.min(1, uz * 1.6) : 0);
+    base.set([x, y, zb], i * 3);
+    corc.set([x, y, zb - (uz < 0 ? corcundaNoel(x, y) * Math.min(1, -uz * 1.6) : 0)], i * 3);
+  }
+  geo.setAttribute("position", new THREE.BufferAttribute(base, 3)); geo.computeVertexNormals();
+  const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.BufferAttribute(corc, 3)); g2.setIndex(geo.index); g2.computeVertexNormals();
+  geo.morphAttributes.position = [new THREE.BufferAttribute(corc, 3)]; geo.morphAttributes.normal = [g2.attributes.normal];
+  return geo;
+}
+
 export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const P = { ...(ELENCO_MUNDO[tipo] || ELENCO_MUNDO.laboratorio), ...sobrescrever };
   if (P.pele && PELE[P.pele]) P.pele = PELE[P.pele];
@@ -117,13 +138,15 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   if (ROUPA === "social" || PALETO) P.gola = true;
   const corTronco = P.casaco || (P.jaleco ? "#f7f7f5" : P.camisa);
   const escurecer = (c, k = 0.82) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
-  const tronco = new THREE.Mesh(RB(LARG, TR, PROF, 0.46, 7, 0.24, 0.05), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
+  const tronco = new THREE.Mesh(P.noel ? troncoNoel(LARG, TR, PROF) : RB(LARG, TR, PROF, 0.46, 7, 0.24, 0.05), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
   const cinto = new THREE.Mesh(RB(LARG + 0.02, 0.32, PROF + 0.02, 0.47, 7, 0.1), M(ROUPA === "comum" ? P.calca : "#1b1612", 0.5)); cinto.position.y = BASE + 0.16; corpo.add(cinto);
+  let corcunda = null;
   if (P.noel) { // Papai Noel: barriga, cinto largo preto com fivela dourada, barra e faixa central brancas felpudas
-    const barriga = new THREE.Mesh(new THREE.SphereGeometry(0.95, 28, 20), M(P.camisa)); barriga.scale.set(0.95, 1.0, 0.55); barriga.position.set(0, BASE + TR * 0.42, FRENTE - 0.18); corpo.add(barriga);
+    corcunda = tronco; // a corcunda é um morph do próprio tronco (sem emenda)
     const pelo = M("#fbfaf6", 0.95);
     const barra = new THREE.Mesh(RB(LARG + 0.12, 0.42, PROF + 0.12, 0.5, 7, 0.2), pelo); barra.position.y = BASE - 0.1; corpo.add(barra);
-    const faixa = new THREE.Mesh(new THREE.BoxGeometry(0.3, TR * 0.7, 0.12), pelo); faixa.position.set(0, BASE + TR * 0.52, FRENTE + 0.3); corpo.add(faixa);
+    { const pts = []; for (let k = 0; k <= 20; k++) { const y = -TR * 0.36 + (TR * 0.78) * k / 20; pts.push(new THREE.Vector3(0, BASE + TR / 2 + y, frenteNoel(y, PROF) + 0.02)); }
+      const faixa = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.13, 10), pelo); faixa.scale.x = 1.2; corpo.add(faixa); } // faixa branca acompanhando a barriga
     const ci = new THREE.Mesh(RB(LARG + 0.22, 0.4, PROF + 0.55, 0.5, 7, 0.16), M("#151515", 0.45)); ci.position.set(0, BASE + 0.42, 0.12); corpo.add(ci);
     const fv = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 8, 4), M("#e6b93a", 0.25)); fv.rotation.z = Math.PI / 4; fv.position.set(0, BASE + 0.42, FRENTE + 0.42); corpo.add(fv);
     const gola = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.16, 12, 28), pelo); gola.rotation.x = Math.PI / 2; gola.position.y = TOPO + 0.02; corpo.add(gola);
@@ -420,5 +443,5 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
       cab.rotation.x -= ang * 0.7; // a cabeça compensa e continua olhando para a frente
     };
   }
-  return { g, corpo, cab, bracos, pernas, quadril: QUADRIL, base: BASE, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, envelhecer, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
+  return { g, corpo, cab, bracos, pernas, quadril: QUADRIL, base: BASE, corcunda, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, envelhecer, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
 }

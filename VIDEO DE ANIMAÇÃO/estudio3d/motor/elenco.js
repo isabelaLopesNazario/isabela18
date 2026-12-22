@@ -172,6 +172,7 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
       A.corpo.rotation.x = cv; A.corpo.rotation.z = ld;
       const h = new THREE.Vector3(0, B0, 0).applyEuler(A.corpo.rotation); A.corpo.position.set(-h.x, B0 - h.y, -h.z); // gira em volta do quadril
       A.cab.rotation.x -= cv * 0.6; A._post = !!(cv || ld); }
+    if (A.corcunda && A.corcunda.morphTargetInfluences) A.corcunda.morphTargetInfluences[0] = Math.min(1, Math.max(0, cv / 0.45)); // costas arqueiam com a postura; reto = some
     const eg = lerp(ant.ergue || 0, atual.ergue || 0, k);
     if (eg) { const pp = A.pernas[1]; pp.rotation.x = -0.35 * eg; pp.rotation.z = 0.15 * eg; const j = pp.userData.joelho; if (j) j.rotation.x = 1.5 * eg; A.g.position.y += 0; }
   }
