@@ -94,6 +94,12 @@ export const POSES = {
   triste:    { bE: [0, -0.05], bD: [0, 0.05], cab: [0.35, 0], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   rosca:     { bE: [-1.55, -0.18], bD: [-1.55, 0.18], cab: [0.05, 0], boca: "aberta", olhos: 1, salto: 0 }, // halteres para cima (rosca)
   vitoria:   { bE: [0, -2.8], bD: [0, 0.14], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.4, pulo: 1, sob: -0.15 }, // um braço para cima, o outro segura o saco
+  pega:      { bE: [-1.2, -0.2], bD: [-1.2, 0.2], cab: [0.1, 0], boca: "preocupado", olhos: 0.95, salto: 0, sob: 0.4, curva: 1.0, treme: 1 }, // abaixa com a coluna dobrada para pegar o saco do chão
+  curvado:   { bE: [0.1, -0.15], bD: [-2.75, 0.25], cab: [0.3, 0], boca: "triste", olhos: 0.85, salto: 0, sob: 0.5, curva: 0.55 }, // carregando peso com a coluna curvada (mão no saco)
+  dor_costas:{ bE: [0.95, -0.35], bD: [0.95, 0.35], cab: [0.25, 0.1], boca: "preocupado", olhos: 0.9, salto: 0, sob: 0.5, curva: 0.35, treme: 1 }, // mãos na lombar
+  alonga:    { bE: [0, -2.95], bD: [0, 2.95], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, lado: 0.32, ladoOnda: 1 }, // braços para cima, inclina de um lado para o outro
+  equilibrio:{ bE: [0, -1.5], bD: [0, 1.5], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, ergue: 1 }, // num pé só, braços abertos
+  ereto:     { bE: [0.05, -0.12], bD: [-2.75, 0.25], cab: [-0.08, 0], boca: "aberta", olhos: 1.05, salto: 0 }, // carrega o saco com a postura alinhada
   segura:    { bE: [0, -0.12], bD: [-1.3, 0.2], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 },
   desespero: { bE: [-0.9, -0.5], bD: [-2.5, -0.45], cab: [0.42, 0.1], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },
@@ -160,6 +166,15 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   A.cab.rotation.z = treme * Math.sin(t * 23) * 0.04;
   if (olharPara) { A.cab.rotation.y += THREE.MathUtils.clamp((olharPara[0] - x) * 0.12, -0.5, 0.5); }
   A.corpo.children[0].scale.y = 1 + Math.sin(t * 3 + z) * 0.012; // respiração
+  { // postura: "curva" inclina o tronco para a frente a partir do quadril; "lado" inclina para o lado; "ergue" levanta uma perna
+    const cv = lerp(ant.curva || 0, atual.curva || 0, k), ld = lerp(ant.lado || 0, atual.lado || 0, k) * (atual.ladoOnda ? Math.sin(t * 2.2) : 1);
+    if (cv || ld || A._post) { const B0 = A.base || A.quadril || 3;
+      A.corpo.rotation.x = cv; A.corpo.rotation.z = ld;
+      const h = new THREE.Vector3(0, B0, 0).applyEuler(A.corpo.rotation); A.corpo.position.set(-h.x, B0 - h.y, -h.z); // gira em volta do quadril
+      A.cab.rotation.x -= cv * 0.6; A._post = !!(cv || ld); }
+    const eg = lerp(ant.ergue || 0, atual.ergue || 0, k);
+    if (eg) { const pp = A.pernas[1]; pp.rotation.x = -0.35 * eg; pp.rotation.z = 0.15 * eg; const j = pp.userData.joelho; if (j) j.rotation.x = 1.5 * eg; A.g.position.y += 0; }
+  }
 
   let boca = k < 0.5 ? ant.boca : atual.boca;
   if (!A.bocas[boca]) boca = { o: "aberta", preocupado: "triste" }[boca] || "sorriso"; // bonecos antigos não têm todas as bocas

@@ -165,6 +165,8 @@ function montarCena(C, ci) {
       else if (a.segura.tipo === "sacola") { o.position.set(0, -1.32 * (a.segura.escala || 0.5) - 0.05, 0.05); o.rotation.y = Math.PI / 2; }
       else if (a.segura.tipo === "lupa") { o.position.set(0, -0.2, 0.25); o.rotation.set(1.45, 0, -0.5); }
       else { o.position.set(0, -0.1, 0.35); o.rotation.x = Math.PI / 2; }
+      if (a.segura.costas) { // saco nas costas, por cima do ombro (preso ao tronco: acompanha a curvatura)
+        o.position.set(0.55, (A.base || 2.9) + 0.6, -1.55); o.rotation.set(-0.25, 0, -0.2); A.corpo.add(o); continue; }
       A.bracos[a.segura.mao === "E" ? 0 : 1].userData.mao.add(o);
     }
     aplicarToon(A.g, true, fgMats);

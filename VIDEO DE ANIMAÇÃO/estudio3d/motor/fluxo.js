@@ -2,7 +2,7 @@
 // números que viram objetos). Técnica inspirada em referências de vídeo explicativo; desenho próprio.
 import * as THREE from "./lib/three.module.js";
 import { MAT } from "./elenco.js";
-import { registrarObjetos, registrarCenarios, texturaTexto } from "./objetos.js";
+import { registrarObjetos, registrarCenarios, texturaTexto, criarCenario } from "./objetos.js";
 
 const sombra = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 const rnd = (i) => { const x = Math.sin(i * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); };
@@ -1642,3 +1642,130 @@ function guirlanda({ r = 0.9 } = {}) {
   return sombra(g);
 }
 registrarObjetos({ arvore_natal: (p) => arvoreNatal(p), presente: (p) => presente(p), saco_noel: (p) => sacoNoel(p), luzes_natal: (p) => luzesNatal(p), guirlanda: (p) => guirlanda(p) });
+
+// ---- coluna vertebral 3D (modelo anatômico flutuando): cervical, torácica, lombar destacada, sacro
+// props: estado "normal" | "dor" (lombar vermelha brilhando) | "ok" (lombar limão)
+function colunaVertebral({ estado = "normal" } = {}) {
+  const g = new THREE.Group(), osso = MAT("#f1e6cf", 0.55), disco = MAT("#9fd0e8", 0.4);
+  const corL = estado === "dor" ? "#e8453c" : estado === "ok" ? "#b8e000" : "#f1e6cf";
+  const ossoL = new THREE.MeshStandardMaterial({ color: corL, roughness: 0.45, emissive: estado === "normal" ? "#000000" : corL, emissiveIntensity: estado === "dor" ? 0.45 : estado === "ok" ? 0.3 : 0 });
+  const n = [7, 12, 5]; let y = 1.4; const vs = [];
+  const tam = (i) => i < 7 ? 0.2 + i * 0.008 : i < 19 ? 0.27 + (i - 7) * 0.008 : 0.4 + (i - 19) * 0.015;
+  const total = 24;
+  for (let i = total - 1; i >= 0; i--) { // de baixo (lombar) para cima (cervical)
+    const r = tam(i), h = r * 0.62, lomb = i >= 19;
+    const curv = Math.sin(((total - 1 - i) / (total - 1)) * Math.PI * 2) * 0.22; // curva em S de lado
+    const v = new THREE.Group(); v.position.set(0, y + h / 2, curv); g.add(v);
+    const m = lomb ? ossoL : osso;
+    const corpoV = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.05, h, 20), m); v.add(corpoV);
+    const esp = new THREE.Mesh(new THREE.BoxGeometry(r * 0.35, h * 0.7, r * 1.4), m); esp.position.set(0, -h * 0.15, -r * 1.35); esp.rotation.x = -0.35; v.add(esp);
+    for (const s of [-1, 1]) { const tr = new THREE.Mesh(new THREE.BoxGeometry(r * 1.1, h * 0.45, r * 0.35), m); tr.position.set(s * r * 1.15, 0, -r * 0.7); tr.rotation.z = s * 0.15; v.add(tr); }
+    y += h;
+    if (i > 0) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.92, r * 0.92, h * 0.32, 18), disco); d.position.set(0, y + h * 0.16, curv); g.add(d); y += h * 0.32; }
+    vs.push(v);
+  }
+  // sacro (triângulo) e um pedaço da bacia
+  const sacro = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.1, 3), osso); sacro.rotation.x = Math.PI; sacro.scale.z = 0.5; sacro.position.set(0, 0.95, -0.05); g.add(sacro);
+  for (const s of [-1, 1]) { const il = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 14), osso); il.scale.set(0.9, 0.85, 0.32); il.position.set(s * 0.9, 1.05, -0.05); il.rotation.z = s * 0.4; g.add(il); }
+  // crânio pequeno no topo (lembra que é a coluna inteira)
+  const cr = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 18), osso); cr.position.set(0, y + 0.55, 0.1); cr.scale.set(0.9, 1, 1.05); g.add(cr);
+  if (estado !== "normal") { // anel de brilho em volta da lombar
+    const yl = 1.4 + 0.9; const anel = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.05, 10, 40), new THREE.MeshBasicMaterial({ color: corL, transparent: true, opacity: 0.85 }));
+    anel.rotation.x = Math.PI / 2; anel.position.y = yl; g.add(anel); }
+  return sombra(g);
+}
+
+// ---- trenó do Papai Noel
+function treno() {
+  const g = new THREE.Group(), vm = MAT("#c8202a", 0.45), ouro = MAT("#e6b93a", 0.3);
+  const corpo = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.1, 3.6), vm); corpo.position.set(0, 1.25, 0); g.add(corpo);
+  const frente = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 2.4, 24, 1, false, 0, Math.PI), vm); frente.rotation.z = Math.PI / 2; frente.position.set(0, 1.6, 1.8); g.add(frente);
+  const encosto = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 0.35), vm); encosto.position.set(0, 2.1, -1.65); g.add(encosto);
+  const assento = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.3, 1.4), MAT("#1f6b3a", 0.8)); assento.position.set(0, 1.85, -0.8); g.add(assento);
+  caixa(g, 2.5, 0.12, 3.7, "#e6b93a", 0, 1.82, 0, 0.3); caixa(g, 2.5, 0.12, 0.42, "#e6b93a", 0, 2.92, -1.65, 0.3);
+  for (const s of [-1, 1]) {
+    const pat = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 4.4), ouro); pat.position.set(s * 1.0, 0.1, 0); g.add(pat);
+    const curva = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.07, 8, 20, Math.PI * 1.3), ouro); curva.rotation.set(0, Math.PI / 2, 0); curva.position.set(s * 1.0, 0.55, 2.2); g.add(curva);
+    for (const z of [-1.2, 1.0]) caixa(g, 0.1, 0.65, 0.1, "#e6b93a", s * 1.0, 0.45, z, 0.3);
+  }
+  [["#2f8f4a", -0.5, -0.9], ["#3a7bd5", 0.45, -0.7], ["#f2c230", 0, -1.2]].forEach(([c, x, z], k) => { const p = presente({ cor: c, fita: k === 2 ? "#d3242b" : "#ffffff", lado: 0.7, alt: 0.6 }); p.position.set(x, 2.0, z); p.rotation.y = k; g.add(p); });
+  return sombra(g);
+}
+
+// ---- lareira de tijolos com a chaminé subindo até o teto (o Papai Noel sai por ela dentro da academia)
+function lareira() {
+  const g = new THREE.Group(), tij = MAT("#b8623e", 0.85), pedra = MAT("#e9e3d6", 0.7);
+  caixa(g, 1.0, 3.6, 2.2, "#b8623e", -1.9, 1.8, 0); caixa(g, 1.0, 3.6, 2.2, "#b8623e", 1.9, 1.8, 0);
+  caixa(g, 4.8, 0.5, 2.5, "#e9e3d6", 0, 3.85, 0.05, 0.7); // consolo
+  caixa(g, 4.2, 9, 1.9, "#b8623e", 0, 4.1 + 4.5, -0.1); // chaminé até o teto (esconde quem desce)
+  caixa(g, 2.8, 3.6, 0.3, "#3a2a22", 0, 1.8, -1.0); // fundo escuro da boca
+  caixa(g, 5.0, 0.25, 3.0, "#e9e3d6", 0, 0.12, 0.3, 0.7); // soleira
+  // fogo apagado? não: brasas suaves e lenha
+  for (const x of [-0.5, 0.4]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.2, 10), MAT("#6b4226")); l.rotation.z = Math.PI / 2; l.rotation.y = x; l.position.set(x * 0.4, 0.4, -0.4); g.add(l); }
+  // meias de Natal penduradas no consolo
+  ["#d3242b", "#2f8f4a", "#ccf200"].forEach((c, k) => { const x = -1.4 + k * 1.4; caixa(g, 0.45, 0.8, 0.12, c, x, 3.2, 1.2, 0.7); caixa(g, 0.55, 0.25, 0.14, "#fbfaf6", x, 3.55, 1.22, 0.9); caixa(g, 0.55, 0.3, 0.12, c, x + 0.15, 2.8, 1.2, 0.7); });
+  const gl = guirlanda({ r: 0.55 }); gl.position.set(0, 6.0, 0.9); g.add(gl);
+  return sombra(g);
+}
+
+// ---- chaminé no telhado da academia (aberta em cima; quem pula some lá dentro)
+function chamineDoctorfit() {
+  const g = new THREE.Group(), L = 2.3, H = 2.6, e = 0.28, tij = "#b8623e";
+  caixa(g, L, H, e, tij, 0, H / 2, L / 2 - e / 2); caixa(g, L, H, e, tij, 0, H / 2, -L / 2 + e / 2);
+  caixa(g, e, H, L, tij, L / 2 - e / 2, H / 2, 0); caixa(g, e, H, L, tij, -L / 2 + e / 2, H / 2, 0);
+  const borda = MAT("#1d201c", 0.6);
+  for (const [w, d, x, z] of [[L + 0.3, 0.4, 0, L / 2], [L + 0.3, 0.4, 0, -L / 2], [0.4, L + 0.3, L / 2, 0], [0.4, L + 0.3, -L / 2, 0]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, d), borda); b.position.set(x, H + 0.15, z); g.add(b); }
+  caixa(g, L - 2 * e, 0.05, L - 2 * e, "#1a1210", 0, H - 0.9, 0, 0.9); // fundo escuro (parece fundo)
+  caixa(g, L + 0.04, 0.45, L + 0.04, "#ccf200", 0, H - 0.5, 0, 0.5); // faixa limão
+  const t = texturaTexto(["DOCTORFIT"], { bg: "#ccf200", fg: "#141613", w: 1024, h: 200, fs: 150 });
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(L, L * 200 / 1024), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 })); pl.position.set(0, H - 0.5, L / 2 + 0.03); g.add(pl);
+  return sombra(g);
+}
+
+function pinheiroNeve(s = 1, i = 0) {
+  const g = new THREE.Group(); caixa(g, 0.35 * s, 1.0 * s, 0.35 * s, "#6b4226", 0, 0.5 * s, 0);
+  for (let k = 0; k < 3; k++) { const r = (1.6 - k * 0.4) * s, h = 1.7 * s, y = (1.2 + k * 1.1) * s;
+    const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), MAT(i % 2 ? "#2f7a46" : "#2a6e40", 0.85)); c.position.y = y + h / 2; g.add(c);
+    const n = new THREE.Mesh(new THREE.ConeGeometry(r * 0.55, h * 0.4, 8), MAT("#fbfdff", 0.9)); n.position.y = y + h * 0.82; g.add(n); }
+  return sombra(g);
+}
+
+registrarObjetos({ coluna: (p) => colunaVertebral(p), treno: () => treno(), lareira: () => lareira(), chamine_doctorfit: () => chamineDoctorfit(), pinheiro_neve: (p) => pinheiroNeve(p.s || 1, p.i || 0) });
+
+registrarCenarios({
+  // Polo Norte de dia: chão de neve, pinheiros nevados, casinha de madeira (oficina) e morros brancos
+  polo_norte: () => {
+    const g = new THREE.Group();
+    const neve = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), MAT("#f3f7fb", 0.95)); neve.rotation.x = -Math.PI / 2; g.add(neve);
+    for (let k = 0; k < 14; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(14 + (k % 4) * 5, 24, 12), MAT("#eef4fa", 0.95)); m.scale.y = 0.35; m.position.set(-90 + k * 14, -2, -60 - (k % 3) * 18); g.add(m); }
+    // oficina do Papai Noel: madeira vermelha, telhado branco de neve, porta verde, placa
+    const of = new THREE.Group(); of.position.set(-6, 0, -12); g.add(of);
+    caixa(of, 10, 5.5, 7, "#b5372f", 0, 2.75, 0, 0.8);
+    for (let y = 0.6; y < 5.5; y += 0.7) caixa(of, 10.05, 0.06, 7.05, "#8e2a24", 0, y, 0, 0.8);
+    for (const s of [-1, 1]) { const tl = new THREE.Mesh(new THREE.BoxGeometry(11, 0.5, 4.6), MAT("#fbfdff", 0.9)); tl.position.set(0, 6.6, s * 1.75); tl.rotation.x = s * 0.55; of.add(tl); }
+    caixa(of, 1.8, 3.0, 0.15, "#2f6b3a", 1.8, 1.5, 3.55, 0.7); caixa(of, 0.2, 0.2, 0.2, "#e6b93a", 2.4, 1.5, 3.65, 0.3);
+    for (const x of [-2.6]) { caixa(of, 2.0, 1.6, 0.12, "#ffe9a8", x, 3.0, 3.56, 0.3); caixa(of, 2.3, 0.2, 0.2, "#fbfdff", x, 2.15, 3.6, 0.9); }
+    const t = texturaTexto(["OFICINA DO NOEL"], { bg: "#fbf6ea", fg: "#b5372f", w: 1024, h: 200, fs: 120 });
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.17), new THREE.MeshStandardMaterial({ map: t })); pl.position.set(0, 4.7, 3.56); of.add(pl);
+    caixa(of, 1.0, 2.0, 1.0, "#8e2a24", 3.2, 7.2, -1, 0.8); caixa(of, 1.2, 0.3, 1.2, "#fbfdff", 3.2, 8.3, -1, 0.9);
+    // pinheiros
+    const pos = [[-18, -8], [-15, -18], [10, -16], [14, -9], [18, -20], [-22, -24], [6, -26], [-11, -30], [24, -12], [-26, -12], [20, 2], [-21, 3]];
+    pos.forEach(([x, z], i) => { const p = pinheiroNeve(1.2 + (i % 3) * 0.3, i); p.position.set(x, 0, z); g.add(p); });
+    // pegadas e montinhos de neve
+    for (let k = 0; k < 10; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.9 + (k % 3) * 0.4, 14, 8), MAT("#ffffff", 0.95)); m.scale.y = 0.4; m.position.set(-14 + k * 3.2, 0, -5 - (k % 2) * 2.5); g.add(m); }
+    sombra(g); g.userData.ceu = ["#5aaee8", "#e3f2fb"]; return g;
+  },
+  // telhado da academia DoctorFit no centro da cidade (a cidade fica lá embaixo)
+  telhado: () => {
+    const g = new THREE.Group();
+    const cidade = criarCenario("cidade_real"); cidade.position.y = -15; g.add(cidade);
+    caixa(g, 18, 15, 40, "#2a2d2a", 0, -7.55, 12, 0.8); // prédio da academia (laje comprida para a frente: a câmera só vê telhado)
+    caixa(g, 18.2, 0.1, 40.2, "#cfd2cc", 0, 0.0, 12, 0.95); // laje
+    for (const [w, d, x, z] of [[18.4, 0.4, 0, -8.0], [0.4, 40.4, 9.0, 12], [0.4, 40.4, -9.0, 12]]) caixa(g, w, 0.7, d, "#ccf200", x, 0.35, z, 0.5); // mureta limão (sem a da frente: não corta o quadro)
+    for (let k = 0; k < 4; k++) caixa(g, 1.6, 1.0, 1.2, "#e6e8e4", -6 + k * 0.1, 0.5, -6.5 + k * 1.6, 0.6); // ar-condicionado
+    caixa(g, 2.5, 2.4, 2.5, "#e6e8e4", 6.5, 1.2, -6.0, 0.7); caixa(g, 2.7, 0.3, 2.7, "#c4c9d0", 6.5, 2.55, -6.0); // caixa-d'água
+    const t = texturaTexto(["DOCTORFIT"], { bg: "#141613", fg: "#ccf200", w: 1024, h: 200, fs: 150 });
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(8, 1.56), new THREE.MeshStandardMaterial({ map: t })); pl.position.set(0, -3.5, 6.02); g.add(pl);
+    sombra(g); g.userData.ceu = ["#4d9fe0", "#d5ecf8"]; return g;
+  },
+});
