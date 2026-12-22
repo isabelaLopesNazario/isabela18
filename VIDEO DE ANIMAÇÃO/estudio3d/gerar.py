@@ -426,6 +426,54 @@ def musica(total, bpm=96):
     return y
 
 
+def musica_natal(total, bpm=124):
+    """Trilha natalina de academia gerada aqui: batida de treino (bumbo, palmas, baixo) com sinos de trenó,
+    celesta e melodia festiva própria, sem direitos de terceiros."""
+    n = int(total * SR); y = np.zeros(n); rng = np.random.default_rng(12)
+    bat = 60 / bpm; comp = 4 * bat
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    prog = [[62, 66, 69], [59, 62, 66], [55, 59, 62], [57, 61, 64]]  # D Bm G A
+    mel = [74, 74, 76, 78, 76, 74, 71, 74, 76, 76, 78, 81, 78, 76, 74, None,
+           79, 78, 76, 74, 76, 78, 74, 71, 73, 74, 76, 78, 76, 73, 69, None]
+    def put(i0, s):
+        i1 = min(n, i0 + len(s))
+        if 0 <= i0 < n:
+            y[i0:i1] += s[: i1 - i0]
+    tk = np.arange(int(0.25 * SR)) / SR
+    kick = np.sin(2 * np.pi * (48 + 95 * np.exp(-tk / 0.03)) * tk) * np.exp(-tk / 0.09) * 0.5
+    ts = np.arange(int(0.2 * SR)) / SR
+    clap = rng.standard_normal(len(ts)) * np.exp(-ts / 0.05) * 0.15
+    tj = np.arange(int(0.12 * SR)) / SR  # sino de trenó: ruído agudo + parciais metálicas
+    jing = (np.diff(rng.standard_normal(len(tj) + 1)) * 0.5 + sum(np.sin(2 * np.pi * f * tj) for f in (5200, 6900, 8300)) * 0.3) * np.exp(-tj / 0.035) * 0.06
+    def sino(m, d=0.9, a=0.09):  # celesta/glockenspiel
+        tt = np.arange(int(d * SR)) / SR; f = hz(m)
+        return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt / 0.08)) * np.exp(-tt / 0.35) * a
+    for i in range(int(total / comp) + 1):
+        ini = int(i * comp * SR); ac = prog[i % 4]
+        if ini >= n:
+            break
+        intro = i < 2  # dois compassos só com sinos e celesta, depois entra a batida
+        for b in range(4):
+            if not intro:
+                put(ini + int(b * bat * SR), kick)
+                if b in (1, 3):
+                    put(ini + int(b * bat * SR), clap)
+        for k in range(16):  # sinos em semicolcheias, acento nos tempos
+            put(ini + int(k * bat / 4 * SR), jing * (1.4 if k % 4 == 0 else 0.7 if k % 2 == 0 else 0.45))
+        if not intro:
+            for k in range(8):  # baixo em colcheias
+                tb = np.arange(int(bat / 2 * 0.85 * SR)) / SR; f = hz(ac[0] - 24 + (12 if k % 2 else 0))
+                put(ini + int(k * bat / 2 * SR), np.tanh(2 * np.sin(2 * np.pi * f * tb)) * np.exp(-tb / 0.15) * 0.08)
+        for k in (0, 3, 6):  # acordes curtos tipo órgão festivo
+            tc = np.arange(int(bat * 0.45 * SR)) / SR
+            put(ini + int(k * bat / 2 * SR), sum(np.sin(2 * np.pi * hz(m) * tc) + 0.3 * np.sin(2 * np.pi * hz(m) * 2 * tc) for m in ac) * np.exp(-tc / 0.2) * 0.035)
+        for k in range(8):  # melodia em colcheias na celesta
+            m = mel[(i % 4) * 8 + k]
+            if m is not None:
+                put(ini + int(k * bat / 2 * SR), sino(m))
+    return y
+
+
 def musica_animada(total, bpm=118):
     """Trilha animada gerada aqui (bateria, baixo em colcheias, acordes curtos e melodia), sem direitos de terceiros."""
     n = int(total * SR); t = np.arange(n) / SR
@@ -664,7 +712,7 @@ def main():
         s = sfx(nome); i0 = int(max(0, t) * SR); i1 = min(len(fx), i0 + len(s)); fx[i0:i1] += s[: i1 - i0]
     grava_wav(proj / "assets" / "efeitos.wav", fx * R.get("volume_efeitos", 0.8))
     if R.get("musica", True):
-        mu = (musica_animada if R.get("musica_estilo") == "animada" else musica)(total + 1)
+        mu = {"animada": musica_animada, "natal": musica_natal}.get(R.get("musica_estilo"), musica)(total + 1)
         fade = np.ones_like(mu); nf = int(2.0 * SR); fade[-nf:] = np.linspace(1, 0, nf)
         grava_wav(proj / "assets" / "musica.wav", mu * fade)
 
