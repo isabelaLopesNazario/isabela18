@@ -559,11 +559,14 @@ function estantePastas(g, x, z, { larg = 6, prat = 4, ry = 0 } = {}) {
 }
 function pendente(g, x, z, y = 9) { caixa(g, 0.04, 11 - y, 0.04, "#333", x, y + (11 - y) / 2, z); const l = new THREE.Mesh(new THREE.ConeGeometry(0.6, 0.6, 16, 1, true), MAT("#2f3440")); l.position.set(x, y, z); g.add(l); const b = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff3c4" })); b.position.set(x, y - 0.25, z); g.add(b); }
 // forro das salas: placa virada para baixo (some quando a câmera olha de cima), com quadriculado e luminárias
-const TETOS = { academia: { h: 12, cor: "#eef0ea", estilo: "placas" }, galpao: { h: 14, cor: "#d4d8dd", estilo: "metal" }, palco: { h: 13.4, cor: "#2a2230", estilo: "escuro" } };
+const TETOS = { academia: { h: 12, cor: "#eef0ea", estilo: "placas" }, galpao: { h: 14, cor: "#d4d8dd", estilo: "metal" }, palco: { h: 13.4, cor: "#2a2230", estilo: "escuro" }, sala_noel: { h: 11, cor: "#d6a066", estilo: "madeira" } };
 function texForro(estilo, cor) {
   const c = document.createElement("canvas"); c.width = 512; c.height = 512; const x = c.getContext("2d");
   x.fillStyle = cor; x.fillRect(0, 0, 512, 512);
-  if (estilo === "metal") { // telhado de galpão: chapas com nervuras e vigas
+  if (estilo === "madeira") { // forro de tábuas de madeira com vigas (cabana)
+    for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#d6a066" : "#cc965c"; x.fillRect(0, i * 64, 512, 64); x.fillStyle = "rgba(90,50,20,.3)"; x.fillRect(0, i * 64 + 60, 512, 4); }
+    x.fillStyle = "#9a6538"; x.fillRect(0, 0, 40, 512);
+  } else if (estilo === "metal") { // telhado de galpão: chapas com nervuras e vigas
     for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.18)"; x.fillRect(i * 32, 0, 16, 512); }
     x.fillStyle = "#8d949c"; for (let j = 0; j < 4; j++) x.fillRect(0, j * 128 + 56, 512, 14);
     x.fillStyle = "#fff8de"; for (let j = 0; j < 4; j++) for (let i = 0; i < 2; i++) x.fillRect(i * 256 + 88, j * 128 + 20, 80, 24);
@@ -1369,6 +1372,46 @@ registrarCenarios({
     planta(g, -18.5, -8.5, 1.3); planta(g, 18.5, -8.5, 1.3);
     pendente(g, 0, -2, 8.2);
   }, "#f3e9da"),
+  // sala de Natal da casa do Noel: parede de madeira de cabana, faixa vermelha, guirlanda, janela com neve e tapete redondo vermelho com flocos
+  sala_noel: interior("sala_noel", (g) => {
+    piso(g, "madeira");
+    { const c = document.createElement("canvas"); c.width = 512; c.height = 256; const x = c.getContext("2d"); // tábuas horizontais de cabana
+      for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#d9a46a" : "#cf9a60"; x.fillRect(0, i * 32, 512, 32); x.fillStyle = "rgba(90,50,20,.35)"; x.fillRect(0, i * 32 + 29, 512, 3); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2.5);
+      const w = new THREE.Mesh(new THREE.BoxGeometry(44, 11, 0.4), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 })); w.position.set(0, 5.5, -11); g.add(w);
+      for (const xx of [-21, 21]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.4, 11, 26), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 })); l.position.set(xx, 5.5, 2); g.add(l); } }
+    caixa(g, 44, 1.6, 0.5, "#c7332c", 0, 0.8, -10.75, 0.7); caixa(g, 44, 0.18, 0.55, "#ffffff", 0, 1.65, -10.72); // lambri vermelho com friso branco
+    { // tapete redondo vermelho com borda branca e flocos de neve
+      const c = document.createElement("canvas"); c.width = 1024; c.height = 1024; const x = c.getContext("2d");
+      x.fillStyle = "#c7332c"; x.beginPath(); x.arc(512, 512, 512, 0, 7); x.fill();
+      for (let k = 0; k < 3000; k++) { x.fillStyle = rnd(k) < 0.5 ? "rgba(255,255,255,.06)" : "rgba(80,0,0,.08)"; x.fillRect(rnd(k + 1) * 1024, rnd(k + 2) * 1024, 7, 7); }
+      x.strokeStyle = "#ffffff"; x.lineWidth = 34; x.beginPath(); x.arc(512, 512, 470, 0, 7); x.stroke();
+      x.strokeStyle = "#2f8f4a"; x.lineWidth = 18; x.beginPath(); x.arc(512, 512, 420, 0, 7); x.stroke();
+      x.strokeStyle = "#ffffff"; x.lineWidth = 12; x.lineCap = "round";
+      const floco = (cx, cy, r) => { for (let a = 0; a < 6; a++) { const an = a * Math.PI / 3, ex = cx + Math.cos(an) * r, ey = cy + Math.sin(an) * r; x.beginPath(); x.moveTo(cx, cy); x.lineTo(ex, ey); x.stroke();
+        const mx = cx + Math.cos(an) * r * 0.6, my = cy + Math.sin(an) * r * 0.6; for (const d of [-0.6, 0.6]) { x.beginPath(); x.moveTo(mx, my); x.lineTo(mx + Math.cos(an + d) * r * 0.3, my + Math.sin(an + d) * r * 0.3); x.stroke(); } } };
+      floco(512, 512, 110); for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; floco(512 + Math.cos(an) * 280, 512 + Math.sin(an) * 280, 52); }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+      const tp = new THREE.Mesh(new THREE.CircleGeometry(5.2, 64), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, transparent: true }));
+      tp.rotation.x = -Math.PI / 2; tp.position.set(0.8, 0.04, 0.6); g.add(tp); }
+    { // janela com paisagem de neve
+      caixa(g, 7.6, 5.6, 0.3, "#ffffff", -10, 5.6, -10.7);
+      const tela = new THREE.Mesh(new THREE.PlaneGeometry(7, 5), new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 366; const x = c.getContext("2d");
+        const gr = x.createLinearGradient(0, 0, 0, 366); gr.addColorStop(0, "#8fc8ef"); gr.addColorStop(1, "#e4f2fb"); x.fillStyle = gr; x.fillRect(0, 0, 512, 366);
+        x.fillStyle = "#ffffff"; x.beginPath(); x.ellipse(140, 380, 300, 120, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(430, 390, 240, 110, 0, 0, 7); x.fill();
+        for (const [px, py, h] of [[110, 250, 110], [330, 260, 90], [420, 240, 120]]) { x.fillStyle = "#2f7a4a"; x.beginPath(); x.moveTo(px, py - h); x.lineTo(px + h * 0.4, py); x.lineTo(px - h * 0.4, py); x.closePath(); x.fill(); }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() }));
+      tela.position.set(-10, 5.6, -10.5); g.add(tela);
+      caixa(g, 0.2, 5, 0.12, "#ffffff", -10, 5.6, -10.42); caixa(g, 7, 0.2, 0.12, "#ffffff", -10, 5.6, -10.42); caixa(g, 8.2, 0.3, 0.7, "#ffffff", -10, 2.75, -10.4); }
+    { // guirlanda de festão verde com laço vermelho no alto da parede
+      for (let i = 0; i <= 40; i++) { const u = i / 40, xx = -18 + u * 36, yy = 9.6 - Math.sin(u * Math.PI * 4) ** 2 * 0.7;
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), MAT(i % 2 ? "#2f8f4a" : "#3aa055", 0.8)); b.position.set(xx, yy, -10.5); g.add(b);
+        if (i % 4 === 2) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshStandardMaterial({ color: ["#ffd23a", "#e8333a", "#3a8cff"][i % 3], emissive: ["#ffd23a", "#e8333a", "#3a8cff"][i % 3], emissiveIntensity: 0.6 })); l.position.set(xx, yy - 0.35, -10.1); g.add(l); } } }
+    for (const [x, c] of [[6, "#e8333a"], [10, "#2f8f4a"]]) { caixa(g, 2.4, 1.8, 0.1, "#ffffff", x, 6.0, -10.75); caixa(g, 2.0, 1.4, 0.12, c, x, 6.0, -10.72); }
+    const sofa = poltrona({ cor: "#2f8f4a" }); sofa.scale.set(2.2, 1, 1); sofa.position.set(11, 0, -8.6); g.add(sofa);
+    planta(g, -18.5, -8.5, 1.3);
+    pendente(g, 0, -2, 8.2);
+  }, "#e9c79a"),
   // escada da casa subindo para o 2º andar (mezanino à esquerda); a escada em si vem do roteiro (objeto "escada", topo em y 5.5, x -3.6)
   escada_casa: interior("escada_casa", (g) => {
     piso(g, "madeira"); caixa(g, 44, 11, 0.4, "#efe0cc", 0, 5.5, -11); paredeLateral(g, -21, "#eadbc6"); paredeLateral(g, 21, "#eadbc6");
