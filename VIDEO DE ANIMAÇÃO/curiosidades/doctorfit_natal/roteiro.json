@@ -57,8 +57,8 @@
       "silhueta": true
      },
      "pos": [
-      17,
-      8.4,
+      12,
+      8.6,
       -18
      ],
      "rot": [
@@ -73,8 +73,8 @@
        "em": "inicio",
        "mais": 0.0,
        "para": [
-        -7,
-        9.8,
+        -3.5,
+        9.6,
         -18
        ],
        "dur": 9.0
@@ -373,7 +373,9 @@
       3.2,
       0,
       -2.6
-     ]
+     ],
+     "fora": true,
+     "nitido": true
     }
    ],
    "titulo": {
@@ -388,7 +390,7 @@
      "geral",
      "geral"
     ],
-    "margem": 1.0,
+    "margem": 1.9,
     "frontal": true
    }
   },
@@ -446,7 +448,9 @@
       3.2,
       0,
       -2.6
-     ]
+     ],
+     "fora": true,
+     "nitido": true
     }
    ],
    "titulo": {
@@ -461,7 +465,7 @@
      "geral",
      "geral"
     ],
-    "margem": 1.0,
+    "margem": 1.9,
     "frontal": true
    }
   },
@@ -684,7 +688,10 @@
        "mais": 1.6,
        "pose": "explica"
       }
-     ]
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
     }
    ],
    "objetos": [
@@ -749,7 +756,10 @@
        "em": "inicio",
        "pose": "alonga"
       }
-     ]
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
     }
    ],
    "objetos": [
@@ -807,7 +817,10 @@
        "em": "inicio",
        "pose": "equilibrio"
       }
-     ]
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
     }
    ],
    "objetos": [
@@ -1049,7 +1062,10 @@
        "em": "cuidar",
        "pose": "aponta"
       }
-     ]
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
     }
    ],
    "objetos": [
@@ -1100,7 +1116,7 @@
    "camera": {
     "planos": [
      "geral",
-     "medio"
+     "geral"
     ],
     "margem": 1.0,
     "sobe": -1.8,
@@ -1145,7 +1161,10 @@
        "em": "prioridade",
        "pose": "comemora"
       }
-     ]
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
     }
    ],
    "objetos": [
