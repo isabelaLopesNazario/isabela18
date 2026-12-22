@@ -1716,9 +1716,7 @@ function chamineDoctorfit() {
   const borda = MAT("#1d201c", 0.6);
   for (const [w, d, x, z] of [[L + 0.3, 0.4, 0, L / 2], [L + 0.3, 0.4, 0, -L / 2], [0.4, L + 0.3, L / 2, 0], [0.4, L + 0.3, -L / 2, 0]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, d), borda); b.position.set(x, H + 0.15, z); g.add(b); }
   caixa(g, L - 2 * e, 0.05, L - 2 * e, "#1a1210", 0, H - 0.9, 0, 0.9); // fundo escuro (parece fundo)
-  caixa(g, L + 0.04, 0.45, L + 0.04, "#ccf200", 0, H - 0.5, 0, 0.5); // faixa limão
-  const t = texturaTexto(["DOCTORFIT"], { bg: "#ccf200", fg: "#141613", w: 1024, h: 200, fs: 150 });
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(L, L * 200 / 1024), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 })); pl.position.set(0, H - 0.5, L / 2 + 0.03); g.add(pl);
+  for (let y = 0.45; y < H; y += 0.45) caixa(g, L + 0.02, 0.04, L + 0.02, "#9a4f31", 0, y, 0, 0.9); // juntas dos tijolos (sem escrita)
   return sombra(g);
 }
 
