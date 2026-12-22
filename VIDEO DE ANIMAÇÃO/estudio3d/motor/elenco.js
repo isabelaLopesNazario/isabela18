@@ -92,6 +92,8 @@ export const POSES = {
   pensando:  { bE: [0, -0.15], bD: [-2.1, 0.55], cab: [0.18, -0.25], boca: "preocupado", olhos: 1, salto: 0, sob: 0.3, palp: 0.25 },
   comemora:  { bE: [0, -2.8], bD: [0, 2.8], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.5, pulo: 1, sob: -0.15 },
   triste:    { bE: [0, -0.05], bD: [0, 0.05], cab: [0.35, 0], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
+  rosca:     { bE: [-1.55, -0.18], bD: [-1.55, 0.18], cab: [0.05, 0], boca: "aberta", olhos: 1, salto: 0 }, // halteres para cima (rosca)
+  vitoria:   { bE: [0, -2.8], bD: [0, 0.14], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.4, pulo: 1, sob: -0.15 }, // um braço para cima, o outro segura o saco
   segura:    { bE: [0, -0.12], bD: [-1.3, 0.2], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 },
   desespero: { bE: [-0.9, -0.5], bD: [-2.5, -0.45], cab: [0.42, 0.1], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },

@@ -41,6 +41,7 @@ export const ELENCO_MUNDO = {
   menina:      { camisa: "#e0457b", calca: "#2b3140", sapato: "#5a3620", cabelo: "#3a2214", pele: PELE.media, longo: true },
   professor:   { camisa: "#1a1c1a", calca: "#2a2d2a", sapato: "#ccf200", cabelo: "#2a1a10", pele: PELE.morena, logo: "motor/lib/logo_doctorfit.png", logoProp: 586 / 148 },
   adulto:      { camisa: "#3a7bd5", calca: "#2b3140", sapato: "#4a3326", cabelo: "#3a2616", pele: PELE.clara },
+  noel:        { camisa: "#d3242b", calca: "#c01f26", sapato: "#151515", cabelo: "#f6f5f1", pele: PELE.clara, chapeu: "noel", noel: true, cabelo_estilo: "cuia" },
   vovo:        { camisa: "#6f8f5a", calca: "#3a3f4c", sapato: "#4a3326", cabelo: "#e8e8e8", pele: PELE.clara, oculos: true },
   crianca:     { camisa: "#f2c230", calca: "#2f5fb0", sapato: "#c0392b", cabelo: "#4a2c1a", pele: PELE.media, escala: 0.72 },
   // roupa de escritório
@@ -86,6 +87,11 @@ function chapeu(tipo, cab) {
     const pala = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 24, 1, false, -Math.PI / 2, Math.PI), M(tipo === "quepe" ? "#111" : cor));
     pala.position.set(0, 0.56, 0.86); pala.rotation.x = 0.12; pala.scale.z = 0.85; g.add(pala);
     if (tipo === "quepe") { const e = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), B("#e8c04a")); e.position.set(0, 0.85, 0.93); e.rotation.x = -0.5; g.add(e); }
+  } else if (tipo === "noel") { // gorro vermelho caído para o lado, barra branca felpuda e pompom
+    const barra = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.2, 14, 36), M("#fbfaf6", 0.95)); barra.rotation.x = Math.PI / 2; barra.position.y = 0.5; barra.scale.z = 1.1; g.add(barra);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.98, 1.9, 32, 6, true), M("#d3242b", 0.7)); cone.position.set(0.18, 1.35, -0.08); cone.rotation.z = -0.42; g.add(cone);
+    const tampa = new THREE.Mesh(new THREE.SphereGeometry(0.97, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), M("#d3242b", 0.7)); tampa.position.y = 0.52; tampa.scale.y = 0.45; g.add(tampa);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 14), M("#fbfaf6", 0.95)); pom.position.set(0.98, 2.05, -0.08); g.add(pom);
   } else if (tipo === "explorador" || tipo === "palha") {
     const cor = tipo === "palha" ? "#d9b866" : "#a07a4e";
     const aba = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, 0.08, 28), M(cor)); aba.position.y = 0.5; g.add(aba);
@@ -113,6 +119,15 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const escurecer = (c, k = 0.82) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
   const tronco = new THREE.Mesh(RB(LARG, TR, PROF, 0.46, 7, 0.24, 0.05), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
   const cinto = new THREE.Mesh(RB(LARG + 0.02, 0.32, PROF + 0.02, 0.47, 7, 0.1), M(ROUPA === "comum" ? P.calca : "#1b1612", 0.5)); cinto.position.y = BASE + 0.16; corpo.add(cinto);
+  if (P.noel) { // Papai Noel: barriga, cinto largo preto com fivela dourada, barra e faixa central brancas felpudas
+    const barriga = new THREE.Mesh(new THREE.SphereGeometry(0.95, 28, 20), M(P.camisa)); barriga.scale.set(0.95, 1.0, 0.55); barriga.position.set(0, BASE + TR * 0.42, FRENTE - 0.18); corpo.add(barriga);
+    const pelo = M("#fbfaf6", 0.95);
+    const barra = new THREE.Mesh(RB(LARG + 0.12, 0.42, PROF + 0.12, 0.5, 7, 0.2), pelo); barra.position.y = BASE - 0.1; corpo.add(barra);
+    const faixa = new THREE.Mesh(new THREE.BoxGeometry(0.3, TR * 0.7, 0.12), pelo); faixa.position.set(0, BASE + TR * 0.52, FRENTE + 0.3); corpo.add(faixa);
+    const ci = new THREE.Mesh(RB(LARG + 0.22, 0.4, PROF + 0.55, 0.5, 7, 0.16), M("#151515", 0.45)); ci.position.set(0, BASE + 0.42, 0.12); corpo.add(ci);
+    const fv = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 8, 4), M("#e6b93a", 0.25)); fv.rotation.z = Math.PI / 4; fv.position.set(0, BASE + 0.42, FRENTE + 0.42); corpo.add(fv);
+    const gola = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.16, 12, 28), pelo); gola.rotation.x = Math.PI / 2; gola.position.y = TOPO + 0.02; corpo.add(gola);
+  }
   if (ROUPA === "social") { const f = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.04), M("#d8b45a", 0.3)); f.position.set(0, BASE + 0.16, FRENTE + 0.02); corpo.add(f); }
   if (P.jaleco) { const aba = new THREE.Mesh(RB(LARG + 0.04, 0.9, PROF + 0.04, 0.48, 7, 0.2), M("#f7f7f5")); aba.position.y = BASE - 0.2; corpo.add(aba); }
   if (P.casaco || P.jaleco) { // camisa aparecendo em V (mais aberto no blazer)
@@ -363,6 +378,13 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const oF = new THREE.Mesh(new THREE.CircleGeometry(0.11, 24), dentro); oF.scale.y = 1.3; o.add(oF);
   const oL = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.03, 8, 24), labio); oL.scale.y = 1.3; o.add(oL); o.lookAt(0.03, -0.4, 5);
   const preocupado = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.22, 4, 8), labio); preocupado.rotation.z = Math.PI / 2 - 0.22; preocupado.position.set(0.05, -0.38, 0.93); cab.add(preocupado);
+  if (P.noel) {
+    const MB = M("#fbfaf6", 0.95), bg = new THREE.Group(); cab.add(bg);
+    const queixo = new THREE.Mesh(new THREE.SphereGeometry(0.72, 28, 20), MB); queixo.scale.set(1.18, 1.05, 0.62); queixo.position.set(0, -1.02, 0.5); bg.add(queixo);
+    for (const sx of [-1, 1]) { const lado = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), MB); lado.position.set(sx * 0.72, -0.55, 0.52); lado.scale.set(0.8, 1.2, 0.7); bg.add(lado);
+      const bi = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.3, 6, 12), MB); bi.rotation.z = sx * (Math.PI / 2 - 0.35); bi.position.set(sx * 0.24, -0.24, 0.98); bg.add(bi); }
+    const ponta = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 14), MB); ponta.position.set(0, -1.55, 0.42); ponta.scale.set(1, 0.9, 0.6); bg.add(ponta);
+  }
   if (P.chapeu) chapeu(P.chapeu, cab);
   if (P.cabeca) cab.scale.setScalar(P.cabeca);
 

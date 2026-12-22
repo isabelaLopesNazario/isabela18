@@ -1,0 +1,622 @@
+{
+ "titulo": "DoctorFit: Natal com o Papai Noel",
+ "nome_saida": "doctorfit_natal.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.8
+ },
+ "final": {
+  "imagem": "final.png",
+  "segura": 2.5
+ },
+ "legenda": {
+  "palavras": 3,
+  "topo": 1300,
+  "tamanho": 92,
+  "cor_destaque": "#ccf200",
+  "brilho": true,
+  "fonte": "Nunito",
+  "peso": 900,
+  "caixa": "normal"
+ },
+ "musica": true,
+ "musica_lufs": -16,
+ "qualidade": "alta",
+ "vivo": true,
+ "voo": true,
+ "max_plano": 2.6,
+ "grama": "lisa",
+ "sem_desfoque": true,
+ "cenas": [
+  {
+   "fala": "Até o *Papai* *Noel* treina na *DoctorFit!*",
+   "cenario": "cidade_real",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      4.2,
+      2.6
+     ],
+     "rot": -0.6,
+     "segura": {
+      "tipo": "saco_noel",
+      "mao": "E",
+      "escala": 0.75
+     },
+     "andar": [
+      {
+       "em": "inicio",
+       "mais": 0.2,
+       "de": [
+        4.6,
+        2.8
+       ],
+       "para": [
+        0.9,
+        1.8
+       ],
+       "dur": 2.4,
+       "rotFinal": -0.15
+      }
+     ],
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "treina",
+       "pose": "acena"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      -1.3,
+      1.6
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "DoctorFit",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "fachada_doctorfit",
+     "props": {},
+     "pos": [
+      0,
+      0,
+      -4.0
+     ],
+     "escala": 1.0,
+     "entra": {
+      "modo": "nenhum"
+     }
+    },
+    {
+     "tipo": "luzes_natal",
+     "props": {
+      "comp": 9.2,
+      "curva": 0.35
+     },
+     "pos": [
+      0,
+      5.5,
+      0.75
+     ],
+     "fora": true
+    },
+    {
+     "tipo": "guirlanda",
+     "props": {
+      "r": 0.55
+     },
+     "pos": [
+      -4.1,
+      4.3,
+      0.68
+     ],
+     "fora": true
+    },
+    {
+     "tipo": "arvore_natal",
+     "props": {
+      "alt": 4.2
+     },
+     "pos": [
+      -4.0,
+      0,
+      2.2
+     ],
+     "escala": 0.8,
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -3.0,
+      0,
+      2.9
+     ],
+     "props": {
+      "cor": "#3a7bd5",
+      "fita": "#ffffff"
+     },
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -2.3,
+      0,
+      3.3
+     ],
+     "props": {
+      "cor": "#d3242b",
+      "lado": 0.7,
+      "alt": 0.6
+     },
+     "fora": true,
+     "nitido": true
+    }
+   ],
+   "titulo": {
+    "texto": "ATÉ O PAPAI NOEL",
+    "sub": "treina na DoctorFit",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "sobe": -2.2,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "São *muitos* presentes pra carregar: ele precisa de *força!*",
+   "cenario": "academia",
+   "transicao": "voo",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -1.2,
+      1.6
+     ],
+     "rot": 0.3,
+     "segura": [
+      {
+       "tipo": "halter",
+       "mao": "D",
+       "escala": 0.9
+      },
+      {
+       "tipo": "halter",
+       "mao": "E",
+       "escala": 0.9
+      }
+     ],
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "inicio",
+       "mais": 0.6,
+       "pose": "rosca"
+      },
+      {
+       "em": "inicio",
+       "mais": 1.3,
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 2.0,
+       "pose": "rosca"
+      },
+      {
+       "em": "carregar",
+       "mais": 0.3,
+       "pose": "parado"
+      },
+      {
+       "em": "força",
+       "pose": "rosca"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.7,
+      1.4
+     ],
+     "rot": -0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "força",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      -5.2,
+      0,
+      -3.5
+     ],
+     "escala": 1.0
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -3.9,
+      0,
+      -2.2
+     ]
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -4.6,
+      0,
+      -1.4
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "TREINO DE FORÇA",
+    "sub": "são muitos presentes",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "medio"
+    ],
+    "margem": 1.0
+   }
+  },
+  {
+   "fala": "Com treino de *força,* o saco de presentes ficou *leve!*",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -0.8,
+      1.7
+     ],
+     "rot": 0.2,
+     "segura": {
+      "tipo": "saco_noel",
+      "mao": "E",
+      "escala": 0.75
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "leve",
+       "pose": "comemora"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      2.0,
+      1.3
+     ],
+     "rot": -0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "leve",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      4.6,
+      0,
+      -3.8
+     ],
+     "escala": 1.0
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ FORÇA EM DIA",
+      "cor": "#b5dc00"
+     },
+     "pos": [
+      -3.4,
+      3.6,
+      1.2
+     ],
+     "escala": 0.85,
+     "entra": {
+      "modo": "surge",
+      "em": "leve",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "FICOU LEVE",
+    "sub": "força para entregar tudo",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "medio",
+     "geral"
+    ],
+    "margem": 1.0
+   }
+  },
+  {
+   "fala": "A *DoctorFit* deseja a você um *Feliz* *Natal!*",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -1.2,
+      1.8
+     ],
+     "rot": 0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "Feliz",
+       "pose": "comemora"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.3,
+      1.8
+     ],
+     "rot": -0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "Feliz",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      0,
+      0,
+      -2.6
+     ],
+     "escala": 1.15
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -1.6,
+      0,
+      -1.6
+     ],
+     "props": {
+      "cor": "#3a7bd5",
+      "fita": "#ffffff"
+     }
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      1.5,
+      0,
+      -1.5
+     ],
+     "props": {
+      "cor": "#d3242b"
+     }
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      0.9,
+      0,
+      -0.7
+     ],
+     "props": {
+      "cor": "#c6ee00",
+      "fita": "#d3242b",
+      "lado": 0.6,
+      "alt": 0.5
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "FELIZ NATAL",
+    "sub": "da equipe DoctorFit",
+    "cor": "#e0302f",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "medio"
+    ],
+    "margem": 0.9,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Em *2027,* treine com a gente. Agende sua *aula* *experimental!*",
+   "cenario": "cidade_real",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -1.2,
+      1.8
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.2,
+      1.8
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "aula",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "fachada_doctorfit",
+     "props": {},
+     "pos": [
+      0,
+      0,
+      -4.0
+     ],
+     "escala": 1.0
+    },
+    {
+     "tipo": "luzes_natal",
+     "props": {
+      "comp": 9.2,
+      "curva": 0.35
+     },
+     "pos": [
+      0,
+      5.5,
+      0.75
+     ],
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "AULA EXPERIMENTAL",
+      "cor": "#ccf200"
+     },
+     "pos": [
+      0,
+      5.0,
+      2.6
+     ],
+     "escala": 1.0,
+     "entra": {
+      "modo": "surge",
+      "em": "aula",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "EM 2027",
+    "sub": "comece com a gente",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.1,
+    "sobe": -1.8,
+    "frontal": true
+   }
+  }
+ ],
+ "medio": 15
+}

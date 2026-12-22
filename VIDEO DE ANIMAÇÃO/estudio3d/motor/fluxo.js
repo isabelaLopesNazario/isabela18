@@ -1597,3 +1597,48 @@ function linhaIdades({ idades = [30, 40, 50, 60, 70], larg = 3.6, parede = false
   return sombra(g);
 }
 registrarObjetos({ linha_idades: (p) => linhaIdades(p) });
+// ---- Natal: árvore enfeitada, presentes, saco do Papai Noel e cordão de luzes
+function arvoreNatal({ alt = 5.2, cor = "#2f8f4a" } = {}) {
+  const g = new THREE.Group();
+  caixa(g, 0.5, 0.7, 0.5, "#7a4a26", 0, 0.35, 0, 0.8);
+  const vaso = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.6, 0.8, 20), MAT("#c8202a", 0.5)); vaso.position.y = 0.4; g.add(vaso);
+  const camadas = 4, cores = ["#e0302f", "#f2c230", "#ffffff", "#3a7bd5", "#c6ee00"];
+  for (let i = 0; i < camadas; i++) {
+    const r = 1.9 - i * 0.38, h = 1.7, y = 0.9 + i * (alt - 1.6) / camadas + h / 2;
+    const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 9), MAT(i % 2 ? cor : escurece(cor, 0.88), 0.8)); c.position.y = y; g.add(c);
+    for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + i, rr = r * 0.82; const b = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), MAT(cores[(k + i) % 5], 0.25)); b.position.set(Math.cos(a) * rr, y - h * 0.38, Math.sin(a) * rr); g.add(b); }
+  }
+  const est = new THREE.Mesh(new THREE.OctahedronGeometry(0.42), new THREE.MeshStandardMaterial({ color: "#ffd23f", emissive: "#ffb800", emissiveIntensity: 0.6, roughness: 0.3 })); est.position.y = alt + 0.75; est.scale.z = 0.45; g.add(est);
+  return sombra(g);
+}
+function presente({ cor = "#d3242b", fita = "#f2c230", lado = 0.9, alt = 0.8 } = {}) {
+  const g = new THREE.Group();
+  caixa(g, lado, alt, lado, cor, 0, alt / 2, 0, 0.6);
+  caixa(g, lado + 0.02, alt + 0.02, 0.16, fita, 0, alt / 2, 0, 0.4); caixa(g, 0.16, alt + 0.02, lado + 0.02, fita, 0, alt / 2, 0, 0.4);
+  for (const s of [-1, 1]) { const l = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.05, 8, 16), MAT(fita, 0.4)); l.position.set(s * 0.13, alt + 0.12, 0); l.rotation.set(0, Math.PI / 2, s * 0.5); g.add(l); }
+  return sombra(g);
+}
+function sacoNoel({ cor = "#a8323a" } = {}) { // saco grande de presentes, amarrado em cima (origem no fundo)
+  const g = new THREE.Group();
+  const corpo = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), MAT(cor, 0.85)); corpo.scale.set(1.0, 1.15, 0.9); corpo.position.y = 1.1; g.add(corpo);
+  const boca = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.6, 0.55, 18), MAT(cor, 0.85)); boca.position.y = 2.35; g.add(boca);
+  const corda = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.06, 8, 20), MAT("#e8c27a", 0.6)); corda.rotation.x = Math.PI / 2; corda.position.y = 2.2; g.add(corda);
+  [["#2f8f4a", -0.2], ["#3a7bd5", 0.18]].forEach(([c, x], k) => { const p = presente({ cor: c, fita: k ? "#ffffff" : "#f2c230", lado: 0.42, alt: 0.4 }); p.position.set(x, 2.5, 0); p.rotation.set(0.2, k, x); g.add(p); });
+  return sombra(g);
+}
+function luzesNatal({ comp = 8, curva = 0.5 } = {}) { // cordão com lâmpadas coloridas (origem no meio, pendurado em x de -comp/2 a comp/2)
+  const g = new THREE.Group(), cores = ["#ff3b3b", "#ffd23f", "#4fd16a", "#4aa3ff", "#c6ee00"], n = Math.round(comp / 0.5);
+  const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40, x = -comp / 2 + comp * u; pts.push(new THREE.Vector3(x, -Math.sin(Math.PI * ((u * 2) % 1)) * curva, 0)); }
+  const fio = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.03, 6), MAT("#1f3a22", 0.6)); g.add(fio);
+  for (let i = 0; i <= n; i++) { const u = i / n, x = -comp / 2 + comp * u, y = -Math.sin(Math.PI * ((u * 2) % 1)) * curva;
+    const c = cores[i % 5]; const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.55, roughness: 0.3 })); b.scale.y = 1.35; b.position.set(x, y - 0.14, 0.02); g.add(b); }
+  return g;
+}
+function guirlanda({ r = 0.9 } = {}) {
+  const g = new THREE.Group();
+  const anel = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.3, 12, 30), MAT("#2f8f4a", 0.85)); g.add(anel);
+  for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; const b = new THREE.Mesh(new THREE.SphereGeometry(r * 0.12, 10, 8), MAT(k % 2 ? "#e0302f" : "#f2c230", 0.3)); b.position.set(Math.cos(a) * r, Math.sin(a) * r, r * 0.25); g.add(b); }
+  const laco = new THREE.Mesh(new THREE.TorusGeometry(r * 0.22, r * 0.08, 8, 16), MAT("#d3242b", 0.4)); laco.position.set(0, -r, r * 0.3); g.add(laco);
+  return sombra(g);
+}
+registrarObjetos({ arvore_natal: (p) => arvoreNatal(p), presente: (p) => presente(p), saco_noel: (p) => sacoNoel(p), luzes_natal: (p) => luzesNatal(p), guirlanda: (p) => guirlanda(p) });

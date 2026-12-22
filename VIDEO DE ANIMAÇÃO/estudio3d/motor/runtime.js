@@ -161,6 +161,7 @@ function montarCena(C, ci) {
       const o = criarObjeto(a.segura.tipo, a.segura.props || {});
       o.scale.setScalar(a.segura.escala || 0.5);
       if (a.segura.tipo === "vareta") { o.position.set(0, -0.8, 0); }
+      else if (a.segura.tipo === "saco_noel") { o.position.set(0, -2.45 * (a.segura.escala || 0.5), 0.2); }
       else if (a.segura.tipo === "sacola") { o.position.set(0, -1.32 * (a.segura.escala || 0.5) - 0.05, 0.05); o.rotation.y = Math.PI / 2; }
       else if (a.segura.tipo === "lupa") { o.position.set(0, -0.2, 0.25); o.rotation.set(1.45, 0, -0.5); }
       else { o.position.set(0, -0.1, 0.35); o.rotation.x = Math.PI / 2; }
@@ -357,7 +358,7 @@ function poseDoPlano(S, P, t, comSoco = true) {
     const a = S.atores[P.foco];
     a.A.cab.getWorldPosition(_v);
     const fovV = THREE.MathUtils.degToRad(fov = P.tipo === "rosto" ? 30 : 34) / 2;
-    const altQuadro = (P.tipo === "rosto" ? 7.2 : 11.5) * a.esc;          // altura de mundo que cabe no quadro
+    const altQuadro = (P.tipo === "rosto" ? 7.2 : (S.C.camera?.medio || R.medio || 11.5)) * a.esc; // "medio": altura do quadro no plano médio (maior = mais longe)          // altura de mundo que cabe no quadro
     dist = altQuadro / 2 / Math.tan(fovV);
     // o rosto fica no terço de cima (a legenda fica embaixo, nunca em cima do rosto)
     alvo = _v.clone(); alvo.y -= altQuadro * (P.tipo === "rosto" ? 0.17 : 0.24);
