@@ -27,6 +27,32 @@ Quando ela mandar só cenas sem narração, o texto da tela conta a história (f
 post completa. Sobre as cenas, texto sempre numa caixa bege/rosa claro translúcida ou com um véu claro por cima da
 cena, para ler bem. Capa: cena bonita + título Cormorant grande, sem rosto.
 
+## Vídeos animados em 3D (pedido da usuária, 23/12/2026)
+
+Ela quer fazer para a Além de Mim os mesmos vídeos 3D da DoctorFit. Use o motor `VIDEO DE ANIMAÇÃO/estudio3d/`
+(leia o `LEIAME.md`) e a skill `curiosidades` para o processo (roteiro → prévia → aprovação → render). Os vídeos ficam em
+`VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>/`. Modelo pronto: `curiosidades/alem_de_mim_disciplina/roteiro.json`
+("Disciplina vence a motivação", 17,6 s, sem narração).
+
+Configuração da marca no roteiro (copie do modelo):
+- `"estilo": "ph"`, `"contorno": false`, `"bonecos": "nossos"`, `"grama": "lisa"`, `"sem_desfoque": true`, fundo claro.
+- `"cor_academia": "#d8a7a0"`: a academia e os halteres em **rosa pó** (sem isso eles saem no verde-limão da DoctorFit).
+- Legenda: `"cor_destaque": "#e2aaa0"`, `"degrade_destaque": ["#fff4f1","#f8d9d3","#eebcb3","#e2aaa0","#f3c7bf"]`,
+  `"brilho": true`, Nunito 900, 3 palavras por vez.
+- Títulos: `"cor": "#b08b6e"` (marrom claro).
+- Personagem principal: `"tipo": "menina"`, `"cores": {"camisa": "#d8a7a0", "calca": "#b08b6e", "cabelo": "#4a3428"}`.
+  É um boneco, então combina com o "sem rosto" (não é o rosto dela).
+- Nunca use `professor`, `fachada_doctorfit`, `chamine_doctorfit` nem nada com a logo ou as cores da DoctorFit/PHcont.
+- Cenários que combinam: `sala_casa`, `academia` (com `cor_academia`), `cidade_lp`, `cidade_real`, `escada_casa`.
+  Objetos: `vaso_planta`, `poltrona`, `banco_praca`, `prato`, `musculo`, `grafico_pro`, `etiqueta`.
+- Cada dificuldade ou hábito vira uma cena própria com a personagem vivendo a situação, câmera perto
+  (como no vídeo de sarcopenia da DoctorFit).
+
+```bash
+python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" "VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>" --previa 1,5,9,13
+python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" "VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>"
+```
+
 ## Identidade visual (escolhida pela usuária: rosa claro, marrom claro e bege, visual clean)
 
 Prévia aprovável: `alem-de-mim/estilo/previa_identidade.png` (fonte `previa.html`). Logo em texto (transparente):
@@ -81,6 +107,7 @@ texto atrás da pessoa). Anote cada entrega no histórico.
 
 | Entrega | Arquivo | Estilo |
 |---|---|---|
+| Teste 3D "Disciplina vence a motivação" (23/12/2026) | `VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_disciplina/` | motor 3D com a menina de rosa, academia rosa, legenda rosa; 4 cenas, sem narração — aguardando opinião |
 | Identidade criada (01/12/2026) | `alem-de-mim/estilo/previa_identidade.png` | paleta, letras, logo em texto e prévia de Reels — **APROVADA** pela usuária ("gostei dessas cores") |
 
 ## Preferências da usuária

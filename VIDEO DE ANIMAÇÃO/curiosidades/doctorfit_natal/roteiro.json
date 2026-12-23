@@ -1,0 +1,1453 @@
+{
+ "titulo": "DoctorFit: Papai Noel e a coluna",
+ "nome_saida": "doctorfit_natal.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.8
+ },
+ "final": {
+  "imagem": "final.png",
+  "segura": 2.5
+ },
+ "legenda": {
+  "palavras": 3,
+  "topo": 1300,
+  "tamanho": 92,
+  "cor_destaque": "#ccf200",
+  "brilho": true,
+  "fonte": "Nunito",
+  "peso": 900,
+  "caixa": "normal"
+ },
+ "musica": true,
+ "musica_lufs": -16,
+ "qualidade": "alta",
+ "vivo": true,
+ "voo": true,
+ "max_plano": 20,
+ "grama": "lisa",
+ "sem_desfoque": true,
+ "cenas": [
+  {
+   "fala": "Você cuida da sua *coluna?*",
+   "cenario": "noite",
+   "atores": [],
+   "objetos": [
+    {
+     "tipo": "lua",
+     "props": {
+      "r": 6
+     },
+     "pos": [
+      0,
+      8.5,
+      -30
+     ]
+    },
+    {
+     "tipo": "treno_renas",
+     "props": {
+      "noel": true,
+      "silhueta": true
+     },
+     "pos": [
+      12,
+      8.5,
+      -26
+     ],
+     "rot": [
+      0,
+      -1.5707963267948966,
+      0.08
+     ],
+     "escala": 0.6,
+     "anim": [
+      {
+       "tipo": "move",
+       "em": "inicio",
+       "mais": 0.0,
+       "para": [
+        -6.5,
+        9.4,
+        -26
+       ],
+       "dur": 3.6,
+       "linear": true
+      },
+      {
+       "tipo": "balanca",
+       "vel": 3.0,
+       "amp": 0.06
+      }
+     ],
+     "fora": true,
+     "nitido": true
+    }
+   ],
+   "titulo": {
+    "texto": "CUIDE DA SUA COLUNA",
+    "sub": "e da região lombar",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 0.8,
+    "frontal": true
+   },
+   "dur_min": 3.3
+  },
+  {
+   "fala": "Até o *Papai* *Noel* precisa ficar *atento!*",
+   "cenario": "polo_norte",
+   "dur_min": 6.0,
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      0.0,
+      1.2
+     ],
+     "rot": 1.5708,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 0.4,
+       "pose": "pega"
+      },
+      {
+       "em": "atento",
+       "pose": "curvado"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "treno_renas",
+     "pos": [
+      -3.0,
+      0,
+      -4.0
+     ],
+     "rot": [
+      0,
+      -1.5707963267948966,
+      0
+     ],
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -2.0,
+      0,
+      -3.6
+     ],
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -1.2,
+      0,
+      -4.2
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     },
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      5.5,
+      0,
+      -5.5
+     ],
+     "escala": 1.0,
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "saco_noel",
+     "pos": [
+      2.7,
+      0,
+      1.2
+     ],
+     "escala": 0.7
+    }
+   ],
+   "titulo": {
+    "texto": "ATÉ O PAPAI NOEL",
+    "sub": "precisa ficar atento",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Ele carrega muito peso nas costas.",
+   "cenario": "polo_norte",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      2.2,
+      1.4
+     ],
+     "rot": -1.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "curvado"
+      },
+      {
+       "em": "costas",
+       "pose": "dor_costas"
+      }
+     ],
+     "segura": {
+      "tipo": "saco_noel",
+      "mao": "D",
+      "escala": 0.8,
+      "costas": true
+     },
+     "andar": [
+      {
+       "em": "inicio",
+       "de": [
+        2.2,
+        1.4
+       ],
+       "para": [
+        0.0,
+        1.2
+       ],
+       "dur": 2.6,
+       "lento": true,
+       "rotFinal": -1.3
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "treno_renas",
+     "pos": [
+      -3.0,
+      0,
+      -4.0
+     ],
+     "rot": [
+      0,
+      -1.5707963267948966,
+      0
+     ],
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -2.0,
+      0,
+      -3.6
+     ]
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -1.2,
+      0,
+      -4.2
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     }
+    },
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      5.5,
+      0,
+      -5.5
+     ],
+     "escala": 1.0
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "• LOMBAR",
+      "cor": "#ff5a3c"
+     },
+     "pos": [
+      1.6,
+      1.0,
+      2.4
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "costas",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "REGIÃO LOMBAR",
+    "sub": "a parte de baixo das costas",
+    "cor": "#ff5a3c",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 0.95,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "A coluna *sustenta* nosso corpo e permite nossos *movimentos.*",
+   "cenario": "sala_noel",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      1.3,
+      1.8
+     ],
+     "rot": 0.15,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "alonga"
+      },
+      {
+       "em": "inicio",
+       "mais": 2.6,
+       "pose": "alonga2"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      4.6,
+      0,
+      -3.4
+     ],
+     "escala": 1.0
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      3.6,
+      0,
+      -2.2
+     ]
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      5.4,
+      0,
+      -2.0
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "A COLUNA",
+    "sub": "sustenta e movimenta o corpo",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Uma postura *inadequada* e a falta de *fortalecimento* podem causar *dores* e sobrecargas.",
+   "cenario": "sala_noel",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      1.4,
+      1.6
+     ],
+     "rot": 1.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 1.3,
+       "pose": "curvado"
+      },
+      {
+       "em": "dores",
+       "pose": "dor_costas"
+      }
+     ],
+     "andar": [
+      {
+       "em": "inicio",
+       "mais": 0.2,
+       "de": [
+        -3.4,
+        1.4
+       ],
+       "para": [
+        1.4,
+        1.6
+       ],
+       "dur": 2.7,
+       "rotFinal": 1.2
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "• DOR LOMBAR",
+      "cor": "#ff5a3c"
+     },
+     "pos": [
+      -1.0,
+      1.2,
+      2.4
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "dores",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    },
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      4.6,
+      0,
+      -3.4
+     ],
+     "escala": 1.0
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      3.6,
+      0,
+      -2.2
+     ]
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      5.4,
+      0,
+      -2.0
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "POSTURA INADEQUADA",
+    "sub": "sobrecarrega a lombar",
+    "cor": "#ff5a3c",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Por isso, ele foi de trenó direto para a *DoctorFit!*",
+   "cenario": "telhado",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      0.3,
+      1.6
+     ],
+     "rot": 0.5,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "inicio",
+       "mais": 1.8,
+       "pose": "ereto"
+      },
+      {
+       "em": "inicio",
+       "mais": 3.7,
+       "pose": "escala"
+      },
+      {
+       "em": "inicio",
+       "mais": 4.85,
+       "pose": "comemora"
+      }
+     ],
+     "segura": {
+      "tipo": "saco_noel",
+      "mao": "D",
+      "escala": 0.8,
+      "costas": true
+     },
+     "andar": [
+      {
+       "em": "inicio",
+       "mais": 2.2,
+       "de": [
+        0.3,
+        1.6
+       ],
+       "para": [
+        1.0,
+        -0.1
+       ],
+       "dur": 1.1
+      },
+      {
+       "em": "inicio",
+       "mais": 3.85,
+       "de": [
+        1.0,
+        -0.1
+       ],
+       "para": [
+        1.0,
+        -0.25
+       ],
+       "dur": 0.35,
+       "alt_de": 0,
+       "alt_para": 1.3
+      },
+      {
+       "em": "inicio",
+       "mais": 4.3,
+       "de": [
+        1.0,
+        -0.25
+       ],
+       "para": [
+        1.0,
+        -0.75
+       ],
+       "dur": 0.55,
+       "alt_de": 1.3,
+       "alt_para": 2.75
+      },
+      {
+       "em": "inicio",
+       "mais": 5.2,
+       "de": [
+        1.0,
+        -0.75
+       ],
+       "para": [
+        1.0,
+        -1.8
+       ],
+       "dur": 0.3,
+       "alt_de": 2.75,
+       "alt_para": 3.3
+      },
+      {
+       "em": "inicio",
+       "mais": 5.5,
+       "de": [
+        1.0,
+        -1.8
+       ],
+       "para": [
+        1.0,
+        -1.8
+       ],
+       "dur": 0.3,
+       "alt_de": 3.3,
+       "alt_para": 2.2,
+       "rotFinal": 0
+      }
+     ],
+     "some": {
+      "em": "inicio",
+      "mais": 5.55
+     },
+     "surge": {
+      "em": "inicio",
+      "mais": 1.8
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "chamine_doctorfit",
+     "pos": [
+      1.0,
+      0,
+      -1.8
+     ]
+    },
+    {
+     "pos": [
+      -1.5,
+      0,
+      0.6
+     ],
+     "rot": [
+      0,
+      -0.75,
+      0
+     ],
+     "escala": 0.7,
+     "tipo": "treno_renas",
+     "props": {
+      "noel": true
+     },
+     "entra": {
+      "modo": "desce",
+      "em": "inicio",
+      "mais": 0.0,
+      "dur": 1.6
+     },
+     "sai": {
+      "modo": "corte",
+      "em": "inicio",
+      "mais": 1.8
+     }
+    },
+    {
+     "pos": [
+      -1.5,
+      0,
+      0.6
+     ],
+     "rot": [
+      0,
+      -0.75,
+      0
+     ],
+     "escala": 0.7,
+     "tipo": "treno_renas",
+     "props": {},
+     "entra": {
+      "modo": "corte",
+      "em": "inicio",
+      "mais": 1.8
+     }
+    }
+   ],
+   "titulo": {
+    "texto": "PELA CHAMINÉ",
+    "sub": "direto para a DoctorFit",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.15,
+    "frontal": true
+   },
+   "dur_min": 6.3
+  },
+  {
+   "fala": "*Fortalecer* a musculatura,",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -0.8,
+      1.4
+     ],
+     "rot": 0.9,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 1.9,
+       "pose": "entrega"
+      },
+      {
+       "em": "inicio",
+       "mais": 2.5,
+       "pose": "segura"
+      },
+      {
+       "em": "inicio",
+       "mais": 2.75,
+       "pose": "rosca"
+      },
+      {
+       "em": "inicio",
+       "mais": 3.1,
+       "pose": "segura"
+      },
+      {
+       "em": "inicio",
+       "mais": 3.35,
+       "pose": "rosca"
+      }
+     ],
+     "segura": [
+      {
+       "tipo": "halter",
+       "mao": "D",
+       "escala": 0.9,
+       "de": {
+        "em": "inicio",
+        "mais": 2.25
+       }
+      },
+      {
+       "tipo": "halter",
+       "mao": "E",
+       "escala": 0.9,
+       "de": {
+        "em": "inicio",
+        "mais": 2.25
+       }
+      }
+     ],
+     "andar": [
+      {
+       "em": "inicio",
+       "de": [
+        -2.6,
+        -2.2
+       ],
+       "para": [
+        -2.6,
+        -2.2
+       ],
+       "dur": 0.5,
+       "alt_de": 9,
+       "alt_para": 0
+      },
+      {
+       "em": "inicio",
+       "mais": 0.55,
+       "de": [
+        -2.6,
+        -1.4
+       ],
+       "para": [
+        -0.8,
+        1.4
+       ],
+       "dur": 1.5,
+       "rotFinal": 0.9
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.3,
+      1.3
+     ],
+     "rot": -1.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "inicio",
+       "mais": 1.5,
+       "pose": "entrega"
+      },
+      {
+       "em": "inicio",
+       "mais": 2.4,
+       "pose": "explica"
+      }
+     ],
+     "cores": {
+      "chapeu": "noel"
+     },
+     "segura": [
+      {
+       "tipo": "halter",
+       "mao": "D",
+       "escala": 0.9,
+       "ate": {
+        "em": "inicio",
+        "mais": 2.25
+       }
+      },
+      {
+       "tipo": "halter",
+       "mao": "E",
+       "escala": 0.9,
+       "ate": {
+        "em": "inicio",
+        "mais": 2.25
+       }
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "lareira",
+     "pos": [
+      -2.6,
+      0,
+      -2.0
+     ]
+    },
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      5.2,
+      0,
+      -5.0
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "FORTALECIMENTO",
+    "sub": "músculos que protegem a coluna",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.05,
+    "frontal": true
+   },
+   "dur_min": 4.2
+  },
+  {
+   "fala": "trabalhar a *mobilidade*",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      0.0,
+      2.0
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "alonga"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      2.6,
+      1.0
+     ],
+     "rot": -0.6,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "alonga"
+      }
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      5.2,
+      0,
+      -5.0
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "MOBILIDADE",
+    "sub": "coluna que se movimenta bem",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.15,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "e a *consciência* *corporal*",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -0.6,
+      1.8
+     ],
+     "rot": 0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "equilibrio"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      2.2,
+      1.2
+     ],
+     "rot": -0.5,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "equilibrio"
+      }
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "lareira",
+     "pos": [
+      -3.0,
+      0,
+      -5.2
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "EQUILÍBRIO",
+    "sub": "e coordenação",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "é fundamental para uma coluna *saudável.*",
+   "cenario": "academia",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      0.3,
+      1.6
+     ],
+     "rot": -1.3207963267948966,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "saudável",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      5.2,
+      0,
+      -5.0
+     ]
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "✓ COLUNA ALINHADA",
+      "cor": "#b5dc00"
+     },
+     "pos": [
+      -1.6,
+      1.1,
+      2.6
+     ],
+     "escala": 0.7,
+     "entra": {
+      "modo": "surge",
+      "em": "saudável",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "COLUNA SAUDÁVEL",
+    "sub": "força, mobilidade e equilíbrio",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "*Ho,* *ho,* *ho!* Agora sim, estou pronto para mais um *Natal!*",
+   "cenario": "polo_norte",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      0.4,
+      1.4
+     ],
+     "rot": 0.85,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "ereto"
+      },
+      {
+       "em": "Natal",
+       "pose": "vitoria"
+      }
+     ],
+     "segura": {
+      "tipo": "saco_noel",
+      "mao": "D",
+      "escala": 0.8,
+      "costas": true
+     },
+     "andar": [
+      {
+       "em": "inicio",
+       "de": [
+        3.6,
+        2.0
+       ],
+       "para": [
+        0.4,
+        1.4
+       ],
+       "dur": 1.8,
+       "rotFinal": 0.85
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "treno_renas",
+     "pos": [
+      -3.0,
+      0,
+      -4.0
+     ],
+     "rot": [
+      0,
+      -1.5707963267948966,
+      0
+     ],
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -2.0,
+      0,
+      -3.6
+     ],
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "presente",
+     "pos": [
+      -1.2,
+      0,
+      -4.2
+     ],
+     "props": {
+      "cor": "#2f8f4a",
+      "fita": "#ffffff",
+      "lado": 0.7,
+      "alt": 0.6
+     },
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      5.5,
+      0,
+      -5.5
+     ],
+     "escala": 1.0,
+     "fora": true,
+     "nitido": true
+    }
+   ],
+   "titulo": {
+    "texto": "HO, HO, HO!",
+    "sub": "postura alinhada",
+    "cor": "#e0302f",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 2.1,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Não espere sentir *dor* para começar a cuidar de você.",
+   "cenario": "cidade_real",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -1.2,
+      1.8
+     ],
+     "rot": 0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.3,
+      1.8
+     ],
+     "rot": -0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "cuidar",
+       "pose": "aponta"
+      }
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "fachada_doctorfit",
+     "pos": [
+      0,
+      0,
+      -4.0
+     ],
+     "props": {}
+    },
+    {
+     "tipo": "luzes_natal",
+     "pos": [
+      0,
+      5.5,
+      0.75
+     ],
+     "props": {
+      "comp": 9.2,
+      "curva": 0.35
+     },
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      -4.0,
+      0,
+      2.2
+     ],
+     "props": {
+      "alt": 4.2
+     },
+     "escala": 0.8,
+     "fora": true,
+     "nitido": true
+    }
+   ],
+   "titulo": {
+    "texto": "NÃO ESPERE A DOR",
+    "sub": "comece a cuidar de você",
+    "cor": "#b5dc00",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "sobe": -1.8,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Na *DoctorFit,* seu movimento é nossa *prioridade!*",
+   "cenario": "cidade_real",
+   "atores": [
+    {
+     "tipo": "noel",
+     "pos": [
+      -1.2,
+      1.8
+     ],
+     "rot": 0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "prioridade",
+       "pose": "comemora"
+      }
+     ]
+    },
+    {
+     "tipo": "professor",
+     "pos": [
+      1.3,
+      1.8
+     ],
+     "rot": -0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "prioridade",
+       "pose": "comemora"
+      }
+     ],
+     "cores": {
+      "chapeu": "noel"
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "fachada_doctorfit",
+     "pos": [
+      0,
+      0,
+      -4.0
+     ],
+     "props": {}
+    },
+    {
+     "tipo": "luzes_natal",
+     "pos": [
+      0,
+      5.5,
+      0.75
+     ],
+     "props": {
+      "comp": 9.2,
+      "curva": 0.35
+     },
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "arvore_natal",
+     "pos": [
+      -4.0,
+      0,
+      2.2
+     ],
+     "props": {
+      "alt": 4.2
+     },
+     "escala": 0.8,
+     "fora": true,
+     "nitido": true
+    },
+    {
+     "tipo": "etiqueta",
+     "props": {
+      "texto": "AGENDE SUA AULA",
+      "cor": "#ccf200"
+     },
+     "pos": [
+      0,
+      5.0,
+      2.6
+     ],
+     "escala": 1.0,
+     "entra": {
+      "modo": "surge",
+      "em": "inicio",
+      "mais": 0
+     },
+     "anim": [
+      {
+       "tipo": "flutua",
+       "amp": 0.08
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "FELIZ NATAL",
+    "sub": "equipe DoctorFit",
+    "cor": "#e0302f",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.1,
+    "sobe": -1.8,
+    "frontal": true
+   }
+  }
+ ],
+ "medio": 13,
+ "musica_estilo": "natal",
+ "natal": true,
+ "camera_estavel": true,
+ "voo_lento": 1.8,
+ "camera_fixa": true
+}
