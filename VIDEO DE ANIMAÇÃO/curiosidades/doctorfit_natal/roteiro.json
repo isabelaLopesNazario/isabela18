@@ -28,7 +28,7 @@
  "musica_lufs": -16,
  "qualidade": "alta",
  "vivo": true,
- "voo": false,
+ "voo": true,
  "max_plano": 20,
  "grama": "lisa",
  "sem_desfoque": true,
@@ -1447,5 +1447,6 @@
  "medio": 13,
  "musica_estilo": "natal",
  "natal": true,
- "camera_estavel": true
+ "camera_estavel": true,
+ "voo_lento": 1.8
 }
