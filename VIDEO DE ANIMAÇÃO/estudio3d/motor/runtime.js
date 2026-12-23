@@ -169,6 +169,7 @@ function montarCena(C, ci) {
         const cp = a.segura.pos, cr = a.segura.rot; // posição/rotação próprias (ex.: coluna "raio-x" nas costas)
         o.position.set(...(cp || [0.55, (A.base || 2.9) + 0.6, -1.55])); o.rotation.set(...(cr || [-0.25, 0, -0.2])); A.corpo.add(o); continue; }
       A.bracos[a.segura.mao === "E" ? 0 : 1].userData.mao.add(o);
+      if (a.segura.de != null || a.segura.ate != null) (A._seg = A._seg || []).push({ o, de: a.segura.de, ate: a.segura.ate });
     }
     aplicarToon(A.g, true, fgMats);
     A.g.traverse((m) => { if (m.isMesh) m.receiveShadow = false; }); // sem manchas de sombra no rosto
@@ -310,7 +311,7 @@ function atualizarObjeto(O, t) {
     if (a.tipo === "pulsa" && t >= a.t) { const p = 1 + Math.sin((t - a.t) * 8) * 0.06; k *= p; }
     if (a.tipo === "balanca") rz += Math.sin(t * (a.vel || 2)) * (a.amp || 0.06);
     if (a.tipo === "move" && t >= a.t) { // anda até "para" [x,y,z] em "dur" segundos; vários "move" seguidos fazem um trajeto
-      const v = ease(Math.min(1, (t - a.t) / (a.dur || 2))), [px = 0, py = 0, pz = 0] = a.para || [];
+      const v = (a.linear ? (u) => u : ease)(Math.min(1, (t - a.t) / (a.dur || 2))), [px = 0, py = 0, pz = 0] = a.para || [];
       const cx = O.base.x + mx, cy = O.base.y + my, cz = O.base.z + mz;
       mx += (px - cx) * v; my += (py - cy) * v; mz += (pz - cz) * v;
     }
@@ -434,6 +435,7 @@ function atualizarCamera(S, t) {
 // prepara uma cena no instante t (atores, objetos, câmera e giro do "voo"); devolve o plano e a força do giro
 function prepararCena(S, t) {
   for (const a of S.atores) {
+    if (a.A._seg) for (const q of a.A._seg) q.o.visible = (q.de == null || t >= q.de) && (q.ate == null || t < q.ate);
     atualizarAtor(a.A, t, { acoes: a.def.acoes || [], andar: a.def.andar || [], olharPara: a.def.olhar || null, base: { x: a.def.pos?.[0] || 0, z: a.def.pos?.[1] || 0, rot: a.def.rot || 0, y: a.def.alt || 0 } });
     if (a.A.envelhecer && a.def.envelhece) { const e = a.def.envelhece; a.A.envelhecer(e.de0 !== undefined && t < e.t ? e.de0 : (e.ate ?? 1) * Math.min(1, Math.max(0, (t - e.t) / (e.dur || 3))) + (e.de0 || 0) * (1 - Math.min(1, Math.max(0, (t - e.t) / (e.dur || 3))))); }
       if (a.def.queda && t < a.def.queda.t) a.A.g.rotation.x = 0;

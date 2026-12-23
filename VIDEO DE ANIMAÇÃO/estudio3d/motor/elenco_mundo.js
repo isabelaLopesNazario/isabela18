@@ -87,11 +87,11 @@ function chapeu(tipo, cab) {
     const pala = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 24, 1, false, -Math.PI / 2, Math.PI), M(tipo === "quepe" ? "#111" : cor));
     pala.position.set(0, 0.56, 0.86); pala.rotation.x = 0.12; pala.scale.z = 0.85; g.add(pala);
     if (tipo === "quepe") { const e = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), B("#e8c04a")); e.position.set(0, 0.85, 0.93); e.rotation.x = -0.5; g.add(e); }
-  } else if (tipo === "noel") { // gorro vermelho caído para o lado, barra branca felpuda e pompom
-    const barra = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.2, 14, 36), M("#fbfaf6", 0.95)); barra.rotation.x = Math.PI / 2; barra.position.y = 0.5; barra.scale.z = 1.1; g.add(barra);
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.98, 1.9, 32, 6, true), M("#d3242b", 0.7)); cone.position.set(0.18, 1.35, -0.08); cone.rotation.z = -0.42; g.add(cone);
-    const tampa = new THREE.Mesh(new THREE.SphereGeometry(0.97, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), M("#d3242b", 0.7)); tampa.position.y = 0.52; tampa.scale.y = 0.45; g.add(tampa);
-    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 14), M("#fbfaf6", 0.95)); pom.position.set(0.98, 2.05, -0.08); g.add(pom);
+  } else if (tipo === "noel") { // gorro vermelho justo na cabeça (cobre todo o alto, sem cabelo aparecendo), barra branca felpuda, ponta caída e pompom
+    const tampa = new THREE.Mesh(new THREE.SphereGeometry(1.06, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), M("#d3242b", 0.7)); tampa.position.y = 0.3; tampa.scale.y = 0.78; g.add(tampa);
+    const barra = new THREE.Mesh(new THREE.TorusGeometry(1.03, 0.22, 16, 40), M("#fbfaf6", 0.95)); barra.rotation.x = Math.PI / 2 - 0.12; barra.position.set(0, 0.34, 0.02); g.add(barra);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.5, 32, 6), M("#d3242b", 0.7)); cone.position.set(0.1, 1.38, -0.05); cone.rotation.z = -0.22; g.add(cone);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 14), M("#fbfaf6", 0.95)); pom.position.set(0.27, 2.1, -0.05); g.add(pom);
   } else if (tipo === "explorador" || tipo === "palha") {
     const cor = tipo === "palha" ? "#d9b866" : "#a07a4e";
     const aba = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, 0.08, 28), M(cor)); aba.position.y = 0.5; g.add(aba);
@@ -237,7 +237,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   const cab = new THREE.Group(); cab.position.y = TOPO + 1.22; corpo.add(cab);
   cab.add(new THREE.Mesh(new THREE.SphereGeometry(1.0, 40, 30), M(P.pele, 0.65)));
   // cabelo: "topete_lado" (padrão, escolhido pela usuária), "natural", "topete", "topete_texturizado", "topete_classico", "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
-  const estilo = P.chapeu ? "cuia" : (P.cabelo_estilo || (P.longo ? "longo" : "topete_lado")); // com chapéu, sempre cuia (pedido da usuária)
+  const estilo = P.chapeu === "noel" ? "careca" : P.chapeu ? "cuia" : (P.cabelo_estilo || (P.longo ? "longo" : "topete_lado")); // com chapéu, sempre cuia (pedido da usuária)
   const MC = M(P.cabelo, 0.8);
   // casca de cabelo lisa (capacete), com a linha do cabelo desenhada por ângulo:
   // franja logo acima das sobrancelhas (um pouco de lado), cobre a ponta das orelhas e desce na nuca.

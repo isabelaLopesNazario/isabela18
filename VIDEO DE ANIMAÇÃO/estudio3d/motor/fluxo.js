@@ -381,6 +381,16 @@ function predioDetalhado(col, base, { w = 9, d = 8, andares = 4, cor = "#e7d3b8"
     const tol = new THREE.Mesh(new THREE.BoxGeometry(w * 0.8, 0.1, 1.7), new THREE.MeshStandardMaterial({ map: tt, roughness: 0.8 })); tol.position.set(-w * 0.04, 3.05, d / 2 + 0.85); tol.rotation.x = 0.3; g.add(tol);
     const aba = new THREE.Mesh(new THREE.BoxGeometry(w * 0.8, 0.35, 0.06), new THREE.MeshStandardMaterial({ map: tt })); aba.position.set(-w * 0.04, 2.66, d / 2 + 1.66); g.add(aba);
   }
+  if (window.__ROTEIRO && window.__ROTEIRO.natal) { // decoração de Natal: cordões de luzinhas coloridas na fachada e guirlanda no alto
+    const pts = [], cores = ["#ff3b3b", "#ffd23a", "#3ad06a", "#3a8cff", "#ffffff"];
+    const linhas = [h + 0.1]; for (let a = 2; a <= andares; a += 2) linhas.push(3.6 + a * PD.ANDAR - 0.12);
+    for (const y of linhas) for (let x = -w / 2 + 0.3; x <= w / 2 - 0.3; x += 0.55) { const u = (x + w / 2) / w; pts.push([x, y - 0.22 - Math.sin(u * Math.PI * 3) ** 2 * 0.35, d / 2 + 0.42]); }
+    const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffffff" }), pts.length), m4 = new THREE.Matrix4(), cc = new THREE.Color();
+    pts.forEach((q, k) => { m4.makeTranslation(q[0], q[1], q[2]); im.setMatrixAt(k, m4); im.setColorAt(k, cc.set(cores[k % cores.length])); });
+    im.userData.semSombra = true; g.add(im);
+    const gu = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.28, 10, 24), MAT("#2f8f4a", 0.8)); gu.position.set(0, h - 1.2, d / 2 + 0.35); g.add(gu);
+    const laco = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 8), MAT("#d3242b", 0.6)); laco.scale.set(1.6, 0.8, 0.6); laco.position.set(0, h - 2.0, d / 2 + 0.55); g.add(laco);
+  }
   g.position.copy(base.pos); g.rotation.y = base.rot;
   return sombra(g);
 }

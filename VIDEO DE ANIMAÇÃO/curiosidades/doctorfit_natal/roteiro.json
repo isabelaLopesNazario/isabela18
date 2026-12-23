@@ -34,9 +34,8 @@
  "sem_desfoque": true,
  "cenas": [
   {
-   "fala": "Você sabe qual é a importância de cuidar da sua *coluna* e, principalmente, da sua região *lombar?*",
+   "fala": "Você sabe a importância de cuidar da sua *coluna?*",
    "cenario": "noite",
-   "dur_min": 6.5,
    "atores": [],
    "objetos": [
     {
@@ -58,31 +57,32 @@
      },
      "pos": [
       12,
-      8.6,
-      -18
+      8.5,
+      -26
      ],
      "rot": [
       0,
       -1.5707963267948966,
       0.08
      ],
-     "escala": 0.75,
+     "escala": 0.6,
      "anim": [
       {
        "tipo": "move",
        "em": "inicio",
        "mais": 0.0,
        "para": [
-        -3.5,
-        9.6,
-        -18
+        -6.5,
+        9.4,
+        -26
        ],
-       "dur": 9.0
+       "dur": 5.6,
+       "linear": true
       },
       {
        "tipo": "balanca",
-       "vel": 2.2,
-       "amp": 0.05
+       "vel": 3.0,
+       "amp": 0.06
       }
      ],
      "fora": true,
@@ -351,18 +351,19 @@
     {
      "tipo": "noel",
      "pos": [
-      1.4,
+      1.3,
       1.8
      ],
      "rot": 0.15,
      "acoes": [
       {
        "em": "inicio",
-       "pose": "explica"
+       "pose": "alonga"
       },
       {
-       "em": "movimentos",
-       "pose": "alonga"
+       "em": "inicio",
+       "mais": 2.6,
+       "pose": "alonga2"
       }
      ]
     }
@@ -424,17 +425,38 @@
      "tipo": "noel",
      "pos": [
       1.4,
-      1.8
+      1.6
      ],
-     "rot": -1.3207963267948966,
+     "rot": 1.2,
      "acoes": [
       {
        "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 1.3,
        "pose": "curvado"
       },
       {
        "em": "dores",
        "pose": "dor_costas"
+      }
+     ],
+     "andar": [
+      {
+       "em": "inicio",
+       "mais": 0.2,
+       "de": [
+        -3.4,
+        1.4
+       ],
+       "para": [
+        1.4,
+        1.6
+       ],
+       "dur": 2.7,
+       "rotFinal": 1.2
       }
      ]
     }
@@ -515,7 +537,7 @@
   {
    "fala": "Por isso, ele foi de trenó direto para a *DoctorFit!*",
    "cenario": "telhado",
-   "dur_min": 7.6,
+   "dur_min": 8.0,
    "atores": [
     {
      "tipo": "noel",
@@ -536,7 +558,12 @@
       },
       {
        "em": "inicio",
-       "mais": 5.5,
+       "mais": 5.4,
+       "pose": "escala"
+      },
+      {
+       "em": "inicio",
+       "mais": 6.55,
        "pose": "comemora"
       }
      ],
@@ -556,7 +583,7 @@
        ],
        "para": [
         1.0,
-        0.19999999999999996
+        -0.1
        ],
        "dur": 2.86
       },
@@ -565,34 +592,49 @@
        "mais": 5.55,
        "de": [
         1.0,
-        0.19999999999999996
+        -0.1
        ],
        "para": [
         1.0,
-        0.19999999999999996
+        -0.25
        ],
-       "dur": 0.4,
+       "dur": 0.35,
        "alt_de": 0,
-       "alt_para": 3.2
+       "alt_para": 1.3
       },
       {
        "em": "inicio",
-       "mais": 5.95,
+       "mais": 6.0,
        "de": [
         1.0,
-        0.19999999999999996
+        -0.25
+       ],
+       "para": [
+        1.0,
+        -0.75
+       ],
+       "dur": 0.55,
+       "alt_de": 1.3,
+       "alt_para": 2.75
+      },
+      {
+       "em": "inicio",
+       "mais": 6.9,
+       "de": [
+        1.0,
+        -0.75
        ],
        "para": [
         1.0,
         -1.8
        ],
-       "dur": 0.8,
-       "alt_de": 3.2,
-       "alt_para": 3.2
+       "dur": 0.3,
+       "alt_de": 2.75,
+       "alt_para": 3.3
       },
       {
        "em": "inicio",
-       "mais": 6.75,
+       "mais": 7.2,
        "de": [
         1.0,
         -1.8
@@ -602,14 +644,14 @@
         -1.8
        ],
        "dur": 0.3,
-       "alt_de": 3.2,
-       "alt_para": 2.5,
+       "alt_de": 3.3,
+       "alt_para": 2.2,
        "rotFinal": 0
       }
      ],
      "some": {
       "em": "inicio",
-      "mais": 6.85
+      "mais": 7.25
      },
      "surge": {
       "em": "inicio",
@@ -694,38 +736,43 @@
   {
    "fala": "*Fortalecer* a musculatura,",
    "cenario": "academia",
-   "dur_min": 6.4,
+   "dur_min": 6.6,
    "atores": [
     {
      "tipo": "noel",
      "pos": [
-      -1.2,
+      -0.8,
       1.4
      ],
-     "rot": 0.3,
+     "rot": 0.9,
      "acoes": [
       {
        "em": "inicio",
-       "pose": "assustado"
+       "pose": "parado"
       },
       {
        "em": "inicio",
-       "mais": 3.8,
-       "pose": "segura"
+       "mais": 4.1,
+       "pose": "entrega"
       },
       {
        "em": "inicio",
-       "mais": 4.3,
-       "pose": "rosca"
-      },
-      {
-       "em": "inicio",
-       "mais": 4.9,
+       "mais": 5.0,
        "pose": "segura"
       },
       {
        "em": "inicio",
        "mais": 5.4,
+       "pose": "rosca"
+      },
+      {
+       "em": "inicio",
+       "mais": 5.9,
+       "pose": "segura"
+      },
+      {
+       "em": "inicio",
+       "mais": 6.3,
        "pose": "rosca"
       }
      ],
@@ -733,12 +780,20 @@
       {
        "tipo": "halter",
        "mao": "D",
-       "escala": 0.9
+       "escala": 0.9,
+       "de": {
+        "em": "inicio",
+        "mais": 4.6
+       }
       },
       {
        "tipo": "halter",
        "mao": "E",
-       "escala": 0.9
+       "escala": 0.9,
+       "de": {
+        "em": "inicio",
+        "mais": 4.6
+       }
       }
      ],
      "andar": [
@@ -758,41 +813,66 @@
       },
       {
        "em": "inicio",
-       "mais": 0.6,
+       "mais": 0.9,
        "de": [
         -3.0,
         -4.6
        ],
        "para": [
-        -1.2,
+        -0.8,
         1.4
        ],
-       "dur": 3.13,
-       "rotFinal": 0.3
+       "dur": 3.3,
+       "rotFinal": 0.9
       }
      ]
     },
     {
      "tipo": "professor",
      "pos": [
-      1.8,
-      1.2
+      1.3,
+      1.3
      ],
-     "rot": -0.4,
+     "rot": -1.2,
      "acoes": [
       {
        "em": "inicio",
-       "pose": "assustado"
+       "pose": "acena"
       },
       {
        "em": "inicio",
-       "mais": 3.0,
+       "mais": 3.6,
+       "pose": "entrega"
+      },
+      {
+       "em": "inicio",
+       "mais": 4.8,
        "pose": "explica"
       }
      ],
      "cores": {
       "chapeu": "noel"
-     }
+     },
+     "segura": [
+      {
+       "tipo": "halter",
+       "mao": "D",
+       "escala": 0.9,
+       "ate": {
+        "em": "inicio",
+        "mais": 4.6
+       }
+      },
+      {
+       "tipo": "halter",
+       "mao": "E",
+       "escala": 0.9,
+       "ate": {
+        "em": "inicio",
+        "mais": 4.6
+       }
+      }
+     ]
     }
    ],
    "objetos": [
@@ -822,9 +902,11 @@
    "camera": {
     "planos": [
      "geral",
-     "medio"
+     "geral",
+     "geral"
     ],
-    "margem": 1.0
+    "margem": 1.05,
+    "frontal": true
    }
   },
   {
@@ -1132,7 +1214,7 @@
      "geral",
      "geral"
     ],
-    "margem": 1.0,
+    "margem": 2.1,
     "frontal": true
    }
   },
@@ -1356,5 +1438,6 @@
   }
  ],
  "medio": 13,
- "musica_estilo": "natal"
+ "musica_estilo": "natal",
+ "natal": true
 }

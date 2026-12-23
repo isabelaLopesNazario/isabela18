@@ -94,12 +94,15 @@ export const POSES = {
   triste:    { bE: [0, -0.05], bD: [0, 0.05], cab: [0.35, 0], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   rosca:     { bE: [-1.55, -0.18], bD: [-1.55, 0.18], cab: [0.05, 0], boca: "aberta", olhos: 1, salto: 0 }, // halteres para cima (rosca)
   vitoria:   { bE: [0, -2.8], bD: [0.05, 0.14], cab: [-0.15, 0], boca: "aberta", olhos: 1.1, salto: 0.4, pulo: 1, sob: -0.15 }, // um braço para cima, o outro segura o saco
-  pega:      { bE: [-1.2, -0.2], bD: [-1.2, 0.2], cab: [0.1, 0], boca: "preocupado", olhos: 0.95, salto: 0, sob: 0.4, curva: 1.0, treme: 1 }, // abaixa com a coluna dobrada para pegar o saco do chão
+  pega:      { bE: [-1.2, -0.2], bD: [-1.2, 0.2], cab: [0.1, 0], boca: "preocupado", olhos: 0.95, salto: 0, sob: 0.4, curva: 1.0, dor: 1 }, // abaixa com a coluna dobrada para pegar o saco do chão
   curvado:   { bE: [0.1, -0.15], bD: [0.05, 0.14], cab: [0.3, 0], boca: "triste", olhos: 0.85, salto: 0, sob: 0.5, curva: 0.55 }, // carregando peso com a coluna curvada (mão no saco)
-  dor_costas:{ bE: [0.95, -0.35], bD: [0.95, 0.35], cab: [0.25, 0.1], boca: "preocupado", olhos: 0.9, salto: 0, sob: 0.5, curva: 0.35, treme: 1 }, // mãos na lombar
+  dor_costas:{ bE: [0.95, -0.35], bD: [0.95, 0.35], cab: [0.25, 0.1], boca: "preocupado", olhos: 0.9, salto: 0, sob: 0.5, curva: 0.35, dor: 1 }, // mãos na lombar
   alonga:    { bE: [0, -2.95], bD: [0, 2.95], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, lado: 0.32, ladoOnda: 1 }, // braços para cima, inclina de um lado para o outro
   equilibrio:{ bE: [0, -1.5], bD: [0, 1.5], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, ergue: 1 }, // num pé só, braços abertos
   ereto:     { bE: [0.05, -0.12], bD: [0.05, 0.14], cab: [-0.08, 0], boca: "aberta", olhos: 1.05, salto: 0 }, // carrega o saco com a postura alinhada
+  escala:    { bE: [-2.7, -0.15], bD: [-2.7, 0.15], cab: [-0.2, 0], boca: "aberta", olhos: 1, salto: 0, ergue: 1 }, // escalando: braços para cima agarrando a borda, um joelho levantado
+  alonga2:   { bE: [0, -1.55], bD: [0, 1.55], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, lado: 0.4, ladoOnda: 1 }, // braços abertos, inclina de um lado para o outro
+  entrega:   { bE: [-1.35, -0.25], bD: [-1.35, 0.25], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 }, // dois braços para a frente (entrega/recebe)
   segura:    { bE: [0, -0.12], bD: [-1.3, 0.2], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 },
   desespero: { bE: [-0.9, -0.5], bD: [-2.5, -0.45], cab: [0.42, 0.1], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },
@@ -166,6 +169,17 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
   A.cab.rotation.z = treme * Math.sin(t * 23) * 0.04;
   if (olharPara) { A.cab.rotation.y += THREE.MathUtils.clamp((olharPara[0] - x) * 0.12, -0.5, 0.5); }
   A.corpo.children[0].scale.y = 1 + Math.sin(t * 3 + z) * 0.012; // respiração
+  { // dor: sinais vermelhos de "doeu!" piscando em volta da lombar (no lugar de tremer)
+    const dw = lerp(ant.dor || 0, atual.dor || 0, k);
+    if (dw > 0.01 && !A._dor) {
+      const gd = new THREE.Group(), mt = new THREE.MeshBasicMaterial({ color: "#ff2a2a" });
+      const dirs = [[0.5, 0.45, -1], [0.5, -0.3, -1]]; // só dois risquinhos discretos atrás da lombar
+      for (const d of dirs) { const v = new THREE.Vector3(...d).normalize();
+        const tr = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.32, 4, 8), mt); tr.position.copy(v.clone().multiplyScalar(1.05)); tr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v); gd.add(tr);
+      }
+      gd.position.set(0, (A.base || 2.9) + 0.45, -0.75); A.corpo.add(gd); A._dor = gd; }
+    if (A._dor) { const pu = 0.85 + 0.25 * Math.abs(Math.sin(t * 5)); A._dor.visible = dw > 0.01; A._dor.scale.setScalar(Math.max(0.001, dw * pu)); }
+  }
   { // postura: "curva" inclina o tronco para a frente a partir do quadril; "lado" inclina para o lado; "ergue" levanta uma perna
     const cv = lerp(ant.curva || 0, atual.curva || 0, k), ld = lerp(ant.lado || 0, atual.lado || 0, k) * (atual.ladoOnda ? Math.sin(t * 2.2) : 1);
     if (cv || ld || A._post) { const B0 = A.base || A.quadril || 3;

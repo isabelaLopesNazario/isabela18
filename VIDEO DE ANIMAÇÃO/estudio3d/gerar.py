@@ -243,6 +243,10 @@ def resolver(R, toks, D):
             if isinstance(a.get("envelhece"), dict):  # envelhecimento gradual: {"em": palavra, "mais", "dur"}
                 v = a["envelhece"]; v["t"] = round(quando(v.get("em"), c["t0"]) + v.get("mais", 0), 3)
                 a.setdefault("cores", {})["envelhece"] = True
+            for sg in ([a["segura"]] if isinstance(a.get("segura"), dict) else a.get("segura", []) or []):  # objeto na mão só a partir de / até um momento
+                for ch in ("de", "ate"):
+                    if isinstance(sg.get(ch), dict):
+                        sg[ch] = round(quando(sg[ch].get("em"), c["t0"]) + sg[ch].get("mais", 0), 3)
             if isinstance(a.get("queda"), dict):  # queda: {"em": palavra, "mais", "dur"} → senta no chão
                 v = a["queda"]; v["t"] = round(quando(v.get("em"), c["t0"]) + v.get("mais", 0), 3)
             for chave in ("surge", "some"):  # ator que aparece/some (ex.: troca de pessoa no atendimento)
@@ -538,7 +542,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque") if k in R}}
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio") if k in R}}
     cls_leg = "leg br" if L.get("brilho") else "leg"
     divs = "\n".join(f'      <div id="lg{i}" class="{cls_leg} clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
     js = "\n".join(f'      tl.fromTo("#lg{i}", {{ scale: 0.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2)" }}, {s});' for i, (s, d, h) in enumerate(legs))
