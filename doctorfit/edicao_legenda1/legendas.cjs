@@ -8,7 +8,7 @@ const L = require('./legendas.json');
 <style>html,body{margin:0;background:transparent}
 .c{position:absolute;left:0;right:0;top:1330px;text-align:center}
 .t{display:inline;font-family:Poppins;font-weight:500;font-size:44px;line-height:1.5;color:#0C0C0C;background:rgba(204,242,0,.6);
-padding:3px 16px 6px;border-radius:10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+padding:3px 16px 6px;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 b{font-weight:700}</style></head>
 <body><div class="c"><span class="t">${L[i][0]}</span></div></body></html>`, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);

@@ -11,5 +11,5 @@ for i, (_, a, b) in enumerate(L):
 f = f.rstrip(';')
 args += ['-filter_complex', f, '-map', f'[v{len(L)}]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'slow',
          '-crf', '18', '-pix_fmt', 'yuv420p', '-g', '60', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
-         '../final/doctorfit_convite_confraternizacao_legenda_v2.mp4']
+         '../final/doctorfit_convite_confraternizacao_legenda_v3.mp4']
 subprocess.run(args, check=True)
