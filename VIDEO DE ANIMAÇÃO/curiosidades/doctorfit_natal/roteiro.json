@@ -5,10 +5,7 @@
  "contorno": false,
  "bonecos": "nossos",
  "narracao": {
-  "sem_voz": true,
-  "ritmo": 2.3,
-  "folga": 1.3,
-  "minimo": 3.8
+  "arquivo": "audio/narracao_elevenlabs.mp3"
  },
  "final": {
   "imagem": "final.png",
@@ -25,7 +22,7 @@
   "caixa": "normal"
  },
  "musica": true,
- "musica_lufs": -16,
+ "musica_lufs": -24,
  "qualidade": "alta",
  "vivo": true,
  "voo": true,
@@ -76,7 +73,7 @@
         9.4,
         -26
        ],
-       "dur": 5.6,
+       "dur": 4.6,
        "linear": true
       },
       {
@@ -101,7 +98,8 @@
     ],
     "margem": 0.8,
     "frontal": true
-   }
+   },
+   "respiro": 1.8
   },
   {
    "fala": "Até o *Papai* *Noel* precisa ficar *atento!*",
@@ -209,7 +207,8 @@
     ],
     "margem": 1.0,
     "frontal": true
-   }
+   },
+   "respiro": 1.44
   },
   {
    "fala": "Ele carrega muito peso nas costas.",
@@ -342,7 +341,8 @@
     ],
     "margem": 0.95,
     "frontal": true
-   }
+   },
+   "respiro": 0.98
   },
   {
    "fala": "A coluna *sustenta* nosso corpo e permite nossos *movimentos.*",
@@ -415,7 +415,8 @@
     ],
     "margem": 1.0,
     "frontal": true
-   }
+   },
+   "respiro": 0.78
   },
   {
    "fala": "Uma postura *inadequada* e a falta de *fortalecimento* podem causar *dores* e sobrecargas.",
@@ -532,12 +533,12 @@
     ],
     "margem": 1.0,
     "frontal": true
-   }
+   },
+   "respiro": 0.34
   },
   {
    "fala": "Por isso, ele foi de trenó direto para a *DoctorFit!*",
    "cenario": "telhado",
-   "dur_min": 8.0,
    "atores": [
     {
      "tipo": "noel",
@@ -553,17 +554,17 @@
       },
       {
        "em": "inicio",
-       "mais": 2.4,
+       "mais": 1.8,
        "pose": "ereto"
       },
       {
        "em": "inicio",
-       "mais": 5.4,
+       "mais": 3.7,
        "pose": "escala"
       },
       {
        "em": "inicio",
-       "mais": 6.55,
+       "mais": 4.85,
        "pose": "comemora"
       }
      ],
@@ -576,7 +577,7 @@
      "andar": [
       {
        "em": "inicio",
-       "mais": 3.9,
+       "mais": 2.2,
        "de": [
         0.3,
         1.6
@@ -589,7 +590,7 @@
       },
       {
        "em": "inicio",
-       "mais": 5.55,
+       "mais": 3.85,
        "de": [
         1.0,
         -0.1
@@ -604,7 +605,7 @@
       },
       {
        "em": "inicio",
-       "mais": 6.0,
+       "mais": 4.3,
        "de": [
         1.0,
         -0.25
@@ -619,7 +620,7 @@
       },
       {
        "em": "inicio",
-       "mais": 6.9,
+       "mais": 5.2,
        "de": [
         1.0,
         -0.75
@@ -634,7 +635,7 @@
       },
       {
        "em": "inicio",
-       "mais": 7.2,
+       "mais": 5.5,
        "de": [
         1.0,
         -1.8
@@ -651,11 +652,11 @@
      ],
      "some": {
       "em": "inicio",
-      "mais": 7.25
+      "mais": 5.55
      },
      "surge": {
       "em": "inicio",
-      "mais": 2.4
+      "mais": 1.8
      }
     }
    ],
@@ -688,15 +689,13 @@
       "modo": "desce",
       "em": "inicio",
       "mais": 0.0,
-      "dur": 2.0
+      "dur": 1.6
      },
      "sai": {
       "modo": "corte",
       "em": "inicio",
-      "mais": 2.4
-     },
-     "fora": true,
-     "nitido": true
+      "mais": 1.8
+     }
     },
     {
      "pos": [
@@ -715,10 +714,8 @@
      "entra": {
       "modo": "corte",
       "em": "inicio",
-      "mais": 2.4
-     },
-     "fora": true,
-     "nitido": true
+      "mais": 1.8
+     }
     }
    ],
    "titulo": {
@@ -733,14 +730,14 @@
      "geral",
      "geral"
     ],
-    "margem": 1.75,
+    "margem": 1.15,
     "frontal": true
-   }
+   },
+   "respiro": 2.7
   },
   {
    "fala": "*Fortalecer* a musculatura,",
    "cenario": "academia",
-   "dur_min": 6.6,
    "atores": [
     {
      "tipo": "noel",
@@ -756,27 +753,27 @@
       },
       {
        "em": "inicio",
-       "mais": 4.1,
+       "mais": 2.5,
        "pose": "entrega"
       },
       {
        "em": "inicio",
-       "mais": 5.0,
+       "mais": 3.2,
        "pose": "segura"
       },
       {
        "em": "inicio",
-       "mais": 5.4,
+       "mais": 3.5,
        "pose": "rosca"
       },
       {
        "em": "inicio",
-       "mais": 5.9,
+       "mais": 3.9,
        "pose": "segura"
       },
       {
        "em": "inicio",
-       "mais": 6.3,
+       "mais": 4.2,
        "pose": "rosca"
       }
      ],
@@ -787,7 +784,7 @@
        "escala": 0.9,
        "de": {
         "em": "inicio",
-        "mais": 4.6
+        "mais": 2.9
        }
       },
       {
@@ -796,7 +793,7 @@
        "escala": 0.9,
        "de": {
         "em": "inicio",
-        "mais": 4.6
+        "mais": 2.9
        }
       }
      ],
@@ -805,11 +802,11 @@
        "em": "inicio",
        "de": [
         -3.0,
-        -5.4
+        -3.4
        ],
        "para": [
         -3.0,
-        -5.4
+        -3.4
        ],
        "dur": 0.6,
        "alt_de": 9,
@@ -817,16 +814,16 @@
       },
       {
        "em": "inicio",
-       "mais": 0.9,
+       "mais": 0.7,
        "de": [
         -3.0,
-        -4.6
+        -2.6
        ],
        "para": [
         -0.8,
         1.4
        ],
-       "dur": 3.3,
+       "dur": 2.1,
        "rotFinal": 0.9
       }
      ]
@@ -845,12 +842,12 @@
       },
       {
        "em": "inicio",
-       "mais": 3.6,
+       "mais": 2.1,
        "pose": "entrega"
       },
       {
        "em": "inicio",
-       "mais": 4.8,
+       "mais": 3.1,
        "pose": "explica"
       }
      ],
@@ -864,7 +861,7 @@
        "escala": 0.9,
        "ate": {
         "em": "inicio",
-        "mais": 4.6
+        "mais": 2.9
        }
       },
       {
@@ -873,7 +870,7 @@
        "escala": 0.9,
        "ate": {
         "em": "inicio",
-        "mais": 4.6
+        "mais": 2.9
        }
       }
      ]
@@ -885,7 +882,7 @@
      "pos": [
       -3.0,
       0,
-      -5.2
+      -3.2
      ]
     },
     {
@@ -911,7 +908,8 @@
     ],
     "margem": 1.05,
     "frontal": true
-   }
+   },
+   "respiro": 2.86
   },
   {
    "fala": "trabalhar a *mobilidade*",
@@ -972,7 +970,8 @@
     ],
     "margem": 1.15,
     "frontal": true
-   }
+   },
+   "respiro": 1.34
   },
   {
    "fala": "e a *consciência* *corporal*",
@@ -1033,7 +1032,8 @@
     ],
     "margem": 1.0,
     "frontal": true
-   }
+   },
+   "respiro": 0.92
   },
   {
    "fala": "é fundamental para uma coluna *saudável.*",
@@ -1106,7 +1106,8 @@
     ],
     "margem": 1.0,
     "frontal": true
-   }
+   },
+   "respiro": 0.72
   },
   {
    "fala": "*Ho,* *ho,* *ho!* Agora sim, estou pronto para mais um *Natal!*",
@@ -1220,7 +1221,8 @@
     ],
     "margem": 2.1,
     "frontal": true
-   }
+   },
+   "respiro": 0.22
   },
   {
    "fala": "Não espere sentir *dor* para começar a cuidar de você.",
@@ -1315,7 +1317,8 @@
     "margem": 1.0,
     "sobe": -1.8,
     "frontal": true
-   }
+   },
+   "respiro": 0.46
   },
   {
    "fala": "Na *DoctorFit,* seu movimento é nossa *prioridade!*",
@@ -1438,10 +1441,17 @@
     "margem": 1.1,
     "sobe": -1.8,
     "frontal": true
-   }
+   },
+   "respiro": 0.0
   }
  ],
  "medio": 13,
  "musica_estilo": "natal",
- "natal": true
+ "natal": true,
+ "narracao_sem_voz": {
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.8
+ }
 }
