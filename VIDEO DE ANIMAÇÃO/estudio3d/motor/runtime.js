@@ -403,7 +403,7 @@ function poseDoPlano(S, P, t, comSoco = true) {
   if (S.C.camera?.frontal) { ang = 0; giro *= 0.2; } // câmera de frente e centralizada (nada cortado nas bordas)
   const EST = !!R.camera_estavel; // câmera estável: sem giro, sem "soco" no corte, sem subir; só uma aproximação bem lenta
   if (EST) giro = 0;
-  const dolly = EST ? 1.06 - 0.04 * u : VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
+  const dolly = R.camera_fixa ? 1.0 : EST ? 1.06 - 0.04 * u : VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
   const soco = comSoco && !EST ? (1 - ease((t - P.t0) / 0.35)) * 0.05 : 0;
   const dd = dist * (dolly + soco);
   return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (EST ? 0 : (u - 0.5) * dist * 0.04), alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };

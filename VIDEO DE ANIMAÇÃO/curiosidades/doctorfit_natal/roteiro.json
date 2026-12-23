@@ -1448,5 +1448,6 @@
  "musica_estilo": "natal",
  "natal": true,
  "camera_estavel": true,
- "voo_lento": 1.8
+ "voo_lento": 1.8,
+ "camera_fixa": true
 }
