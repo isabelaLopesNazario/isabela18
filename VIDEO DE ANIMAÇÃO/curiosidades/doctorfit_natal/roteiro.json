@@ -5,7 +5,10 @@
  "contorno": false,
  "bonecos": "nossos",
  "narracao": {
-  "arquivo": "audio/narracao_elevenlabs.mp3"
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.8
  },
  "final": {
   "imagem": "final.png",
@@ -22,7 +25,7 @@
   "caixa": "normal"
  },
  "musica": true,
- "musica_lufs": -24,
+ "musica_lufs": -16,
  "qualidade": "alta",
  "vivo": true,
  "voo": true,
@@ -31,7 +34,7 @@
  "sem_desfoque": true,
  "cenas": [
   {
-   "fala": "Você sabe a importância de cuidar da sua *coluna?*",
+   "fala": "Você cuida da sua *coluna?*",
    "cenario": "noite",
    "atores": [],
    "objetos": [
@@ -73,7 +76,7 @@
         9.4,
         -26
        ],
-       "dur": 3.3,
+       "dur": 3.6,
        "linear": true
       },
       {
@@ -101,8 +104,7 @@
     "margem": 0.8,
     "frontal": true
    },
-   "dur_min": 3.3,
-   "respiro": 0.5
+   "dur_min": 3.3
   },
   {
    "fala": "Até o *Papai* *Noel* precisa ficar *atento!*",
@@ -210,8 +212,7 @@
     ],
     "margem": 1.0,
     "frontal": true
-   },
-   "respiro": 1.04
+   }
   },
   {
    "fala": "Ele carrega muito peso nas costas.",
@@ -344,8 +345,7 @@
     ],
     "margem": 0.95,
     "frontal": true
-   },
-   "respiro": 0.78
+   }
   },
   {
    "fala": "A coluna *sustenta* nosso corpo e permite nossos *movimentos.*",
@@ -418,8 +418,7 @@
     ],
     "margem": 1.0,
     "frontal": true
-   },
-   "respiro": 0.58
+   }
   },
   {
    "fala": "Uma postura *inadequada* e a falta de *fortalecimento* podem causar *dores* e sobrecargas.",
@@ -536,8 +535,7 @@
     ],
     "margem": 1.0,
     "frontal": true
-   },
-   "respiro": 0.34
+   }
   },
   {
    "fala": "Por isso, ele foi de trenó direto para a *DoctorFit!*",
@@ -736,8 +734,7 @@
     "margem": 1.15,
     "frontal": true
    },
-   "dur_min": 6.3,
-   "respiro": 2.7
+   "dur_min": 6.3
   },
   {
    "fala": "*Fortalecer* a musculatura,",
@@ -913,8 +910,7 @@
     "margem": 1.05,
     "frontal": true
    },
-   "dur_min": 4.6,
-   "respiro": 1.7
+   "dur_min": 4.2
   },
   {
    "fala": "trabalhar a *mobilidade*",
@@ -976,8 +972,7 @@
     ],
     "margem": 1.15,
     "frontal": true
-   },
-   "respiro": 0.6
+   }
   },
   {
    "fala": "e a *consciência* *corporal*",
@@ -1039,8 +1034,7 @@
     ],
     "margem": 1.0,
     "frontal": true
-   },
-   "respiro": 0.4
+   }
   },
   {
    "fala": "é fundamental para uma coluna *saudável.*",
@@ -1113,8 +1107,7 @@
     ],
     "margem": 1.0,
     "frontal": true
-   },
-   "respiro": 0.72
+   }
   },
   {
    "fala": "*Ho,* *ho,* *ho!* Agora sim, estou pronto para mais um *Natal!*",
@@ -1228,8 +1221,7 @@
     ],
     "margem": 2.1,
     "frontal": true
-   },
-   "respiro": 0.22
+   }
   },
   {
    "fala": "Não espere sentir *dor* para começar a cuidar de você.",
@@ -1325,8 +1317,7 @@
     "margem": 1.0,
     "sobe": -1.8,
     "frontal": true
-   },
-   "respiro": 0.46
+   }
   },
   {
    "fala": "Na *DoctorFit,* seu movimento é nossa *prioridade!*",
@@ -1450,19 +1441,12 @@
     "margem": 1.1,
     "sobe": -1.8,
     "frontal": true
-   },
-   "respiro": 0.0
+   }
   }
  ],
  "medio": 13,
  "musica_estilo": "natal",
  "natal": true,
  "camera_estavel": true,
- "voo_lento": 1.8,
- "narracao_sem_voz": {
-  "sem_voz": true,
-  "ritmo": 2.3,
-  "folga": 1.3,
-  "minimo": 3.8
- }
+ "voo_lento": 1.8
 }
