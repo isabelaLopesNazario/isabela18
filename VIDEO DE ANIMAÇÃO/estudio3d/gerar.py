@@ -158,13 +158,24 @@ def respirar(R, toks, narr, proj):
     if not cortes:
         return narr, 0.0
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(narr), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
-    y = np.frombuffer(pcm, np.float32).reshape(-1, 2)
+    y = np.frombuffer(pcm, np.float32).reshape(-1, 2).copy()
     partes, ant, desl = [], 0, 0.0
     for i, g in cortes:
         a, b = toks[i], toks[i + 1]
-        t = max(a["t1"] + 0.02, b["t0"] - 0.1) if b["t0"] - a["t1"] > 0.12 else (a["t1"] + b["t0"]) / 2
-        k = int(t * SR)
-        partes += [y[ant:k], np.zeros((int(g * SR), 2), np.float32)]
+        # ponto mais silencioso entre o fim de uma palavra e o começo da outra (não corta o fim da fala)
+        w0, w1 = int(max(a["t0"] + 0.05, a["t1"] - 0.05) * SR), int(max(a["t1"] + 0.05, b["t0"] + 0.02) * SR)
+        w1 = min(w1, len(y) - 1); jan = int(0.02 * SR)
+        if w1 - w0 > jan * 2:
+            en = [float(np.mean(y[j:j + jan] ** 2)) for j in range(w0, w1 - jan, jan // 2)]
+            k = w0 + int(np.argmin(en)) * (jan // 2) + jan // 2
+        else:
+            k = int((a["t1"] + b["t0"]) / 2 * SR)
+        f = int(0.04 * SR)  # 40 ms de fade em volta da pausa (sem clique)
+        seg = y[ant:k].copy()
+        if len(seg) > f: seg[-f:] *= np.linspace(1, 0, f)[:, None]
+        partes += [seg, np.zeros((int(g * SR), 2), np.float32)]
+        if k + f < len(y): y[k:k + f] *= np.linspace(0, 1, f)[:, None]
+        t = k / SR
         ant = k
         desl += g
         for tk in toks[i + 1:]:
