@@ -29,27 +29,40 @@ cena, para ler bem. Capa: cena bonita + título Cormorant grande, sem rosto.
 
 ## Vídeos animados em 3D (pedido da usuária, 23/12/2026)
 
-Ela quer fazer para a Além de Mim os mesmos vídeos 3D da DoctorFit. Use o motor `VIDEO DE ANIMAÇÃO/estudio3d/`
-(leia o `LEIAME.md`) e a skill `curiosidades` para o processo (roteiro → prévia → aprovação → render). Os vídeos ficam em
-`VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>/`. Modelo pronto: `curiosidades/alem_de_mim_disciplina/roteiro.json`
-("Disciplina vence a motivação", 17,6 s, sem narração).
+Ela quer para a Além de Mim vídeos 3D como os da DoctorFit, **mas com cenários únicos e cores intensas**.
+Regra dela: "não quero que copie os cenários dos vídeos da Doctor, nada, quero um negócio único". **Nunca use os
+cenários `academia`, `sala_casa`, `escada_casa`, `cidade_lp`, `cidade_real`, `sala_noel`, `telhado`, `polo_norte`**
+(são da DoctorFit), nem `professor`, `fachada_doctorfit` ou nada com logo/cor da DoctorFit ou da PHcont.
 
-Configuração da marca no roteiro (copie do modelo):
-- `"estilo": "ph"`, `"contorno": false`, `"bonecos": "nossos"`, `"grama": "lisa"`, `"sem_desfoque": true`, fundo claro.
-- `"cor_academia": "#d8a7a0"`: a academia e os halteres em **rosa pó** (sem isso eles saem no verde-limão da DoctorFit).
-- Legenda: `"cor_destaque": "#e2aaa0"`, `"degrade_destaque": ["#fff4f1","#f8d9d3","#eebcb3","#e2aaa0","#f3c7bf"]`,
-  `"brilho": true`, Nunito 900, 3 palavras por vez.
-- Títulos: `"cor": "#b08b6e"` (marrom claro).
-- Personagem principal: `"tipo": "menina"`, `"cores": {"camisa": "#d8a7a0", "calca": "#b08b6e", "cabelo": "#4a3428"}`.
-  É um boneco, então combina com o "sem rosto" (não é o rosto dela).
-- Nunca use `professor`, `fachada_doctorfit`, `chamine_doctorfit` nem nada com a logo ou as cores da DoctorFit/PHcont.
-- Cenários que combinam: `sala_casa`, `academia` (com `cor_academia`), `cidade_lp`, `cidade_real`, `escada_casa`.
-  Objetos: `vaso_planta`, `poltrona`, `banco_praca`, `prato`, `musculo`, `grafico_pro`, `etiqueta`.
-- Cada dificuldade ou hábito vira uma cena própria com a personagem vivendo a situação, câmera perto
-  (como no vídeo de sarcopenia da DoctorFit).
+Motor: `VIDEO DE ANIMAÇÃO/estudio3d/` (processo da skill `curiosidades`: roteiro → prévia → aprovação → render).
+Cenários e objetos exclusivos ficam em `VIDEO DE ANIMAÇÃO/estudio3d/motor/alem.js` (prefixo `adm_`). Se faltar um
+cenário, **crie um novo lá**, no mesmo estilo: mundos estilizados/flutuantes, cores intensas, brilhos (emissive).
+Vídeos em `VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>/`. Modelo: `alem_de_mim_desconforto/roteiro.json`
+("O desconforto que te fortalece", 24,6 s, sem narração).
+
+| Cenário | O que é | Bom para |
+|---|---|---|
+| `adm_mente` | plataforma violeta flutuando num céu magenta, neurônios brilhando ligados por sinapses | cérebro, dopamina, hábitos, pensamentos |
+| `adm_conforto` | chão coral, bolha translúcida com sofá e celular brilhando, escada colorida "CRESCIMENTO" saindo dela | zona de conforto, procrastinação, celular |
+| `adm_montanha` | montanha em degraus (vinho → magenta → coral → dourado), sol dourado enorme, trilha de pegadas | desconforto, esforço, metas, disciplina |
+| `adm_treino` | ilha flutuante com piso rosa, arco de barra fixa magenta, rack violeta, caixas de salto, kettlebells, ilhas ao fundo | treino, corpo, constância |
+| `adm_quarto` | quarto rosa intenso ao amanhecer, cama violeta, janela com nascer do sol, celular e livros no criado-mudo | rotina da manhã, sono, leitura, acordar |
+
+Objetos: `adm_cerebro` (com `anim: flutua`), `adm_celular`, `adm_sofa`, `adm_bolha`, `adm_livros`, `adm_barra`,
+`adm_kettlebell` (também na mão: `"segura": {"tipo": "adm_kettlebell"}`), `adm_caixa_salto`, `adm_neon` (placa com texto).
+
+Configuração (copie do modelo): `"estilo": "ph"`, `"contorno": false`, `"bonecos": "nossos"`, `"vivo": true`,
+`"sem_desfoque": true`. Legenda Nunito 900, 3 palavras, destaque dourado
+(`"degrade_destaque": ["#fff8d6","#ffe27a","#ffc233","#ff9a1f","#ffd15c"]`). Títulos dourados `#ffc233` ou brancos.
+Personagem: `"tipo": "menina"`, `"cores": {"camisa": "#ff5fa2", "calca": "#7b2cbf", "cabelo": "#3a1d12"}` (boneco, combina
+com o "sem rosto"). Paleta intensa: magenta `#e0337a`, rosa `#ff5fa2`, coral `#ff6b4a`, laranja `#ff9a1f`,
+dourado `#ffc233`, violeta `#7b2cbf`, chocolate `#5a2e1e`. Câmera: `"margem"` 1,7–2,4 para o cenário aparecer.
+
+Ideias que ela gostou (conversa por voz de 23/12/2026): mente e hábitos + academia; o que o treino faz com a mente;
+buscar o desconforto escolhido; dopamina do celular x dopamina do treino; sair da bolha de conforto.
 
 ```bash
-python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" "VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>" --previa 1,5,9,13
+python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" "VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>" --previa 2,7,12,17,22
 python3 "VIDEO DE ANIMAÇÃO/estudio3d/gerar.py" "VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_<tema>"
 ```
 
@@ -107,10 +120,11 @@ texto atrás da pessoa). Anote cada entrega no histórico.
 
 | Entrega | Arquivo | Estilo |
 |---|---|---|
-| Teste 3D "Disciplina vence a motivação" (23/12/2026) | `VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_disciplina/` | motor 3D com a menina de rosa, academia rosa, legenda rosa; 4 cenas, sem narração — aguardando opinião |
+| 3D "O desconforto que te fortalece" (23/12/2026) | `VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_desconforto/` | 5 cenários exclusivos novos (`adm_*`), cores intensas, sem narração — aguardando opinião (o teste anterior com cenários da DoctorFit foi descartado) |
 | Identidade criada (01/12/2026) | `alem-de-mim/estilo/previa_identidade.png` | paleta, letras, logo em texto e prévia de Reels — **APROVADA** pela usuária ("gostei dessas cores") |
 
 ## Preferências da usuária
 
 - **Sem mostrar o rosto** no início (ver seção "Sem rosto").
-- Cores e letras da prévia aprovadas como estão.
+- Cores e letras da prévia aprovadas como estão (Reels editados).
+- **Vídeos 3D: cenários únicos (nunca os da DoctorFit) e cores intensas** (23/12/2026).

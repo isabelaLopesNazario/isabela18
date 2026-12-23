@@ -1,0 +1,264 @@
+{
+ "titulo": "Além de Mim: o desconforto que te fortalece",
+ "nome_saida": "alem_de_mim_desconforto.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.6
+ },
+ "legenda": {
+  "palavras": 3,
+  "topo": 1300,
+  "tamanho": 90,
+  "cor_destaque": "#ffc233",
+  "degrade_destaque": [
+   "#fff8d6",
+   "#ffe27a",
+   "#ffc233",
+   "#ff9a1f",
+   "#ffd15c"
+  ],
+  "brilho": true,
+  "fonte": "Nunito",
+  "peso": 900,
+  "caixa": "normal"
+ },
+ "musica": true,
+ "musica_lufs": -17,
+ "qualidade": "alta",
+ "vivo": true,
+ "max_plano": 4.5,
+ "camera_estavel": true,
+ "sem_desfoque": true,
+ "cenas": [
+  {
+   "fala": "Seu cérebro foi feito para fugir do *desconforto.*",
+   "cenario": "adm_mente",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "camisa": "#ff5fa2",
+      "calca": "#7b2cbf",
+      "cabelo": "#3a1d12"
+     },
+     "pos": [
+      -2.2,
+      1.5
+     ],
+     "rot": 0.45,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "desconforto",
+       "pose": "assustado"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_cerebro",
+     "pos": [
+      2.0,
+      3.2,
+      -0.5
+     ],
+     "escala": 1.6,
+     "entra": {
+      "modo": "surge",
+      "em": "cérebro"
+     },
+     "anim": [
+      {
+       "tipo": "flutua"
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "SEU CÉREBRO",
+    "sub": "quer sempre o caminho fácil",
+    "cor": "#ffc233",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0
+   }
+  },
+  {
+   "fala": "Por isso a *zona de conforto* parece tão boa.",
+   "cenario": "adm_conforto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "camisa": "#ff5fa2",
+      "calca": "#7b2cbf",
+      "cabelo": "#3a1d12"
+     },
+     "pos": [
+      -4.6,
+      -1.0
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "boa",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 2.4
+   }
+  },
+  {
+   "fala": "Mas é no *desconforto* que você *cresce.*",
+   "cenario": "adm_montanha",
+   "transicao": "clarao",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "camisa": "#ff5fa2",
+      "calca": "#7b2cbf",
+      "cabelo": "#3a1d12"
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "aponta"
+      },
+      {
+       "em": "cresce",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "DESCONFORTO",
+    "sub": "é onde você cresce",
+    "cor": "#ffffff",
+    "em": "desconforto"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 2.4
+   }
+  },
+  {
+   "fala": "Cada *repetição* difícil treina a sua *mente* também.",
+   "cenario": "adm_treino",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "camisa": "#ff5fa2",
+      "calca": "#7b2cbf",
+      "cabelo": "#3a1d12"
+     },
+     "pos": [
+      0,
+      1.5
+     ],
+     "rot": 0.15,
+     "segura": {
+      "tipo": "adm_kettlebell",
+      "mao": "D",
+      "escala": 0.8
+     },
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "mente",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "titulo": {
+    "texto": "CORPO E MENTE",
+    "sub": "treinam juntos",
+    "cor": "#ffc233",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Amanhã, escolha *um desconforto.* Siga a *Além de Mim.*",
+   "cenario": "adm_quarto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "camisa": "#ff5fa2",
+      "calca": "#7b2cbf",
+      "cabelo": "#3a1d12"
+     },
+     "pos": [
+      2.0,
+      -2.0
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "Siga",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.8,
+    "frontal": true
+   }
+  }
+ ]
+}

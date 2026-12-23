@@ -158,4 +158,4 @@ Outros estilos: `"palito"` (boneco palito cel-shaded, luz em 3 faixas + borda cl
 
 - `"cor_academia": "#..."` (raiz do roteiro): troca o verde-limão da academia e dos halteres pela cor da marca.
 - `"legenda": {"degrade_destaque": [5 cores]}`: troca o degradê da palavra em destaque quando `"brilho": true`.
-- Exemplo: `curiosidades/alem_de_mim_disciplina/roteiro.json` (Além de Mim, rosa e bege).
+- Cenários e objetos exclusivos da Além de Mim: `motor/alem.js` (`adm_mente`, `adm_conforto`, `adm_montanha`, `adm_treino`, `adm_quarto`). Exemplo: `curiosidades/alem_de_mim_desconforto/roteiro.json`.

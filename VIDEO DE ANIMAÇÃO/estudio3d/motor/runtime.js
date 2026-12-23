@@ -11,6 +11,7 @@ import { criarObjeto, criarCenario } from "./objetos.js";
 import { criarMundo } from "./elenco_mundo.js";
 import "./mundo.js";
 import "./fluxo.js"; // mundo vivo, etiquetas em pílula, números que viram objetos // kit low-poly dos vídeos de curiosidade (registra objetos e cenários)
+import "./alem.js"; // cenários e objetos exclusivos da Além de Mim (adm_*)
 
 const R = window.__ROTEIRO;
 const W = R.largura || 1080, H = R.altura || 1920;
