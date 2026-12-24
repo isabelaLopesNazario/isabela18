@@ -54,8 +54,23 @@ Objetos: `adm_cerebro` (com `anim: flutua`), `adm_celular`, `adm_sofa`, `adm_bol
 Configuração (copie do modelo): `"estilo": "ph"`, `"contorno": false`, `"bonecos": "nossos"`, `"vivo": true`,
 `"sem_desfoque": true`. Legenda Nunito 900, 3 palavras, destaque dourado
 (`"degrade_destaque": ["#fff8d6","#ffe27a","#ffc233","#ff9a1f","#ffd15c"]`). Títulos dourados `#ffc233` ou brancos.
-Personagem: `"tipo": "menina"`, `"cores": {"camisa": "#ff5fa2", "calca": "#7b2cbf", "cabelo": "#3a1d12"}` (boneco, combina
-com o "sem rosto"). Paleta intensa: magenta `#e0337a`, rosa `#ff5fa2`, coral `#ff6b4a`, laranja `#ff9a1f`,
+Personagem: **parecida com a usuária** (ela mandou fotos em 24/12/2026: pele clara, cabelo castanho bem escuro, liso e
+bem comprido, olhos castanho-escuros, lábios cheios). Aprovado com ela, ajuste por ajuste:
+- **cabelo numa peça só** com o de cima (`cabelo_junto`), **sem risco no meio** e sem franja (ela não quis);
+- **sobrancelha fina** (normal; achou a grossa demais); **delineado minimalista**; lábios cheios rosados;
+- **corpo mais fino e com forma** (`fino`: ombros, cintura marcada, braços e pernas finos);
+- roupa: **blusa rosa e calça preta** (kimono foi testado e recusado);
+- calçado: **Birkenstock** (`"calcado": "birken"`), a preferida dela; Crocs (`"crocs"`) é a alternativa.
+
+```json
+"tipo": "menina",
+"cores": {"pele": "#f3cdb4", "cabelo": "#1f120c", "cabelo_estilo": "longo", "cabelo_comprimento": 1.9, "cabelo_junto": true,
+          "iris": "#2b1810", "labios_cheios": true, "boca": "#c4646a", "delineado": true, "fino": true,
+          "camisa": "#e0337a", "calca": "#161616", "calcado": "birken", "cor_calcado": "#3a2a20"}
+```
+Modelo: `VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_personagem/roteiro.json`. É um boneco 3D, não o rosto dela.
+Os cenários `adm_*` têm luz de baixo quente (`luzChao`); sem ela a pele fica esverdeada.
+Paleta intensa: magenta `#e0337a`, rosa `#ff5fa2`, coral `#ff6b4a`, laranja `#ff9a1f`,
 dourado `#ffc233`, violeta `#7b2cbf`, chocolate `#5a2e1e`. Câmera: `"margem"` 1,7–2,4 para o cenário aparecer.
 
 Ideias que ela gostou (conversa por voz de 23/12/2026): mente e hábitos + academia; o que o treino faz com a mente;

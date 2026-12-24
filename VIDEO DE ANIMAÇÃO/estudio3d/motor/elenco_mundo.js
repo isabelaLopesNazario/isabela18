@@ -75,6 +75,17 @@ function RB(w, h, d, r = 0.2, seg = 5, ry = r, barriga = 0) {
   geo.computeVertexNormals(); return geo;
 }
 
+// tronco com forma: ombros cheios, cintura marcada (um terço de baixo) e quadril um pouco mais largo
+function afinar(geo, TR) {
+  const pos = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i); const u = v.y / TR + 0.5; // 0 = quadril, 1 = ombro
+    const k = 1 - 0.2 * Math.exp(-Math.pow((u - 0.36) / 0.2, 2)) + 0.03 * Math.exp(-Math.pow((u - 0.86) / 0.12, 2));
+    v.x *= k; v.z *= 1 - (1 - k) * 0.5; pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+
 function chapeu(tipo, cab) {
   const g = new THREE.Group(); cab.add(g);
   if (tipo === "cartola") {
@@ -130,7 +141,8 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   // proporções da ficha (≈ 1,70 m): cabeça ≈ 1/4 da altura, tronco ≈ 1/3, pernas ≈ 2/5.
   // "tronco" e "pernas" (1 = normal) esticam ou encurtam cada parte.
   const kt = P.tronco || 1, kp = P.pernas || 1;
-  const PERNA = 3.0 * kp, QUADRIL = PERNA + 0.05, TR = 2.5 * kt, LARG = 1.75, PROF = 0.95;
+  const FINO = !!P.fino; // corpo mais fino e com forma (ombro, cintura, quadril): personagem da Além de Mim
+  const PERNA = 3.0 * kp, QUADRIL = PERNA + 0.05, TR = 2.5 * kt, LARG = FINO ? 1.42 : 1.75, PROF = FINO ? 0.8 : 0.95;
   const BASE = QUADRIL - 0.15, TOPO = BASE + TR, FRENTE = PROF / 2 + 0.01;
   // tronco (primeiro filho: a respiração mexe nele)
   const ROUPA = P.roupa || "comum", PALETO = ROUPA === "terno" || ROUPA === "blazer";
@@ -139,7 +151,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   if (ROUPA === "social" || PALETO) P.gola = true;
   const corTronco = P.casaco || (P.jaleco ? "#f7f7f5" : P.camisa);
   const escurecer = (c, k = 0.82) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
-  const tronco = new THREE.Mesh(P.noel ? troncoNoel(LARG, TR, PROF) : RB(LARG, TR, PROF, 0.46, 7, 0.24, 0.05), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
+  const tronco = new THREE.Mesh(P.noel ? troncoNoel(LARG, TR, PROF) : FINO ? afinar(RB(LARG, TR, PROF, 0.4, 10, 0.24, 0), TR) : RB(LARG, TR, PROF, 0.46, 7, 0.24, 0.05), M(corTronco)); tronco.position.y = BASE + TR / 2; corpo.add(tronco);
   const cinto = new THREE.Mesh(RB(LARG + 0.02, 0.32, PROF + 0.02, 0.47, 7, 0.1), M(ROUPA === "comum" ? P.calca : "#1b1612", 0.5)); cinto.position.y = BASE + 0.16; corpo.add(cinto);
   let corcunda = null;
   if (P.noel) { // Papai Noel: barriga, cinto largo preto com fivela dourada, barra e faixa central brancas felpudas
@@ -215,14 +227,14 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     l.position.set(0, TOPO - TR * 0.36, FRENTE + 0.035); l.userData.semContorno = true; corpo.add(l);
   }
   if (P.cracha) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.03), B("#ffffff")); c.position.set(ROUPA === "social" ? -0.48 : 0.48, TOPO - 0.62, FRENTE + 0.01); corpo.add(c); }
-  const pescoco = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.4, 14), M(P.pele)); pescoco.position.y = TOPO + 0.12; corpo.add(pescoco);
+  const pescoco = new THREE.Mesh(FINO ? new THREE.CylinderGeometry(0.22, 0.25, 0.4, 14) : new THREE.CylinderGeometry(0.3, 0.32, 0.4, 14), M(P.pele)); pescoco.position.y = TOPO + 0.12; corpo.add(pescoco);
 
   const pernas = [];
-  for (const sx of [-0.43, 0.43]) {
+  for (const sx of FINO ? [-0.34, 0.34] : [-0.43, 0.43]) {
     const p = new THREE.Group(); p.position.set(sx, QUADRIL, 0);
     const corPerna = P.saia ? (P.meia || P.pele) : P.calca;
     // perna com joelho: coxa presa no quadril e canela (com o pé) num grupo "joelho" que dobra
-    const LP = PERNA - 0.25, L1 = LP * 0.5, wP = P.saia ? 0.5 : 0.66, dP = P.saia ? 0.54 : 0.7, matP = M(corPerna);
+    const LP = PERNA - 0.25, L1 = LP * 0.5, wP = P.saia ? 0.5 : FINO ? 0.52 : 0.66, dP = P.saia ? 0.54 : FINO ? 0.58 : 0.7, matP = M(corPerna);
     const coxa = new THREE.Mesh(RB(wP, L1 + 0.32, dP, 0.32, 6, 0.25), matP); coxa.position.y = -(L1 + 0.32) / 2 + 0.02; p.add(coxa);
     const joelho = new THREE.Group(); joelho.position.y = -L1; p.add(joelho); p.userData.joelho = joelho;
     const canela = new THREE.Mesh(RB(wP * 0.97, LP - L1 + 0.2, dP * 0.97, 0.31, 6, 0.25), matP); canela.position.y = -(LP - L1 + 0.2) / 2 + 0.2; joelho.add(canela);
@@ -260,11 +272,12 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     sa.position.y = QUADRIL + 0.05 - h / 2; g.add(sa);
   }
   const bracos = [], BRACO = 2.15 * kt;
-  for (const sx of [-(LARG / 2 + 0.25), LARG / 2 + 0.25]) {
+  const AB = FINO ? 0.2 : 0.25; // braço mais perto do corpo no corpo fino
+  for (const sx of [-(LARG / 2 + AB), LARG / 2 + AB]) {
     const b = new THREE.Group(); b.position.set(sx, TOPO - 0.25, 0);
-    const m = new THREE.Mesh(RB(0.48, BRACO, 0.52, 0.24, 6), M(corTronco)); m.position.y = -BRACO / 2 + 0.1; b.add(m);
+    const m = new THREE.Mesh(FINO ? RB(0.36, BRACO, 0.4, 0.18, 6) : RB(0.48, BRACO, 0.52, 0.24, 6), M(corTronco)); m.position.y = -BRACO / 2 + 0.1; b.add(m);
     const mao = new THREE.Group(); mao.position.y = -BRACO - 0.08; b.add(mao);
-    mao.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), M(P.pele)));
+    mao.add(new THREE.Mesh(new THREE.SphereGeometry(FINO ? 0.24 : 0.3, 16, 12), M(P.pele)));
     if (ROUPA !== "comum") { const pu = new THREE.Mesh(RB(0.5, 0.18, 0.54, 0.25, 6, 0.08), M(ROUPA === "kimono" ? escurecer(P.casaco, 0.7) : PALETO ? P.camisa : escurecer(P.camisa, 0.9))); pu.position.y = -BRACO + 0.1; b.add(pu); }
     b.userData.mao = mao;
     corpo.add(b); bracos.push(b);

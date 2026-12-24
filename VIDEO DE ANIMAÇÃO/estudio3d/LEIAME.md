@@ -159,3 +159,7 @@ Outros estilos: `"palito"` (boneco palito cel-shaded, luz em 3 faixas + borda cl
 - `"cor_academia": "#..."` (raiz do roteiro): troca o verde-limão da academia e dos halteres pela cor da marca.
 - `"legenda": {"degrade_destaque": [5 cores]}`: troca o degradê da palavra em destaque quando `"brilho": true`.
 - Cenários e objetos exclusivos da Além de Mim: `motor/alem.js` (`adm_mente`, `adm_conforto`, `adm_montanha`, `adm_treino`, `adm_quarto`). Exemplo: `curiosidades/alem_de_mim_desconforto/roteiro.json`.
+- Bonecos (`elenco_mundo.js`), opções novas: `fino` (corpo fino com cintura), `cabelo_junto` (cabelo `longo` numa peça só
+  com o topo), `risca_meio`, `sobrancelha_grossa`, `delineado` (true ou cor), `labios_cheios`, `boca` (cor),
+  `roupa: "kimono"` (com `kimono`, `faixa`), `calcado: "birken"` (sandália de duas tiras com fivela) ou `"crocs"`, `cor_calcado`.
+- Cenário com `userData.luzChao`: cor da luz que vem de baixo (o padrão do modo `vivo` é verde e esverdeia a pele em céus coloridos).

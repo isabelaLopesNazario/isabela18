@@ -51,7 +51,9 @@
       "camisa": "#e0337a",
       "calca": "#161616",
       "calcado": "birken",
-      "cabelo_junto": true
+      "cabelo_junto": true,
+      "fino": true,
+      "cor_calcado": "#3a2a20"
      },
      "pos": [
       2,
@@ -93,7 +95,8 @@
       "calca": "#161616",
       "calcado": "birken",
       "cor_calcado": "#3a2a20",
-      "cabelo_junto": true
+      "cabelo_junto": true,
+      "fino": true
      },
      "pos": [
       0,
@@ -134,9 +137,10 @@
       "delineado": true,
       "camisa": "#e0337a",
       "calca": "#161616",
-      "calcado": "crocs",
-      "cor_calcado": "#f4f1ec",
-      "cabelo_junto": true
+      "calcado": "birken",
+      "cor_calcado": "#3a2a20",
+      "cabelo_junto": true,
+      "fino": true
      },
      "pos": [
       0,
