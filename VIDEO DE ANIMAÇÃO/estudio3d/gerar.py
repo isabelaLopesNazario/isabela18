@@ -625,8 +625,9 @@ def escrever_projeto(R, cenas, legs, proj, D):
       .leg.cl {{ font-family: "{L.get('fonte', 'Montserrat')}", "Poppins", sans-serif; font-weight: 800; font-size: {L.get('tamanho', 66)}px; color: #fff;
         -webkit-text-stroke: 0; letter-spacing: -.01em; word-spacing: .12em; line-height: 1.35; padding: 0 70px;
         text-shadow: none; }}
-      .leg.cl .cx {{ background: rgba(255,255,255,.93); color: #17324d; padding: .1em .45em .16em; border-radius: .5em; line-height: 1.55;
-        box-shadow: 0 10px 30px rgba(20,40,70,.18); -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
+      .leg.cl .cx {{ color: #fff; line-height: 1.5; -webkit-text-stroke: 7px #17324d; paint-order: stroke fill;
+        text-shadow: 0 5px 0 #17324d, 0 10px 24px rgba(10,20,40,.35); }}
+      .leg.cl .cx .d {{ -webkit-text-stroke: 0; text-shadow: 0 5px 0 #17324d; }}
       .leg.cl .d {{ background: {L.get('cor_destaque', '#ff4f9a')}; color: {L.get('cor_texto_destaque', '#fff')}; padding: 0 .22em .04em; border-radius: .3em; text-shadow: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
       .tit.titcl .tx {{ font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; font-size: 70px; text-transform: none; letter-spacing: -.02em;
         -webkit-text-stroke: 0; color: #fff !important; text-shadow: 0 2px 4px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35); }}

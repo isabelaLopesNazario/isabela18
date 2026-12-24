@@ -145,3 +145,16 @@ texto atrás da pessoa). Anote cada entrega no histórico.
 - **Sem mostrar o rosto** no início (ver seção "Sem rosto").
 - Cores e letras da prévia aprovadas como estão (Reels editados).
 - **Vídeos 3D: cenários únicos (nunca os da DoctorFit) e cores intensas** (23/12/2026).
+
+### Ajustes aprovados em 24/12/2026 (vídeo "O desconforto que te fortalece")
+- **Cores:** menos rosa. Cenários em azul, verde e branco, com cores vivas e saturadas. A usuária reprovou o visual pálido
+  ("claridão"): não usar `"luz": "estudio"` (o motor tem a opção, mas ela deixou a imagem lavada).
+- **Legenda clean:** `"legenda": {"clean": true, "cor_destaque": "#a9d8f5", "cor_texto_destaque": "#14324f", "caixa": "normal", "palavras": 4}`.
+  Letra branca com contorno azul-marinho, **sem fundo branco atrás** (ela não quis) e destaque numa etiqueta azul-bebê
+  (o laranja e o rosa foram reprovados). Fonte Montserrat ExtraBold.
+- **Paredes com informação** e nada muito reto: cartazes tortinhos com texto (função `cartaz` em `alem.js`).
+- **Cenários:** `adm_sala` (sala clean, parede branca, sofá rosa), `adm_academia` (academia clean, verde e madeira, espelho,
+  gaiola, halteres, esteiras, cartazes), `adm_montanha` (azul, sem faixas: as faixas coloridas pareciam bandeira),
+  `adm_quarto` (azul e branco, quadro de metas), `adm_mente` (azul-marinho, cérebro detalhado).
+- **Narração:** voz feminina grátis `pt-BR-FranciscaNeural`, gerada com
+  `python3 estudio3d/voz_edge.py curiosidades/<pasta>` (grava narracao.mp3 + palavras.json e aponta o roteiro). Precisa de internet.
