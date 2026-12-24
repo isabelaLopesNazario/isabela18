@@ -103,7 +103,7 @@ marrom claro*; textos, legenda e etiquetas em **Montserrat**.
 **Elementos:** fundo claro com granulado leve e círculos rosa desfocados nas bordas; etiqueta no topo
 "ALÉM DE MIM · <TEMA>" espaçada; traço rosa curto sob o título; cartões brancos translúcidos com número em itálico
 (01, 02…); legenda Montserrat 600 café numa **caixa rosa claro**, palavra-chave em marrom. Nada de neon, sombras
-fortes ou cores saturadas: tudo calmo, limpo e feminino.
+fortes ou cores saturadas: tudo calmo, limpo e feminino. (Isso vale para os Reels editados; nos vídeos 3D valem cores vivas em azul, verde e branco, como na seção de ajustes de 24/12/2026.)
 
 **Atenção:** o gerador da `edicao-video` nasceu com fundo escuro (PHcont). Esta marca é **clara**: no primeiro vídeo,
 confira nos snapshots que textos e sombras ficaram legíveis (texto café sobre bege) e ajuste o `css_extra` se preciso.
