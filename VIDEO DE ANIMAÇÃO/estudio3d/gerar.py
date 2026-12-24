@@ -313,7 +313,10 @@ def legendas(toks, R):
         ini = g[0]["t0"]
         fim = grupos[gi + 1][0]["t0"] if gi + 1 < len(grupos) else g[-1]["t1"] + 0.4
         fim = min(fim, g[-1]["t1"] + 0.6)
-        if L.get("brilho"):  # palavra em duas camadas: base com contorno e sombra + cobertura em degradê brilhante
+        if L.get("clean"):  # legenda clean: letra branca sem contorno, destaque numa etiqueta arredondada
+            html = " ".join((f'<span class="d">{w["txt"]}</span>' if w["dest"] else w["txt"]) for w in g)
+            html = '<span class="cx">' + re.sub(r"[,.;:](</span>)?$", r"\1", html) + '</span>'
+        elif L.get("brilho"):  # palavra em duas camadas: base com contorno e sombra + cobertura em degradê brilhante
             def cam(w):
                 t = re.sub(r"[,.;:]$", "", w["txt"] if L.get("caixa") == "normal" else w["txt"].upper())
                 return f'<span class="w{" d" if w["dest"] else ""}" data-t="{t}">{t}</span>'
@@ -553,8 +556,8 @@ def escrever_projeto(R, cenas, legs, proj, D):
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio", "camera_fixa", "voo_lento", "cor_academia") if k in R}}
-    cls_leg = "leg br" if L.get("brilho") else "leg"
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio", "camera_fixa", "voo_lento", "cor_academia", "luz", "exposicao") if k in R}}
+    cls_leg = "leg cl" if L.get("clean") else "leg br" if L.get("brilho") else "leg"
     # degradê da palavra em destaque (legenda com brilho); "degrade_destaque" no roteiro troca as 5 cores (ex.: marca Além de Mim)
     _dg = L.get("degrade_destaque") or ["#fff1c7", "#ffd45c", "#ffad2e", L.get("cor_destaque", "#ff8a1f"), "#ffb54a"]
     divs = "\n".join(f'      <div id="lg{i}" class="{cls_leg} clip" data-start="{s}" data-duration="{d}">{h}</div>' for i, (s, d, h) in enumerate(legs))
@@ -566,7 +569,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
             d = max(0.3, tt["t1"] - tt["t0"])
             sub = f'<div class="sub">{tt["sub"]}</div>' if tt.get("sub") else ""
             cor = tt.get("cor", L.get("cor_titulo", "#ff8a1f"))
-            divs += f'\n      <div id="tt{k}" class="tit{' tit3d' if R.get('legenda', {}).get('brilho') else ''} clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}; --c:{cor}" data-t="{tt["texto"].upper()}">{tt["texto"]}</div>{sub}</div>'
+            divs += f'\n      <div id="tt{k}" class="tit{' titcl' if L.get('clean') else ' tit3d' if R.get('legenda', {}).get('brilho') else ''} clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}; --c:{cor}" data-t="{tt["texto"].upper()}">{tt["texto"]}</div>{sub}</div>'
             js += f'\n      tl.fromTo("#tt{k}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }}, {tt["t0"]});'
             k += 1
     # transições com sentido: ◀◀ (volta no tempo), clarão (algo muda de nome), ▶▶ (o tempo passa)
@@ -618,6 +621,17 @@ def escrever_projeto(R, cenas, legs, proj, D):
         -webkit-background-clip: text; background-clip: text; color: transparent; }}
       .leg.br .w.d::after {{ background: linear-gradient(180deg, {_dg[0]} 0%, {_dg[1]} 30%, {_dg[2]} 52%, {_dg[3]} 78%, {_dg[4]} 100%);
         -webkit-background-clip: text; background-clip: text; }}
+      @font-face {{ font-family: "Montserrat"; font-weight: 800; src: url("motor/lib/fontes/Montserrat-ExtraBold.woff2"); }}
+      .leg.cl {{ font-family: "{L.get('fonte', 'Montserrat')}", "Poppins", sans-serif; font-weight: 800; font-size: {L.get('tamanho', 66)}px; color: #fff;
+        -webkit-text-stroke: 0; letter-spacing: -.01em; word-spacing: .12em; line-height: 1.35; padding: 0 70px;
+        text-shadow: none; }}
+      .leg.cl .cx {{ background: rgba(255,255,255,.93); color: #17324d; padding: .1em .45em .16em; border-radius: .5em; line-height: 1.55;
+        box-shadow: 0 10px 30px rgba(20,40,70,.18); -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
+      .leg.cl .d {{ background: {L.get('cor_destaque', '#ff4f9a')}; color: {L.get('cor_texto_destaque', '#fff')}; padding: 0 .22em .04em; border-radius: .3em; text-shadow: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
+      .tit.titcl .tx {{ font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; font-size: 70px; text-transform: none; letter-spacing: -.02em;
+        -webkit-text-stroke: 0; color: #fff !important; text-shadow: 0 2px 4px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35); }}
+      .tit.titcl .sub {{ font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; font-size: 38px; -webkit-text-stroke: 0; display: inline-block; margin-top: 16px;
+        background: rgba(255,255,255,.92); color: #2a1a20; padding: 6px 22px 8px; border-radius: 40px; }}
       .tit {{ position: absolute; left: 40px; width: {W - 80}px; text-align: center; font-family: "Poppins", sans-serif; transform-origin: 50% 50%; }}
       .tit .tx {{ font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase;
         -webkit-text-stroke: 9px #2a1608; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.25); }}
@@ -702,7 +716,8 @@ def main():
     else:
         narr = preparar_narracao(R, base, proj)
         D_voz = dur(narr)
-        palavras = transcrever(narr, proj, R.get("whisper", "small"))
+        pj = R["narracao"].get("palavras")  # tempos já prontos (voz_edge.py): dispensa o Whisper
+        palavras = json.loads((base / pj).read_text()) if pj else transcrever(narr, proj, R.get("whisper", "small"))
         toks = alinhar(R, palavras, D_voz)
         narr, extra = respirar(R, toks, narr, proj)
         D_voz += extra

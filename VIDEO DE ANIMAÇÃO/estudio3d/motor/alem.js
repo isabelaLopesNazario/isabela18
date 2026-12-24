@@ -30,15 +30,38 @@ function estrelinhas(g, n, cores, { x = 60, y0 = 6, y1 = 40, z0 = -30, z1 = -110
 }
 
 // ---------------------------------------------------------------- objetos
-function cerebro({ cor = ADM.rosa, brilho = 0.35 } = {}) { // cérebro estilizado: dois hemisférios de "gomos" + tronco
-  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: cor, emissive: cor, emissiveIntensity: brilho, roughness: 0.45 });
-  for (const lado of [-1, 1]) for (let i = 0; i < 26; i++) {
-    const t = rnd(i * 3 + (lado > 0 ? 7 : 0)) * Math.PI, f = rnd(i * 5 + 1) * Math.PI * 2;
-    const x = lado * (0.55 + Math.sin(t) * Math.abs(Math.cos(f)) * 0.75), y = 1.1 + Math.cos(t) * 0.75, z = Math.sin(t) * Math.sin(f) * 1.05;
-    bola(g, 0.42 + rnd(i) * 0.12, m, x, Math.max(0.55, y), z);
+function cerebro({ cor = "#f7a8c4", brilho = 0.18, faiscas = true } = {}) { // cérebro elaborado: hemisférios com giros (dobras), fissura no meio, cerebelo listrado, tronco e faíscas de neurônio
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: cor, emissive: cor, emissiveIntensity: brilho, roughness: 0.42 });
+  const giros = (x, y, z) => { // ondas cruzadas dão sulcos sinuosos como os do córtex
+    const s1 = Math.sin(x * 7.1 + Math.sin(y * 5.3) * 1.6 + z * 2.2), s2 = Math.sin(z * 6.4 + Math.sin(x * 4.7) * 1.4 - y * 3.1), s3 = Math.sin(y * 8.2 + Math.sin(z * 6.1) * 1.2);
+    return Math.abs(s1 * 0.5 + s2 * 0.35 + s3 * 0.25);
+  };
+  for (const lado of [-1, 1]) {
+    const geo = new THREE.SphereGeometry(1, 160, 120), pos = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      let x = v.x * 0.74, y = v.y * 0.82, z = v.z * 1.18;
+      if (y < -0.25) y = -0.25 + (y + 0.25) * 0.55; // base mais achatada
+      if (lado * x < -0.55) x = lado * -0.55 + (x - lado * -0.55) * 0.35; // face de dentro reta (fissura entre os hemisférios)
+      const n = new THREE.Vector3(x, y, z).normalize(), d = 0.085 * Math.pow(giros(x + lado * 0.3, y, z), 0.6);
+      v.set(x + n.x * d, y + n.y * d, z + n.z * d); pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.computeVertexNormals();
+    const h = new THREE.Mesh(geo, mat); h.position.set(lado * 0.58, 1.35, 0); g.add(h);
   }
-  cil(g, 0.22, 0.3, 0.8, m, 0, 0.3, -0.2, 16);
-  g.userData.brilho = m; return sombra(g);
+  // cerebelo: atrás e embaixo, com listras horizontais
+  const cg = new THREE.SphereGeometry(0.62, 96, 64), cp = cg.attributes.position, w = new THREE.Vector3();
+  for (let i = 0; i < cp.count; i++) { w.fromBufferAttribute(cp, i); const k = 1 + 0.05 * Math.abs(Math.sin(w.y * 38)); w.set(w.x * 1.6 * k, w.y * 0.75 * k, w.z * 0.95 * k); cp.setXYZ(i, w.x, w.y, w.z); }
+  cg.computeVertexNormals();
+  const cm = new THREE.MeshStandardMaterial({ color: "#ef8fb2", emissive: "#ef8fb2", emissiveIntensity: brilho, roughness: 0.45 });
+  const cb = new THREE.Mesh(cg, cm); cb.position.set(0, 0.62, -0.95); g.add(cb);
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 1.0, 24), cm); tr.position.set(0, 0.35, -0.45); tr.rotation.x = 0.35; g.add(tr);
+  if (faiscas) for (let i = 0; i < 14; i++) { // pontinhos de luz (sinapses) sobre o córtex
+    const a = rnd(i) * Math.PI * 2, e = 0.2 + rnd(i + 5) * 1.1, s = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), BRILHO(i % 2 ? "#fff1a8" : "#ffffff", 2.2));
+    s.position.set(Math.cos(a) * 1.25, 1.35 + Math.sin(e) * 0.95, Math.sin(a) * 1.25); g.add(s);
+  }
+  g.userData.brilho = mat; return sombra(g);
 }
 function celularBrilho({ tela = ADM.rosa } = {}) {
   const g = new THREE.Group();
@@ -81,9 +104,25 @@ function kettle({ cor = ADM.violeta } = {}) {
   return sombra(g);
 }
 function caixaSalto({ cor = ADM.laranja, alt = 1.0 } = {}) { const g = new THREE.Group(); caixa(g, 1.6, alt, 1.3, cor, 0, alt / 2, 0); caixa(g, 1.62, 0.08, 1.32, "#ffffff", 0, alt - 0.04, 0); return sombra(g); }
-function placaNeon({ texto = "DESCONFORTO", cor = ADM.rosa, largura = 6 } = {}) {
+// cartaz de parede com informação (título + linhas), levemente torto: parede viva, nada muito reto
+function cartaz(g, { titulo = "", linhas = [], bg = "#ffffff", fg = "#2a1a20", destaque = "#ff4f9a", w = 3, h = 4, x = 0, y = 5, z = -10, rot = 0, fita = true } = {}) {
+  const c = document.createElement("canvas"), W = 512, H = Math.round(512 * h / w); c.width = W; c.height = H; const k = c.getContext("2d");
+  k.fillStyle = bg; k.fillRect(0, 0, W, H);
+  k.fillStyle = destaque; k.fillRect(0, 0, W, Math.round(H * 0.06));
+  k.fillStyle = fg; k.textAlign = "left"; k.textBaseline = "top";
+  let fy = H * 0.12; k.font = `900 ${Math.round(W * 0.12)}px Poppins, sans-serif`;
+  for (const l of [].concat(titulo)) { k.fillText(l, W * 0.08, fy, W * 0.84); fy += W * 0.135; }
+  fy += W * 0.04; k.font = `700 ${Math.round(W * 0.068)}px Poppins, sans-serif`;
+  for (const l of linhas) { if (l.startsWith("*")) { k.fillStyle = destaque; k.fillRect(W * 0.08, fy + W * 0.025, W * 0.035, W * 0.035); k.fillStyle = fg; k.fillText(l.slice(1), W * 0.15, fy, W * 0.77); } else k.fillText(l, W * 0.08, fy, W * 0.84); fy += W * 0.095; }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.85 })); m.position.set(x, y, z); m.rotation.z = rot; g.add(m);
+  if (fita) { const f = caixa(g, w * 0.3, 0.22, 0.02, "#f6e7c8", x + Math.sin(rot) * -h / 2, y + h / 2 - 0.05, z + 0.02, 0.9); f.rotation.z = rot - 0.12; }
+  return m;
+}
+
+function placaNeon({ texto = "DESCONFORTO", cor = ADM.rosa, largura = 6, fundo = "#1b0f24" } = {}) {
   const g = new THREE.Group(), h = largura * 0.22;
-  const t = texturaTexto([texto], { bg: "#1b0f24", fg: cor, w: 1024, h: Math.round(1024 * 0.22), fs: 150, raio: 40, borda: cor });
+  const t = texturaTexto([texto], { bg: fundo, fg: cor, w: 1024, h: Math.round(1024 * 0.22), fs: 150, raio: 40, borda: cor });
   const p = new THREE.Mesh(new THREE.PlaneGeometry(largura, h), new THREE.MeshStandardMaterial({ map: t, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.9 }));
   p.position.y = h / 2; g.add(p); return g;
 }
@@ -95,19 +134,57 @@ registrarObjetos({
 
 // ---------------------------------------------------------------- cenários
 registrarCenarios({
+  // sala clean (zona de conforto): parede branca, piso de madeira clara, sofá rosa, tapete, planta, luminária, estante e quadros;
+  // a bolha da zona de conforto fica bem sutil em volta do sofá
+  adm_sala: () => {
+    const g = new THREE.Group();
+    const madeira = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 512; const x = c.getContext("2d");
+      for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#e9d6bf" : "#e3cdb2"; x.fillRect(0, i * 64, 512, 64); x.fillStyle = "rgba(160,120,80,.18)"; x.fillRect((i * 173) % 512, i * 64, 3, 64); x.fillRect(0, i * 64, 512, 2); }
+      const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(5, 5); tx.colorSpace = THREE.SRGBColorSpace; return tx; })();
+    const piso = new THREE.Mesh(new THREE.BoxGeometry(44, 0.2, 34), new THREE.MeshStandardMaterial({ map: madeira, roughness: 0.6 })); piso.position.set(0, -0.1, -5); piso.receiveShadow = true; g.add(piso);
+    caixa(g, 44, 12, 0.4, "#fbf8f5", 0, 6, -11, 0.95); caixa(g, 0.4, 12, 34, "#f6f2ee", -21, 6, -5, 0.95); caixa(g, 0.4, 12, 34, "#f6f2ee", 21, 6, -5, 0.95);
+    caixa(g, 44, 0.35, 0.1, "#ffffff", 0, 0.18, -10.78); // rodapé
+    // janela grande com céu claro
+    const vista = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d"); const gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#bfe3ff"); gr.addColorStop(1, "#ffe1ec"); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+    const jan = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.2), new THREE.MeshBasicMaterial({ map: vista })); jan.position.set(9.5, 6.2, -10.75); g.add(jan);
+    for (const [w, h, x, y] of [[6.8, 0.22, 9.5, 9.35], [6.8, 0.22, 9.5, 3.05], [0.22, 6.4, 6.2, 6.2], [0.22, 6.4, 12.8, 6.2], [0.12, 6.2, 9.5, 6.2]]) caixa(g, w, h, 0.25, "#ffffff", x, y, -10.62);
+    for (const x of [5.6, 13.4]) { const c = caixa(g, 1.0, 7.4, 0.15, "#fde3ec", x, 6.4, -10.5, 0.95); c.scale.z = 1; } // cortinas rosinha
+    // sofá rosa com almofadas brancas e uma manta
+    const s = sofa({ cor: "#f39ab9", almofada: "#ffffff" }); s.position.set(-4.5, 0, -8.6); g.add(s);
+    const manta = caixa(g, 1.2, 0.06, 1.6, "#ffffff", -2.8, 1.33, -8.4); manta.rotation.y = 0.2;
+    // tapete redondo, mesinha de centro com livros e vaso
+    cil(g, 3.4, 3.4, 0.04, "#f7eee7", -3.2, 0.02, -4.4, 64);
+    cil(g, 1.1, 1.1, 0.12, "#ffffff", -3.2, 0.9, -5.2, 40); cil(g, 0.1, 0.1, 0.85, "#d9c2a5", -3.2, 0.45, -5.2, 12);
+    const lv = pilhaLivros({ n: 2 }); lv.scale.setScalar(0.4); lv.position.set(-3.5, 0.96, -5.2); g.add(lv);
+    cil(g, 0.16, 0.12, 0.35, "#ffffff", -2.8, 1.13, -5.0, 16); bola(g, 0.16, "#f39ab9", -2.8, 1.4, -5.0);
+    // planta grande num vaso branco
+    cil(g, 0.75, 0.6, 1.4, "#ffffff", -11, 0.7, -8.8, 32);
+    for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 8), MAT(i % 2 ? "#5fae6b" : "#4c9a5b", 0.7)); f.scale.set(0.5, 1.4, 0.25); f.position.set(-11 + Math.cos(i * 0.7) * 0.6, 2.2 + rnd(i) * 1.2, -8.8 + Math.sin(i * 0.7) * 0.6); f.rotation.z = Math.cos(i * 0.7) * 0.6; f.rotation.x = Math.sin(i * 0.7) * 0.5; g.add(f); }
+    // luminária de chão dourada
+    cil(g, 0.4, 0.45, 0.08, "#d4af37", 1.6, 0.04, -9.2, 24); cil(g, 0.04, 0.04, 4.4, "#d4af37", 1.6, 2.2, -9.2, 8);
+    const cup = cil(g, 0.5, 0.75, 0.8, "#ffffff", 1.6, 4.6, -9.2, 24); bola(g, 0.18, BRILHO("#fff3d1", 1.4), 1.6, 4.35, -9.2);
+    // quadros minimalistas e prateleira com livros
+    for (const [x, c] of [[-6.2, "#f39ab9"], [-3.0, "#e9d6bf"]]) { caixa(g, 2.2, 2.8, 0.1, "#ffffff", x, 6.6, -10.7); caixa(g, 1.8, 2.4, 0.04, c, x, 6.6, -10.62); }
+    caixa(g, 4.4, 0.15, 0.9, "#ffffff", -16, 5.2, -10.4); const lv2 = pilhaLivros({ n: 4 }); lv2.rotation.z = Math.PI / 2; lv2.scale.setScalar(0.55); lv2.position.set(-16.6, 5.8, -10.4); g.add(lv2);
+    // bolha sutil da zona de conforto em volta do sofá
+    const b = bolhaConforto({ raio: 5.2, cor: "#ffd1e2" }); b.position.set(-4.5, 0, -7.4); b.children[0].material.opacity = 0.12; g.add(b);
+    g.userData.luzChao = "#f6e6dc";
+    g.userData.ceu = "#fbf6f2";
+    return sombra(g);
+  },
   // dentro da mente: plataforma violeta flutuando num céu magenta, neurônios brilhando ligados por sinapses
   adm_mente: () => {
     const g = new THREE.Group();
-    cil(g, 12, 11, 1.2, ADM.violetaEsc, 0, -0.6, 0, 64);
-    const aro = new THREE.Mesh(new THREE.TorusGeometry(11.9, 0.14, 10, 96), BRILHO(ADM.rosa, 1.5)); aro.rotation.x = Math.PI / 2; aro.position.y = 0.02; g.add(aro);
-    for (let k = 0; k < 3; k++) { const a = new THREE.Mesh(new THREE.TorusGeometry(4 + k * 2.6, 0.05, 8, 80), BRILHO([ADM.dourado, ADM.coral, ADM.rosa][k], 1.2)); a.rotation.x = Math.PI / 2; a.position.y = 0.03; g.add(a); }
+    cil(g, 12, 11, 1.2, "#14264d", 0, -0.6, 0, 64);
+    const aro = new THREE.Mesh(new THREE.TorusGeometry(11.9, 0.14, 10, 96), BRILHO("#8fd3ff", 1.4)); aro.rotation.x = Math.PI / 2; aro.position.y = 0.02; g.add(aro);
+    for (let k = 0; k < 3; k++) { const a = new THREE.Mesh(new THREE.TorusGeometry(4 + k * 2.6, 0.05, 8, 80), BRILHO(["#ffffff", "#8fd3ff", "#5aa9ff"][k], 1.1)); a.rotation.x = Math.PI / 2; a.position.y = 0.03; g.add(a); }
     const nos = [];
-    for (let i = 0; i < 46; i++) { const p = [(rnd(i) - 0.5) * 90, 3 + rnd(i + 11) * 34, -16 - rnd(i + 23) * 60]; nos.push(p); bola(g, 0.5 + rnd(i + 5) * 0.9, BRILHO([ADM.rosa, ADM.dourado, ADM.coral, "#c77dff"][i % 4], 1.5), ...p); }
-    const sin = BRILHO("#ff9ecb", 0.9);
+    for (let i = 0; i < 46; i++) { const p = [(rnd(i) - 0.5) * 90, 3 + rnd(i + 11) * 34, -16 - rnd(i + 23) * 60]; nos.push(p); bola(g, 0.5 + rnd(i + 5) * 0.9, BRILHO(["#8fd3ff", "#ffffff", "#5aa9ff", "#b8f0e0"][i % 4], 1.4), ...p); }
+    const sin = BRILHO("#bfe6ff", 0.8);
     nos.forEach((p, i) => { const q = nos[(i * 7 + 3) % nos.length]; if (Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 34) liga(g, p, q, sin, 0.07); });
-    estrelinhas(g, 70, ["#ffffff", ADM.rosaClaro, ADM.dourado], { r: 0.18 });
+    estrelinhas(g, 70, ["#ffffff", "#cfeaff"], { r: 0.18 });
     g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
-    g.userData.ceu = ["#2a0f4a", "#c2187a"];
+    g.userData.ceu = ["#0b1a3a", "#2f6fb8"];
     return sombra(g);
   },
   // zona de conforto: chão coral, a bolha com sofá e celular, e uma escada colorida que sobe para fora dela
@@ -126,19 +203,27 @@ registrarCenarios({
     g.userData.ceu = ["#ff3d7f", "#ffc46b"];
     return sombra(g);
   },
-  // o desconforto: montanha em degraus sob um sol dourado enorme, céu de pôr do sol
+  // o desconforto: montanha de pedra em tons de rosa-queimado (uma cor só, sem faixas), pico com neve, trilha subindo e sol dourado
   adm_montanha: () => {
     const g = new THREE.Group();
-    chao(g, ADM.caramelo);
-    const cores = ["#8c2f39", "#b23a48", ADM.magenta, ADM.coral, ADM.laranja, ADM.dourado];
-    for (let i = 0; i < 6; i++) { const w = 46 - i * 7, h = 2.2; caixa(g, w, h, 22 - i * 3, cores[i], 0, h / 2 + i * h, -26 - i * 1.5, 0.9); }
-    const sol = bola(g, 7, BRILHO("#ffd56b", 1.3), 0, 22, -70);
-    const halo = new THREE.Mesh(new THREE.TorusGeometry(9.5, 0.35, 10, 80), BRILHO("#ffe7a3", 1)); halo.position.copy(sol.position); g.add(halo);
-    for (let i = 0; i < 8; i++) { const p = new THREE.Mesh(new THREE.ConeGeometry(3 + rnd(i) * 3, 9 + rnd(i + 1) * 8, 4), MAT(i % 2 ? "#6b1f3a" : "#9b2c55", 0.9)); p.position.set(-60 + i * 17, 4, -55 - rnd(i + 3) * 10); g.add(p); }
-    // trilha de pegadas até a montanha
-    for (let i = 0; i < 7; i++) caixa(g, 0.6, 0.05, 0.9, "#ffe0b8", (i % 2 ? 0.5 : -0.5), 0.03, 3 - i * 2.6);
-    g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
-    g.userData.ceu = ["#ff4e50", "#f9d423"];
+    chao(g, "#e9eef2");
+    const rocha = (r, h, x, z, cor, i) => { // montanha facetada: cone de poucos lados com vértices puxados
+      const geo = new THREE.ConeGeometry(r, h, 9, 4), pos = geo.attributes.position, v = new THREE.Vector3();
+      for (let k = 0; k < pos.count; k++) { v.fromBufferAttribute(pos, k); if (v.y < h / 2 - 0.01) { const j = 1 + (rnd(k + i * 31) - 0.5) * 0.22; v.x *= j; v.z *= j; v.y += (rnd(k * 3 + i) - 0.5) * 0.6; } pos.setXYZ(k, v.x, v.y, v.z); }
+      geo.computeVertexNormals(); const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: cor, roughness: 0.9, flatShading: true }));
+      m.position.set(x, h / 2 - 0.3, z); g.add(m); return m;
+    };
+    const principal = rocha(22, 30, 0, -48, "#7f8fa6", 1);
+    const neve = new THREE.Mesh(new THREE.ConeGeometry(5.2, 7.2, 9), new THREE.MeshStandardMaterial({ color: "#fff7f4", roughness: 0.8, flatShading: true })); neve.position.set(0, 30 - 0.3 - 3.4 + 0.2, -48); g.add(neve);
+    rocha(14, 18, -24, -40, "#93a3b8", 2); rocha(15, 20, 25, -42, "#73839b", 3); rocha(9, 10, -14, -26, "#a7b6c8", 4); rocha(10, 11, 15, -28, "#8898ae", 5);
+    // trilha clara em zigue-zague subindo
+    const pts = []; for (let k = 0; k <= 30; k++) { const u = k / 30; pts.push(new THREE.Vector3(Math.sin(u * 9) * (6 - u * 5), 0.06 + u * u * 20, -10 - u * 34)); }
+    const trilha = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.16, 6), MAT("#ffe6d6", 0.9)); trilha.scale.y = 1;
+    for (let i = 0; i < 7; i++) caixa(g, 0.6, 0.05, 0.9, "#ffffff", (i % 2 ? 0.5 : -0.5), 0.03, 3 - i * 2.6); // pegadas
+    for (let i = 0; i < 10; i++) { const p = new THREE.Mesh(new THREE.DodecahedronGeometry(0.4 + rnd(i) * 0.7), new THREE.MeshStandardMaterial({ color: "#8a98ab", roughness: 0.95, flatShading: true })); p.position.set((rnd(i + 1) - 0.5) * 24, 0.2, -6 - rnd(i + 2) * 14); g.add(p); } // pedrinhas
+    const sol = bola(g, 6, BRILHO("#fff6d8", 1.2), 14, 30, -80);
+    g.userData.luzChao = "#f3c2b0";
+    g.userData.ceu = ["#4f9be6", "#dff0ff"];
     return sombra(g);
   },
   // treino ao ar livre: ilha flutuante com piso rosa, equipamentos dourados, magenta e violeta, céu violeta-rosa
@@ -162,23 +247,82 @@ registrarCenarios({
     return sombra(g);
   },
   // quarto ao amanhecer: parede rosa intensa, cama violeta, janela com o nascer do sol, celular brilhando
+  // academia moderna (estilo das grandes redes, mas com a identidade da Além de Mim): piso de borracha grafite, parede de espelho,
+  // gaiola de agachamento com barra, rack de halteres, banco, esteiras de frente pro vidro, luz de LED no teto e letreiro neon rosa
+  adm_academia: () => {
+    const g = new THREE.Group();
+    const piso = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 512; const x = c.getContext("2d");
+      x.fillStyle = "#c9c4bd"; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 4000; i++) { x.fillStyle = `rgba(255,255,255,${Math.random() * 0.06})`; x.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
+      x.strokeStyle = "#b5afa7"; x.lineWidth = 3; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 128, 0); x.lineTo(i * 128, 512); x.stroke(); x.beginPath(); x.moveTo(0, i * 128); x.lineTo(512, i * 128); x.stroke(); }
+      const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(10, 8); tx.colorSpace = THREE.SRGBColorSpace; return tx; })();
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(50, 0.2, 40), new THREE.MeshStandardMaterial({ map: piso, roughness: 0.85 })); ch.position.set(0, -0.1, -6); ch.receiveShadow = true; g.add(ch);
+    // paredes: fundo grafite com espelho, laterais claras
+    caixa(g, 50, 13, 0.4, "#f7f5f2", 0, 6.5, -14, 0.9);
+    const esp = new THREE.Mesh(new THREE.BoxGeometry(22, 6.5, 0.1), new THREE.MeshStandardMaterial({ color: "#e4eef3", metalness: 0.3, roughness: 0.12 })); esp.position.set(-4, 3.6, -13.75); g.add(esp);
+    for (let i = 0; i <= 4; i++) caixa(g, 0.08, 6.5, 0.14, "#d9d4cd", -15 + i * 5.5, 3.6, -13.7);
+    caixa(g, 0.4, 13, 40, "#f2efea", -22, 6.5, -6, 0.95); caixa(g, 0.4, 13, 40, "#efeae6", 22, 6.5, -6, 0.95);
+    caixa(g, 50, 0.6, 0.45, "#7fa88b", 0, 7.4, -13.8, 0.5); // faixa rosa na parede
+    const neon = placaNeon({ texto: "ALÉM DE MIM", cor: "#ffffff", largura: 9, fundo: "#7fa88b" }); neon.position.set(-4, 9.6, -13.6); g.add(neon);
+    // cartazes com informação na parede (tortinhos)
+    cartaz(g, { titulo: ["TREINO", "DA SEMANA"], destaque: "#7fa88b", linhas: ["*SEG  pernas", "*QUA  costas + bíceps", "*SEX  peito + ombro", "*SÁB  cardio 30 min"], w: 3.4, h: 4.2, x: 11.5, y: 5.2, z: -13.75, rot: 0.04 });
+    cartaz(g, { titulo: ["1% MELHOR", "TODO DIA"], linhas: ["constância > intensidade"], bg: "#7fa88b", fg: "#ffffff", destaque: "#ffffff", w: 3.2, h: 2.6, x: 15.6, y: 4.6, z: -13.75, rot: -0.06 });
+    cartaz(g, { titulo: ["HIDRATE-SE"], linhas: ["*35 ml por kg", "*antes, durante", "  e depois"], bg: "#e8f4ff", destaque: "#3aa0ff", w: 2.6, h: 3.0, x: 18.6, y: 5.6, z: -13.75, rot: 0.08 });
+    cartaz(g, { titulo: ["DESCANSO", "TAMBÉM", "É TREINO"], linhas: ["dormir 7 a 9 h"], bg: "#fff6d6", destaque: "#ffb300", w: 2.8, h: 3.4, x: -21.7, y: 5.5, z: -6, rot: 0.05 }).rotation.y = Math.PI / 2;
+    // luz de LED em linhas no teto
+    for (let i = 0; i < 4; i++) caixa(g, 0.35, 0.08, 30, BRILHO("#ffffff", 1.6), -12 + i * 8, 12.4, -6);
+    // gaiola de agachamento com barra e anilhas
+    const gx = 8, gz = -10; const aco = MAT("#1b1b1f", 0.4);
+    for (const [x, z] of [[-1.7, -1.2], [1.7, -1.2], [-1.7, 1.2], [1.7, 1.2]]) caixa(g, 0.22, 7.6, 0.22, aco, gx + x, 3.8, gz + z);
+    for (const z of [-1.2, 1.2]) caixa(g, 3.6, 0.22, 0.22, aco, gx, 7.5, gz + z);
+    for (const x of [-1.7, 1.7]) caixa(g, 0.22, 0.22, 2.6, aco, gx + x, 7.5, gz);
+    const br = barra({ anilha: "#7fa88b", larg: 5.2 }); br.position.set(gx, 4.4, gz - 1.0); g.add(br);
+    caixa(g, 4.2, 0.1, 3.2, "#d8b98f", gx, 0.05, gz, 0.9); // tablado de madeira
+    // rack de halteres (duas fileiras) encostado no espelho
+    caixa(g, 9, 0.18, 1.3, aco, -4, 1.0, -12.6); caixa(g, 9, 0.18, 1.3, aco, -4, 1.9, -12.9);
+    for (const x of [-8.2, 0.2]) caixa(g, 0.18, 2.0, 1.5, aco, x, 1.0, -12.7);
+    for (let f = 0; f < 2; f++) for (let i = 0; i < 9; i++) { const r = 0.2 + i * 0.018, x = -7.6 + i * 0.95, y = f ? 2.15 : 1.25, z = f ? -12.9 : -12.6;
+      const h = new THREE.Group(); h.position.set(x, y, z); h.rotation.y = Math.PI / 2; g.add(h);
+      for (const s of [-0.32, 0.32]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.22, 6), MAT(i % 3 === 0 ? "#7fa88b" : "#2b2b30", 0.5)); c.rotation.z = Math.PI / 2; c.position.x = s; h.add(c); }
+      const cabo = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 8), MAT("#b8b8c0", 0.3)); cabo.rotation.z = Math.PI / 2; h.add(cabo); }
+    // banco
+    caixa(g, 1.0, 0.3, 3.2, "#d8b98f", 3.2, 0.95, -6.5, 0.5); caixa(g, 0.95, 0.1, 3.1, "#2f3a33", 3.2, 1.13, -6.5, 0.5);
+    for (const z of [-7.7, -5.3]) caixa(g, 0.6, 0.8, 0.2, aco, 3.2, 0.4, z);
+    // esteiras na lateral esquerda
+    for (let i = 0; i < 3; i++) { const z = -10 + i * 3.6, x = -17;
+      caixa(g, 2.0, 0.45, 4.2, "#1b1b1f", x, 0.25, z); caixa(g, 1.6, 0.05, 3.6, "#333338", x, 0.5, z);
+      for (const s of [-0.9, 0.9]) { const p = caixa(g, 0.12, 2.8, 0.12, "#2a2a2e", x + s, 1.8, z - 1.7); p.rotation.x = -0.15; }
+      caixa(g, 2.0, 0.9, 0.3, "#202024", x, 3.2, z - 1.9); caixa(g, 1.2, 0.6, 0.05, BRILHO("#7fd4ff", 0.9), x, 3.25, z - 1.74); }
+    // anilhas encostadas e kettlebells no chão
+    for (let i = 0; i < 4; i++) { const a = cil(g, 0.9 - i * 0.12, 0.9 - i * 0.12, 0.18, i % 2 ? "#7fa88b" : "#2b2b30", 13 + i * 0.25, 0.9 - i * 0.12, -12.8 + i * 0.25, 32); a.rotation.x = Math.PI / 2 - 0.15; }
+    for (let i = 0; i < 4; i++) { const k = kettle({ cor: ["#7fa88b", "#2b2b30", "#3b82c4", "#2b2b30"][i] }); k.scale.setScalar(0.7); k.position.set(-2 + i * 1.1, 0, -11.2); g.add(k); }
+    for (const [px, pz] of [[19.5, -12], [-19.5, -12.5]]) { cil(g, 0.8, 0.65, 1.5, "#ffffff", px, 0.75, pz, 32);
+      for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.6, 12, 8), MAT(i % 2 ? "#6fae7d" : "#4f9563", 0.7)); f.scale.set(0.5, 1.5, 0.25); f.position.set(px + Math.cos(i * 0.7) * 0.6, 2.4 + rnd(i) * 1.3, pz + Math.sin(i * 0.7) * 0.6); f.rotation.z = Math.cos(i * 0.7) * 0.6; g.add(f); } }
+    g.userData.luzChao = "#eee8e0";
+    g.userData.ceu = "#f4f1ec";
+    return sombra(g);
+  },
   adm_quarto: () => {
     const g = new THREE.Group();
-    const pisoM = MAT(ADM.caramelo, 0.8); caixa(g, 44, 0.2, 34, pisoM, 0, -0.1, -5);
-    caixa(g, 44, 12, 0.4, ADM.rosa, 0, 6, -11); caixa(g, 0.4, 12, 34, "#ff7fb6", -21, 6, -5); caixa(g, 0.4, 12, 34, "#ff7fb6", 21, 6, -5);
-    const tex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d"); const gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#ff4e8a"); gr.addColorStop(0.55, "#ff9a3c"); gr.addColorStop(1, "#ffd56b"); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); x.fillStyle = "#fff4c2"; x.beginPath(); x.arc(128, 190, 46, 0, Math.PI * 2); x.fill(); return new THREE.CanvasTexture(c); })();
+    const pisoM = MAT("#e3cdb2", 0.8); caixa(g, 44, 0.2, 34, pisoM, 0, -0.1, -5);
+    caixa(g, 44, 12, 0.4, "#dcebf7", 0, 6, -11); caixa(g, 0.4, 12, 34, "#f4f8fb", -21, 6, -5); caixa(g, 0.4, 12, 34, "#f4f8fb", 21, 6, -5);
+    const tex = (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 256; const x = c.getContext("2d"); const gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#7cc0ff"); gr.addColorStop(0.6, "#cfe8ff"); gr.addColorStop(1, "#fff4e0"); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); x.fillStyle = "#ffffff"; x.beginPath(); x.arc(128, 190, 46, 0, Math.PI * 2); x.fill(); return new THREE.CanvasTexture(c); })();
     const jan = new THREE.Mesh(new THREE.PlaneGeometry(7, 5.4), new THREE.MeshBasicMaterial({ map: tex })); jan.position.set(5.5, 6.2, -10.75); g.add(jan);
     for (const [w, h, x, y] of [[7.4, 0.3, 5.5, 9.05], [7.4, 0.3, 5.5, 3.35], [0.3, 5.6, 1.85, 6.2], [0.3, 5.6, 9.15, 6.2], [0.18, 5.4, 5.5, 6.2]]) caixa(g, w, h, 0.3, ADM.creme, x, y, -10.6);
     // cama
-    caixa(g, 6.4, 0.9, 8, ADM.chocolate, -6, 0.45, -6.5); caixa(g, 6.2, 0.6, 7.8, ADM.violeta, -6, 1.15, -6.4, 0.95);
-    caixa(g, 6.6, 3.2, 0.4, ADM.chocolate, -6, 1.6, -10.5); for (const x of [-7.6, -4.4]) caixa(g, 2.4, 0.5, 1.2, ADM.creme, x, 1.7, -9.6, 0.95);
+    caixa(g, 6.4, 0.9, 8, "#c9a27c", -6, 0.45, -6.5); caixa(g, 6.2, 0.6, 7.8, "#ffffff", -6, 1.15, -6.4, 0.95);
+    caixa(g, 6.6, 3.2, 0.4, "#c9a27c", -6, 1.6, -10.5); for (const x of [-7.6, -4.4]) caixa(g, 2.4, 0.5, 1.2, ADM.creme, x, 1.7, -9.6, 0.95);
     // criado-mudo com celular e livros
-    caixa(g, 1.8, 1.6, 1.6, ADM.dourado, -1.6, 0.8, -9.4); const cel = celularBrilho(); cel.scale.setScalar(0.5); cel.rotation.x = -Math.PI / 2; cel.position.set(-1.6, 1.65, -9.1); g.add(cel);
+    caixa(g, 1.8, 1.6, 1.6, "#ffffff", -1.6, 0.8, -9.4); const cel = celularBrilho(); cel.scale.setScalar(0.5); cel.rotation.x = -Math.PI / 2; cel.position.set(-1.6, 1.65, -9.1); g.add(cel);
     const lv = pilhaLivros({ n: 3 }); lv.scale.setScalar(0.6); lv.position.set(-1.6, 1.6, -9.7); g.add(lv);
     // tapete redondo
-    cil(g, 3.6, 3.6, 0.05, ADM.coral, 2, 0.03, -2, 48);
-    g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
-    g.userData.ceu = "#ffd1e3";
+    cil(g, 3.6, 3.6, 0.05, "#a9cce8", 2, 0.03, -2, 48);
+    // quadro de cortiça com metas, post-its e uma frase (parede com informação)
+    caixa(g, 6.2, 4.0, 0.15, "#c89a6a", 14.5, 6.4, -10.7, 0.95);
+    cartaz(g, { titulo: ["METAS 2027"], linhas: ["*ler 12 livros", "*treinar 3x/semana", "*guardar 10%", "*dormir cedo"], w: 2.4, h: 3.0, x: 13.4, y: 6.4, z: -10.55, rot: -0.05, fita: false });
+    cartaz(g, { titulo: ["HOJE"], linhas: ["1 desconforto", "escolhido"], bg: "#fff59a", destaque: "#ff4f9a", w: 1.5, h: 1.5, x: 15.8, y: 7.3, z: -10.55, rot: 0.1, fita: false });
+    cartaz(g, { titulo: ["você"], linhas: ["é maior que", "a preguiça"], bg: "#ffc8de", destaque: "#ff4f9a", w: 1.5, h: 1.5, x: 16.1, y: 5.5, z: -10.55, rot: -0.12, fita: false });
+    g.userData.luzChao = "#efe6de"; // luz de baixo quente (sem ela a pele fica esverdeada)
+    g.userData.ceu = "#eaf4fb";
     return sombra(g);
   },
 });

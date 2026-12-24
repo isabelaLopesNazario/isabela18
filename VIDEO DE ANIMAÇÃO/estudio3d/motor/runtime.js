@@ -26,6 +26,17 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDraw
 renderer.setPixelRatio(R.qualidade === "alta" ? 2 : 1); renderer.setSize(W, H, false); // "alta": desenha em 2x e reduz (bordas lisas, texto nítido)
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+// "luz": "estudio" no roteiro: acabamento profissional (tom de cinema ACES, reflexo de estúdio nos materiais, luz de preenchimento e de contorno)
+const ESTUDIO = R.luz === "estudio";
+let ENV_ESTUDIO = null;
+if (ESTUDIO) {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = R.exposicao || 0.9;
+  const env = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer); // "sala de estúdio": caixa clara com painéis de luz (softbox)
+  const sala = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: "#3a3734", side: THREE.BackSide })); env.add(sala);
+  for (const [w, h, d, x, y, z, f] of [[10, 0.1, 10, 0, 5.9, 0, 1.6], [0.1, 6, 6, -9.9, 2, 2, 1.1], [0.1, 5, 6, 9.9, 2, -3, 0.8], [8, 4, 0.1, 0, 1, -9.9, 0.6]]) {
+    const pn = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.97, 0.92).multiplyScalar(f) })); pn.position.set(x, y, z); env.add(pn); }
+  ENV_ESTUDIO = pm.fromScene(env, 0.04).texture;
+}
 renderer.autoClear = false;
 
 const ease = (x) => { x = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - x, 3); };
@@ -150,6 +161,14 @@ function montarCena(C, ci) {
   const sol = new THREE.DirectionalLight("#fff3df", VIVO ? 2.3 : MUNDO ? 2.5 : BRANCO ? 2.0 : PH ? 1.7 : 2.6); sol.position.set(MUNDO ? -9 : 7, 16, 12);
   sol.castShadow = true; sol.shadow.mapSize.set(VIVO ? 4096 : 2048, VIVO ? 4096 : 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05;
   if (VIVO) sol.position.set(-14, 30, 18); // sol mais de lado: sombras longas que dão volume aos prédios
+  if (ESTUDIO) { // luz de três pontos, como em estúdio
+    scene.environment = ENV_ESTUDIO;
+    scene.traverse((o) => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && o.material.envMapIntensity === 1) o.material.envMapIntensity = 0.35; });
+    scene.children.forEach((l) => { if (l.isHemisphereLight) l.intensity *= 0.55; });
+    sol.intensity *= 0.8; sol.shadow.radius = 7; sol.shadow.mapSize.set(4096, 4096);
+    const preench = new THREE.DirectionalLight("#dfe9ff", 0.45); preench.position.set(-14, 8, 10); scene.add(preench);
+    const contorno = new THREE.DirectionalLight("#fff1e0", 0.8); contorno.position.set(4, 12, -16); scene.add(contorno);
+  }
   Object.assign(sol.shadow.camera, VIVO ? { left: -70, right: 70, top: 70, bottom: -70, far: 200 } : { left: -22, right: 22, top: 22, bottom: -22, far: 80 }); scene.add(sol);
 
   const fgMats = new Set();
