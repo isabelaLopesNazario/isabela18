@@ -146,7 +146,7 @@ function montarCena(C, ci) {
   aplicarToon(cen, false);
   scene.add(cen);
   const fundo = new THREE.Group(); fundo.add(cen); scene.add(fundo);
-  scene.add(new THREE.HemisphereLight("#ffffff", VIVO ? "#b5d69a" : MUNDO ? "#a9b89a" : PH || BRANCO ? "#cfd6de" : "#b9c4d0", MUNDO ? 1.55 : BRANCO ? 1.9 : PH ? 2.1 : 1.25));
+  scene.add(new THREE.HemisphereLight("#ffffff", cen.userData.luzChao || (VIVO ? "#b5d69a" : MUNDO ? "#a9b89a" : PH || BRANCO ? "#cfd6de" : "#b9c4d0"), MUNDO ? 1.55 : BRANCO ? 1.9 : PH ? 2.1 : 1.25));
   const sol = new THREE.DirectionalLight("#fff3df", VIVO ? 2.3 : MUNDO ? 2.5 : BRANCO ? 2.0 : PH ? 1.7 : 2.6); sol.position.set(MUNDO ? -9 : 7, 16, 12);
   sol.castShadow = true; sol.shadow.mapSize.set(VIVO ? 4096 : 2048, VIVO ? 4096 : 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.05;
   if (VIVO) sol.position.set(-14, 30, 18); // sol mais de lado: sombras longas que dão volume aos prédios

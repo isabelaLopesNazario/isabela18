@@ -106,6 +106,7 @@ registrarCenarios({
     const sin = BRILHO("#ff9ecb", 0.9);
     nos.forEach((p, i) => { const q = nos[(i * 7 + 3) % nos.length]; if (Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 34) liga(g, p, q, sin, 0.07); });
     estrelinhas(g, 70, ["#ffffff", ADM.rosaClaro, ADM.dourado], { r: 0.18 });
+    g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
     g.userData.ceu = ["#2a0f4a", "#c2187a"];
     return sombra(g);
   },
@@ -121,6 +122,7 @@ registrarCenarios({
     for (let i = 0; i < 6; i++) caixa(g, 3.2, 0.8 + i * 0.8, 2.2, cores[i], 6 + i * 1.6, (0.8 + i * 0.8) / 2, -6 - i * 1.4);
     const n = placaNeon({ texto: "CRESCIMENTO", cor: ADM.dourado, largura: 5 }); n.position.set(15.5, 5.6, -13.5); n.rotation.y = -0.3; g.add(n);
     for (let i = 0; i < 9; i++) { const a = bola(g, 1.2 + rnd(i) * 1.6, [ADM.magenta, ADM.violeta, ADM.coral][i % 3], -30 + i * 8, 0.6, -28 - rnd(i + 2) * 12); a.scale.y = 0.7; }
+    g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
     g.userData.ceu = ["#ff3d7f", "#ffc46b"];
     return sombra(g);
   },
@@ -135,6 +137,7 @@ registrarCenarios({
     for (let i = 0; i < 8; i++) { const p = new THREE.Mesh(new THREE.ConeGeometry(3 + rnd(i) * 3, 9 + rnd(i + 1) * 8, 4), MAT(i % 2 ? "#6b1f3a" : "#9b2c55", 0.9)); p.position.set(-60 + i * 17, 4, -55 - rnd(i + 3) * 10); g.add(p); }
     // trilha de pegadas até a montanha
     for (let i = 0; i < 7; i++) caixa(g, 0.6, 0.05, 0.9, "#ffe0b8", (i % 2 ? 0.5 : -0.5), 0.03, 3 - i * 2.6);
+    g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
     g.userData.ceu = ["#ff4e50", "#f9d423"];
     return sombra(g);
   },
@@ -154,6 +157,7 @@ registrarCenarios({
     // ilhas menores flutuando ao fundo
     for (let i = 0; i < 6; i++) { const r = 2 + rnd(i) * 3; const il = cil(g, r, r * 0.4, 2, ADM.chocolate, -40 + i * 16, 4 + rnd(i + 1) * 14, -40 - rnd(i + 2) * 25, 24); cil(g, r, r, 0.3, [ADM.rosa, ADM.dourado, ADM.coral][i % 3], il.position.x, il.position.y + 1.1, il.position.z, 24); }
     estrelinhas(g, 40, ["#ffffff", ADM.dourado], { r: 0.15 });
+    g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
     g.userData.ceu = ["#5a189a", "#ff7eb6"];
     return sombra(g);
   },
@@ -173,6 +177,7 @@ registrarCenarios({
     const lv = pilhaLivros({ n: 3 }); lv.scale.setScalar(0.6); lv.position.set(-1.6, 1.6, -9.7); g.add(lv);
     // tapete redondo
     cil(g, 3.6, 3.6, 0.05, ADM.coral, 2, 0.03, -2, 48);
+    g.userData.luzChao = "#f3c2b0"; // luz de baixo quente (sem ela a pele fica esverdeada)
     g.userData.ceu = "#ffd1e3";
     return sombra(g);
   },

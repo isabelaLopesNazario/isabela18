@@ -1,0 +1,164 @@
+{
+ "titulo": "Além de Mim: personagem",
+ "nome_saida": "personagem.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.0
+ },
+ "legenda": {
+  "palavras": 3,
+  "topo": 1500,
+  "tamanho": 80,
+  "cor_destaque": "#ffc233",
+  "degrade_destaque": [
+   "#fff8d6",
+   "#ffe27a",
+   "#ffc233",
+   "#ff9a1f",
+   "#ffd15c"
+  ],
+  "brilho": true,
+  "fonte": "Nunito",
+  "peso": 900,
+  "caixa": "normal"
+ },
+ "musica": false,
+ "qualidade": "alta",
+ "vivo": true,
+ "camera_estavel": true,
+ "sem_desfoque": true,
+ "cenas": [
+  {
+   "fala": "Oi, essa sou *eu.*",
+   "cenario": "adm_quarto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "calcado": "birken",
+      "cabelo_junto": true
+     },
+     "pos": [
+      2,
+      -2
+     ],
+     "rot": -0.1,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "rosto",
+     "rosto"
+    ],
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Com *Birkenstock.*",
+   "cenario": "adm_treino",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "calcado": "birken",
+      "cor_calcado": "#3a2a20",
+      "cabelo_junto": true
+     },
+     "pos": [
+      0,
+      2
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Ou com *Crocs.*",
+   "cenario": "adm_treino",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "calcado": "crocs",
+      "cor_calcado": "#f4f1ec",
+      "cabelo_junto": true
+     },
+     "pos": [
+      0,
+      2
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.0,
+    "frontal": true
+   }
+  }
+ ]
+}

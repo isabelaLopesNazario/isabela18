@@ -42,9 +42,18 @@
     {
      "tipo": "menina",
      "cores": {
-      "camisa": "#ff5fa2",
-      "calca": "#7b2cbf",
-      "cabelo": "#3a1d12"
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken"
      },
      "pos": [
       -2.2,
@@ -104,9 +113,18 @@
     {
      "tipo": "menina",
      "cores": {
-      "camisa": "#ff5fa2",
-      "calca": "#7b2cbf",
-      "cabelo": "#3a1d12"
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken"
      },
      "pos": [
       -4.6,
@@ -141,9 +159,18 @@
     {
      "tipo": "menina",
      "cores": {
-      "camisa": "#ff5fa2",
-      "calca": "#7b2cbf",
-      "cabelo": "#3a1d12"
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken"
      },
      "pos": [
       0,
@@ -183,9 +210,18 @@
     {
      "tipo": "menina",
      "cores": {
-      "camisa": "#ff5fa2",
-      "calca": "#7b2cbf",
-      "cabelo": "#3a1d12"
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken"
      },
      "pos": [
       0,
@@ -230,9 +266,18 @@
     {
      "tipo": "menina",
      "cores": {
-      "camisa": "#ff5fa2",
-      "calca": "#7b2cbf",
-      "cabelo": "#3a1d12"
+      "pele": "#f3cdb4",
+      "cabelo": "#1f120c",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken"
      },
      "pos": [
       2.0,

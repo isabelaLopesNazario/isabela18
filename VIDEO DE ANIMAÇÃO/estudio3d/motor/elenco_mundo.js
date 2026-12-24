@@ -19,7 +19,7 @@ function texSigla(txt) {
 const M = (c, r = 0.75) => new THREE.MeshPhysicalMaterial({ color: c, roughness: Math.min(0.9, r), metalness: 0, sheen: 0.45, sheenRoughness: 0.55, sheenColor: new THREE.Color("#ffffff"), clearcoat: r < 0.7 ? 0.12 : 0, clearcoatRoughness: 0.6 });
 const B = (c) => new THREE.MeshBasicMaterial({ color: c });
 
-const PELE = { clara: "#f2c6a0", media: "#d99c6e", morena: "#b87348", negra: "#7c4a2c" };
+const PELE = { muito_clara: "#fbdccd", clara: "#f2c6a0", media: "#d99c6e", morena: "#b87348", negra: "#7c4a2c" };
 
 // função -> roupa (cores das fichas). Qualquer valor pode ser trocado em "cores" no roteiro.
 // Campos: pele, cabelo, cabelo_estilo (natural|topete|cuia|longo|rabo|coque|black|espetado|careca), camisa, calca, sapato,
@@ -135,6 +135,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   // tronco (primeiro filho: a respiração mexe nele)
   const ROUPA = P.roupa || "comum", PALETO = ROUPA === "terno" || ROUPA === "blazer";
   if (PALETO && !P.casaco) P.casaco = "#1f2b42";
+  if (ROUPA === "kimono" && !P.casaco) P.casaco = P.kimono || "#161616"; // kimono de luta: casaco cruzado + faixa; P.camisa aparece no V (rash guard)
   if (ROUPA === "social" || PALETO) P.gola = true;
   const corTronco = P.casaco || (P.jaleco ? "#f7f7f5" : P.camisa);
   const escurecer = (c, k = 0.82) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
@@ -172,6 +173,20 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     if (P.lenco) { const ln = new THREE.Mesh(new THREE.CylinderGeometry(0.001, 0.12, 0.16, 3), M(P.lenco)); ln.position.set(-0.48, TOPO - TR * 0.36 + 0.1, FRENTE + 0.02); ln.scale.z = 0.3; corpo.add(ln); }
     const barra = new THREE.Mesh(RB(LARG + 0.06, 0.5, PROF + 0.06, 0.49, 7, 0.16), M(P.casaco)); barra.position.y = BASE + 0.05; corpo.add(barra);
     const fenda = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.52, 0.02), M(corL)); fenda.position.set(0, BASE + 0.05, FRENTE + 0.04); corpo.add(fenda);
+  }
+  if (ROUPA === "kimono") { // golas grossas cruzadas (esquerda por cima), saia do casaco abaixo da faixa, faixa com nó e pontas
+    const corL = P.gola_kimono || "#" + new THREE.Color(P.casaco).multiplyScalar(0.55).getHexString(); // gola um pouco mais escura que o casaco
+    for (const [sx, z] of [[1, 0.035], [-1, 0.055]]) {
+      const l = new THREE.Mesh(new THREE.BoxGeometry(0.3, TR * 0.62, 0.06), M(corL, 0.7));
+      l.position.set(sx * 0.2, TOPO - TR * 0.29, FRENTE + z); l.rotation.z = sx * 0.42; corpo.add(l);
+    }
+    const saia = new THREE.Mesh(RB(LARG + 0.08, 0.62, PROF + 0.08, 0.5, 7, 0.16), M(P.casaco)); saia.position.y = BASE - 0.02; corpo.add(saia);
+    const corF = P.faixa || "#e0337a";
+    const fx = new THREE.Mesh(RB(LARG + 0.14, 0.26, PROF + 0.14, 0.52, 7, 0.08), M(corF, 0.6)); fx.position.y = BASE + 0.3; corpo.add(fx);
+    const no = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.1), M(corF, 0.6)); no.position.set(0.05, BASE + 0.3, FRENTE + 0.1); corpo.add(no);
+    const ponteira = (corF === "#141414" || corF === "#161616") ? "#c0392b" : "#141414";
+    for (const [sx, rz] of [[-0.06, 0.08], [0.16, -0.1]]) { const pt = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.55, 0.05), M(corF, 0.6)); pt.position.set(sx, BASE + 0.02, FRENTE + 0.12); pt.rotation.z = rz; corpo.add(pt);
+      const pb = new THREE.Mesh(new THREE.BoxGeometry(0.152, 0.1, 0.055), M(ponteira, 0.6)); pb.position.set(sx + rz * 0.22, BASE - 0.2, FRENTE + 0.125); pb.rotation.z = rz; corpo.add(pb); } // ponteira da faixa
   }
   if (ROUPA === "social") { // camisa social: carcela com botões e bolso no peito
     const cc = escurecer(P.camisa, 0.9);
@@ -214,7 +229,29 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     if (ROUPA !== "comum" && !P.saia) { const vm = M(escurecer(P.calca, 0.75));
       const v1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, L1 - 0.1, 0.02), vm); v1.position.set(0, -L1 / 2, 0.36); p.add(v1);
       const v2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, LP - L1 - 0.15, 0.02), vm); v2.position.set(0, -(LP - L1) / 2, 0.36); joelho.add(v2); }
-    const pe = new THREE.Mesh(RB(0.72, 0.34, 1.02, 0.3, 6, 0.16), M(P.sapato, 0.6)); pe.position.set(0, -(PERNA - 0.12) + L1, 0.14); joelho.add(pe);
+    const yPe = -(PERNA - 0.12) + L1;
+    if (P.calcado === "birken") { // sandália de duas tiras com fivela (estilo Birkenstock): pé à mostra, solado de cortiça
+      const ped = new THREE.Group(); ped.position.set(0, yPe, 0.14); joelho.add(ped);
+      const sola = new THREE.Mesh(RB(0.76, 0.16, 1.1, 0.3, 6, 0.06), M("#c9a27a", 0.95)); sola.position.y = -0.12; ped.add(sola);
+      const palm = new THREE.Mesh(RB(0.7, 0.05, 1.02, 0.28, 6, 0.02), M("#7a5638", 0.8)); palm.position.y = -0.03; ped.add(palm);
+      const pele = new THREE.Mesh(RB(0.58, 0.24, 0.92, 0.27, 6, 0.12), M(P.pele, 0.65)); pele.position.y = 0.1; ped.add(pele);
+      const corT = P.cor_calcado || "#3a2a20";
+      for (const z of [0.2, -0.12]) {
+        const tira = new THREE.Mesh(RB(0.74, 0.3, 0.2, 0.12, 4, 0.05), M(corT, 0.55)); tira.position.set(0, 0.08, z); ped.add(tira);
+        const fv = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.12), M("#d4af37", 0.3)); fv.material.metalness = 0.6; fv.position.set(sx > 0 ? 0.38 : -0.38, 0.1, z); ped.add(fv);
+      }
+    } else if (P.calcado === "crocs") { // clog com furinhos no peito do pé e tira no calcanhar
+      const ped = new THREE.Group(); ped.position.set(0, yPe, 0.14); joelho.add(ped);
+      const corC = P.cor_calcado || "#f4f1ec", mC = M(corC, 0.55);
+      const corpoC = new THREE.Mesh(RB(0.8, 0.44, 1.12, 0.36, 7, 0.2), mC); corpoC.position.y = 0.02; ped.add(corpoC);
+      const sola = new THREE.Mesh(RB(0.82, 0.1, 1.14, 0.36, 7, 0.04), M(escurecer(corC, 0.85), 0.7)); sola.position.y = -0.2; ped.add(sola);
+      const furo = M(escurecer(corC, 0.45), 0.8);
+      for (let i = 0; i < 7; i++) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 10), furo); const lin = i < 4 ? 0 : 1; f.position.set((i < 4 ? -0.22 + i * 0.15 : -0.15 + (i - 4) * 0.15), 0.245, 0.3 - lin * 0.17); ped.add(f); }
+      const tira = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.05, 6, 20, Math.PI), mC); tira.rotation.set(0, Math.PI / 2, Math.PI); tira.rotation.order = "YXZ"; tira.position.set(0, 0.1, -0.2); tira.scale.set(1, 0.55, 1); ped.add(tira);
+      for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.04, 12), mC); r.rotation.z = Math.PI / 2; r.position.set(s * 0.41, 0.1, -0.2); ped.add(r); }
+    } else {
+      const pe = new THREE.Mesh(RB(0.72, 0.34, 1.02, 0.3, 6, 0.16), M(P.sapato, 0.6)); pe.position.set(0, yPe, 0.14); joelho.add(pe);
+    }
     g.add(p); pernas.push(p);
   }
   if (P.saia) { // saia social (lápis) até o joelho
@@ -228,7 +265,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const m = new THREE.Mesh(RB(0.48, BRACO, 0.52, 0.24, 6), M(corTronco)); m.position.y = -BRACO / 2 + 0.1; b.add(m);
     const mao = new THREE.Group(); mao.position.y = -BRACO - 0.08; b.add(mao);
     mao.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), M(P.pele)));
-    if (ROUPA !== "comum") { const pu = new THREE.Mesh(RB(0.5, 0.18, 0.54, 0.25, 6, 0.08), M(PALETO ? P.camisa : escurecer(P.camisa, 0.9))); pu.position.y = -BRACO + 0.1; b.add(pu); }
+    if (ROUPA !== "comum") { const pu = new THREE.Mesh(RB(0.5, 0.18, 0.54, 0.25, 6, 0.08), M(ROUPA === "kimono" ? escurecer(P.casaco, 0.7) : PALETO ? P.camisa : escurecer(P.camisa, 0.9))); pu.position.y = -BRACO + 0.1; b.add(pu); }
     b.userData.mao = mao;
     corpo.add(b); bracos.push(b);
   }
@@ -295,8 +332,14 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   }
   if (estilo === "topete_classico") casca({ franja: false, mecha: false, testa: 0.74, lado: 0.02, nuca: -0.5, topo: { h: 0.3, x: 0, y: 0.84, z: 0.52, largo: 0.22 } });
   if (estilo === "longo") { // liso, na altura dos ombros: topo de lado + uma "cortina" lisa que desce atrás e dos lados
-    casca({ franja: false, lateral: true, mecha: false, testa: 0.66, lado: -0.1, nuca: -0.4 });
-    const A = 1.02, ext = 1.13, int = 0.97, topo = 0.55, fim = -1.35; // abertura do rosto (rad), raios, altura
+    casca({ franja: false, lateral: !P.risca_meio, mecha: false, testa: 0.66, lado: -0.1, nuca: -0.4 });
+    if (P.risca_meio) { // risca no meio (Além de Mim): linha fina da cor da pele do alto da testa até o topo
+      const pts = []; for (let k = 0; k <= 16; k++) { const a = 0.6 + k * 0.07; pts.push(new THREE.Vector3(0, 1.104 * Math.sin(a), 1.104 * Math.cos(a))); }
+      cab.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.022, 6), M(escurecer(P.pele, 0.85), 0.7)));
+    }
+    const K = P.cabelo_comprimento || 1; // 1 = nos ombros; 1.4 = abaixo dos ombros (Além de Mim)
+    const J = !!P.cabelo_junto; // cabelo comprido numa peça só com o de cima (sem degrau entre o topo e as mechas)
+    const A = J ? 0.98 : 1.02, ext = J ? 1.1 : 1.13, int = J ? 0.9 : 0.97, topo = J ? 1.0 : 0.55, fim = -1.35 * K; // abertura do rosto (rad), raios, altura
     const forma = new THREE.Shape();
     forma.absarc(0, 0, ext, Math.PI / 2 + A, Math.PI * 2.5 - A, false); // contorna por trás (o +y da forma vira a frente)
     forma.absarc(0, 0, int, Math.PI * 2.5 - A, Math.PI / 2 + A, true);
@@ -305,9 +348,9 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const pos = geo.attributes.position, v = new THREE.Vector3();
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i);
-      if (v.y > 0) { const f = Math.sqrt(Math.max(0.05, 1.21 - v.y * v.y)) / 1.1; v.x *= f; v.z *= f; } // acompanha a cabeça no alto
+      if (v.y > 0) { const f = Math.sqrt(Math.max(J ? 0.0 : 0.05, 1.21 - v.y * v.y)) / 1.1; v.x *= f; v.z *= f; } // acompanha a cabeça no alto
       else { // cai liso e rente: mais fino atrás (perto da nuca), pontas abrindo de leve
-        const t = Math.min(1, -v.y / 1.35), pontas = 0.05 * Math.max(0, (-v.y - 1.05) / 0.3);
+        const t = Math.min(1, -v.y / (1.35 * K)), pontas = 0.05 * Math.max(0, (-v.y - (1.35 * K - 0.3)) / 0.3);
         v.x *= 1 - 0.07 * t + pontas; v.z *= (v.z < 0 ? 1 - 0.28 * t : 1 - 0.05 * t) + pontas;
       }
       pos.setXYZ(i, v.x, v.y, v.z);
@@ -370,7 +413,13 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
         c.rotation.z = -lado * a; lw.parent.add(c);
       }
     }
-    const sob = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.24, 4, 10), M(corSob, 0.8)); matsSob.push(sob.material);
+    if (P.delineado) { // delineado minimalista: traço fino na borda da pálpebra (pisca junto) + gatinho curto no canto de fora
+      const corD = typeof P.delineado === "string" ? P.delineado : "#1a1210", lado = sx > 0 ? 1 : -1;
+      const linha = new THREE.Mesh(new THREE.TorusGeometry(0.214, 0.011, 6, 32, Math.PI), B(corD)); linha.rotation.x = Math.PI / 2; palp.add(linha);
+      const gato = new THREE.Mesh(new THREE.CapsuleGeometry(0.009, 0.06, 2, 6), B(corD));
+      gato.position.set(lado * 0.225, 0.03, 0.05); gato.rotation.z = -lado * 1.05; og.add(gato);
+    }
+    const sob = new THREE.Mesh(new THREE.CapsuleGeometry(P.sobrancelha_grossa ? 0.068 : 0.05, P.sobrancelha_grossa ? 0.3 : 0.24, 4, 10), M(P.sobrancelha_grossa ? P.cabelo : corSob, 0.8)); matsSob.push(sob.material);
     sob.rotation.z = Math.PI / 2 + (sx < 0 ? 0.12 : -0.12); sob.position.set(sx, 0.47, 0.9);
     const sobG = new THREE.Group(); sobG.add(sob); sob.position.set(0, 0, 0); sobG.position.set(sx, 0.47, 0.9); sobG.rotation.z = sx < 0 ? 0.12 : -0.12; cab.add(sobG);
     olhos.push({ og, base: tamOlho, br, pu, sob: sobG, sx, sobY: 0.47, palp });
@@ -389,14 +438,14 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   }
   if (P.bigode) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.38, 4, 8), B(P.cabelo)); b.rotation.z = Math.PI / 2; b.position.set(0, -0.22, 0.95); cab.add(b); }
   // bocas: sorriso, aberta (sorriso aberto com dentes e língua), triste, "o" (surpresa) e preocupado (boca torta)
-  const labio = M("#7a2a22", 0.5), dentro = B("#5a1512"), dente = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.3 }), lingM = B("#e0645e");
-  const sorriso = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.038, 10, 24, Math.PI * 0.9), labio); sorriso.rotation.z = Math.PI * 1.05; sorriso.position.set(0.03, -0.3, 0.93); cab.add(sorriso);
+  const labio = M(P.boca || "#7a2a22", 0.5), dentro = B("#5a1512"), dente = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.3 }), lingM = B("#e0645e");
+  const sorriso = new THREE.Mesh(new THREE.TorusGeometry(0.2, P.labios_cheios ? 0.055 : 0.038, 10, 24, Math.PI * 0.9), labio); sorriso.rotation.z = Math.PI * 1.05; sorriso.position.set(0.03, -0.3, 0.93); cab.add(sorriso);
   const aberta = new THREE.Group(); aberta.position.set(0.03, -0.36, 0.94); cab.add(aberta);
   const fundo = new THREE.Mesh(new THREE.CircleGeometry(0.21, 28, Math.PI, Math.PI), dentro); aberta.add(fundo);
   const dentes = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.06), dente); dentes.position.set(0, -0.035, 0.004); aberta.add(dentes);
   const lingua = new THREE.Mesh(new THREE.CircleGeometry(0.1, 18, 0, Math.PI), lingM); lingua.position.set(0, -0.2, 0.006); aberta.add(lingua);
   aberta.lookAt(0.03, -0.4, 5);
-  const triste = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.038, 10, 20, Math.PI * 0.85), labio); triste.rotation.z = Math.PI * 0.075; triste.position.set(0.03, -0.48, 0.89); cab.add(triste);
+  const triste = new THREE.Mesh(new THREE.TorusGeometry(0.16, P.labios_cheios ? 0.05 : 0.038, 10, 20, Math.PI * 0.85), labio); triste.rotation.z = Math.PI * 0.075; triste.position.set(0.03, -0.48, 0.89); cab.add(triste);
   const o = new THREE.Group(); o.position.set(0.03, -0.38, 0.93); cab.add(o);
   const oF = new THREE.Mesh(new THREE.CircleGeometry(0.11, 24), dentro); oF.scale.y = 1.3; o.add(oF);
   const oL = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.03, 8, 24), labio); oL.scale.y = 1.3; o.add(oL); o.lookAt(0.03, -0.4, 5);
