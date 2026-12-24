@@ -41,7 +41,7 @@
      "tipo": "menina",
      "cores": {
       "pele": "#f3cdb4",
-      "cabelo": "#1f120c",
+      "cabelo": "#8a5a3a",
       "cabelo_estilo": "longo",
       "cabelo_comprimento": 1.9,
       "iris": "#2b1810",
@@ -53,7 +53,8 @@
       "calcado": "birken",
       "cabelo_junto": true,
       "fino": true,
-      "cor_calcado": "#3a2a20"
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
      },
      "pos": [
       2,
@@ -84,7 +85,7 @@
      "tipo": "menina",
      "cores": {
       "pele": "#f3cdb4",
-      "cabelo": "#1f120c",
+      "cabelo": "#8a5a3a",
       "cabelo_estilo": "longo",
       "cabelo_comprimento": 1.9,
       "iris": "#2b1810",
@@ -96,7 +97,8 @@
       "calcado": "birken",
       "cor_calcado": "#3a2a20",
       "cabelo_junto": true,
-      "fino": true
+      "fino": true,
+      "cabeca_oval": true
      },
      "pos": [
       0,
@@ -128,7 +130,7 @@
      "tipo": "menina",
      "cores": {
       "pele": "#f3cdb4",
-      "cabelo": "#1f120c",
+      "cabelo": "#8a5a3a",
       "cabelo_estilo": "longo",
       "cabelo_comprimento": 1.9,
       "iris": "#2b1810",
@@ -140,7 +142,8 @@
       "calcado": "birken",
       "cor_calcado": "#3a2a20",
       "cabelo_junto": true,
-      "fino": true
+      "fino": true,
+      "cabeca_oval": true
      },
      "pos": [
       0,

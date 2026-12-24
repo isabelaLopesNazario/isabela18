@@ -285,6 +285,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
 
   // cabeça: grande e redonda
   const cab = new THREE.Group(); cab.position.y = TOPO + 1.22; corpo.add(cab);
+  if (P.cabeca_oval) cab.scale.set(0.86, 1.04, 0.92); // rosto mais oval e menos redondo (Além de Mim)
   cab.add(new THREE.Mesh(new THREE.SphereGeometry(1.0, 40, 30), M(P.pele, 0.65)));
   // cabelo: "topete_lado" (padrão, escolhido pela usuária), "natural", "topete", "topete_texturizado", "topete_classico", "cuia", "longo", "rabo", "coque", "black", "espetado", "careca"
   const estilo = P.chapeu === "noel" ? "careca" : P.chapeu ? "cuia" : (P.cabelo_estilo || (P.longo ? "longo" : "topete_lado")); // com chapéu, sempre cuia (pedido da usuária)
@@ -345,14 +346,14 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
   }
   if (estilo === "topete_classico") casca({ franja: false, mecha: false, testa: 0.74, lado: 0.02, nuca: -0.5, topo: { h: 0.3, x: 0, y: 0.84, z: 0.52, largo: 0.22 } });
   if (estilo === "longo") { // liso, na altura dos ombros: topo de lado + uma "cortina" lisa que desce atrás e dos lados
-    casca({ franja: false, lateral: !P.risca_meio, mecha: false, testa: 0.66, lado: -0.1, nuca: -0.4 });
+    casca({ franja: false, lateral: !P.risca_meio, mecha: false, testa: 0.66, lado: -0.1, nuca: -0.4, raio: P.cabelo_junto ? 1.055 : 1.1 });
     if (P.risca_meio) { // risca no meio (Além de Mim): linha fina da cor da pele do alto da testa até o topo
       const pts = []; for (let k = 0; k <= 16; k++) { const a = 0.6 + k * 0.07; pts.push(new THREE.Vector3(0, 1.104 * Math.sin(a), 1.104 * Math.cos(a))); }
       cab.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.022, 6), M(escurecer(P.pele, 0.85), 0.7)));
     }
     const K = P.cabelo_comprimento || 1; // 1 = nos ombros; 1.4 = abaixo dos ombros (Além de Mim)
     const J = !!P.cabelo_junto; // cabelo comprido numa peça só com o de cima (sem degrau entre o topo e as mechas)
-    const A = J ? 0.98 : 1.02, ext = J ? 1.1 : 1.13, int = J ? 0.9 : 0.97, topo = J ? 1.0 : 0.55, fim = -1.35 * K; // abertura do rosto (rad), raios, altura
+    const A = J ? 0.98 : 1.02, ext = J ? 1.06 : 1.13, int = J ? 0.9 : 0.97, topo = J ? 1.0 : 0.55, fim = -1.35 * K; // abertura do rosto (rad), raios, altura
     const forma = new THREE.Shape();
     forma.absarc(0, 0, ext, Math.PI / 2 + A, Math.PI * 2.5 - A, false); // contorna por trás (o +y da forma vira a frente)
     forma.absarc(0, 0, int, Math.PI * 2.5 - A, Math.PI / 2 + A, true);
@@ -361,7 +362,7 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
     const pos = geo.attributes.position, v = new THREE.Vector3();
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i);
-      if (v.y > 0) { const f = Math.sqrt(Math.max(J ? 0.0 : 0.05, 1.21 - v.y * v.y)) / 1.1; v.x *= f; v.z *= f; } // acompanha a cabeça no alto
+      if (v.y > 0) { const f = Math.sqrt(Math.max(J ? 0.0 : 0.05, (J ? 1.124 : 1.21) - v.y * v.y)) / (J ? 1.06 : 1.1); v.x *= f; v.z *= f; } // acompanha a cabeça no alto
       else { // cai liso e rente: mais fino atrás (perto da nuca), pontas abrindo de leve
         const t = Math.min(1, -v.y / (1.35 * K)), pontas = 0.05 * Math.max(0, (-v.y - (1.35 * K - 0.3)) / 0.3);
         v.x *= 1 - 0.07 * t + pontas; v.z *= (v.z < 0 ? 1 - 0.28 * t : 1 - 0.05 * t) + pontas;

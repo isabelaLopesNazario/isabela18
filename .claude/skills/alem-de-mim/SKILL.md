@@ -56,6 +56,8 @@ Configuração (copie do modelo): `"estilo": "ph"`, `"contorno": false`, `"bonec
 (`"degrade_destaque": ["#fff8d6","#ffe27a","#ffc233","#ff9a1f","#ffd15c"]`). Títulos dourados `#ffc233` ou brancos.
 Personagem: **parecida com a usuária** (ela mandou fotos em 24/12/2026: pele clara, cabelo castanho bem escuro, liso e
 bem comprido, olhos castanho-escuros, lábios cheios). Aprovado com ela, ajuste por ajuste:
+- **cabelo castanho-claro** (`#8a5a3a`, pedido dela) e **rosto oval** (`cabeca_oval`; ela não gostou da cabeça bem redonda),
+  com o cabelo rente à cabeça;
 - **cabelo numa peça só** com o de cima (`cabelo_junto`), **sem risco no meio** e sem franja (ela não quis);
 - **sobrancelha fina** (normal; achou a grossa demais); **delineado minimalista**; lábios cheios rosados;
 - **corpo mais fino e com forma** (`fino`: ombros, cintura marcada, braços e pernas finos);
@@ -64,7 +66,7 @@ bem comprido, olhos castanho-escuros, lábios cheios). Aprovado com ela, ajuste 
 
 ```json
 "tipo": "menina",
-"cores": {"pele": "#f3cdb4", "cabelo": "#1f120c", "cabelo_estilo": "longo", "cabelo_comprimento": 1.9, "cabelo_junto": true,
+"cores": {"pele": "#f3cdb4", "cabelo": "#8a5a3a", "cabeca_oval": true, "cabelo_estilo": "longo", "cabelo_comprimento": 1.9, "cabelo_junto": true,
           "iris": "#2b1810", "labios_cheios": true, "boca": "#c4646a", "delineado": true, "fino": true,
           "camisa": "#e0337a", "calca": "#161616", "calcado": "birken", "cor_calcado": "#3a2a20"}
 ```
