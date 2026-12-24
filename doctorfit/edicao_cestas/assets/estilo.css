@@ -1,0 +1,12 @@
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.leg{position:absolute;left:0;right:0;top:1330px;text-align:center}
+.leg span{display:inline;font-family:Poppins;font-weight:500;font-size:44px;line-height:1.5;color:#0C0C0C;background:rgba(204,242,0,.75);padding:3px 16px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nome{position:absolute;left:0;right:0;top:1238px;text-align:center;font-family:Poppins;color:#F8F8F8;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.nome b{font-weight:700;font-size:34px;letter-spacing:.06em}.nome i{font-style:normal;color:#CCF200;margin-right:8px;font-weight:700;font-size:34px}
+.nome small{font-weight:500;font-size:22px;letter-spacing:.25em;opacity:.9;margin-left:12px}
+.deg{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,rgba(12,12,12,.85),rgba(12,12,12,.55) 55%,rgba(12,12,12,0))}
+.tit{position:absolute;left:0;right:0;text-align:center;color:#F8F8F8;text-shadow:0 3px 18px rgba(0,0,0,.5)}
+.rot{font-family:Poppins;font-weight:600;font-size:26px;letter-spacing:.3em}.rot i{color:#CCF200;font-style:normal;letter-spacing:0;margin-right:8px}
+.an{font-family:Anton;transform:skewX(-9deg);line-height:1.02}.lim{color:#CCF200}
+.tr{width:150px;height:7px;background:#CCF200;margin:18px auto 0;transform:skewX(-20deg)}
+.ser{font-family:'Playfair Display';font-style:italic;font-weight:600}
