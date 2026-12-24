@@ -47,7 +47,7 @@ com a palavra de destaque em laranja. Exemplo completo: `exemplos/curiosidade_ne
 ```
 
 - **Narração:** `narracao.arquivo` aceita áudio ou **vídeo** (o som é extraído). Sem arquivo, usa a voz grátis Piper.
-- **Título** (`"titulo"`, na cena): `texto`, `sub` (linha menor), `em`/`ate` (palavras ou segundos), `cor`, `topo` (px).
+- **Título** (`"titulo"`, na cena): `texto`, `sub` (linha menor), `em`/`ate` (palavras ou segundos), `cor`, `topo` (px). `"fixo": true` (opcional) = o título já aparece inteiro, sem a entrada com zoom; use no gancho da cena 1 para ele estar legível no quadro 0 (e repita na cena final de loop).
   Pode ser uma lista de títulos.
 - **Personagens** (`motor/elenco_mundo.js`): `laboratorio` (camisa creme, gravata laranja), `atendimento` (azul, crachá),
   `emissor` (bordô), `cadastro` (laranja-claro), `fiscal` (quepe), `cavalheiro` (cartola e bigode), `explorador`,

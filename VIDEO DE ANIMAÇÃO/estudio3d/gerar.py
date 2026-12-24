@@ -570,7 +570,8 @@ def escrever_projeto(R, cenas, legs, proj, D):
             sub = f'<div class="sub">{tt["sub"]}</div>' if tt.get("sub") else ""
             cor = tt.get("cor", L.get("cor_titulo", "#ff8a1f"))
             divs += f'\n      <div id="tt{k}" class="tit{' titcl' if L.get('clean') else ' tit3d' if R.get('legenda', {}).get('brilho') else ''} clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}; --c:{cor}" data-t="{tt["texto"].upper()}">{tt["texto"]}</div>{sub}</div>'
-            js += f'\n      tl.fromTo("#tt{k}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }}, {tt["t0"]});'
+            if not tt.get("fixo"):  # "fixo": true = já inteiro no quadro (gancho visível no quadro 0, sem entrada)
+                js += f'\n      tl.fromTo("#tt{k}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }}, {tt["t0"]});'
             k += 1
     # transições com sentido: ◀◀ (volta no tempo), clarão (algo muda de nome), ▶▶ (o tempo passa)
     for ci, c in enumerate(cenas):

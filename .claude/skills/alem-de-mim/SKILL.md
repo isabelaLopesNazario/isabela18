@@ -122,6 +122,8 @@ Séries fixas sugeridas: "Princípio da semana", "Disciplina > motivação", "Li
 "Dinheiro sem drama", "Cultura em 60s". Ritmo sugerido: 3–4 Reels por semana, stories todos os dias.
 Cada Reels: **gancho nos 2 primeiros segundos** (frase forte na tela), 1 ideia só, fechamento com pergunta ou
 convite para salvar/seguir. Use a etiqueta do topo com o nome do pilar ou da série.
+Nos vídeos 3D, o título do gancho usa `"fixo": true` (já legível no quadro 0, sem entrada com zoom); para loop,
+a última cena curtinha repete o cenário, o enquadramento e o título da cena 1, sem `"transicao"` (corte seco).
 
 ## Legenda do post
 

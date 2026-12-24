@@ -1,0 +1,401 @@
+{
+ "titulo": "Além de Mim: disciplina, expectativa x realidade",
+ "nome_saida": "alem_de_mim_disciplina_real.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 3.6,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "legenda": {
+  "palavras": 4,
+  "topo": 1340,
+  "tamanho": 66,
+  "clean": true,
+  "cor_destaque": "#a9d8f5",
+  "caixa": "normal",
+  "cor_texto_destaque": "#14324f"
+ },
+ "musica": true,
+ "musica_lufs": -22,
+ "qualidade": "alta",
+ "vivo": true,
+ "max_plano": 2.5,
+ "camera_estavel": true,
+ "sem_desfoque": true,
+ "cenas": [
+  {
+   "fala": "Na minha cabeça: acordar às *cinco*, treinar, ler e *mudar de vida.*",
+   "cenario": "adm_mente",
+   "titulo": {
+    "texto": "EXPECTATIVA x REALIDADE",
+    "sub": "eu prometendo acordar às 5h",
+    "cor": "#ffffff",
+    "em": "inicio",
+    "fixo": true,
+    "ate": "ler"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -2.2,
+      1.5
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "mudar",
+       "pose": "vitoria"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "objeto",
+     "medio"
+    ],
+    "margem": 1.3
+   },
+   "objetos": [
+    {
+     "tipo": "adm_cerebro",
+     "pos": [
+      2.2,
+      2.6,
+      -0.5
+     ],
+     "escala": 1.1,
+     "anim": [
+      {
+       "tipo": "flutua"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fala": "Na vida real: *soneca*, soneca, soneca... e já são *nove horas.*",
+   "cenario": "adm_quarto",
+   "transicao": "clarao",
+   "titulo": {
+    "texto": "A REALIDADE",
+    "sub": "9h da manhã",
+    "cor": "#ffffff",
+    "em": "inicio"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -5.5
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "cansado"
+      },
+      {
+       "em": "nove",
+       "pose": "desespero"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "rosto",
+     "geral"
+    ],
+    "margem": 1.9,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Era só *cinco minutinhos* de celular. Foram *duas horas.*",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "duas",
+       "pose": "assustado"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_celular",
+      "mao": "D",
+      "escala": 0.5
+     }
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "rosto",
+     "geral"
+    ],
+    "margem": 1.9,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Primeiro dia de academia: *três fotos* no espelho e *zero séries.*",
+   "cenario": "adm_academia",
+   "titulo": {
+    "texto": "DIA 1",
+    "sub": "fotos: 3 · séries: 0",
+    "cor": "#ffffff",
+    "em": "inicio"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -2.5,
+      -8.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "zero",
+       "pose": "confuso"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "rosto",
+     "medio"
+    ],
+    "margem": 2.4,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "A verdade? *Disciplina* não é ter vontade. É ir *mesmo sem ela.* Manda pra amiga que começa *segunda.*",
+   "cenario": "adm_montanha",
+   "transicao": "clarao",
+   "titulo": {
+    "texto": "DISCIPLINA",
+    "sub": "é ir mesmo sem vontade",
+    "cor": "#ffffff",
+    "em": "Disciplina"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "esforco"
+      },
+      {
+       "em": "sem",
+       "pose": "vitoria"
+      },
+      {
+       "em": "Manda",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "medio",
+     "rosto",
+     "geral"
+    ],
+    "margem": 2.4
+   }
+  },
+  {
+   "fala": "Segunda, às *cinco...*",
+   "cenario": "adm_mente",
+   "titulo": {
+    "texto": "EXPECTATIVA x REALIDADE",
+    "sub": "eu prometendo acordar às 5h",
+    "cor": "#ffffff",
+    "em": "inicio",
+    "fixo": true
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -2.2,
+      1.5
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.3
+   },
+   "objetos": [
+    {
+     "tipo": "adm_cerebro",
+     "pos": [
+      2.2,
+      2.6,
+      -0.5
+     ],
+     "escala": 1.1,
+     "anim": [
+      {
+       "tipo": "flutua"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
