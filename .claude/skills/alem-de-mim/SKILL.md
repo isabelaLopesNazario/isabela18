@@ -137,7 +137,7 @@ texto atrás da pessoa). Anote cada entrega no histórico.
 
 | Entrega | Arquivo | Estilo |
 |---|---|---|
-| 3D "O desconforto que te fortalece" (23/12/2026) | `VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_desconforto/` | 5 cenários exclusivos novos (`adm_*`), cores intensas, sem narração — aguardando opinião (o teste anterior com cenários da DoctorFit foi descartado) |
+| 3D "O desconforto que te fortalece" (24/12/2026) | `VIDEO DE ANIMAÇÃO/curiosidades/alem_de_mim_desconforto/` | narrado (voz feminina), 5 cenários `adm_*` em azul/verde/branco, legenda clean azul-bebê; capa e descrição em `curiosidades/alem_de_mim_capa/saida/` (capa: cena 3D + título grande com etiqueta azul-bebê e "ALÉM DE MIM" numa pílula branca, tudo dentro do recorte 4:5) |
 | Identidade criada (01/12/2026) | `alem-de-mim/estilo/previa_identidade.png` | paleta, letras, logo em texto e prévia de Reels — **APROVADA** pela usuária ("gostei dessas cores") |
 
 ## Preferências da usuária

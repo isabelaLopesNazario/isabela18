@@ -1,0 +1,69 @@
+{
+ "titulo": "Além de Mim: o desconforto que te fortalece",
+ "nome_saida": "alem_de_mim_desconforto.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "musica": true,
+ "musica_lufs": -17,
+ "qualidade": "alta",
+ "vivo": true,
+ "max_plano": 4.5,
+ "camera_estavel": true,
+ "sem_desfoque": true,
+ "narracao": {
+  "sem_voz": true,
+  "ritmo": 2.2
+ },
+ "legenda": {
+  "clean": true,
+  "topo": 6000
+ },
+ "cenas": [
+  {
+   "fala": "o desconforto que te fortalece",
+   "cenario": "adm_montanha",
+   "transicao": "clarao",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      0
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "aceno"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral"
+    ],
+    "margem": 2.6,
+    "frontal": true
+   }
+  }
+ ]
+}
