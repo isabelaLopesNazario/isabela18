@@ -21,6 +21,12 @@ const FPS = +opt("fps", 30);
 const saida = resolve(proj, opt("saida", "anim.mp4"));
 const previa = opt("previa", null);
 const PARTES = Math.max(1, +opt("partes", 4));
+// --escala 2: o navegador desenha a página inteira (3D, legenda e títulos) em 2x e o ffmpeg reduz com lanczos ("qualidade": "ultra")
+const ESCALA = Math.max(1, +opt("escala", 1));
+// --filtro: acabamento de cor aplicado a cada quadro no ffmpeg (ex.: "acabamento": true no roteiro); vazio = sem mudança
+const FILTRO = opt("filtro", "");
+const LARG_PREVIA = +opt("largura-previa", 360);
+const vf = (extra) => [ESCALA > 1 ? "scale=iw/" + ESCALA + ":ih/" + ESCALA + ":flags=lanczos" : "", FILTRO, extra].filter(Boolean).join(",");
 
 const LAUNCH = {
   args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
@@ -29,7 +35,7 @@ const LAUNCH = {
 if (process.env.CHROMIUM_PATH) LAUNCH.executablePath = process.env.CHROMIUM_PATH;
 
 async function abrir(browser) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: ESCALA });
   const erros = [];
   page.on("pageerror", (e) => erros.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") erros.push(m.text()); });
@@ -49,7 +55,7 @@ async function quadro(page, t, tipo = "jpeg") {
 async function renderParte(browser, i0, i1, arq) {
   const { page, info } = await abrir(browser);
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", String(FPS), arq], { stdio: ["pipe", "inherit", "inherit"] });
+    ...(vf("") ? ["-vf", vf("")] : []), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", String(FPS), arq], { stdio: ["pipe", "inherit", "inherit"] });
   const fim = new Promise((ok, erro) => ff.on("close", (c) => (c === 0 ? ok() : erro(new Error("ffmpeg falhou")))));
   for (let i = i0; i < i1; i++) {
     const img = await quadro(page, i / FPS);
@@ -70,7 +76,7 @@ try {
     for (const [k, t] of tempos.entries()) writeFileSync(join(tmp, `q${String(k).padStart(3, "0")}.jpg`), await quadro(page, t));
     const cols = Math.min(tempos.length, 4);
     execFileSync("ffmpeg", ["-v", "error", "-y", "-framerate", "1", "-i", join(tmp, "q%03d.jpg"),
-      "-vf", `scale=360:-1,tile=${cols}x${Math.ceil(tempos.length / cols)}:padding=8:color=white`, "-frames:v", "1", "-q:v", "3", saida]);
+      "-vf", vf(`scale=${LARG_PREVIA}:-1`) + `,tile=${cols}x${Math.ceil(tempos.length / cols)}:padding=8:color=white`, "-frames:v", "1", "-q:v", "3", saida]);
     rmSync(tmp, { recursive: true, force: true });
     if (erros.length) console.log("avisos da página:\n" + erros.slice(0, 5).join("\n"));
     console.log("prévia:", saida);

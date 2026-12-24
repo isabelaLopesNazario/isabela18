@@ -160,3 +160,8 @@ texto atrás da pessoa). Anote cada entrega no histórico.
   `adm_quarto` (azul e branco, quadro de metas), `adm_mente` (azul-marinho, cérebro detalhado).
 - **Narração:** voz feminina grátis `pt-BR-FranciscaNeural`, gerada com
   `python3 estudio3d/voz_edge.py curiosidades/<pasta>` (grava narracao.mp3 + palavras.json e aponta o roteiro). Precisa de internet.
+
+- **Qualidade de imagem (padrão a partir de 24/12/2026):** nos roteiros da Além de Mim usar
+  `"qualidade": "ultra", "liso": true, "material": "brinquedo", "sombra_suave": true, "sem_desfoque": false, "desfoque": 0.5, "acabamento": true`
+  e evitar o plano `"rosto"` (mostra os defeitos do modelo); usar `"medio"`. A usuária achou a qualidade anterior "horrível".
+- **Mensagem:** não fazer piada que diminua quem vai à academia (ela não gostou de "3 fotos e zero séries"). Humor leve, que a pessoa se identifique sem ser julgada.

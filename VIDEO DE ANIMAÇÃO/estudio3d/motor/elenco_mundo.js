@@ -15,8 +15,14 @@ function texSigla(txt) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return (_siglas[txt] = t);
 }
 
+// opções do roteiro (no editor não há roteiro: fica tudo no padrão antigo)
+const RQ = (typeof window !== "undefined" && window.__ROTEIRO) || {};
+const LISO = !!RQ.liso;                      // "liso": true -> mais segmentos nas peças arredondadas e normais suaves (nada facetado)
+const BRINQ = RQ.material === "brinquedo";   // "material": "brinquedo" -> acabamento de brinquedo de vinil (verniz leve, sem véu branco)
 // acabamento liso e "macio" (tecido e pele com leve brilho de borda), sem aspecto de pintura chapada
-const M = (c, r = 0.75) => new THREE.MeshPhysicalMaterial({ color: c, roughness: Math.min(0.9, r), metalness: 0, sheen: 0.45, sheenRoughness: 0.55, sheenColor: new THREE.Color("#ffffff"), clearcoat: r < 0.7 ? 0.12 : 0, clearcoatRoughness: 0.6 });
+const M = (c, r = 0.75) => BRINQ
+  ? new THREE.MeshPhysicalMaterial({ color: c, roughness: Math.min(0.5, Math.max(0.32, r * 0.6)), metalness: 0, clearcoat: 0.38, clearcoatRoughness: 0.32, sheen: 0.12, sheenRoughness: 0.5, sheenColor: new THREE.Color(c) })
+  : new THREE.MeshPhysicalMaterial({ color: c, roughness: Math.min(0.9, r), metalness: 0, sheen: 0.45, sheenRoughness: 0.55, sheenColor: new THREE.Color("#ffffff"), clearcoat: r < 0.7 ? 0.12 : 0, clearcoatRoughness: 0.6 });
 const B = (c) => new THREE.MeshBasicMaterial({ color: c });
 
 const PELE = { muito_clara: "#fbdccd", clara: "#f2c6a0", media: "#d99c6e", morena: "#b87348", negra: "#7c4a2c" };
@@ -62,6 +68,7 @@ export const ELENCO_MUNDO = {
 // caixa com cantos arredondados (corpo, braços, pernas): cada vértice da caixa é empurrado para a "casca" de
 // uma caixa menor com raio r, deixando o boneco fofo e arredondado em vez de quadrado.
 function RB(w, h, d, r = 0.2, seg = 5, ry = r, barriga = 0) {
+  if (LISO) seg = Math.max(seg * 2, 12); // cantos com curva de verdade, sem degraus na silhueta
   r = Math.min(r, w / 2 - 0.001, d / 2 - 0.001); ry = Math.min(ry, h / 2 - 0.001);
   const geo = new THREE.BoxGeometry(w, h, d, seg, seg, seg), pos = geo.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
   const hx = w / 2 - r, hy = h / 2 - ry, hz = d / 2 - r;
@@ -73,6 +80,30 @@ function RB(w, h, d, r = 0.2, seg = 5, ry = r, barriga = 0) {
     pos.setXYZ(i, v.x, v.y, v.z);
   }
   geo.computeVertexNormals(); return geo;
+}
+
+// normais suaves ("liso"): vértices na mesma posição passam a dividir a normal média quando o ângulo entre as faces é
+// menor que "limite" (graus). Tira as quinas de sombreado das caixas arredondadas e o facetado do cabelo extrudado,
+// mas mantém as quinas de verdade (tampa de cilindro, borda de sapato).
+function suavizar(geo, limite = 50) {
+  const pos = geo.attributes.position, nor = geo.attributes.normal; if (!pos || !nor) return;
+  const n0 = Float32Array.from(nor.array), grupos = new Map(), cl = Math.cos(limite * Math.PI / 180);
+  for (let i = 0; i < pos.count; i++) {
+    const k = Math.round(pos.getX(i) * 1e4) + "," + Math.round(pos.getY(i) * 1e4) + "," + Math.round(pos.getZ(i) * 1e4);
+    (grupos.get(k) || grupos.set(k, []).get(k)).push(i);
+  }
+  for (const gr of grupos.values()) {
+    if (gr.length < 2) continue;
+    for (const i of gr) {
+      let x = 0, y = 0, z = 0;
+      for (const j of gr) {
+        const d = n0[i * 3] * n0[j * 3] + n0[i * 3 + 1] * n0[j * 3 + 1] + n0[i * 3 + 2] * n0[j * 3 + 2];
+        if (d >= cl) { x += n0[j * 3]; y += n0[j * 3 + 1]; z += n0[j * 3 + 2]; }
+      }
+      const l = Math.hypot(x, y, z) || 1; nor.setXYZ(i, x / l, y / l, z / l);
+    }
+  }
+  nor.needsUpdate = true;
 }
 
 // tronco com forma: ombros cheios, cintura marcada (um terço de baixo) e quadril um pouco mais largo
@@ -506,5 +537,6 @@ export function criarMundo(tipo = "laboratorio", sobrescrever = {}) {
       cab.rotation.x -= ang * 0.7; // a cabeça compensa e continua olhando para a frente
     };
   }
+  if (LISO) { const vistos = new Set(); g.traverse((o) => { if (o.isMesh && !o.material.flatShading && !vistos.has(o.geometry)) { vistos.add(o.geometry); suavizar(o.geometry); } }); }
   return { g, corpo, cab, bracos, pernas, quadril: QUADRIL, base: BASE, corcunda, olhos, bocas: { sorriso, aberta, triste, o, preocupado }, tipo, envelhecer, escalaBase: (P.escala || 1) * 0.62 }; // 0,62: mesma altura no mundo que os bonecos antigos
 }

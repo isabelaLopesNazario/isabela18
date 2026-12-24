@@ -147,6 +147,27 @@ Outros estilos: `"palito"` (boneco palito cel-shaded, luz em 3 faixas + borda cl
   gastar crédito de voz paga. `"narracao": {"velocidade": 0.92}` ajusta o ritmo.
 - **Regras de roteiro**: a pergunta abre o vídeo e a resposta fecha; evite pausas maiores que 1 s.
 
+### Qualidade de imagem (opcional, chaves no topo do roteiro)
+
+Sem estas chaves nada muda (PHcont e DoctorFit continuam como estão). Ligadas no `alem_de_mim_disciplina_real`.
+
+- `"qualidade": "ultra"`: como `"alta"` (3D em 2x), e mais: o **fundo** também em 2x com antisserrilhado (no `"alta"` ele
+  ficava em 1x e serrilhado) e a página inteira (3D, legenda, títulos) desenhada em 2x e reduzida com **lanczos** no ffmpeg
+  (`render.mjs --escala 2`). Custa mais tempo de render.
+- `"liso": true`: personagem sem facetas: mais segmentos nas peças arredondadas (`RB` em `elenco_mundo.js`) e normais
+  suaves (`suavizar`), inclusive no cabelo comprido. As quinas de verdade (tampa de cilindro, sola) continuam.
+- `"material": "brinquedo"`: acabamento de brinquedo de vinil na personagem (verniz leve, rugosidade ~0,4) e sem o véu
+  branco de borda do padrão: cor mais cheia. Não muda tom de cor nem liga ambiente de estúdio.
+- `"sombra_suave": true`: sombra do sol macia (PCF com raio, mapa 4096) e uma **sombra de contato** macia sob os pés de
+  cada ator (`"sem_sombra": true` no ator tira a de contato).
+- `"desfoque": 0.5` (com `"sem_desfoque": false`): desfoque do fundo com metade da força padrão, cara de câmera sem
+  borrar a personagem.
+- `"acabamento": true`: correção leve em cada quadro no ffmpeg: saturação +10%, contraste +4%, vinheta bem leve,
+  nitidez leve. Ajuste fino: `"acabamento": {"saturacao": 1.1, "contraste": 1.04, "vinheta": 0.25, "nitidez": 0.35}`
+  (0 desliga a parte). Vale também na prévia.
+- Prévia maior para conferir detalhes: `--previa 10,15 --largura-previa 1080`.
+- Dica: no plano `"rosto"` a cabeça enche a tela e mostra os defeitos; prefira `"medio"`.
+
 ## Para crescer
 
 - Novo personagem: acrescente as cores em `PERSONAGENS` (`elenco.js`).

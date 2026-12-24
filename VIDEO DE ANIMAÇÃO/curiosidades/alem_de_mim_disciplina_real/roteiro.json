@@ -22,11 +22,11 @@
  },
  "musica": true,
  "musica_lufs": -22,
- "qualidade": "alta",
+ "qualidade": "ultra",
  "vivo": true,
  "max_plano": 2.5,
  "camera_estavel": true,
- "sem_desfoque": true,
+ "sem_desfoque": false,
  "cenas": [
   {
    "fala": "Na minha cabeça: acordar às *cinco*, treinar, ler e *mudar de vida.*",
@@ -151,7 +151,7 @@
    "camera": {
     "planos": [
      "medio",
-     "rosto",
+     "medio",
      "geral"
     ],
     "margem": 1.9,
@@ -206,7 +206,7 @@
    "camera": {
     "planos": [
      "medio",
-     "rosto",
+     "medio",
      "geral"
     ],
     "margem": 1.9,
@@ -262,7 +262,7 @@
    "camera": {
     "planos": [
      "geral",
-     "rosto",
+     "medio",
      "medio"
     ],
     "margem": 2.4,
@@ -324,7 +324,7 @@
     "planos": [
      "geral",
      "medio",
-     "rosto",
+     "medio",
      "geral"
     ],
     "margem": 2.4
@@ -397,5 +397,10 @@
     }
    ]
   }
- ]
+ ],
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.5,
+ "acabamento": true
 }

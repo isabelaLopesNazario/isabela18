@@ -23,8 +23,12 @@ const VIVO = !!R.vivo, VOO = !!R.voo, VL = R.voo_lento || 1; // VL: transição 
 const MAX_PLANO = Math.min(5, R.max_plano || 1.9);
 const canvas = document.getElementById("cena");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-renderer.setPixelRatio(R.qualidade === "alta" ? 2 : 1); renderer.setSize(W, H, false); // "alta": desenha em 2x e reduz (bordas lisas, texto nítido)
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const ULTRA = R.qualidade === "ultra"; // "ultra": como "alta", e o fundo também em 2x com antisserrilhado (MSAA); a página é reduzida com lanczos no ffmpeg
+const PR = R.qualidade === "alta" || ULTRA ? 2 : 1;
+renderer.setPixelRatio(PR); renderer.setSize(W, H, false); // "alta": desenha em 2x e reduz (bordas lisas, texto nítido)
+// "sombra_suave": true -> PCF com raio (o PCFSoft do three r160 ignora o raio) e mapa maior: sombra macia, sem serrilhado
+const SOMBRA_SUAVE = !!R.sombra_suave;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = SOMBRA_SUAVE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 // "luz": "estudio" no roteiro: acabamento profissional (tom de cinema ACES, reflexo de estúdio nos materiais, luz de preenchimento e de contorno)
 const ESTUDIO = R.luz === "estudio";
@@ -88,8 +92,9 @@ function aplicarToon(obj, rim, lista) {
 
 // ------------------------------------------------------------------ desfoque do fundo (2 passadas, 1/4 da resolução)
 const FUNDO_DIV = R.sem_desfoque ? 1 : R.camera_estavel ? 2 : 4; // sem_desfoque: fundo nítido, na resolução cheia // fundo em meia resolução quando estável: linhas finas do chão não cintilam
-const BW = Math.round(W / FUNDO_DIV), BH = Math.round(H / FUNDO_DIV);
-const rtA = new THREE.WebGLRenderTarget(BW, BH), rtB = new THREE.WebGLRenderTarget(BW, BH);
+const FPR = ULTRA ? PR : 1; // "ultra": o fundo acompanha os 2x da tela (antes ficava em 1x e sem antisserrilhado)
+const BW = Math.round(W * FPR / FUNDO_DIV), BH = Math.round(H * FPR / FUNDO_DIV);
+const rtA = new THREE.WebGLRenderTarget(BW, BH, ULTRA ? { samples: 4 } : undefined), rtB = new THREE.WebGLRenderTarget(BW, BH);
 const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const blurMat = new THREE.ShaderMaterial({
   uniforms: { tex: { value: null }, dir: { value: new THREE.Vector2() } },
@@ -112,6 +117,20 @@ const copiaMat = new THREE.ShaderMaterial({
 const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurMat);
 const quadScene = new THREE.Scene(); quadScene.add(quad);
 function passar(mat, destino) { quad.material = mat; renderer.setRenderTarget(destino); renderer.clear(); renderer.render(quadScene, quadCam); }
+
+// sombra de contato ("sombra_suave"): disco com degradê radial sob os pés, sem gravar profundidade
+let TEX_CONTATO = null;
+function sombraContato() {
+  if (!TEX_CONTATO) {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const x = c.getContext("2d"), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, "rgba(0,0,0,0.42)"); gr.addColorStop(0.45, "rgba(0,0,0,0.22)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = gr; x.fillRect(0, 0, 128, 128); TEX_CONTATO = new THREE.CanvasTexture(c);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.0), new THREE.MeshBasicMaterial({ map: TEX_CONTATO, transparent: true, depthWrite: false, fog: false }));
+  Object.defineProperty(m.material, "depthWrite", { get: () => false, set() {} }); // os passes do runtime ligam depthWrite nos materiais da frente: este nunca grava profundidade
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.03, 0.1); m.renderOrder = -1; m.userData.contato = true; return m;
+}
 
 // céu em degradê (azul claro em cima, quase branco no horizonte), como na referência
 const CEU_PH = (() => {
@@ -169,6 +188,7 @@ function montarCena(C, ci) {
     const preench = new THREE.DirectionalLight("#dfe9ff", 0.45); preench.position.set(-14, 8, 10); scene.add(preench);
     const contorno = new THREE.DirectionalLight("#fff1e0", 0.8); contorno.position.set(4, 12, -16); scene.add(contorno);
   }
+  if (SOMBRA_SUAVE) { sol.shadow.mapSize.set(4096, 4096); sol.shadow.radius = 3; sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.04; }
   Object.assign(sol.shadow.camera, VIVO ? { left: -70, right: 70, top: 70, bottom: -70, far: 200 } : { left: -22, right: 22, top: 22, bottom: -22, far: 80 }); scene.add(sol);
 
   const fgMats = new Set();
@@ -194,6 +214,7 @@ function montarCena(C, ci) {
     }
     aplicarToon(A.g, true, fgMats);
     A.g.traverse((m) => { if (m.isMesh) m.receiveShadow = false; }); // sem manchas de sombra no rosto
+    if (SOMBRA_SUAVE && !a.sem_sombra) { const sc = sombraContato(); A.g.add(sc); fgMats.add(sc.material); } // mancha escura e macia sob os pés: o boneco "pisa" no chão
     scene.add(A.g);
     const p = a.pos || [0, 0];
     A.g.position.set(p[0], a.alt || 0, p[1]); A.g.rotation.y = a.rot || 0;
@@ -569,7 +590,7 @@ function renderAt(t) {
   S.fundo.visible = true; S.scene.background = S.ceu;
   renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(S.scene, S.cam);
   const forcaDe = (P) => MUNDO ? (P.tipo === "geral" || P.tipo === "aereo" || P.tipo === "orbita" ? 0.0 : 0.7) : BRANCO ? (P.tipo === "geral" ? 0.25 : 0.9) : VIVO ? (P.tipo === "geral" ? 0.25 : 0.8) : P.tipo === "geral" ? 0.8 : 1.6;
-  const forca0 = P.mistura ? forcaDe(P.mistura.ant) + (forcaDe(P) - forcaDe(P.mistura.ant)) * P.mistura.e : forcaDe(P), forca = R.sem_desfoque ? 0 : forca0 * 4 / FUNDO_DIV; // maquete: a cidade aparece nítida no plano geral
+  const forca0 = P.mistura ? forcaDe(P.mistura.ant) + (forcaDe(P) - forcaDe(P.mistura.ant)) * P.mistura.e : forcaDe(P), forca = R.sem_desfoque ? 0 : forca0 * 4 * FPR / FUNDO_DIV * (R.desfoque ?? 1); // "desfoque": 0.5 = metade do desfoque padrão do fundo // maquete: a cidade aparece nítida no plano geral
   for (let i = 0; i < (forca > 0 ? 2 : 0); i++) {
     blurMat.uniforms.tex.value = rtA.texture; blurMat.uniforms.dir.value.set(forca / BW, 0); passar(blurMat, rtB);
     blurMat.uniforms.tex.value = rtB.texture; blurMat.uniforms.dir.value.set(0, forca / BH); passar(blurMat, rtA);

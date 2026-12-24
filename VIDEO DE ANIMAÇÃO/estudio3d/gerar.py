@@ -18,6 +18,28 @@ RAIZ = Path(__file__).resolve().parent
 MOTOR = RAIZ / "motor"
 RENDER = ["node", str(MOTOR / "render.mjs")]
 SR = 44100
+
+
+def render_extra(R):
+    """Argumentos opcionais do render.mjs vindos do roteiro (sem nenhuma dessas chaves, nada muda).
+    "qualidade": "ultra"  -> página inteira desenhada em 2x e reduzida com lanczos no ffmpeg.
+    "acabamento": true    -> leve correção de cor no ffmpeg (saturação +10%, contraste +4%, vinheta bem leve, nitidez leve).
+    "acabamento": {"saturacao": 1.1, "contraste": 1.04, "vinheta": 0.25, "nitidez": 0.35} ajusta cada parte (0 desliga)."""
+    ex = []
+    if R.get("qualidade") == "ultra":
+        ex += ["--escala", "2"]
+    A = R.get("acabamento")
+    if A:
+        A = A if isinstance(A, dict) else {}
+        sat, con = A.get("saturacao", 1.10), A.get("contraste", 1.04)
+        vin, nit = A.get("vinheta", 0.25), A.get("nitidez", 0.35)
+        f = [f"eq=saturation={sat}:contrast={con}"]
+        if vin:
+            f.append(f"vignette=angle={vin}")
+        if nit:
+            f.append(f"unsharp=5:5:{nit}:5:5:0")
+        ex += ["--filtro", ",".join(f)]
+    return ex
 VOZ_PIPER = Path(os.environ.get("PIPER_DIR", Path.home() / ".cache" / "piper")) / "pt_BR-faber-medium.onnx"
 VOZ_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx"
 
@@ -556,7 +578,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio", "camera_fixa", "voo_lento", "cor_academia", "luz", "exposicao") if k in R}}
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio", "camera_fixa", "voo_lento", "cor_academia", "luz", "exposicao", "liso", "material", "sombra_suave", "desfoque") if k in R}}
     cls_leg = "leg cl" if L.get("clean") else "leg br" if L.get("brilho") else "leg"
     # degradê da palavra em destaque (legenda com brilho); "degrade_destaque" no roteiro troca as 5 cores (ex.: marca Além de Mim)
     _dg = L.get("degrade_destaque") or ["#fff1c7", "#ffd45c", "#ffad2e", L.get("cor_destaque", "#ff8a1f"), "#ffb54a"]
@@ -733,7 +755,8 @@ def main():
 
     if "--previa" in args:
         ts = args[args.index("--previa") + 1]
-        print(sh(RENDER + [str(proj), "--previa", ts, "--saida", str(saida / "previa.jpg")]).strip())
+        lp = ["--largura-previa", args[args.index("--largura-previa") + 1]] if "--largura-previa" in args else []
+        print(sh(RENDER + [str(proj), "--previa", ts, "--saida", str(saida / "previa.jpg")] + render_extra(R) + lp).strip())
         return
     if "--sem-render" in args:
         return
@@ -752,7 +775,7 @@ def main():
 
     # render da animação (sem áudio)
     print("renderizando a animação…")
-    subprocess.run(RENDER + [str(proj), "--saida", str(proj / "anim.mp4"), "--fps", "30"], check=True)
+    subprocess.run(RENDER + [str(proj), "--saida", str(proj / "anim.mp4"), "--fps", "30"] + render_extra(R), check=True)
 
     video = proj / "anim.mp4"
     if card:
