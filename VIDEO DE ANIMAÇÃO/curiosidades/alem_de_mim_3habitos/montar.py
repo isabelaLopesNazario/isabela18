@@ -43,17 +43,17 @@ G.grava_wav(a / "musica.wav", mu * f)
 if "--previa" in sys.argv:
     sys.exit(0)
 anim = BASE / "saida" / "anim.mp4"
-subprocess.run(["node", str(EST / "motor" / "render.mjs"), str(BASE / "projeto"), "--saida", str(anim), "--escala", "2",
+if "--so-mix" not in sys.argv: subprocess.run(["node", str(EST / "motor" / "render.mjs"), str(BASE / "projeto"), "--saida", str(anim), "--escala", "2",
                 "--filtro", "eq=saturation=1.06:contrast=1.03,unsharp=5:5:0.35"], check=True)
 ent = ["-i", str(anim)]
 for i in range(len(FALAS)): ent += ["-i", str(a / f"f{i}.mp3")]
 ent += ["-i", str(a / "efeitos.wav"), "-i", str(a / "musica.wav")]
 k = len(FALAS)
 vozes = "".join(f"[{i+1}:a]adelay={int(t*1000)}|{int(t*1000)},volume=1.0[v{i}];" for i, (t, _) in enumerate(FALAS))
-mix = vozes + "".join(f"[v{i}]" for i in range(k)) + f"amix=inputs={k}:normalize=0[voz];" \
-      f"[{k+2}:a]volume=0.22[mu];[voz][mu]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[mud];" \
+mix = vozes + "".join(f"[v{i}]" for i in range(k)) + f"amix=inputs={k}:normalize=0,asplit=2[voz][vsc];" \
+      f"[{k+2}:a]volume=0.22[mu];[mu][vsc]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[mud];" \
       f"[voz][mud][{k+1}:a]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
 saida = BASE / "saida" / "alem_de_mim_3habitos.mp4"
-subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", mix.replace("[voz][mu]sidechain", "[mu][voz]sidechain"),
+subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", mix,
                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(D), str(saida)], check=True)
 print("pronto:", saida)
