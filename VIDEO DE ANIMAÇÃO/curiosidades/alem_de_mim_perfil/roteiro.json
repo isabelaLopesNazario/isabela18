@@ -14,7 +14,7 @@
  "camera_estavel": false,
  "giro": 0.0,
  "max_plano": 10,
- "medio": 7.6,
+ "medio": 8.4,
  "liso": true,
  "material": "brinquedo",
  "sombra_suave": true,
@@ -29,7 +29,7 @@
  },
  "cenas": [
   {
-   "fala": "Além de Mim primeira opção de fundo azul",
+   "fala": "Além de Mim primeira opção portal de luz",
    "cenario": "adm_mente",
    "atores": [
     {
@@ -52,29 +52,42 @@
       "cabeca_oval": true
      },
      "pos": [
-      -1.6,
-      1.5
+      0,
+      1.0
      ],
      "rot": 0.0,
      "acoes": [
       {
        "em": "inicio",
-       "pose": "acena"
+       "pose": "comemora"
       }
      ]
     }
    ],
+   "objetos": [
+    {
+     "tipo": "adm_portal",
+     "pos": [
+      0,
+      1.7,
+      -0.8
+     ],
+     "props": {
+      "raio": 2.4
+     }
+    }
+   ],
    "camera": {
     "planos": [
-     "medio"
+     "geral"
     ],
-    "margem": 1.5,
+    "margem": 1.05,
     "frontal": true
    }
   },
   {
-   "fala": "Além de Mim segunda opção no parque",
-   "cenario": "adm_parque",
+   "fala": "Além de Mim segunda opção mente brilhando",
+   "cenario": "adm_mente",
    "atores": [
     {
      "tipo": "menina",
@@ -96,8 +109,8 @@
       "cabeca_oval": true
      },
      "pos": [
-      0,
-      2.5
+      -1.0,
+      1.0
      ],
      "rot": 0.0,
      "acoes": [
@@ -108,16 +121,32 @@
      ]
     }
    ],
+   "objetos": [
+    {
+     "tipo": "adm_cerebro",
+     "pos": [
+      1.6,
+      4.0,
+      0.2
+     ],
+     "escala": 0.7,
+     "anim": [
+      {
+       "tipo": "flutua"
+      }
+     ]
+    }
+   ],
    "camera": {
     "planos": [
-     "medio"
+     "geral"
     ],
-    "margem": 1.5,
+    "margem": 1.05,
     "frontal": true
    }
   },
   {
-   "fala": "Além de Mim terceira opção na montanha",
+   "fala": "Além de Mim terceira opção topo da montanha",
    "cenario": "adm_montanha",
    "atores": [
     {
@@ -140,23 +169,36 @@
       "cabeca_oval": true
      },
      "pos": [
-      0,
+      -0.5,
       2.5
      ],
      "rot": 0.0,
      "acoes": [
       {
        "em": "inicio",
-       "pose": "acena"
+       "pose": "comemora"
       }
      ]
     }
    ],
+   "objetos": [
+    {
+     "tipo": "adm_bandeira",
+     "pos": [
+      1.2,
+      0,
+      2.6
+     ],
+     "props": {
+      "texto": "ALÉM"
+     }
+    }
+   ],
    "camera": {
     "planos": [
-     "medio"
+     "geral"
     ],
-    "margem": 1.5,
+    "margem": 1.05,
     "frontal": true
    }
   }

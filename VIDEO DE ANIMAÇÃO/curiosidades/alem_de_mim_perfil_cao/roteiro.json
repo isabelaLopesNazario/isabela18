@@ -1,0 +1,146 @@
+{
+ "titulo": "Além de Mim: foto de perfil",
+ "nome_saida": "perfil_cao.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "musica": false,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 0.0,
+ "max_plano": 10,
+ "medio": 7.6,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "legenda": {
+  "palavras": 1,
+  "clean": true
+ },
+ "narracao": {
+  "sem_voz": true
+ },
+ "cenas": [
+  {
+   "fala": "Além de Mim abraçando o cachorro no parque",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "abraca"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_cachorro",
+     "pos": [
+      0.55,
+      2.75,
+      3.1
+     ],
+     "props": {
+      "escala": 0.55
+     }
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio"
+    ],
+    "margem": 1.5,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Além de Mim abraçando o cachorro no quarto azul",
+   "cenario": "adm_quarto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -2.0,
+      -4.0
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "abraca"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_cachorro",
+     "pos": [
+      -1.45,
+      2.75,
+      -3.4
+     ],
+     "props": {
+      "escala": 0.55
+     }
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio"
+    ],
+    "margem": 1.5,
+    "frontal": true
+   }
+  }
+ ]
+}

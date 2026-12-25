@@ -126,7 +126,73 @@ function placaNeon({ texto = "DESCONFORTO", cor = ADM.rosa, largura = 6, fundo =
   const p = new THREE.Mesh(new THREE.PlaneGeometry(largura, h), new THREE.MeshStandardMaterial({ map: t, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.9 }));
   p.position.y = h / 2; g.add(p); return g;
 }
+// portal de luz (ir "além"): anel brilhante em degradê azul→verde, disco interno luminoso e faíscas em volta
+function portal({ raio = 3.2 } = {}) {
+  const g = new THREE.Group();
+  const cores = ["#5fd3ff", "#4fb8ff", "#46e0a8", "#7cf0c8"];
+  for (let i = 0; i < 4; i++) { const an = new THREE.Mesh(new THREE.TorusGeometry(raio + i * 0.12, 0.16 - i * 0.02, 20, 96), BRILHO(cores[i], 1.6 - i * 0.2)); an.position.y = raio + 0.3; g.add(an); }
+  const tx = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); const gr = x.createRadialGradient(128, 128, 10, 128, 128, 128);
+    gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(170,235,255,.9)"); gr.addColorStop(0.75, "rgba(80,190,255,.55)"); gr.addColorStop(1, "rgba(70,224,168,.25)"); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  const disco = new THREE.Mesh(new THREE.CircleGeometry(raio, 64), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false })); disco.position.set(0, raio + 0.3, -0.05); g.add(disco);
+  for (let i = 0; i < 26; i++) { const a = rnd(i) * Math.PI * 2, r = raio + 0.5 + rnd(i + 4) * 1.6; bola(g, 0.06 + rnd(i + 8) * 0.1, BRILHO(["#ffffff", "#bff4ff", "#a8ffd9"][i % 3], 2), Math.cos(a) * r, raio + 0.3 + Math.sin(a) * r, rnd(i + 2) * 0.8 - 0.4); }
+  return g;
+}
+// bandeira no pico: mastro, tecido levemente ondulado com o texto
+function bandeira({ texto = "ALÉM", cor = "#ffffff", fg = "#1f5fd6" } = {}) {
+  const g = new THREE.Group(); cil(g, 0.07, 0.07, 5, "#d9dde3", 0, 2.5, 0, 12); bola(g, 0.14, "#ffd21f", 0, 5.05, 0);
+  const tx = texturaTexto([texto], { bg: cor, fg, w: 1024, h: 600, fs: 260, raio: 0, borda: cor });
+  const geo = new THREE.PlaneGeometry(2.6, 1.5, 24, 6); const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i); pos.setZ(i, Math.sin((x + 1.3) * 2.4) * 0.12 * (x + 1.3) / 2.6); }
+  geo.computeVertexNormals();
+  const f = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tx, side: THREE.DoubleSide, roughness: 0.7 })); f.position.set(1.33, 4.2, 0); g.add(f);
+  return g;
+}
+// lulu da pomerânia creme, filhote (referência da usuária): corpo e cabeça lisos cobertos de milhares de fiozinhos
+// finos (InstancedMesh de cones apontando para fora, em degradê creme), juba grande no peito, orelhas pontudas rosadas,
+// cara pequena de raposinha com olhos grandes e rabo de pluma sobre as costas
+function cachorroPeludo({ escala = 1 } = {}) {
+  const g = new THREE.Group();
+  const base = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1 });
+  const fio = new THREE.ConeGeometry(0.05, 1, 8); fio.translate(0, 0.5, 0);
+  const matFio = new THREE.MeshLambertMaterial({ color: "#ffffff" });
+  const tons = ["#fff9f0", "#fcf1e3", "#f8ead8", "#fff5e8", "#f5e6d2"].map((c) => new THREE.Color(c));
+  const up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), m4 = new THREE.Matrix4(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
+  let seed = 1; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  // pelo macio por camadas ("shell fur"): o elipsoide é repetido em várias cascas um pouco maiores, cada uma com um mapa
+  // de fios (pontinhos de ruído) que vai rareando para fora; de longe vira um pelo fofo e aveludado, sem pontas duras
+  const ruido = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); const im = x.createImageData(256, 256);
+    for (let i = 0; i < 256 * 256; i++) { const v = Math.floor(r() * 255); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+    x.putImageData(im, 0, 0); const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(6, 6); tx.magFilter = THREE.NearestFilter; return tx; })();
+  const geoS = new THREE.SphereGeometry(1, 48, 32);
+  const pelagem = (c, R, n, len, { dir = [0, -0.25, 0.1] } = {}) => {
+    const N = 18;
+    for (let i = 0; i <= N; i++) {
+      const f = i / N, k = 1 + (len / Math.max(...R)) * f * 1.4;
+      const cor = new THREE.Color("#f3e2cc").lerp(new THREE.Color("#fffaf2"), Math.min(1, 0.35 + f));
+      const mat = i === 0 ? new THREE.MeshLambertMaterial({ color: "#f3e2cc" }) : new THREE.MeshLambertMaterial({ color: cor, alphaMap: ruido, alphaTest: 0.15 + f * 0.8, transparent: false });
+      const s = new THREE.Mesh(geoS, mat); s.scale.set(R[0] * k, R[1] * k, R[2] * k);
+      s.position.set(c[0] + dir[0] * len * f * f * 0.6, c[1] + dir[1] * len * f * f * 0.6, c[2] + dir[2] * len * f * f * 0.6); g.add(s);
+    }
+  };
+  pelagem([0, 0.55, 0], [0.42, 0.42, 0.4], 4200, 0.17);                       // corpo
+  pelagem([0, 0.85, 0.22], [0.42, 0.36, 0.3], 3200, 0.2, { dir: [0, -0.3, 0.3] }); // juba do peito
+  for (const sx of [-0.17, 0.17]) pelagem([sx, 0.12, 0.3], [0.1, 0.12, 0.1], 160, 0.08); // patinhas
+  const hy = 1.25;
+  pelagem([0, hy, -0.02], [0.47, 0.45, 0.32], 4200, 0.17, { dir: [0, 0.1, -0.25], so: (x, y, z) => z < 0.5 }); // juba em volta da cara
+  const cara = bola(g, 0.36, "#fff7ec", 0, hy - 0.02, 0.14); cara.scale.set(1, 0.95, 0.9); cara.material.roughness = 1;
+  const foc = bola(g, 0.15, "#fffaf3", 0, hy - 0.13, 0.58); foc.scale.set(1.1, 0.8, 1.0); foc.material.roughness = 1;
+  const nar = bola(g, 0.06, "#1b1b1f", 0, hy - 0.08, 0.73); nar.scale.set(1.3, 0.9, 0.8); nar.material.roughness = 0.2;
+  const lin = bola(g, 0.045, "#ff7aa0", 0, hy - 0.24, 0.66); lin.scale.set(1, 1.3, 0.5);
+  for (const sx of [-0.15, 0.15]) { const o = bola(g, 0.085, "#141416", sx, hy + 0.07, 0.6); o.material.roughness = 0.05; bola(g, 0.03, "#ffffff", sx + 0.025, hy + 0.11, 0.68); }
+  for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.36, 12), base("#fbefdf")); e.position.set(sx * 0.27, hy + 0.56, 0.06); e.rotation.z = -sx * 0.3; g.add(e);
+    const ei = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.2, 12), MAT("#ffc2d1", 0.8)); ei.position.set(sx * 0.265, hy + 0.54, 0.14); ei.rotation.z = -sx * 0.3; g.add(ei); }
+  pelagem([0.12, 0.98, -0.42], [0.26, 0.3, 0.22], 2400, 0.2, { dir: [0.2, 0.7, -0.3] }); // rabo de pluma
+  g.scale.setScalar(escala);
+  return g;
+}
 registrarObjetos({
+  adm_cachorro: (p) => cachorroPeludo(p),
+  adm_portal: (p) => portal(p), adm_bandeira: (p) => bandeira(p),
   adm_cerebro: (p) => cerebro(p), adm_celular: (p) => celularBrilho(p), adm_sofa: (p) => sofa(p),
   adm_bolha: (p) => bolhaConforto(p), adm_livros: (p) => pilhaLivros(p), adm_barra: (p) => barra(p),
   adm_kettlebell: (p) => kettle(p), adm_caixa_salto: (p) => caixaSalto(p), adm_neon: (p) => placaNeon(p),

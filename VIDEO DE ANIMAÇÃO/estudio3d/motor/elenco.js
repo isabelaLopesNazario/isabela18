@@ -103,6 +103,7 @@ export const POSES = {
   escala:    { bE: [-2.7, -0.15], bD: [-2.7, 0.15], cab: [-0.2, 0], boca: "aberta", olhos: 1, salto: 0, ergue: 1 }, // escalando: braços para cima agarrando a borda, um joelho levantado
   alonga2:   { bE: [0, -1.55], bD: [0, 1.55], cab: [0, 0], boca: "sorriso", olhos: 1, salto: 0, lado: 0.4, ladoOnda: 1 }, // braços abertos, inclina de um lado para o outro
   entrega:   { bE: [-1.35, -0.25], bD: [-1.35, 0.25], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 }, // dois braços para a frente (entrega/recebe)
+  abraca:    { bE: [-1.8, 0.95], bD: [-1.45, 0.05], cab: [0.1, 0.22], boca: "sorriso", olhos: 1, salto: 0 }, // segura algo no colo perto do rosto (mão esquerda por baixo, direita nas costas)
   segura:    { bE: [0, -0.12], bD: [-1.3, 0.2], cab: [0.1, 0], boca: "sorriso", olhos: 1, salto: 0 },
   desespero: { bE: [-0.9, -0.5], bD: [-2.5, -0.45], cab: [0.42, 0.1], boca: "triste", olhos: 0.9, salto: 0, sob: 0.45 },
   ombros:    { bE: [-0.55, -1.0], bD: [-0.55, 1.0], cab: [0.05, 0.12], boca: "triste", olhos: 1.1, salto: 0.08 },
