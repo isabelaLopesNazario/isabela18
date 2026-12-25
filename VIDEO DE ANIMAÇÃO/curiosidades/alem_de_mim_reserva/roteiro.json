@@ -1,0 +1,685 @@
+{
+ "titulo": "Além de Mim: da conta zerada à reserva de emergência (5 regras)",
+ "nome_saida": "alem_de_mim_reserva.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 1,
+  "topo": 1290,
+  "tamanho": 76,
+  "clean": true,
+  "cor_destaque": "#ffd21f",
+  "cor_texto_destaque": "#1d1405",
+  "caixa": "normal",
+  "destaque_texto": true,
+  "cor_contorno": "#111111"
+ },
+ "musica": true,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 1.0,
+ "max_plano": 2.0,
+ "medio": 9.5,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.25,
+  "minimo": 2.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "Muita gente espera *sobrar* dinheiro no fim do mês pra guardar.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "fim",
+       "pose": "pensando"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_contas",
+     "pos": [
+      1.7,
+      4.0,
+      -3.4
+     ],
+     "escala": 1.15,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "sobrar",
+       "dur": 1.6
+      }
+     ],
+     "entra": {
+      "em": "Muita",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "O ERRO",
+     "em": "Muita",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#e53935"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Só que nunca sobra. E quando a geladeira quebra, vai tudo pro *cartão.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "desespero"
+      },
+      {
+       "em": "cartão",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_cartao",
+      "mao": "D",
+      "escala": 1.1,
+      "de": {
+       "em": "cartão"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_celular_saldo",
+     "pos": [
+      -0.9,
+      2.9,
+      -4.3
+     ],
+     "escala": 0.8,
+     "props": {
+      "texto": "R$ 0,00",
+      "cor": "#e53935"
+     },
+     "entra": {
+      "em": "nunca",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "DIA 30",
+     "em": "nunca",
+     "dur": 1.6,
+     "y": 300
+    },
+    {
+     "tipo": "onoma",
+     "texto": "CRACK!",
+     "em": "quebra",
+     "dur": 1.0,
+     "x": 300,
+     "y": 620
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regra 1: guarde *primeiro,* no dia que o salário cai. Nem que seja *cinquenta reais.*",
+   "cenario": "adm_quarto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -5.5
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "cinquenta",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_moeda",
+      "mao": "D",
+      "escala": 1.2,
+      "de": {
+       "em": "cinquenta"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_calendario",
+     "pos": [
+      -0.9,
+      4.4,
+      -4.9
+     ],
+     "escala": 0.9,
+     "props": {
+      "dia": "DIA 5",
+      "nota": "GUARDA R$ 50"
+     },
+     "entra": {
+      "em": "salário",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGRA 1 · GUARDE PRIMEIRO",
+     "em": "Regra",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regra 2: deixe a reserva numa *conta separada,* longe do cartão e do app de compras.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "separada",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_duas_contas",
+     "pos": [
+      1.6,
+      0,
+      -3.6
+     ],
+     "escala": 0.85,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "conta",
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGRA 2 · CONTA SEPARADA",
+     "em": "Regra",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regra 3: a meta é juntar *seis meses* do seu custo de vida. Um pote por vez.",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "pote",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_potes_meses",
+     "pos": [
+      0,
+      6.3,
+      3.2
+     ],
+     "escala": 0.6,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "seis",
+       "dur": 3.0
+      }
+     ],
+     "entra": {
+      "em": "Regra",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGRA 3 · 6 MESES DE CUSTO",
+     "em": "Regra",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regra 4: reserva é só pra *emergência:* saúde, emprego, conserto. Promoção não é emergência!",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "Promoção",
+       "pose": "ombros"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_emergencias",
+     "pos": [
+      -1.0,
+      4.6,
+      -5.4
+     ],
+     "escala": 0.9,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "saúde",
+       "dur": 2.6
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGRA 4 · SÓ EMERGÊNCIA",
+     "em": "Regra",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regra 5: usou? *Repõe* antes de voltar a gastar com outra coisa.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "confuso"
+      },
+      {
+       "em": "Repõe",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_cofrinho",
+     "pos": [
+      1.5,
+      0,
+      -3.6
+     ],
+     "escala": 1.0,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "Repõe",
+       "dur": 1.8
+      }
+     ],
+     "entra": {
+      "em": "Regra",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGRA 5 · USOU, REPÕE",
+     "em": "Regra",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "*Parabéns!* Você saiu da conta zerada pra uma vida *sem desespero.* Salva e manda pra amiga que diz que nunca sobra nada!",
+   "cenario": "adm_montanha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "Salva",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "SEM DESESPERO",
+     "em": "desespero",
+     "dur": 1.6,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.5
+   }
+  }
+ ]
+}

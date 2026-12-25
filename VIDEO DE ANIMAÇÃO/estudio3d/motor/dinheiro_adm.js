@@ -36,8 +36,8 @@ function cartao() { const g = new THREE.Group();
 function contas() { const g = new THREE.Group(); const itens = [];
   [["ALUGUEL", "R$ 1.200"], ["LUZ", "R$ 180"], ["MERCADO", "R$ 900"], ["CARTÃO", "R$ 650"]].forEach(([a, b], i) => {
     const [fora, q] = item(g, -0.9 + i * 0.6, (i % 2) * 0.15, i * 0.02); fora.rotation.z = (i - 1.5) * -0.08; itens.push(fora);
-    cx(q, 0.55, 0.75, 0.02, "#ffffff", 0, 0, 0);
-    placa(q, [a, b], 0.5, 0.42, { bg: "rgba(0,0,0,0)", fg: "#17324d", fs: 78 }, 0, 0.12, 0.012);
+    cx(q, 0.6, 0.8, 0.02, "#17324d", 0, 0, -0.01); cx(q, 0.55, 0.75, 0.02, "#fff7d6", 0, 0, 0); cx(q, 0.55, 0.14, 0.025, "#5fb3ff", 0, 0.31, 0.003);
+    placa(q, [a, b], 0.5, 0.42, { bg: "rgba(0,0,0,0)", fg: "#17324d", fs: 78 }, 0, 0.02, 0.016);
     cx(q, 0.4, 0.04, 0.01, "#e53935", 0, -0.22, 0.012);
   });
   g.userData.itens = itens; return g; }
