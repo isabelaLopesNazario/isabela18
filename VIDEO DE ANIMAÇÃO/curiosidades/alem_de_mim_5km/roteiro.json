@@ -1,6 +1,6 @@
 {
- "titulo": "Além de Mim: do sofá aos 5 km (estilo câmera que nunca para) — prévia 15 s",
- "nome_saida": "alem_de_mim_5km_previa.mp4",
+ "titulo": "Além de Mim: do sofá aos 5 km",
+ "nome_saida": "alem_de_mim_5km.mp4",
  "estilo": "ph",
  "contorno": false,
  "bonecos": "nossos",
@@ -299,6 +299,632 @@
      "em": "Isso",
      "dur": 1.8,
      "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Só que no dia seguinte a *canela* dói tanto que você desce a escada *de lado!*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      3,
+      2.5
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "cansado"
+      },
+      {
+       "em": "dói",
+       "pose": "curvado"
+      },
+      {
+       "em": "escada",
+       "pose": "desespero"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "onoma",
+     "texto": "AI!",
+     "em": "dói",
+     "dur": 1.1,
+     "x": 760,
+     "y": 560
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "CANELITE",
+     "em": "canela",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Então você olha pro seu tênis: tem *cinco anos* e a sola é lisa igual sabão. Tênis de corrida tem *amortecimento.*",
+   "cenario": "adm_quarto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -5.5
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "sola",
+       "pose": "confuso"
+      },
+      {
+       "em": "Tênis",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "5 ANOS",
+     "em": "cinco",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#e53935"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "SOLA LISA",
+     "em": "sola",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "AMORTECIMENTO",
+     "em": "amortecimento",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Com o tênis novo, você se empolga e corre *todo dia.* Só que na sexta o corpo *trava.*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -6,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "corre",
+       "pose": "esforco"
+      },
+      {
+       "em": "trava",
+       "pose": "assustado"
+      }
+     ],
+     "andar": [
+      {
+       "em": "corre",
+       "de": [
+        -6,
+        2.5
+       ],
+       "para": [
+        2,
+        2.5
+       ],
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "TODO DIA",
+     "em": "todo",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#e53935"
+    },
+    {
+     "tipo": "onoma",
+     "texto": "TRAVOU!",
+     "em": "trava",
+     "dur": 1.1,
+     "x": 740,
+     "y": 520
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Aí você descobre que *descanso também é treino:* é no descanso que o músculo se *reconstrói.*",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "alonga"
+      },
+      {
+       "em": "músculo",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "SEG · QUA · SEX",
+     "em": "descanso",
+     "dur": 2.2,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "RECUPERAÇÃO",
+     "em": "reconstrói",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "E bebe água antes, durante e depois, porque músculo sem água dá *cãibra* rapidinho.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "cãibra",
+       "pose": "assustado"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "ANTES · DURANTE · DEPOIS",
+     "em": "antes",
+     "dur": 2.2,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "onoma",
+     "texto": "GLUP!",
+     "em": "água",
+     "dur": 1.1,
+     "x": 780,
+     "y": 600
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "CÃIBRA",
+     "em": "cãibra",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Semana a semana, você aumenta: *cinco* minutos correndo, depois *dez*, depois *vinte*, sem parar.",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -8,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "esforco"
+      }
+     ],
+     "andar": [
+      {
+       "em": "cinco",
+       "de": [
+        -8,
+        2.5
+       ],
+       "para": [
+        -3,
+        2.5
+       ],
+       "dur": 1.1
+      },
+      {
+       "em": "dez",
+       "de": [
+        -3,
+        2.5
+       ],
+       "para": [
+        2,
+        2.5
+       ],
+       "dur": 1.0
+      },
+      {
+       "em": "vinte",
+       "de": [
+        2,
+        2.5
+       ],
+       "para": [
+        8,
+        2.5
+       ],
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "5 MIN",
+     "em": "cinco",
+     "dur": 1.0,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "10 MIN",
+     "em": "dez",
+     "dur": 1.0,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "20 MIN",
+     "em": "vinte",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "velocidade",
+     "em": "vinte",
+     "dur": 1.3
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Até que um dia você olha o relógio e... *cinco quilômetros!*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      8,
+      2.5
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "cinco",
+       "pose": "vitoria"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "onoma",
+     "texto": "UAU!",
+     "em": "cinco",
+     "dur": 1.1,
+     "x": 760,
+     "y": 520
+    },
+    {
+     "tipo": "pilula",
+     "texto": "5 KM",
+     "em": "quilômetros",
+     "dur": 1.8,
+     "y": 300,
+     "cor": "#2f8f5b"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "*Parabéns!* Você correu *cinco quilômetros!* Salva esse vídeo e manda pra amiga que vai correr *com você.*",
+   "cenario": "adm_montanha",
+   "transicao": "clarao",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "Salva",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "velocidade",
+     "em": "inicio",
+     "dur": 1.2
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "5 KM",
+     "em": "correu",
+     "dur": 2.2,
+     "y": 300
+    },
+    {
+     "tipo": "pilula",
+     "texto": "SALVA E MANDA",
+     "em": "Salva",
+     "dur": 2.4,
+     "y": 300,
+     "cor": "#1e88e5"
     }
    ],
    "camera": {
