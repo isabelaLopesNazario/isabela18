@@ -1,0 +1,178 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<script src="lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:M;font-weight:800;src:url(lib/Montserrat-ExtraBold.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(lib/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:900;src:url(lib/Poppins-Black.ttf)}
+:root{--azul:#1f5fd6;--azulE:#0f2f6e;--bebe:#a9d8f5;--verde:#2fb67a;--verdeC:#c9f2dc;--branco:#fff;--tinta:#13243f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--azulE);font-family:P,sans-serif;color:var(--tinta)}
+#cena{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 30% 10%,#2b74ee 0%,#1f5fd6 35%,#123c94 75%,#0c2a6a 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#b1{width:700px;height:700px;background:#5fb3ff;left:-200px;top:-150px}
+#b2{width:620px;height:620px;background:#2fd18a;right:-220px;top:700px;opacity:.35}
+#b3{width:800px;height:800px;background:#7cc8ff;left:100px;bottom:-400px;opacity:.35}
+.grao{position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.9'/></svg>")}
+.grade{position:absolute;inset:-200px;background-image:linear-gradient(rgba(255,255,255,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.06) 2px,transparent 2px);background-size:120px 120px}
+.cam{position:absolute;inset:0}
+.k{position:absolute;left:0;right:0;text-align:center;font-family:M;color:#fff;letter-spacing:-.035em;line-height:.95}
+.lin{display:block;overflow:hidden;padding:0 0 .08em}
+.lin>span{display:inline-block}
+.hl{background:var(--bebe);color:var(--azulE);padding:0 .18em .02em;border-radius:.18em}
+.card{position:absolute;left:110px;width:860px;background:#fff;border-radius:56px;box-shadow:0 40px 90px rgba(5,20,60,.45),0 0 0 2px rgba(255,255,255,.6) inset;overflow:hidden}
+.tag{display:inline-flex;align-items:center;gap:14px;font-family:M;font-size:34px;color:var(--azul);background:#e8f2ff;padding:12px 26px;border-radius:40px;letter-spacing:.06em}
+.ttl{font-family:M;font-size:68px;line-height:1.02;letter-spacing:-.03em;color:var(--tinta);margin-top:26px}
+.num{position:absolute;font-family:M;font-size:520px;color:rgba(255,255,255,.08);letter-spacing:-.06em;line-height:1}
+.chk{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--verde);box-shadow:0 18px 40px rgba(47,182,122,.5);display:flex;align-items:center;justify-content:center}
+.dia{width:92px;height:118px;border-radius:28px;background:#eef3fb;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:M;font-size:30px;color:#7b8aa6;gap:12px}
+.dia i{display:block;width:30px;height:30px;border-radius:50%;background:#d5deec}
+.dia.on{background:var(--verdeC);color:#16784c}.dia.on i{background:var(--verde)}
+.barra{width:96px;border-radius:24px 24px 10px 10px;background:linear-gradient(#5aa8ff,#1f5fd6);transform-origin:50% 100%}
+.chip{position:absolute;left:50%;display:flex;align-items:center;gap:22px;background:#fff;border-radius:60px;padding:26px 44px;font-family:M;font-size:46px;color:var(--tinta);box-shadow:0 24px 60px rgba(5,20,60,.35);white-space:nowrap}
+.chip b{width:62px;height:62px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.wipe{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 45%,#ffffff 0%,#f3f8ff 60%,#dcecff 100%);transform:translateY(100%)}
+</style></head><body>
+<div id="cena">
+  <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+  <div class="grade" id="grade"></div>
+  <div class="cam" id="cam">
+
+  <!-- GANCHO -->
+  <div id="s0">
+    <div class="k" id="h1" style="top:520px;font-size:196px;white-space:nowrap"><span class="lin"><span>3 hábitos</span></span></div>
+    <div class="k" id="h2" style="top:760px;font-size:112px"><span class="lin"><span>que mudaram</span></span><span class="lin"><span><span class="hl">meu ano</span></span></span></div>
+    <div class="k" id="h3" style="top:1080px;font-size:40px;font-family:P;font-weight:700;letter-spacing:.02em;opacity:.85"><span class="lin"><span>sem motivação. só constância.</span></span></div>
+  </div>
+
+  <!-- HÁBITO 1 -->
+  <div id="s1">
+    <div class="num" style="left:-40px;top:120px">01</div>
+    <div class="card" id="c1" style="top:430px;height:1000px;padding:70px">
+      <span class="tag">HÁBITO 01</span>
+      <div class="ttl">Acordar no<br>mesmo horário</div>
+      <div id="relogio" style="margin-top:60px;font-family:M;font-size:190px;letter-spacing:-.04em;color:var(--azul);line-height:1">06:<span id="min">00</span></div>
+      <div style="font-size:36px;color:#7b8aa6;margin-top:10px">todos os dias, até no sábado</div>
+      <div style="position:absolute;left:70px;right:70px;bottom:80px;height:150px;border-radius:40px;background:#f2f7ff;display:flex;align-items:center;padding:0 40px;gap:28px">
+        <svg width="74" height="74" viewBox="0 0 24 24"><path fill="#ff8a3d" d="M12 2c1 3 4 4.5 4 9a4 4 0 0 1-8 0c0-2 1-3 1-3s.5 2 2 2c0-3-1-5 1-8z"/></svg>
+        <div style="font-family:M;font-size:64px;color:var(--tinta)"><span id="streak">0</span> dias</div>
+        <div style="margin-left:auto;font-size:32px;color:#16784c;background:var(--verdeC);padding:10px 22px;border-radius:30px">sequência</div>
+      </div>
+    </div>
+    <div class="chk" id="k1" style="left:830px;top:360px"><svg width="86" height="86" viewBox="0 0 24 24"><path id="p1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24"/></svg></div>
+  </div>
+
+  <!-- HÁBITO 2 -->
+  <div id="s2">
+    <div class="num" style="right:-40px;top:120px">02</div>
+    <div class="card" id="c2" style="top:430px;height:1000px;padding:70px">
+      <span class="tag" style="color:#16784c;background:var(--verdeC)">HÁBITO 02</span>
+      <div class="ttl">Treinar 3x<br>por semana</div>
+      <div style="display:flex;gap:14px;margin-top:70px" id="semana">
+        <div class="dia" data-on="1">S<i></i></div><div class="dia">T<i></i></div><div class="dia" data-on="1">Q<i></i></div><div class="dia">Q<i></i></div><div class="dia" data-on="1">S<i></i></div><div class="dia">S<i></i></div><div class="dia">D<i></i></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:50px;margin-top:70px">
+        <svg width="250" height="250" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#e6eef9" stroke-width="14"/><circle id="anel" cx="60" cy="60" r="50" fill="none" stroke="#2fb67a" stroke-width="14" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" font-family="M" font-size="30" fill="#13243f"><tspan id="pct">0</tspan>%</text></svg>
+        <div><div style="font-family:M;font-size:58px;line-height:1.05">meta da<br>semana</div><div style="font-size:34px;color:#7b8aa6;margin-top:12px">seg · qua · sex</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HÁBITO 3 -->
+  <div id="s3">
+    <div class="num" style="left:-40px;top:120px">03</div>
+    <div class="card" id="c3" style="top:430px;height:1000px;padding:70px">
+      <span class="tag" style="color:#8a5a00;background:#fff1cc">HÁBITO 03</span>
+      <div class="ttl">Guardar 10%<br>do que ganho</div>
+      <div style="font-family:M;font-size:150px;letter-spacing:-.04em;color:var(--tinta);margin-top:40px;line-height:1">R$ <span id="din">0</span></div>
+      <div style="font-size:36px;color:#7b8aa6">guardados em 12 meses</div>
+      <div style="position:absolute;left:70px;right:70px;bottom:70px;height:300px;display:flex;align-items:flex-end;gap:22px" id="barras">
+        <div class="barra" style="height:22%"></div><div class="barra" style="height:34%"></div><div class="barra" style="height:41%"></div><div class="barra" style="height:55%"></div><div class="barra" style="height:68%"></div><div class="barra" style="height:82%"></div><div class="barra" style="height:100%;background:linear-gradient(#5be3a3,#2fb67a)"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMO -->
+  <div id="s4">
+    <div class="k" id="r0" style="top:420px;font-size:96px"><span class="lin"><span>Pequeno.</span></span><span class="lin"><span><span class="hl">Todo dia.</span></span></span></div>
+    <div class="chip" id="ch1" style="top:900px"><b><svg width="36" height="36" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>acordar no mesmo horário</div>
+    <div class="chip" id="ch2" style="top:1070px"><b><svg width="36" height="36" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>treinar 3x por semana</div>
+    <div class="chip" id="ch3" style="top:1240px"><b><svg width="36" height="36" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>guardar 10% do que ganho</div>
+  </div>
+  </div>
+
+  <!-- LOGO -->
+  <div class="wipe" id="wipe"></div>
+  <div id="s5" style="position:absolute;inset:0">
+    <div class="k" id="lg" style="top:780px;font-size:124px;color:var(--azulE);letter-spacing:-.02em"><span class="lin"><span id="lgt">ALÉM DE MIM</span></span></div>
+    <div id="traco" style="position:absolute;left:340px;top:950px;width:400px;height:12px;border-radius:6px;background:var(--verde);transform-origin:0 50%"></div>
+    <div class="k" id="tg" style="top:1010px;font-size:44px;font-family:P;font-weight:700;color:#4b5d7d;letter-spacing:.01em"><span class="lin"><span>disciplina, saúde e dinheiro, sem drama</span></span></div>
+    <div id="seg" style="position:absolute;left:50%;top:1180px;background:var(--azul);color:#fff;font-family:M;font-size:46px;padding:24px 60px;border-radius:60px;box-shadow:0 20px 50px rgba(31,95,214,.4)">Siga para mais</div>
+  </div>
+  <div id="flash"></div>
+</div>
+<script>
+const D = 22;
+window.__ROTEIRO = { duracao: D, largura: 1080, altura: 1920 };
+const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+const E = gsap.utils.toArray;
+gsap.set(["#s1","#s2","#s3","#s4","#s5"], { autoAlpha: 0 });
+gsap.set(["#seg",".chip"], { xPercent: -50 });
+// fundo vivo o tempo todo
+tl.to("#b1", { x: 260, y: 220, duration: D, ease: "sine.inOut" }, 0)
+  .to("#b2", { x: -240, y: -180, duration: D, ease: "sine.inOut" }, 0)
+  .to("#b3", { x: 180, y: -160, duration: D, ease: "sine.inOut" }, 0)
+  .to("#grade", { y: 240, duration: D, ease: "none" }, 0)
+  .fromTo("#cam", { scale: 1 }, { scale: 1.06, duration: D, ease: "none" }, 0);
+// GANCHO (já visível no quadro 0)
+gsap.set("#h1 .lin>span", { yPercent: 0 });
+tl.fromTo("#s0", { scale: 1.0 }, { scale: 1.07, duration: 2.4, ease: "sine.inOut", transformOrigin: "50% 40%" }, 0)
+  .fromTo(".hl", { backgroundColor: "#a9d8f5" }, { backgroundColor: "#c9f2dc", duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.4)
+  .to("#s0", { y: -260, autoAlpha: 0, duration: 0.6, ease: "expo.in" }, 2.4);
+// transição em cartão
+function entraCard(s, c, t) {
+  tl.set(s, { autoAlpha: 1 }, t)
+    .from(s + " .num", { x: -200, autoAlpha: 0, duration: 1.0 }, t)
+    .from(c, { y: 900, rotation: -6, scale: 0.9, duration: 0.95, ease: "expo.out" }, t)
+    .from(c + " .tag", { y: 40, autoAlpha: 0, duration: 0.6 }, t + 0.35)
+    .from(c + " .ttl", { y: 60, autoAlpha: 0, duration: 0.7 }, t + 0.42);
+}
+function saiCard(s, c, t, lado) {
+  tl.to(c, { x: lado * 1200, rotation: lado * 8, duration: 0.6, ease: "expo.in" }, t)
+    .to(s + " .num", { autoAlpha: 0, duration: 0.4 }, t)
+    .set(s, { autoAlpha: 0 }, t + 0.6);
+}
+// HÁBITO 1  (2.9 – 7.3)
+entraCard("#s1", "#c1", 2.9);
+tl.from("#relogio", { scale: 0.6, autoAlpha: 0, duration: 0.8, ease: "back.out(1.7)" }, 3.5);
+const m = { v: 0 }; tl.to(m, { v: 30, duration: 1.0, ease: "power2.out", onUpdate: () => { document.getElementById("min").textContent = String(Math.round(m.v)).padStart(2, "0"); } }, 3.6);
+const st = { v: 0 }; tl.to(st, { v: 30, duration: 1.6, ease: "power3.out", onUpdate: () => { document.getElementById("streak").textContent = Math.round(st.v); } }, 4.4);
+tl.from("#k1", { scale: 0, rotation: -90, duration: 0.6, ease: "back.out(2.2)" }, 5.2)
+  .to("#p1", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 5.45);
+saiCard("#s1", "#c1", 7.0, -1); tl.to("#k1", { scale: 0, duration: 0.3, ease: "expo.in" }, 7.0);
+// HÁBITO 2  (7.4 – 11.8)
+entraCard("#s2", "#c2", 7.4);
+tl.from("#semana .dia", { y: 60, autoAlpha: 0, duration: 0.5, stagger: 0.05 }, 8.0);
+E("#semana .dia[data-on]").forEach((d, i) => tl.to(d, { className: "dia on", duration: 0.01 }, 8.8 + i * 0.35).from(d, { scale: 1.25, duration: 0.45, ease: "back.out(3)" }, 8.8 + i * 0.35));
+const pc = { v: 0 }; tl.to("#anel", { strokeDashoffset: 0, duration: 1.3, ease: "power3.inOut" }, 9.0)
+  .to(pc, { v: 100, duration: 1.3, ease: "power3.inOut", onUpdate: () => { document.getElementById("pct").textContent = Math.round(pc.v); } }, 9.0);
+saiCard("#s2", "#c2", 11.5, 1);
+// HÁBITO 3  (11.9 – 16.3)
+entraCard("#s3", "#c3", 11.9);
+tl.from("#barras .barra", { scaleY: 0, duration: 0.8, stagger: 0.09, ease: "back.out(1.4)" }, 12.6);
+const dn = { v: 0 }; tl.to(dn, { v: 1200, duration: 1.8, ease: "power3.out", onUpdate: () => { document.getElementById("din").textContent = Math.round(dn.v).toLocaleString("pt-BR"); } }, 12.7);
+saiCard("#s3", "#c3", 16.0, -1);
+// RESUMO (16.5 – 19.3)
+tl.set("#s4", { autoAlpha: 1 }, 16.5)
+  .from("#r0 .lin>span", { yPercent: 110, duration: 0.7, stagger: 0.12 }, 16.5)
+  .from(["#ch1", "#ch2", "#ch3"], { y: 120, autoAlpha: 0, scale: 0.85, duration: 0.7, stagger: 0.18, ease: "back.out(1.6)" }, 17.0);
+// LOGO (19.2 – 22)
+tl.to("#wipe", { yPercent: -100, duration: 0.7, ease: "expo.inOut" }, 19.1)
+  .set("#s5", { autoAlpha: 1 }, 19.5)
+  .from("#lgt", { yPercent: 110, duration: 0.9 }, 19.6)
+  .from("#traco", { scaleX: 0, duration: 0.7, ease: "expo.inOut" }, 20.0)
+  .from("#tg .lin>span", { yPercent: 110, duration: 0.7 }, 20.2)
+  .from("#seg", { y: 60, autoAlpha: 0, scale: 0.8, duration: 0.6, ease: "back.out(2)" }, 20.6);
+window.__seek = (t) => { tl.seek(Math.min(t, D - 0.001), false); };
+document.fonts.ready.then(() => { tl.seek(0); window.__pronto = true; });
+</script></body></html>
