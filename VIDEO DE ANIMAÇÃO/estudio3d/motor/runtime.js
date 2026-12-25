@@ -440,7 +440,7 @@ function poseDoPlano(S, P, t, comSoco = true) {
     ang = P.lado * (0.1 + P.sorteio * 0.12);
   }
   // movimento contínuo: aproxima, gira e sobe um pouco ao longo do plano + "soco" leve no corte
-  let giro = -P.lado * 0.22 * (u - 0.5);
+  let giro = -P.lado * (R.giro ?? 0.22) * (u - 0.5); // "giro" no roteiro: quanto a câmera dá a volta no plano (estilo câmera que nunca para: ~1.0)
   if (S.C.camera?.frontal) { ang = 0; giro *= 0.2; } // câmera de frente e centralizada (nada cortado nas bordas)
   const EST = !!R.camera_estavel; // câmera estável: sem giro, sem "soco" no corte, sem subir; só uma aproximação bem lenta
   if (EST) giro = 0;

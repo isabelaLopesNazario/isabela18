@@ -361,4 +361,39 @@ registrarCenarios({
     g.userData.ceu = "#d4f3e2";
     return sombra(g);
   },
+  // parque de bairro ensolarado: pista de corrida de terra batida, grama com textura, árvores redondas, bancos, postes,
+  // bebedouro, placa da pista e casinhas coloridas ao fundo (mundo de brinquedo detalhado, para câmera que gira em volta)
+  adm_parque: () => {
+    const g = new THREE.Group();
+    // grama com manchas de dois verdes (textura pintada em canvas)
+    const tg = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"); x.fillStyle = "#5fbf4a"; x.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 900; i++) { x.fillStyle = ["#6fd157", "#55ad42", "#7ad860", "#4f9f3d"][i % 4]; x.globalAlpha = 0.55; x.beginPath(); x.ellipse(rnd(i) * 512, rnd(i + 7) * 512, 3 + rnd(i + 3) * 9, 2 + rnd(i + 5) * 5, rnd(i + 9) * 3, 0, 7); x.fill(); }
+      const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(14, 14); tx.colorSpace = THREE.SRGBColorSpace; return tx; })();
+    const gr = new THREE.Mesh(new THREE.BoxGeometry(160, 0.2, 160), new THREE.MeshStandardMaterial({ map: tg, roughness: 0.95 })); gr.position.set(0, -0.1, -20); gr.receiveShadow = true; g.add(gr);
+    // pista: anel de terra batida laranja com faixa branca
+    const tp = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); x.fillStyle = "#d9865a"; x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 700; i++) { x.fillStyle = ["#c97448", "#e6976b", "#b86640"][i % 3]; x.globalAlpha = 0.6; x.fillRect(rnd(i + 11) * 256, rnd(i + 13) * 256, 2, 2); } const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(30, 2); tx.colorSpace = THREE.SRGBColorSpace; return tx; })();
+    const pista = new THREE.Mesh(new THREE.RingGeometry(14, 19, 96), new THREE.MeshStandardMaterial({ map: tp, roughness: 0.9 })); pista.rotation.x = -Math.PI / 2; pista.position.set(0, 0.02, -14); pista.scale.set(1.6, 1, 1); pista.receiveShadow = true; g.add(pista);
+    for (const r of [15.6, 17.4]) { const f = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.12, 96), MAT("#ffffff", 0.6)); f.rotation.x = -Math.PI / 2; f.position.set(0, 0.04, -14); f.scale.set(1.6, 1, 1); g.add(f); }
+    // árvores redondas (copa em 3 bolas) espalhadas
+    const arvore = (x, z, s = 1) => { cil(g, 0.35 * s, 0.45 * s, 3 * s, "#7a4a2a", x, 1.5 * s, z, 10); for (const [dx, dy, dz, r] of [[0, 4, 0, 1.9], [-1, 3.4, 0.4, 1.4], [1.1, 3.5, -0.3, 1.5]]) { const b = bola(g, r * s, rnd(x * 3 + z) > 0.5 ? "#3f9b3a" : "#4fb045", x + dx * s, dy * s, z + dz * s); b.scale.y = 0.9; } };
+    [[-30, -6], [-34, -18], [-26, -30], [30, -8], [33, -22], [24, -34], [-10, -38], [8, -40], [-40, -32], [40, -36], [-18, 6], [20, 8]].forEach(([x, z], i) => arvore(x, z, 0.9 + rnd(i) * 0.5));
+    // bancos de madeira à beira da pista
+    const banco = (x, z, r) => { const b = new THREE.Group(); caixa(b, 3, 0.15, 0.9, "#c98a4b", 0, 1, 0); caixa(b, 3, 0.8, 0.12, "#c98a4b", 0, 1.6, -0.45); for (const sx of [-1.3, 1.3]) caixa(b, 0.12, 1, 0.8, "#3c3c3c", sx, 0.5, 0); b.position.set(x, 0, z); b.rotation.y = r; g.add(b); };
+    banco(-9, -3.5, 0); banco(9, -3.5, 0); banco(-27, -14, 1.4);
+    // postes de luz
+    for (const [x, z] of [[-14, -2.5], [14, -2.5], [-30, -26], [30, -26]]) { cil(g, 0.12, 0.15, 6, "#2f3a46", x, 3, z, 10); bola(g, 0.45, "#fff6c8", x, 6.2, z); }
+    // bebedouro e garrafinha
+    cil(g, 0.5, 0.6, 2.2, "#3a8fd8", 4.5, 1.1, -3, 20); caixa(g, 1.2, 0.3, 1.0, "#e8eef4", 4.5, 2.3, -3, 0.3);
+    // placa da pista (informação, inclinada)
+    caixa(g, 0.25, 4, 0.25, "#6b4a2b", -4, 2, -3.2); cartaz(g, { titulo: ["PISTA 1 KM"], linhas: ["*5 voltas = 5 km", "*aqueça antes", "*beba água"], bg: "#ffffff", destaque: "#2f8f5b", w: 3.2, h: 2.6, x: -4, y: 4.6, z: -3.0, rot: 0.04, fita: false });
+    // casinhas coloridas ao fundo, além das árvores
+    [["#ff8a65", -22], ["#ffd54f", -10], ["#81d4fa", 2], ["#ce93d8", 14], ["#a5d6a7", 26]].forEach(([c, x], i) => { caixa(g, 7, 6, 6, c, x, 3, -54); const tel = new THREE.Mesh(new THREE.ConeGeometry(5.2, 3, 4), MAT("#c0563a", 0.7)); tel.position.set(x, 7.5, -54); tel.rotation.y = Math.PI / 4; g.add(tel); caixa(g, 1.4, 1.4, 0.1, "#ffffff", x - 1.5, 3.6, -50.95, 0.3); caixa(g, 1.4, 1.4, 0.1, "#ffffff", x + 1.5, 3.6, -50.95, 0.3); });
+    // morros e nuvens
+    for (const [x, s] of [[-50, 22], [0, 28], [55, 24]]) { const m = bola(g, s, "#7fc8a0", x, -s * 0.55, -95); m.scale.set(1.6, 1, 1); }
+    for (let i = 0; i < 6; i++) { const nx = -60 + i * 24, ny = 26 + rnd(i) * 8; for (let k = 0; k < 3; k++) bola(g, 2.4 + k * 0.4, "#ffffff", nx + k * 2.6, ny + (k === 1 ? 1 : 0), -80); }
+    g.userData.luzChao = "#e9f3e6";
+    g.userData.ceu = "#8fd0ff";
+    return sombra(g);
+  },
 });

@@ -1,0 +1,314 @@
+{
+ "titulo": "Além de Mim: do sofá aos 5 km (estilo câmera que nunca para) — prévia 15 s",
+ "nome_saida": "alem_de_mim_5km_previa.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 1,
+  "topo": 1290,
+  "tamanho": 76,
+  "clean": true,
+  "cor_destaque": "#ffd21f",
+  "cor_texto_destaque": "#1d1405",
+  "caixa": "normal",
+  "destaque_texto": true,
+  "cor_contorno": "#111111"
+ },
+ "musica": true,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 1.0,
+ "max_plano": 2.0,
+ "medio": 9.5,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.25,
+  "minimo": 2.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "Se você quer correr *cinco quilômetros*, é só calçar o tênis e sair correndo o *mais rápido* que der!",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "aponta"
+      },
+      {
+       "em": "calçar",
+       "pose": "comemora"
+      }
+     ],
+     "andar": [
+      {
+       "em": "correndo",
+       "de": [
+        -1.0,
+        -4.0
+       ],
+       "para": [
+        9,
+        -2.5
+       ],
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "5 KM",
+     "em": "cinco",
+     "dur": 1.8,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "velocidade",
+     "em": "correndo",
+     "dur": 1.3
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.6
+   }
+  },
+  {
+   "fala": "Funciona... por uns *trinta segundos.* Aí o pulmão *pega fogo* e a perna vira *gelatina!*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -7,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "esforco"
+      },
+      {
+       "em": "pulmão",
+       "pose": "cansado"
+      },
+      {
+       "em": "gelatina",
+       "pose": "curvado"
+      }
+     ],
+     "andar": [
+      {
+       "em": "inicio",
+       "de": [
+        -7,
+        2.5
+       ],
+       "para": [
+        1,
+        2.5
+       ],
+       "dur": 1.8
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "30 SEGUNDOS",
+     "em": "trinta",
+     "dur": 1.6,
+     "y": 300
+    },
+    {
+     "tipo": "onoma",
+     "texto": "UFA!",
+     "em": "gelatina",
+     "dur": 1.2,
+     "x": 760,
+     "y": 560
+    },
+    {
+     "tipo": "pilula",
+     "texto": "PERNA DE GELATINA",
+     "em": "perna",
+     "dur": 1.6,
+     "y": 1120,
+     "cor": "#1e88e5"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Então você começa *devagar:* um minuto correndo, dois andando. Isso é *treino intervalado.*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      1,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "Isso",
+       "pose": "vitoria"
+      }
+     ],
+     "andar": [
+      {
+       "em": "um",
+       "de": [
+        1,
+        2.5
+       ],
+       "para": [
+        5,
+        2.5
+       ],
+       "dur": 1.0
+      },
+      {
+       "em": "dois",
+       "de": [
+        5,
+        2.5
+       ],
+       "para": [
+        7,
+        2.5
+       ],
+       "dur": 1.4,
+       "lento": true
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "1 MIN CORRENDO",
+     "em": "um",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "2 MIN ANDANDO",
+     "em": "dois",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "INTERVALADO",
+     "em": "Isso",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  }
+ ]
+}

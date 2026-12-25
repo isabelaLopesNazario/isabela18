@@ -301,6 +301,9 @@ def resolver(R, toks, D):
             tt["t0"] = round(quando(tt.get("em"), c["t0"]) + tt.get("mais", 0), 3)
             tt["t1"] = round(quando(tt["ate"]) if tt.get("ate") else c["t1"], 3)
         c["titulo"] = tits
+        for mk in c.get("marcas", []):  # etiquetas em pílula, nomes técnicos e onomatopeias presos ao momento da fala
+            mk["t0"] = round(quando(mk.get("em"), c["t0"]) + mk.get("mais", 0), 3)
+            mk["t1"] = round(mk["t0"] + mk.get("dur", 1.6), 3)
         av = c.get("avanca")  # ▶▶ no canto: o tempo passando
         if av:
             av = av if isinstance(av, dict) else {}
@@ -578,7 +581,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
     dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
-             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio", "camera_fixa", "voo_lento", "cor_academia", "luz", "exposicao", "liso", "material", "sombra_suave", "desfoque") if k in R}}
+             **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio", "camera_fixa", "voo_lento", "cor_academia", "luz", "exposicao", "liso", "material", "sombra_suave", "desfoque", "giro") if k in R}}
     cls_leg = "leg cl" if L.get("clean") else "leg br" if L.get("brilho") else "leg"
     # degradê da palavra em destaque (legenda com brilho); "degrade_destaque" no roteiro troca as 5 cores (ex.: marca Além de Mim)
     _dg = L.get("degrade_destaque") or ["#fff1c7", "#ffd45c", "#ffad2e", L.get("cor_destaque", "#ff8a1f"), "#ffb54a"]
@@ -594,6 +597,23 @@ def escrever_projeto(R, cenas, legs, proj, D):
             divs += f'\n      <div id="tt{k}" class="tit{' titcl' if L.get('clean') else ' tit3d' if R.get('legenda', {}).get('brilho') else ''} clip" data-start="{tt["t0"]}" data-duration="{d:.3f}" style="top:{tt.get("topo", 250)}px"><div class="tx" style="color:{cor}; --c:{cor}" data-t="{tt["texto"].upper()}">{tt["texto"]}</div>{sub}</div>'
             if not tt.get("fixo"):  # "fixo": true = já inteiro no quadro (gancho visível no quadro 0, sem entrada)
                 js += f'\n      tl.fromTo("#tt{k}", {{ scale: 0.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)" }}, {tt["t0"]});'
+            k += 1
+    # marcas (estilo "como se faz"): pílula branca com borda e bolinha, nome técnico amarelo inclinado, onomatopeia, linhas de velocidade
+    k = 0
+    for c in cenas:
+        for mk in c.get("marcas", []):
+            tp = mk.get("tipo", "pilula"); d = max(0.3, mk["t1"] - mk["t0"]); cor = mk.get("cor", "#e53935")
+            x, y, rot = mk.get("x", W / 2), mk.get("y", 520), mk.get("rot", {"tecnico": -6, "onoma": -10}.get(tp, 0))
+            if tp == "velocidade":
+                divs += f'\n      <div id="mk{k}" class="vel clip" data-start="{mk["t0"]}" data-duration="{d:.3f}"></div>'
+                js += f'\n      tl.fromTo("#mk{k}", {{ opacity: 0, scale: 1.25 }}, {{ opacity: 0.9, scale: 1, duration: 0.15 }}, {mk["t0"]}); tl.to("#mk{k}", {{ rotation: 4, duration: {d:.3f}, ease: "none" }}, {mk["t0"]}); tl.to("#mk{k}", {{ opacity: 0, duration: 0.2 }}, {mk["t1"] - 0.2:.3f});'
+            else:
+                corpo = f'<span class="pt" style="background:{cor}"></span>{mk["texto"]}' if tp == "pilula" else mk["texto"]
+                estilo = f"left:{x}px; top:{y}px; --r:{rot}deg;" + (f" border-color:{cor};" if tp == "pilula" else "")
+                divs += f'\n      <div id="mk{k}" class="mk {tp} clip" data-start="{mk["t0"]}" data-duration="{d:.3f}" style="{estilo}"><div class="in">{corpo}</div></div>'
+                ent = {"onoma": '{ scale: 0.2, opacity: 0, rotation: -25 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.18, ease: "back.out(3)" }',
+                       "tecnico": '{ scale: 0.5, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.2, ease: "back.out(2.4)" }'}.get(tp, '{ scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2.6)" }')
+                js += f'\n      tl.fromTo("#mk{k} .in", {ent}, {mk["t0"]}); tl.to("#mk{k} .in", {{ scale: 0.6, opacity: 0, duration: 0.14 }}, {mk["t1"] - 0.14:.3f});'
             k += 1
     # transições com sentido: ◀◀ (volta no tempo), clarão (algo muda de nome), ▶▶ (o tempo passa)
     for ci, c in enumerate(cenas):
@@ -645,13 +665,15 @@ def escrever_projeto(R, cenas, legs, proj, D):
       .leg.br .w.d::after {{ background: linear-gradient(180deg, {_dg[0]} 0%, {_dg[1]} 30%, {_dg[2]} 52%, {_dg[3]} 78%, {_dg[4]} 100%);
         -webkit-background-clip: text; background-clip: text; }}
       @font-face {{ font-family: "Montserrat"; font-weight: 800; src: url("motor/lib/fontes/Montserrat-ExtraBold.woff2"); }}
+      @font-face {{ font-family: "Baloo 2"; font-weight: 800; src: url("motor/lib/fontes/Baloo2-ExtraBold.woff2"); }}
       .leg.cl {{ font-family: "{L.get('fonte', 'Montserrat')}", "Poppins", sans-serif; font-weight: 800; font-size: {L.get('tamanho', 66)}px; color: #fff;
         -webkit-text-stroke: 0; letter-spacing: -.01em; word-spacing: .12em; line-height: 1.35; padding: 0 70px;
         text-shadow: none; }}
-      .leg.cl .cx {{ color: #fff; line-height: 1.5; -webkit-text-stroke: 7px #17324d; paint-order: stroke fill;
-        text-shadow: 0 5px 0 #17324d, 0 10px 24px rgba(10,20,40,.35); }}
-      .leg.cl .cx .d {{ -webkit-text-stroke: 0; text-shadow: 0 5px 0 #17324d; }}
+      .leg.cl .cx {{ color: #fff; line-height: 1.5; -webkit-text-stroke: 7px {L.get('cor_contorno', '#17324d')}; paint-order: stroke fill;
+        text-shadow: 0 5px 0 {L.get('cor_contorno', '#17324d')}, 0 10px 24px rgba(10,20,40,.35); }}
+      .leg.cl .cx .d {{ -webkit-text-stroke: 0; text-shadow: 0 5px 0 {L.get('cor_contorno', '#17324d')}; }}
       .leg.cl .d {{ background: {L.get('cor_destaque', '#ff4f9a')}; color: {L.get('cor_texto_destaque', '#fff')}; padding: 0 .22em .04em; border-radius: .3em; text-shadow: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
+      {('.leg.cl .d, .leg.cl .cx .d { background: none; padding: 0; color: ' + L.get('cor_destaque', '#ffd21f') + '; -webkit-text-stroke: 7px ' + L.get('cor_contorno', '#17324d') + '; paint-order: stroke fill; text-shadow: 0 5px 0 ' + L.get('cor_contorno', '#17324d') + '; }') if L.get('destaque_texto') else ''}
       .tit.titcl .tx {{ font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; font-size: 70px; text-transform: none; letter-spacing: -.02em;
         -webkit-text-stroke: 0; color: #fff !important; text-shadow: 0 2px 4px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35); }}
       .tit.titcl .sub {{ font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; font-size: 38px; -webkit-text-stroke: 0; display: inline-block; margin-top: 16px;
@@ -669,6 +691,19 @@ def escrever_projeto(R, cenas, legs, proj, D):
       .rew .ic {{ position: absolute; left: 0; width: {W}px; top: {H // 2 - 110}px; text-align: center; font-size: 150px; color: #fff; letter-spacing: -.12em;
         text-shadow: 0 0 18px rgba(0,0,0,.35); font-family: "DejaVu Sans", sans-serif; }}
       .flash {{ position: absolute; inset: 0; background: #fff; z-index: 2; }}
+      .mk {{ position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); z-index: 6; white-space: nowrap; }}
+      .mk .in {{ transform-origin: 50% 50%; }}
+      .mk.pilula .in {{ display: inline-flex; align-items: center; gap: 14px; background: #fff; border: 6px solid; border-color: inherit; border-radius: 60px; padding: 10px 30px 10px 22px;
+        font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; font-size: 40px; color: #121212; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0,0,0,.28); }}
+      .mk.pilula {{ border: 0 solid; }}
+      .mk.pilula .pt {{ width: 22px; height: 22px; border-radius: 50%; display: inline-block; }}
+      .mk.tecnico .in {{ font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; font-style: italic; font-size: 62px; color: #ffd21f; text-transform: uppercase;
+        -webkit-text-stroke: 9px #1d1405; paint-order: stroke fill; letter-spacing: .01em; }}
+      .mk.onoma .in {{ font-family: "Baloo 2", "Poppins", sans-serif; font-weight: 800; font-size: 120px; color: #ffcf1f; text-transform: uppercase;
+        -webkit-text-stroke: 12px #2a1300; paint-order: stroke fill; text-shadow: 0 10px 0 #ff7a00; }}
+      .vel {{ position: absolute; inset: -20%; z-index: 4; pointer-events: none; transform-origin: 50% 50%;
+        background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.95) 0deg 1.2deg, transparent 1.2deg 9deg);
+        -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 34%, #000 58%); mask: radial-gradient(circle at 50% 50%, transparent 0 34%, #000 58%); }}
       .leg, .tit {{ z-index: 5; }} /* clarão nunca apaga título nem legenda */
       .ff {{ position: absolute; right: 70px; top: {int(H * 0.43)}px; font-size: 96px; color: #ffd21f; letter-spacing: -.14em; font-family: "DejaVu Sans", sans-serif;
         -webkit-text-stroke: 5px #2a1608; paint-order: stroke fill; transform-origin: 50% 50%; }}
