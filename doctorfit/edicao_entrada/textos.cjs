@@ -9,7 +9,7 @@ const T = {
   pronto: `<div class="an w" style="font-size:240px">PRONTO</div>`,
   pra: `<div class="an l" style="font-size:300px">PRA</div>`,
   entrar: `<div class="an w" style="font-size:240px">ENTRAR?</div>`,
-  bemvindo: `<div class="rot"><i>//</i>BEM-VINDO À</div><div class="an l" style="font-size:210px;margin-top:6px">DOCTORFIT</div>`,
+  bemvindo: `<div class="an w" style="font-size:190px">ENCONTRO</div><div class="an l" style="font-size:150px;margin-top:4px">NA DOCTORFIT</div>`,
   vem: `<div class="cx">VEM TREINAR COM A GENTE!</div>`,
 };
 (async () => {

@@ -74,8 +74,8 @@ for f in range(N):
         img = rgb_split(zoom_blur(img, s, fx, fy, blur, tx, ty), rgb)
         img = flash(img, 0.18 * treme if t < T_MERGULHO else 0)
         if t > T_IMPACTO - 0.12: img = flash(img, (t - (T_IMPACTO - 0.12)) / 0.12, (245, 255, 245))
-        # palavras das batidas
-        for k, (b, nome) in enumerate(zip(T_BATIDAS, ['pronto', 'pra', 'entrar'])):
+        # (palavras das batidas tiradas a pedido da cliente: só o zoom)
+        for k, (b, nome) in enumerate(zip([], [])):
             fim = T_BATIDAS[k + 1] if k + 1 < len(T_BATIDAS) else T_MERGULHO + 0.25
             if b <= t < fim:
                 pop = 1 + 0.35 * (1 - ease_out((t - b) / 0.15))
@@ -91,8 +91,6 @@ for f in range(N):
         if u > 0.25:
             v = u - 0.25; pop = 1 + 0.6 * (1 - ease_out(v / 0.25))
             img = cola(img, txt['bemvindo'], pop, min(1, v / 0.1), 0)
-        if u > 2.2:
-            v = u - 2.2; img = cola(img, txt['vem'], 1 + 0.3 * (1 - ease_out(v / 0.2)), min(1, v / 0.1), 330)
         if t > T_FIM - 0.6: img = flash(img, (t - (T_FIM - 0.6)) / 0.6, (12, 12, 12))
     out.stdin.write(np.ascontiguousarray(img).tobytes())
 out.stdin.close(); out.wait()
@@ -123,5 +121,5 @@ with wave.open('trabalho/som.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 0.9 * 32767).astype(np.int16).tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'trabalho/video_mudo.mp4', '-i', 'trabalho/som.wav',
                 '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-ac', '2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-                '-shortest', '-movflags', '+faststart', '../final/doctorfit_entrada_v1.mp4'], check=True)
+                '-shortest', '-movflags', '+faststart', '../final/doctorfit_entrada_v2.mp4'], check=True)
 print('ok')
