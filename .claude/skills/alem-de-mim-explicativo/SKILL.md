@@ -69,7 +69,8 @@ Uma ideia por cena. Nada de lista de itens numa sala só.
 
 - A marmita v1 deu tontura: 4 planos por cena (troca a cada ~1,2 s) com a câmera aberta varrendo a cozinha.
 - A usuária aprovou o movimento do vídeo da corrida (`alem_de_mim_5km`): "no momento certo, sincronização muito boa".
-- Use o mesmo: `giro` 1.0, `voo` true, `max_plano` 2.5 e **dois** planos por cena (`["geral","geral"]` ou `["medio","medio"]`), nunca 4.
+- Use o mesmo: `giro` 1.0, `voo` true, `max_plano` 2.5 e um plano a cada ~2,5 s (cena de 5 s: `["geral","geral"]`; de 6 a 7,5 s: três), nunca 4 trocas numa cena curta.
+  - A lista precisa ter `ceil(duração/2.5)` planos: o que faltar vira close no rosto e esconde o objeto.
 - `camera_suave` (motor) fica disponível se ela pedir câmera mais parada.
 
 ## Enquadramento (aprendido na marmita)

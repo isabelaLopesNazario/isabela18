@@ -523,6 +523,7 @@
    "camera": {
     "planos": [
      "geral",
+     "geral",
      "geral"
     ],
     "margem": 1.16
@@ -659,6 +660,8 @@
    ],
    "camera": {
     "planos": [
+     "medio",
+     "medio",
      "medio",
      "medio"
     ],
