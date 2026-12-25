@@ -163,6 +163,6 @@ texto atrás da pessoa). Anote cada entrega no histórico.
 
 - **Qualidade de imagem (padrão a partir de 24/12/2026):** nos roteiros da Além de Mim usar
   `"qualidade": "ultra", "liso": true, "material": "brinquedo", "sombra_suave": true, "sem_desfoque": false, "desfoque": 0.5, "acabamento": true`
-- Som (25/12/2026): a usuária achou os efeitos das transições altos demais ("vai dar susto nas pessoas"). Sempre usar `"volume_efeitos": 0.2` e `"musica_lufs": -24`. Para só refazer o som sem renderizar de novo: `python3 estudio3d/gerar.py curiosidades/<pasta> --so-audio`.
   e evitar o plano `"rosto"` (mostra os defeitos do modelo); usar `"medio"`. A usuária achou a qualidade anterior "horrível".
+- Som (25/12/2026): a usuária achou os efeitos das transições altos demais ("vai dar susto nas pessoas"). Sempre usar `"volume_efeitos": 0.2` e `"musica_lufs": -24`. Para só refazer o som sem renderizar de novo: `python3 estudio3d/gerar.py curiosidades/<pasta> --so-audio`.
 - **Mensagem:** não fazer piada que diminua quem vai à academia (ela não gostou de "3 fotos e zero séries"). Humor leve, que a pessoa se identifique sem ser julgada.
