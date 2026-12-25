@@ -121,5 +121,5 @@ with wave.open('trabalho/som.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 0.9 * 32767).astype(np.int16).tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'trabalho/video_mudo.mp4', '-i', 'trabalho/som.wav',
                 '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-ac', '2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-                '-shortest', '-movflags', '+faststart', '../final/doctorfit_entrada_v2.mp4'], check=True)
+                '-shortest', '-movflags', '+faststart', '../final/doctorfit_entrada_v3.mp4'], check=True)
 print('ok')
