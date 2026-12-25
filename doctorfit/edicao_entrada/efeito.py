@@ -6,8 +6,13 @@ import numpy as np, cv2
 
 W, H, FPS = 1080, 1920, 30
 FACHADA, DENTRO = 'bruto/entrada.mp4', '../edicao_cestas/bruto/20261223_142602.mp4'
-T_BATIDAS = [0.25, 0.85, 1.45]            # PRONTO / PRA / ENTRAR?
-T_MERGULHO, T_IMPACTO, T_FIM = 2.0, 3.0, 8.6
+import sys
+SAIDA = sys.argv[1] if len(sys.argv) > 1 else '../final/doctorfit_entrada_v3.mp4'
+if len(sys.argv) > 2:     # tempos no ritmo da música da cliente (92 bpm: batidas em 0,70 / 1,35 / 2,00 / 3,30)
+    T_BATIDAS = [0.70, 1.35, 2.00]; T_MERGULHO, T_IMPACTO, T_FIM = 2.2, 3.30, 7.6
+else:
+    T_BATIDAS = [0.25, 0.85, 1.45]
+    T_MERGULHO, T_IMPACTO, T_FIM = 2.0, 3.0, 8.6
 FOCO_LOGO, FOCO_PORTA = (0.47, 0.33), (0.46, 0.53)
 rng = np.random.default_rng(3)
 
@@ -121,5 +126,5 @@ with wave.open('trabalho/som.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 0.9 * 32767).astype(np.int16).tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'trabalho/video_mudo.mp4', '-i', 'trabalho/som.wav',
                 '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-ac', '2', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-                '-shortest', '-movflags', '+faststart', '../final/doctorfit_entrada_v3.mp4'], check=True)
+                '-shortest', '-movflags', '+faststart', SAIDA], check=True)
 print('ok')
