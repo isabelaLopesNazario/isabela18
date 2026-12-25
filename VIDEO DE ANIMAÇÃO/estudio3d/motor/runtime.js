@@ -20,6 +20,7 @@ const W = R.largura || 1080, H = R.altura || 1920;
 const ESTILO = R.estilo || "ph";          // ph (padrão da referência) | palito | bloco
 OPC.contorno = R.contorno !== false;
 const PALITO = ESTILO === "palito", PH = ESTILO === "ph", BRANCO = ESTILO === "branco", MUNDO = ESTILO === "mundo";
+const SUAVE = !!R.camera_suave;
 const VIVO = !!R.vivo, VOO = !!R.voo, VL = R.voo_lento || 1; // VL: transição mais lenta (multiplica a duração)
 // // cores vivas com céu azul / câmera que "voa" de uma cena para a outra (sem corte seco)
 const MAX_PLANO = Math.min(5, R.max_plano || 1.9);
@@ -444,12 +445,14 @@ function poseDoPlano(S, P, t, comSoco = true) {
   // movimento contínuo: aproxima, gira e sobe um pouco ao longo do plano + "soco" leve no corte
   let giro = -P.lado * (R.giro ?? 0.22) * (u - 0.5); // "giro" no roteiro: quanto a câmera dá a volta no plano (estilo câmera que nunca para: ~1.0)
   if (S.C.camera?.frontal) { ang = 0; giro *= 0.2; } // câmera de frente e centralizada (nada cortado nas bordas)
+  // "camera_suave": movimento leve (a usuária sentiu tontura com giro 1.0 + troca a cada 2 s): giro pequeno, sem "soco", aproximação lenta
+  if (SUAVE) giro *= 0.25;
   const EST = !!R.camera_estavel; // câmera estável: sem giro, sem "soco" no corte, sem subir; só uma aproximação bem lenta
   if (EST) giro = 0;
-  const dolly = R.camera_fixa ? 1.0 : EST ? 1.06 - 0.04 * u : VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
-  const soco = comSoco && !EST ? (1 - ease((t - P.t0) / 0.35)) * 0.05 : 0;
+  const dolly = R.camera_fixa ? 1.0 : SUAVE ? 1.07 - 0.06 * u : EST ? 1.06 - 0.04 * u : VIVO ? 1.1 - 0.16 * u : 1.07 - 0.1 * u;
+  const soco = comSoco && !EST && !SUAVE ? (1 - ease((t - P.t0) / 0.35)) * 0.05 : 0;
   const dd = dist * (dolly + soco);
-  return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (EST ? 0 : (u - 0.5) * dist * 0.04), alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };
+  return { pos: new THREE.Vector3(alvo.x + Math.sin(ang + giro) * dd, alt + (EST || SUAVE ? 0 : (u - 0.5) * dist * 0.04), alvo.z + Math.cos(ang + giro) * dd), alvo: new THREE.Vector3(alvo.x, alvo.y, alvo.z), fov };
 }
 // troca de plano dentro da cena: com "voo", a câmera desliza do plano anterior para o novo (sem pulo seco)
 const TROCA = 2.0;
@@ -506,7 +509,9 @@ function prepararCena(S, t) {
     const sai = prox && !prox.C.corte ? Math.min(1, Math.max(0, (t - (prox.C.t0 - 0.5 * VL)) / (0.5 * VL))) : 0;
     const chega = S.ci > 0 && !S.C.corte ? Math.min(1, Math.max(0, 1 - (t - S.C.t0) / (0.6 * VL))) : 0;
     const giro = sai > 0 ? dirDe(S.ci) * sai * sai : chega > 0 ? -dirDe(S.ci - 1) * chega * chega : 0;
-    if (giro) { S.cam.rotateY(giro * 0.18 / Math.sqrt(VL)); chicote = Math.abs(giro) * 0.12; }
+    // câmera suave: o giro rápido entre cenas só acontece onde o roteiro pede ("rapido": true na cena que chega); nas outras, só a mistura das cenas
+    const rapido = sai > 0 ? !!prox.C.rapido : chega > 0 ? !!S.C.rapido : false;
+    if (giro && (!SUAVE || rapido)) { S.cam.rotateY(giro * 0.18 / Math.sqrt(VL)); chicote = Math.abs(giro) * 0.12; }
   }
   return { P, chicote };
 }

@@ -65,11 +65,18 @@ Uma ideia por cena. Nada de lista de itens numa sala só.
 5. **Render completo** em segundo plano. Depois confira duração, loudness (cerca de −14 LUFS) e um quadro por cena.
 6. **Juiz** (`CLAUDE.md`) antes de entregar. Depois commit e push no branch de trabalho.
 
+## Câmera calma (a usuária pediu em 25/12/2026)
+
+A câmera mexida demais deu tontura nela ("não deveria mexer tanto, só uma mexida leve, suave; às vezes rápido, mas em poucos momentos").
+- No roteiro: `"camera_suave": true` e `"max_plano": 5.0`. Nunca `giro` 1.0 com `max_plano` 2 sem `camera_suave`.
+- Em cada cena, `camera.planos` com **um** plano só (`["geral"]` ou `["medio"]`): a câmera não fica trocando de ângulo.
+- Giro rápido entre cenas só em **duas** cenas por vídeo, com `"rapido": true` na cena que chega (ex.: o resultado do erro e o final). As outras trocas são só a mistura suave.
+
 ## Enquadramento (aprendido na marmita)
 
-- Em cena com objeto, use `"camera": {"planos": ["geral","geral","geral","geral"], "margem": 1.16}`.
-  - Liste um plano para cada trecho: o que não estiver na lista vira close no rosto e esconde o objeto.
-- Em cena só com a boneca segurando algo, use `["medio","medio","medio","medio"]`.
+- Em cena com objeto, use `"camera": {"planos": ["geral"], "margem": 1.16}`, com `max_plano` 5 (um plano por cena).
+  - Com `max_plano` menor, liste um plano para cada trecho: o que não estiver na lista vira close no rosto e esconde o objeto.
+- Em cena só com a boneca segurando algo, use `["medio"]`.
 - Posições na cozinha (`adm_cozinha`):
   - boneca em (−3.5, −6), `rot` 0.2;
   - bancada e objetos em x ≈ −0.9, z ≈ −6.4, `escala` 0.55 a 0.75;

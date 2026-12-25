@@ -24,7 +24,7 @@
  "voo": true,
  "camera_estavel": false,
  "giro": 1.0,
- "max_plano": 2.0,
+ "max_plano": 5.0,
  "medio": 9.5,
  "liso": true,
  "material": "brinquedo",
@@ -113,9 +113,6 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral",
-     "geral",
      "geral"
     ],
     "margem": 1.16
@@ -207,13 +204,11 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral",
-     "geral",
      "geral"
     ],
     "margem": 1.16
-   }
+   },
+   "rapido": true
   },
   {
    "fala": "Regra 1: guarde *primeiro,* no dia que o salário cai. Nem que seja *cinquenta reais.*",
@@ -294,9 +289,6 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral",
-     "geral",
      "geral"
     ],
     "margem": 1.16
@@ -372,9 +364,6 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral",
-     "geral",
      "geral"
     ],
     "margem": 1.16
@@ -454,9 +443,6 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral",
-     "geral",
      "geral"
     ],
     "margem": 1.16
@@ -532,9 +518,6 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral",
-     "geral",
      "geral"
     ],
     "margem": 1.16
@@ -614,9 +597,6 @@
    ],
    "camera": {
     "planos": [
-     "geral",
-     "geral",
-     "geral",
      "geral"
     ],
     "margem": 1.16
@@ -673,13 +653,12 @@
    ],
    "camera": {
     "planos": [
-     "medio",
-     "medio",
-     "medio",
      "medio"
     ],
     "margem": 1.5
-   }
+   },
+   "rapido": true
   }
- ]
+ ],
+ "camera_suave": true
 }
