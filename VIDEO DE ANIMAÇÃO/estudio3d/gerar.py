@@ -732,7 +732,16 @@ def escrever_projeto(R, cenas, legs, proj, D):
       try {{ await Promise.all([document.fonts.load('900 100px Poppins'), document.fonts.load('800 100px Poppins'), document.fonts.load('700 100px Poppins')]); }} catch (e) {{}}
       await import("./motor/runtime.js");
       window.__seek(0);
+      // API determinística: tudo depende só do tempo t (segundos)
+      window.DURATION = window.__ROTEIRO.duracao;
+      window.renderFrame = (t) => window.__seek(Math.min(Math.max(+t || 0, 0), window.DURATION));
       window.__pronto = true;
+      // ?assistir: toca no navegador com o som (sirva a pasta com: python3 -m http.server)
+      if (new URLSearchParams(location.search).has("assistir")) {{
+        const som = new Audio("./assets/som.m4a"); let t0 = null;
+        document.body.addEventListener("click", () => {{ som.currentTime = 0; som.play().catch(() => {{}}); t0 = performance.now(); }}, {{ once: true }});
+        (function laco() {{ if (t0 !== null) window.renderFrame(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(laco); }})();
+      }}
     </script>
   </body>
 </html>
@@ -832,6 +841,7 @@ def main():
     final = saida / R.get("nome_saida", "video.mp4")
     sh(["ffmpeg", "-v", "error", "-y"] + ent + ["-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{total:.3f}",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)])
+    sh(["ffmpeg", "-v", "error", "-y", "-i", str(final), "-vn", "-c:a", "copy", str(proj / "assets" / "som.m4a")])  # som para assistir o HTML no navegador
     print("pronto:", final, f"({total:.1f} s)")
 
 
