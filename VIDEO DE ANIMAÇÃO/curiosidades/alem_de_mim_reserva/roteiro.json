@@ -235,10 +235,10 @@
       "cabeca_oval": true
      },
      "pos": [
-      -3.5,
-      -5.5
+      -0.8,
+      -4.6
      ],
-     "rot": 0.2,
+     "rot": 0.25,
      "acoes": [
       {
        "em": "inicio",
@@ -263,9 +263,9 @@
     {
      "tipo": "adm_calendario",
      "pos": [
-      -0.9,
+      1.8,
       4.4,
-      -4.9
+      -4.8
      ],
      "escala": 0.9,
      "props": {

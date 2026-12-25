@@ -83,6 +83,7 @@ Uma ideia por cena. Nada de lista de itens numa sala só.
   - bancada e objetos em x ≈ −0.9, z ≈ −6.4, `escala` 0.55 a 0.75;
   - itens em cima da bancada em y ≈ 1.42.
 - Sala: boneca em (−1, −4), objeto em x ≈ 1.0. Parque e montanha: boneca em (0, 2.5), `rot` 0.
+- Quarto (`adm_quarto`): a cama ocupa x de −9.2 a −2.8 e z de −10.5 a −2.5. Boneca em (−0.8, −4.6), objeto em x ≈ 1.8. Nunca x < −2.5 no quarto: ela fica dentro da cama.
 - Objetos que flutuam acima da cabeça, como pratos ou ícones: y ≈ 7.6 no parque.
 
 ## Objetos prontos
