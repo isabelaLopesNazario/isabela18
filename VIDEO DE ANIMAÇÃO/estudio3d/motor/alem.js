@@ -325,4 +325,40 @@ registrarCenarios({
     g.userData.ceu = "#bfe2ff";
     return sombra(g);
   },
+  // cozinha clean em verde e branco: bancada com frutas e salada, geladeira, prateleira com potes e cartazes de alimentação
+  adm_cozinha: () => {
+    const g = new THREE.Group();
+    // piso de ladrilho branco e menta (xadrez)
+    for (let i = -11; i < 11; i++) for (let k = -8; k < 6; k++) caixa(g, 2, 0.2, 2, (i + k) % 2 ? "#ffffff" : "#d4f3e2", i * 2 + 1, -0.1, k * 2 - 2, 0.85);
+    caixa(g, 44, 12, 0.4, "#3fae78", 0, 6, -11); caixa(g, 0.4, 12, 34, "#6cc796", -21, 6, -5); caixa(g, 0.4, 12, 34, "#6cc796", 21, 6, -5);
+    // azulejo branco atrás da bancada
+    for (let i = 0; i < 14; i++) for (let j = 0; j < 3; j++) caixa(g, 1.0, 0.6, 0.08, "#ffffff", -12 + i * 1.08 + (j % 2) * 0.54, 3.75 + j * 0.66, -10.74, 0.3);
+    // bancada: armários verdes, tampo branco
+    caixa(g, 16, 3.0, 2.6, "#2f9a66", -4.5, 1.5, -9.6); caixa(g, 16.4, 0.3, 2.9, "#ffffff", -4.5, 3.15, -9.55, 0.3);
+    for (let i = 0; i < 5; i++) { caixa(g, 2.9, 2.5, 0.08, "#38b073", -10.6 + i * 3.05, 1.45, -8.28); caixa(g, 0.9, 0.12, 0.12, "#ffffff", -10.6 + i * 3.05, 2.4, -8.18, 0.2); }
+    // fruteira com frutas
+    cil(g, 1.0, 0.6, 0.45, "#ffffff", -9.5, 3.55, -9.4);
+    [["#ff4b3e", -9.8, -9.3], ["#ffb02e", -9.2, -9.5], ["#7ed957", -9.5, -9.0], ["#ff4b3e", -9.1, -9.0], ["#ffd23f", -9.9, -9.7]].forEach(([c, x, z]) => bola(g, 0.32, c, x, 3.95, z));
+    // tábua com legumes
+    caixa(g, 2.6, 0.12, 1.4, "#e2b07a", -5.5, 3.36, -9.4); bola(g, 0.35, "#ff6b3e", -6.2, 3.7, -9.4);
+    const cen = cil(g, 0.13, 0.04, 0.9, "#ff8a1f", -5.2, 3.5, -9.3); cen.rotation.z = Math.PI / 2;
+    for (let k = 0; k < 4; k++) bola(g, 0.22, "#3f9b3a", -4.6 + (k % 2) * 0.25, 3.6, -9.6 + Math.floor(k / 2) * 0.3);
+    // tigela de salada
+    cil(g, 0.9, 0.55, 0.5, "#ffffff", -1.5, 3.55, -9.4); for (let k = 0; k < 7; k++) bola(g, 0.26, ["#5ccf5a", "#3f9b3a", "#ff5a4e"][k % 3], -1.5 + Math.cos(k) * 0.45, 3.9, -9.4 + Math.sin(k) * 0.35);
+    // jarra de água com limão
+    const jar = cil(g, 0.45, 0.45, 1.3, VIDRO("#bfe9ff", 0.45), 1.6, 3.95, -9.5); cil(g, 0.4, 0.4, 0.9, VIDRO("#9fdcff", 0.5), 1.6, 3.75, -9.5); bola(g, 0.18, "#ffe14d", 1.6, 4.0, -9.5);
+    // geladeira branca
+    caixa(g, 4, 8, 3, "#f7fbff", 7.5, 4, -9.4, 0.3); caixa(g, 4.02, 0.08, 3.02, "#d5dde6", 7.5, 5.4, -9.4);
+    for (const y of [3.4, 6.6]) caixa(g, 0.15, 1.4, 0.2, "#c3ccd6", 5.85, y, -7.85, 0.2);
+    // prateleira com potes
+    caixa(g, 7, 0.2, 1.2, "#ffffff", -6, 8.2, -10.3); [["#ffb02e", -8.5], ["#7ed957", -7], ["#ff6b8a", -5.5], ["#f4e1c1", -4]].forEach(([c, x]) => { cil(g, 0.42, 0.42, 1.0, VIDRO("#ffffff", 0.5), x, 8.8, -10.3); cil(g, 0.38, 0.38, 0.6, c, x, 8.6, -10.3); cil(g, 0.45, 0.45, 0.15, "#2f9a66", x, 9.35, -10.3); });
+    // cartazes de informação (inclinados)
+    cartaz(g, { titulo: ["COMIDA DE", "VERDADE"], linhas: ["*mais verdura", "*mais fruta", "*água sempre", "*menos ultraprocessado"], bg: "#ffffff", destaque: "#2fb67a", w: 3.0, h: 3.8, x: 14, y: 6.4, z: -10.7, rot: -0.06 });
+    cartaz(g, { titulo: ["METADE DO", "PRATO"], linhas: ["é salada"], bg: "#fff59a", destaque: "#2f9a66", w: 2.0, h: 1.8, x: 17.3, y: 7.2, z: -10.7, rot: 0.08 });
+    // planta
+    cil(g, 0.7, 0.5, 1.2, "#ffffff", 11.5, 0.6, -9.6); for (let k = 0; k < 7; k++) { const f = bola(g, 0.55, k % 2 ? "#3f9b3a" : "#5ccf5a", 11.5 + Math.cos(k * 0.9) * 0.6, 1.8 + (k % 3) * 0.4, -9.6 + Math.sin(k * 0.9) * 0.5); f.scale.set(1, 1.5, 0.6); }
+    g.userData.luzChao = "#eef5ef";
+    g.userData.ceu = "#d4f3e2";
+    return sombra(g);
+  },
 });

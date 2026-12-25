@@ -16,8 +16,8 @@
  "vivo": true,
  "camera_estavel": true,
  "sem_desfoque": false,
- "titulo": "Além de Mim: 3 hábitos que mudaram meu ano",
- "nome_saida": "alem_de_mim_3habitos_3d.mp4",
+ "titulo": "Além de Mim: 4 hábitos que mudaram meu ano",
+ "nome_saida": "alem_de_mim_4habitos_3d.mp4",
  "musica_estilo": "animada",
  "musica_lufs": -24,
  "max_plano": 2.2,
@@ -35,10 +35,10 @@
  },
  "cenas": [
   {
-   "fala": "*Três hábitos* que mudaram o meu ano! E nenhum precisa de *motivação.*",
+   "fala": "*Quatro hábitos* que mudaram o meu ano! E nenhum precisa de *motivação.*",
    "cenario": "adm_mente",
    "titulo": {
-    "texto": "3 HÁBITOS",
+    "texto": "4 HÁBITOS",
     "sub": "que mudaram meu ano",
     "cor": "#ffffff",
     "em": "inicio",
@@ -225,11 +225,67 @@
    }
   },
   {
-   "fala": "Três: guardar *dez por cento* de tudo que eu ganho. Pouquinho, mas *todo mês!*",
-   "cenario": "adm_sala",
+   "fala": "Três: ter uma *alimentação saudável.* Metade do prato é *salada!*",
+   "cenario": "adm_cozinha",
    "transicao": "volta",
    "titulo": {
     "texto": "HÁBITO 3",
+    "sub": "alimentação saudável",
+    "cor": "#ffffff",
+    "em": "inicio"
+   },
+   "camera": {
+    "planos": [
+     "geral",
+     "medio"
+    ],
+    "margem": 1.6,
+    "frontal": true
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "salada",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fala": "Quatro: guardar *dez por cento* de tudo que eu ganho. Pouquinho, mas *todo mês!*",
+   "cenario": "adm_sala",
+   "transicao": "volta",
+   "titulo": {
+    "texto": "HÁBITO 4",
     "sub": "guardar 10% do que ganho",
     "cor": "#ffffff",
     "em": "inicio"
@@ -258,7 +314,7 @@
       -1.0,
       -4.0
      ],
-     "rot": 0.3,
+     "rot": -0.5,
      "acoes": [
       {
        "em": "inicio",
@@ -341,5 +397,6 @@
    }
   }
  ],
- "volume_efeitos": 0.2
+ "volume_efeitos": 0.2,
+ "medio": 8.5
 }
