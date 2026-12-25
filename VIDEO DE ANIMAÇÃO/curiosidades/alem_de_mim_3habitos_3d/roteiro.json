@@ -19,7 +19,7 @@
  "titulo": "Além de Mim: 3 hábitos que mudaram meu ano",
  "nome_saida": "alem_de_mim_3habitos_3d.mp4",
  "musica_estilo": "animada",
- "musica_lufs": -20,
+ "musica_lufs": -24,
  "max_plano": 2.2,
  "liso": true,
  "material": "brinquedo",
@@ -340,5 +340,6 @@
     "margem": 2.3
    }
   }
- ]
+ ],
+ "volume_efeitos": 0.2
 }

@@ -775,7 +775,9 @@ def main():
 
     # render da animação (sem áudio)
     print("renderizando a animação…")
-    subprocess.run(RENDER + [str(proj), "--saida", str(proj / "anim.mp4"), "--fps", "30"] + render_extra(R), check=True)
+    # --so-audio: reaproveita a animação já renderizada e só refaz o som (ex.: baixar o volume dos efeitos)
+    if not ("--so-audio" in args and (proj / "anim.mp4").exists()):
+        subprocess.run(RENDER + [str(proj), "--saida", str(proj / "anim.mp4"), "--fps", "30"] + render_extra(R), check=True)
 
     video = proj / "anim.mp4"
     if card:
