@@ -1,0 +1,672 @@
+{
+ "titulo": "Além de Mim: do miojo à marmita da semana",
+ "nome_saida": "alem_de_mim_marmita.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 1,
+  "topo": 1290,
+  "tamanho": 76,
+  "clean": true,
+  "cor_destaque": "#ffd21f",
+  "cor_texto_destaque": "#1d1405",
+  "caixa": "normal",
+  "destaque_texto": true,
+  "cor_contorno": "#111111"
+ },
+ "musica": true,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 1.0,
+ "max_plano": 2.0,
+ "medio": 9.5,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.25,
+  "minimo": 2.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "Se você quer comer melhor, é só *cortar tudo* de uma vez: nada de doce, nada de pão, nada de *refrigerante!*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "aponta"
+      },
+      {
+       "em": "doce",
+       "pose": "discursa"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "CORTA TUDO",
+     "em": "cortar",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#e53935"
+    },
+    {
+     "tipo": "onoma",
+     "texto": "ZERO!",
+     "em": "refrigerante",
+     "dur": 1.1,
+     "x": 770,
+     "y": 540
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Funciona... até *quinta-feira.* Aí você come meia pizza *sozinha* no sofá.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "vitoria"
+      },
+      {
+       "em": "Aí",
+       "pose": "segura"
+      },
+      {
+       "em": "sofá",
+       "pose": "triste"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "QUINTA-FEIRA",
+     "em": "quinta",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#e53935"
+    },
+    {
+     "tipo": "onoma",
+     "texto": "NHAC!",
+     "em": "pizza",
+     "dur": 1.1,
+     "x": 760,
+     "y": 560
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Então você troca *uma coisa por vez:* o refrigerante vira água com limão.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "refrigerante",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "UMA TROCA POR VEZ",
+     "em": "uma",
+     "dur": 1.8,
+     "y": 300
+    },
+    {
+     "tipo": "pilula",
+     "texto": "ÁGUA COM LIMÃO",
+     "em": "água",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#2f8f5b"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Só que às *oito da noite*, cansada, só tem *miojo* no armário.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0.5,
+      -6.0
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "cansado"
+      },
+      {
+       "em": "miojo",
+       "pose": "desespero"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "20H",
+     "em": "oito",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "onoma",
+     "texto": "SOCORRO!",
+     "em": "miojo",
+     "dur": 1.1,
+     "x": 740,
+     "y": 520
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Então no domingo você cozinha a semana *inteira* de uma vez. Isso é a *marmita da semana.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "esforco"
+      },
+      {
+       "em": "Isso",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "DOMINGO",
+     "em": "domingo",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "MARMITA DA SEMANA",
+     "em": "marmita",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Metade do pote é *salada*, um quarto é *proteína* e um quarto é *arroz ou batata.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "prato",
+      "mao": "D",
+      "escala": 0.45
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "1/2 SALADA",
+     "em": "salada",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "1/4 PROTEÍNA",
+     "em": "proteína",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#e53935"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "1/4 CARBOIDRATO",
+     "em": "arroz",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "PRATO EQUILIBRADO",
+     "em": "Metade",
+     "dur": 1.2,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Só que na terceira semana você *enjoa* de frango. Então troca o *tempero:* limão, páprica, alho.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "confuso"
+      },
+      {
+       "em": "Então",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "onoma",
+     "texto": "ECA!",
+     "em": "enjoa",
+     "dur": 1.1,
+     "x": 760,
+     "y": 540
+    },
+    {
+     "tipo": "pilula",
+     "texto": "LIMÃO · PÁPRICA · ALHO",
+     "em": "limão",
+     "dur": 2.0,
+     "y": 300,
+     "cor": "#2f8f5b"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "E se um dia sair pizza? *Tudo bem.* O que conta é o que você faz na *maioria* dos dias.",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "ombros"
+      },
+      {
+       "em": "Tudo",
+       "pose": "acena"
+      },
+      {
+       "em": "maioria",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "REGRA 80/20",
+     "em": "maioria",
+     "dur": 2.0,
+     "y": 300
+    },
+    {
+     "tipo": "pilula",
+     "texto": "TUDO BEM",
+     "em": "Tudo",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#1e88e5"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "*Parabéns!* Você aprendeu a comer bem *sem sofrer.* Salva e manda pra amiga que vive de *miojo!*",
+   "cenario": "adm_montanha",
+   "transicao": "clarao",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "Salva",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "velocidade",
+     "em": "inicio",
+     "dur": 1.2
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "SEM SOFRER",
+     "em": "sem",
+     "dur": 2.0,
+     "y": 300
+    },
+    {
+     "tipo": "pilula",
+     "texto": "SALVA E MANDA",
+     "em": "Salva",
+     "dur": 2.4,
+     "y": 300,
+     "cor": "#1e88e5"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  }
+ ]
+}
