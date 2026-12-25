@@ -1,6 +1,6 @@
 """Narração com voz neural grátis (Microsoft Edge, pt-BR) a partir do roteiro, já com o tempo de cada palavra.
 
-    python3 voz_edge.py <pasta-com-roteiro.json> [--voz pt-BR-FranciscaNeural] [--ritmo -5%]
+    python3 voz_edge.py <pasta-com-roteiro.json> [--voz pt-BR-FranciscaNeural] [--ritmo -5%] [--tom +6Hz]
 
 Gera <pasta>/narracao.mp3 e <pasta>/palavras.json e aponta o roteiro para eles ("narracao": {"arquivo", "palavras"}),
 então o gerar.py não precisa do Whisper. Precisa de internet (speech.platform.bing.com).
@@ -12,13 +12,13 @@ if Path("/root/.ccr/ca-bundle.crt").exists():  # ambiente com proxy: usa o certi
     certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
 import edge_tts
 
-ap = argparse.ArgumentParser(); ap.add_argument("pasta"); ap.add_argument("--voz", default="pt-BR-FranciscaNeural"); ap.add_argument("--ritmo", default="-5%")
+ap = argparse.ArgumentParser(); ap.add_argument("pasta"); ap.add_argument("--voz", default="pt-BR-FranciscaNeural"); ap.add_argument("--ritmo", default="-5%"); ap.add_argument("--tom", default="+0Hz")
 a = ap.parse_args()
 base = Path(a.pasta); R = json.loads((base / "roteiro.json").read_text())
 texto = " ".join(re.sub(r"\*", "", c["fala"]).strip() for c in R["cenas"] if c.get("fala"))
 
 async def main():
-    com = edge_tts.Communicate(texto, a.voz, rate=a.ritmo, boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
+    com = edge_tts.Communicate(texto, a.voz, rate=a.ritmo, pitch=a.tom, boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
     pal = []
     with open(base / "narracao.mp3", "wb") as f:
         async for ch in com.stream():

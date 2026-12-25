@@ -1,0 +1,344 @@
+{
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 4,
+  "topo": 1340,
+  "tamanho": 66,
+  "clean": true,
+  "cor_destaque": "#a9d8f5",
+  "caixa": "normal",
+  "cor_texto_destaque": "#14324f"
+ },
+ "musica": true,
+ "qualidade": "ultra",
+ "vivo": true,
+ "camera_estavel": true,
+ "sem_desfoque": false,
+ "titulo": "Além de Mim: 3 hábitos que mudaram meu ano",
+ "nome_saida": "alem_de_mim_3habitos_3d.mp4",
+ "musica_estilo": "animada",
+ "musica_lufs": -20,
+ "max_plano": 2.2,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.5,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.6,
+  "minimo": 3.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "*Três hábitos* que mudaram o meu ano! E nenhum precisa de *motivação.*",
+   "cenario": "adm_mente",
+   "titulo": {
+    "texto": "3 HÁBITOS",
+    "sub": "que mudaram meu ano",
+    "cor": "#ffffff",
+    "em": "inicio",
+    "fixo": true,
+    "ate": "nenhum"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.6,
+      1.5
+     ],
+     "rot": 0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "acena"
+      },
+      {
+       "em": "nenhum",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "geral"
+    ],
+    "margem": 2.3
+   }
+  },
+  {
+   "fala": "Um: acordar *no mesmo horário.* Todo santo dia, até no *sábado!*",
+   "cenario": "adm_quarto",
+   "transicao": "volta",
+   "titulo": {
+    "texto": "HÁBITO 1",
+    "sub": "acordar no mesmo horário",
+    "cor": "#ffffff",
+    "em": "inicio"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -5.5
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "alonga"
+      },
+      {
+       "em": "sábado",
+       "pose": "vitoria"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio"
+    ],
+    "margem": 2.4,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Dois: treinar *três vezes* por semana. Segunda, quarta e sexta, *sem negociar!*",
+   "cenario": "adm_academia",
+   "transicao": "volta",
+   "titulo": {
+    "texto": "HÁBITO 2",
+    "sub": "treinar 3x por semana",
+    "cor": "#ffffff",
+    "em": "inicio"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -2.5,
+      -8.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "rosca"
+      },
+      {
+       "em": "sem",
+       "pose": "esforco"
+      }
+     ],
+     "segura": [
+      {
+       "tipo": "halter",
+       "props": {
+        "cor": "#3fa0ff",
+        "larg": 0.75,
+        "raio": 0.18
+       },
+       "escala": 0.55,
+       "mao": "D"
+      },
+      {
+       "tipo": "halter",
+       "props": {
+        "cor": "#3fa0ff",
+        "larg": 0.75,
+        "raio": 0.18
+       },
+       "escala": 0.55,
+       "mao": "E"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio"
+    ],
+    "margem": 1.9,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Três: guardar *dez por cento* de tudo que eu ganho. Pouquinho, mas *todo mês!*",
+   "cenario": "adm_sala",
+   "transicao": "volta",
+   "titulo": {
+    "texto": "HÁBITO 3",
+    "sub": "guardar 10% do que ganho",
+    "cor": "#ffffff",
+    "em": "inicio"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "todo",
+       "pose": "comemora"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_celular",
+      "mao": "D",
+      "escala": 0.5
+     }
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio"
+    ],
+    "margem": 2.4,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "Pequeno, *todo dia.* É isso que muda tudo! Salva pra *lembrar!*",
+   "cenario": "adm_montanha",
+   "transicao": "clarao",
+   "titulo": {
+    "texto": "PEQUENO, TODO DIA",
+    "sub": "salva pra lembrar",
+    "cor": "#ffffff",
+    "em": "inicio"
+   },
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "vitoria"
+      },
+      {
+       "em": "Salva",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "medio"
+    ],
+    "margem": 2.3
+   }
+  }
+ ]
+}
