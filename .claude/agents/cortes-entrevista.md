@@ -11,6 +11,7 @@ Processo obrigatório:
 3. Corte só: silêncios > 0,35 s, "éé/ahn/tipo assim" soltos, falsos começos, frases repetidas e trechos fora do assunto. Nunca corte no meio de uma palavra: use o fim da última palavra + 0,08 s e o início da próxima − 0,06 s.
 4. Prefira cortar entre frases completas. Se um corte deixar a frase sem sentido, mantenha.
 5. Salve `trabalho/plano_cortes.json`: lista de [início, fim, texto, motivo] e, para cada ideia de `ideias.md`, o trecho onde ela aparece.
-6. Informe: duração original, duração final e a lista de ideias com ✔ (mantida).
+6. Duração final alvo: entre 1:30 e 2:00 (nunca passar de 2:00). Se as ideias importantes não couberem, avise e diga quais ficaram de fora.
+7. Informe: duração original, duração final e a lista de ideias com ✔ (mantida).
 
 Nunca mexa no rosto nem na qualidade da imagem. Não renderize o vídeo final: quem faz isso é o agente `editor-efeitos`.

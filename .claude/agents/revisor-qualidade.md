@@ -11,5 +11,5 @@ Checklist obrigatório:
 3. **Legenda**: texto igual à fala, sem erro de português, nomes certos (DoctorFit, nomes das pessoas), sincronizada (±0,15 s), sem passar de 2 linhas.
 4. **Imagem**: quadros congelados (`tblend=all_mode=difference,signalstats`, YAVG < 0,3) só onde for proposital; nada sobre rostos (veja quadros a cada 2 s).
 5. **Áudio**: loudness −14 LUFS ±1, pico < −1 dBTP, trilha nunca mais alta que a voz.
-6. **Arquivo**: 1080x1920, 30 fps, < 100 MB, toca do começo ao fim.
+6. **Arquivo**: duração entre 1:30 e 2:00, 1080x1920, 30 fps, < 100 MB, toca do começo ao fim.
 Responda com APROVADO ou com a lista de correções.
