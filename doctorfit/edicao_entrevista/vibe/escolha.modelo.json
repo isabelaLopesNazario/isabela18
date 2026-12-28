@@ -1,0 +1,21 @@
+{
+ "cor_marca": null,
+ "cortes": [
+  {
+   "titulo": "título curto do corte",
+   "legenda": "a legenda pra postar junto (sem hashtag)",
+   "nota": 0.0,
+   "porque": "por que funciona sozinho pra um estranho",
+   "hook_tipo": "fato surpreendente",
+   "linha_ini": "L0000",
+   "pular_ini": 0,
+   "linha_fim": "L0000",
+   "cortar_fim": 0,
+   "enrolacao": "L0000-L0000",
+   "enfase": [
+    "palavra",
+    "outra"
+   ]
+  }
+ ]
+}

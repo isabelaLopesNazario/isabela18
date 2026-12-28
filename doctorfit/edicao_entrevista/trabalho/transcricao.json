@@ -1,0 +1,5190 @@
+{
+ "duracao": 303.7388125,
+ "segmentos": [
+  {
+   "ini": 0.0,
+   "fim": 1.92,
+   "texto": "Olá, eu sou o professor Renan",
+   "palavras": [
+    {
+     "p": "Olá,",
+     "ini": 0.0,
+     "fim": 0.48,
+     "prob": 0.576
+    },
+    {
+     "p": "eu",
+     "ini": 0.68,
+     "fim": 0.78,
+     "prob": 0.966
+    },
+    {
+     "p": "sou",
+     "ini": 0.78,
+     "fim": 0.9,
+     "prob": 0.994
+    },
+    {
+     "p": "o",
+     "ini": 0.9,
+     "fim": 1.02,
+     "prob": 0.782
+    },
+    {
+     "p": "professor",
+     "ini": 1.02,
+     "fim": 1.24,
+     "prob": 0.5
+    },
+    {
+     "p": "Renan",
+     "ini": 1.24,
+     "fim": 1.92,
+     "prob": 0.983
+    }
+   ]
+  },
+  {
+   "ini": 1.92,
+   "fim": 4.86,
+   "texto": "e aqui hoje a gente está com uma convidada mais que especial",
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 1.92,
+     "fim": 2.22,
+     "prob": 0.546
+    },
+    {
+     "p": "aqui",
+     "ini": 2.22,
+     "fim": 2.38,
+     "prob": 0.573
+    },
+    {
+     "p": "hoje",
+     "ini": 2.38,
+     "fim": 2.56,
+     "prob": 0.832
+    },
+    {
+     "p": "a",
+     "ini": 2.56,
+     "fim": 2.66,
+     "prob": 0.802
+    },
+    {
+     "p": "gente",
+     "ini": 2.66,
+     "fim": 2.8,
+     "prob": 0.998
+    },
+    {
+     "p": "está",
+     "ini": 2.8,
+     "fim": 3.04,
+     "prob": 0.774
+    },
+    {
+     "p": "com",
+     "ini": 3.04,
+     "fim": 3.28,
+     "prob": 0.981
+    },
+    {
+     "p": "uma",
+     "ini": 3.28,
+     "fim": 3.52,
+     "prob": 0.994
+    },
+    {
+     "p": "convidada",
+     "ini": 3.52,
+     "fim": 3.9,
+     "prob": 0.99
+    },
+    {
+     "p": "mais",
+     "ini": 3.9,
+     "fim": 4.1,
+     "prob": 0.751
+    },
+    {
+     "p": "que",
+     "ini": 4.1,
+     "fim": 4.26,
+     "prob": 0.907
+    },
+    {
+     "p": "especial",
+     "ini": 4.26,
+     "fim": 4.86,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 4.86,
+   "fim": 9.02,
+   "texto": "Maria Catarina, que já está se destacando lá no período da noite",
+   "palavras": [
+    {
+     "p": "Maria",
+     "ini": 4.86,
+     "fim": 5.34,
+     "prob": 0.426
+    },
+    {
+     "p": "Catarina,",
+     "ini": 5.34,
+     "fim": 5.8,
+     "prob": 0.901
+    },
+    {
+     "p": "que",
+     "ini": 5.84,
+     "fim": 5.96,
+     "prob": 0.995
+    },
+    {
+     "p": "já",
+     "ini": 5.96,
+     "fim": 6.18,
+     "prob": 0.968
+    },
+    {
+     "p": "está",
+     "ini": 6.18,
+     "fim": 6.32,
+     "prob": 0.951
+    },
+    {
+     "p": "se",
+     "ini": 6.32,
+     "fim": 6.58,
+     "prob": 0.992
+    },
+    {
+     "p": "destacando",
+     "ini": 6.58,
+     "fim": 7.2,
+     "prob": 0.998
+    },
+    {
+     "p": "lá",
+     "ini": 7.2,
+     "fim": 7.54,
+     "prob": 0.568
+    },
+    {
+     "p": "no",
+     "ini": 7.54,
+     "fim": 7.96,
+     "prob": 0.949
+    },
+    {
+     "p": "período",
+     "ini": 7.96,
+     "fim": 8.2,
+     "prob": 0.986
+    },
+    {
+     "p": "da",
+     "ini": 8.2,
+     "fim": 8.44,
+     "prob": 0.994
+    },
+    {
+     "p": "noite",
+     "ini": 8.44,
+     "fim": 9.02,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 9.02,
+   "fim": 14.24,
+   "texto": "e hoje ela vai falar um pouquinho pra vocês o que melhorou na vida dela",
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 9.02,
+     "fim": 9.8,
+     "prob": 0.476
+    },
+    {
+     "p": "hoje",
+     "ini": 9.8,
+     "fim": 10.04,
+     "prob": 0.973
+    },
+    {
+     "p": "ela",
+     "ini": 10.04,
+     "fim": 10.24,
+     "prob": 0.973
+    },
+    {
+     "p": "vai",
+     "ini": 10.24,
+     "fim": 10.74,
+     "prob": 0.998
+    },
+    {
+     "p": "falar",
+     "ini": 10.74,
+     "fim": 11.14,
+     "prob": 0.991
+    },
+    {
+     "p": "um",
+     "ini": 11.14,
+     "fim": 11.32,
+     "prob": 0.994
+    },
+    {
+     "p": "pouquinho",
+     "ini": 11.32,
+     "fim": 11.54,
+     "prob": 0.99
+    },
+    {
+     "p": "pra",
+     "ini": 11.54,
+     "fim": 11.8,
+     "prob": 0.469
+    },
+    {
+     "p": "vocês",
+     "ini": 11.8,
+     "fim": 12.28,
+     "prob": 0.996
+    },
+    {
+     "p": "o",
+     "ini": 12.28,
+     "fim": 12.6,
+     "prob": 0.899
+    },
+    {
+     "p": "que",
+     "ini": 12.6,
+     "fim": 13.08,
+     "prob": 0.997
+    },
+    {
+     "p": "melhorou",
+     "ini": 13.08,
+     "fim": 13.62,
+     "prob": 0.996
+    },
+    {
+     "p": "na",
+     "ini": 13.62,
+     "fim": 13.82,
+     "prob": 0.986
+    },
+    {
+     "p": "vida",
+     "ini": 13.82,
+     "fim": 13.98,
+     "prob": 0.997
+    },
+    {
+     "p": "dela",
+     "ini": 13.98,
+     "fim": 14.24,
+     "prob": 0.989
+    }
+   ]
+  },
+  {
+   "ini": 14.24,
+   "fim": 16.14,
+   "texto": "desde que ela entrou na DoctorFit.",
+   "palavras": [
+    {
+     "p": "desde",
+     "ini": 14.24,
+     "fim": 14.48,
+     "prob": 0.795
+    },
+    {
+     "p": "que",
+     "ini": 14.48,
+     "fim": 14.62,
+     "prob": 0.992
+    },
+    {
+     "p": "ela",
+     "ini": 14.62,
+     "fim": 14.74,
+     "prob": 0.908
+    },
+    {
+     "p": "entrou",
+     "ini": 14.74,
+     "fim": 14.92,
+     "prob": 0.994
+    },
+    {
+     "p": "na",
+     "ini": 14.92,
+     "fim": 15.06,
+     "prob": 0.873
+    },
+    {
+     "p": "DoctorFit.",
+     "ini": 15.06,
+     "fim": 16.14,
+     "prob": 0.385
+    }
+   ]
+  },
+  {
+   "ini": 16.38,
+   "fim": 18.44,
+   "texto": "Oi pessoal, eu sou a Maria Catarina,",
+   "palavras": [
+    {
+     "p": "Oi",
+     "ini": 16.38,
+     "fim": 16.52,
+     "prob": 0.904
+    },
+    {
+     "p": "pessoal,",
+     "ini": 16.52,
+     "fim": 16.94,
+     "prob": 0.738
+    },
+    {
+     "p": "eu",
+     "ini": 17.06,
+     "fim": 17.24,
+     "prob": 0.987
+    },
+    {
+     "p": "sou",
+     "ini": 17.24,
+     "fim": 17.46,
+     "prob": 0.998
+    },
+    {
+     "p": "a",
+     "ini": 17.46,
+     "fim": 17.66,
+     "prob": 0.902
+    },
+    {
+     "p": "Maria",
+     "ini": 17.66,
+     "fim": 17.78,
+     "prob": 0.998
+    },
+    {
+     "p": "Catarina,",
+     "ini": 17.78,
+     "fim": 18.44,
+     "prob": 0.994
+    }
+   ]
+  },
+  {
+   "ini": 18.8,
+   "fim": 22.44,
+   "texto": "eu sou aluna aqui da Doctor Palhoça há mais ou menos um ano.",
+   "palavras": [
+    {
+     "p": "eu",
+     "ini": 18.8,
+     "fim": 18.8,
+     "prob": 0.939
+    },
+    {
+     "p": "sou",
+     "ini": 18.8,
+     "fim": 18.96,
+     "prob": 0.998
+    },
+    {
+     "p": "aluna",
+     "ini": 18.96,
+     "fim": 19.28,
+     "prob": 0.987
+    },
+    {
+     "p": "aqui",
+     "ini": 19.28,
+     "fim": 19.54,
+     "prob": 0.869
+    },
+    {
+     "p": "da",
+     "ini": 19.54,
+     "fim": 19.66,
+     "prob": 0.983
+    },
+    {
+     "p": "Doctor",
+     "ini": 19.66,
+     "fim": 20.18,
+     "prob": 0.908
+    },
+    {
+     "p": "Palhoça",
+     "ini": 20.18,
+     "fim": 20.76,
+     "prob": 0.458
+    },
+    {
+     "p": "há",
+     "ini": 20.76,
+     "fim": 21.04,
+     "prob": 0.946
+    },
+    {
+     "p": "mais",
+     "ini": 21.04,
+     "fim": 21.26,
+     "prob": 0.968
+    },
+    {
+     "p": "ou",
+     "ini": 21.26,
+     "fim": 21.4,
+     "prob": 0.998
+    },
+    {
+     "p": "menos",
+     "ini": 21.4,
+     "fim": 21.74,
+     "prob": 0.999
+    },
+    {
+     "p": "um",
+     "ini": 21.74,
+     "fim": 22.0,
+     "prob": 0.89
+    },
+    {
+     "p": "ano.",
+     "ini": 22.0,
+     "fim": 22.44,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 23.1,
+   "fim": 25.14,
+   "texto": "Eu trabalho com Trade Marketing,",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 23.1,
+     "fim": 23.52,
+     "prob": 0.943
+    },
+    {
+     "p": "trabalho",
+     "ini": 23.52,
+     "fim": 23.88,
+     "prob": 0.998
+    },
+    {
+     "p": "com",
+     "ini": 23.88,
+     "fim": 24.22,
+     "prob": 0.989
+    },
+    {
+     "p": "Trade",
+     "ini": 24.22,
+     "fim": 24.52,
+     "prob": 0.158
+    },
+    {
+     "p": "Marketing,",
+     "ini": 24.52,
+     "fim": 25.14,
+     "prob": 0.951
+    }
+   ]
+  },
+  {
+   "ini": 26.08,
+   "fim": 28.7,
+   "texto": "então eu passo muitas horas do meu dia sentada",
+   "palavras": [
+    {
+     "p": "então",
+     "ini": 26.08,
+     "fim": 26.08,
+     "prob": 0.965
+    },
+    {
+     "p": "eu",
+     "ini": 26.08,
+     "fim": 26.34,
+     "prob": 0.909
+    },
+    {
+     "p": "passo",
+     "ini": 26.34,
+     "fim": 26.66,
+     "prob": 0.982
+    },
+    {
+     "p": "muitas",
+     "ini": 26.66,
+     "fim": 27.1,
+     "prob": 0.988
+    },
+    {
+     "p": "horas",
+     "ini": 27.1,
+     "fim": 27.42,
+     "prob": 0.999
+    },
+    {
+     "p": "do",
+     "ini": 27.42,
+     "fim": 27.62,
+     "prob": 0.735
+    },
+    {
+     "p": "meu",
+     "ini": 27.62,
+     "fim": 27.76,
+     "prob": 0.992
+    },
+    {
+     "p": "dia",
+     "ini": 27.76,
+     "fim": 27.92,
+     "prob": 0.994
+    },
+    {
+     "p": "sentada",
+     "ini": 27.92,
+     "fim": 28.7,
+     "prob": 0.935
+    }
+   ]
+  },
+  {
+   "ini": 28.7,
+   "fim": 34.86,
+   "texto": "e eu estava atrás de um lugar onde eu tivesse um atendimento personalizado",
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 28.7,
+     "fim": 29.46,
+     "prob": 0.469
+    },
+    {
+     "p": "eu",
+     "ini": 29.46,
+     "fim": 29.98,
+     "prob": 0.922
+    },
+    {
+     "p": "estava",
+     "ini": 29.98,
+     "fim": 30.38,
+     "prob": 0.982
+    },
+    {
+     "p": "atrás",
+     "ini": 30.38,
+     "fim": 31.16,
+     "prob": 0.988
+    },
+    {
+     "p": "de",
+     "ini": 31.16,
+     "fim": 31.28,
+     "prob": 0.993
+    },
+    {
+     "p": "um",
+     "ini": 31.28,
+     "fim": 31.4,
+     "prob": 0.996
+    },
+    {
+     "p": "lugar",
+     "ini": 31.4,
+     "fim": 31.78,
+     "prob": 0.992
+    },
+    {
+     "p": "onde",
+     "ini": 31.78,
+     "fim": 32.3,
+     "prob": 0.964
+    },
+    {
+     "p": "eu",
+     "ini": 32.3,
+     "fim": 32.52,
+     "prob": 0.966
+    },
+    {
+     "p": "tivesse",
+     "ini": 32.52,
+     "fim": 32.9,
+     "prob": 0.995
+    },
+    {
+     "p": "um",
+     "ini": 32.9,
+     "fim": 33.18,
+     "prob": 0.974
+    },
+    {
+     "p": "atendimento",
+     "ini": 33.18,
+     "fim": 33.88,
+     "prob": 0.999
+    },
+    {
+     "p": "personalizado",
+     "ini": 33.88,
+     "fim": 34.86,
+     "prob": 0.993
+    }
+   ]
+  },
+  {
+   "ini": 34.86,
+   "fim": 40.94,
+   "texto": "pra me auxiliar na minha mobilidade e maior qualidade de vida aqui",
+   "palavras": [
+    {
+     "p": "pra",
+     "ini": 34.86,
+     "fim": 35.12,
+     "prob": 0.236
+    },
+    {
+     "p": "me",
+     "ini": 35.12,
+     "fim": 35.3,
+     "prob": 0.994
+    },
+    {
+     "p": "auxiliar",
+     "ini": 35.3,
+     "fim": 36.26,
+     "prob": 0.993
+    },
+    {
+     "p": "na",
+     "ini": 36.26,
+     "fim": 37.16,
+     "prob": 0.826
+    },
+    {
+     "p": "minha",
+     "ini": 37.16,
+     "fim": 37.42,
+     "prob": 0.999
+    },
+    {
+     "p": "mobilidade",
+     "ini": 37.42,
+     "fim": 38.36,
+     "prob": 0.999
+    },
+    {
+     "p": "e",
+     "ini": 38.36,
+     "fim": 38.66,
+     "prob": 0.646
+    },
+    {
+     "p": "maior",
+     "ini": 38.66,
+     "fim": 38.82,
+     "prob": 0.955
+    },
+    {
+     "p": "qualidade",
+     "ini": 38.82,
+     "fim": 39.34,
+     "prob": 0.992
+    },
+    {
+     "p": "de",
+     "ini": 39.34,
+     "fim": 39.72,
+     "prob": 0.996
+    },
+    {
+     "p": "vida",
+     "ini": 39.72,
+     "fim": 40.02,
+     "prob": 0.999
+    },
+    {
+     "p": "aqui",
+     "ini": 40.02,
+     "fim": 40.94,
+     "prob": 0.612
+    }
+   ]
+  },
+  {
+   "ini": 40.94,
+   "fim": 44.48,
+   "texto": "tendo em vista essa quantidade de horas aí que eu fico sentada.",
+   "palavras": [
+    {
+     "p": "tendo",
+     "ini": 40.94,
+     "fim": 41.34,
+     "prob": 0.677
+    },
+    {
+     "p": "em",
+     "ini": 41.34,
+     "fim": 41.44,
+     "prob": 0.996
+    },
+    {
+     "p": "vista",
+     "ini": 41.44,
+     "fim": 41.64,
+     "prob": 0.998
+    },
+    {
+     "p": "essa",
+     "ini": 41.64,
+     "fim": 41.94,
+     "prob": 0.967
+    },
+    {
+     "p": "quantidade",
+     "ini": 41.94,
+     "fim": 42.4,
+     "prob": 0.989
+    },
+    {
+     "p": "de",
+     "ini": 42.4,
+     "fim": 42.7,
+     "prob": 0.995
+    },
+    {
+     "p": "horas",
+     "ini": 42.7,
+     "fim": 43.04,
+     "prob": 0.999
+    },
+    {
+     "p": "aí",
+     "ini": 43.04,
+     "fim": 43.34,
+     "prob": 0.539
+    },
+    {
+     "p": "que",
+     "ini": 43.34,
+     "fim": 43.46,
+     "prob": 0.971
+    },
+    {
+     "p": "eu",
+     "ini": 43.46,
+     "fim": 43.62,
+     "prob": 0.99
+    },
+    {
+     "p": "fico",
+     "ini": 43.62,
+     "fim": 43.76,
+     "prob": 0.998
+    },
+    {
+     "p": "sentada.",
+     "ini": 43.76,
+     "fim": 44.48,
+     "prob": 0.99
+    }
+   ]
+  },
+  {
+   "ini": 44.76,
+   "fim": 46.9,
+   "texto": "Nesse quase um ano eu estou aqui na Doctor,",
+   "palavras": [
+    {
+     "p": "Nesse",
+     "ini": 44.76,
+     "fim": 44.92,
+     "prob": 0.945
+    },
+    {
+     "p": "quase",
+     "ini": 44.92,
+     "fim": 45.32,
+     "prob": 0.996
+    },
+    {
+     "p": "um",
+     "ini": 45.32,
+     "fim": 45.6,
+     "prob": 0.924
+    },
+    {
+     "p": "ano",
+     "ini": 45.6,
+     "fim": 45.84,
+     "prob": 0.998
+    },
+    {
+     "p": "eu",
+     "ini": 45.84,
+     "fim": 46.0,
+     "prob": 0.402
+    },
+    {
+     "p": "estou",
+     "ini": 46.0,
+     "fim": 46.06,
+     "prob": 0.497
+    },
+    {
+     "p": "aqui",
+     "ini": 46.06,
+     "fim": 46.3,
+     "prob": 0.979
+    },
+    {
+     "p": "na",
+     "ini": 46.3,
+     "fim": 46.46,
+     "prob": 0.995
+    },
+    {
+     "p": "Doctor,",
+     "ini": 46.46,
+     "fim": 46.9,
+     "prob": 0.063
+    }
+   ]
+  },
+  {
+   "ini": 47.18,
+   "fim": 50.06,
+   "texto": "eu tive bastante evolução na minha vida,",
+   "palavras": [
+    {
+     "p": "eu",
+     "ini": 47.18,
+     "fim": 47.38,
+     "prob": 0.975
+    },
+    {
+     "p": "tive",
+     "ini": 47.38,
+     "fim": 47.62,
+     "prob": 0.999
+    },
+    {
+     "p": "bastante",
+     "ini": 47.62,
+     "fim": 48.36,
+     "prob": 0.992
+    },
+    {
+     "p": "evolução",
+     "ini": 48.36,
+     "fim": 49.22,
+     "prob": 0.995
+    },
+    {
+     "p": "na",
+     "ini": 49.22,
+     "fim": 49.48,
+     "prob": 0.992
+    },
+    {
+     "p": "minha",
+     "ini": 49.48,
+     "fim": 49.72,
+     "prob": 1.0
+    },
+    {
+     "p": "vida,",
+     "ini": 49.72,
+     "fim": 50.06,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 50.38,
+   "fim": 53.3,
+   "texto": "foram mais ou menos 12 quilos perdidos,",
+   "palavras": [
+    {
+     "p": "foram",
+     "ini": 50.38,
+     "fim": 50.5,
+     "prob": 0.988
+    },
+    {
+     "p": "mais",
+     "ini": 50.5,
+     "fim": 50.78,
+     "prob": 0.966
+    },
+    {
+     "p": "ou",
+     "ini": 50.78,
+     "fim": 50.98,
+     "prob": 0.998
+    },
+    {
+     "p": "menos",
+     "ini": 50.98,
+     "fim": 51.52,
+     "prob": 0.999
+    },
+    {
+     "p": "12",
+     "ini": 51.52,
+     "fim": 51.92,
+     "prob": 0.939
+    },
+    {
+     "p": "quilos",
+     "ini": 51.92,
+     "fim": 52.26,
+     "prob": 0.82
+    },
+    {
+     "p": "perdidos,",
+     "ini": 52.26,
+     "fim": 53.3,
+     "prob": 0.996
+    }
+   ]
+  },
+  {
+   "ini": 53.8,
+   "fim": 57.62,
+   "texto": "muita qualidade de vida, que não tinha motivação pra treinar,",
+   "palavras": [
+    {
+     "p": "muita",
+     "ini": 53.8,
+     "fim": 53.88,
+     "prob": 0.995
+    },
+    {
+     "p": "qualidade",
+     "ini": 53.88,
+     "fim": 54.5,
+     "prob": 0.996
+    },
+    {
+     "p": "de",
+     "ini": 54.5,
+     "fim": 54.9,
+     "prob": 0.998
+    },
+    {
+     "p": "vida,",
+     "ini": 54.9,
+     "fim": 55.2,
+     "prob": 0.733
+    },
+    {
+     "p": "que",
+     "ini": 55.42,
+     "fim": 55.56,
+     "prob": 0.774
+    },
+    {
+     "p": "não",
+     "ini": 55.56,
+     "fim": 55.86,
+     "prob": 0.955
+    },
+    {
+     "p": "tinha",
+     "ini": 55.86,
+     "fim": 56.28,
+     "prob": 0.998
+    },
+    {
+     "p": "motivação",
+     "ini": 56.28,
+     "fim": 56.92,
+     "prob": 0.955
+    },
+    {
+     "p": "pra",
+     "ini": 56.92,
+     "fim": 57.16,
+     "prob": 0.59
+    },
+    {
+     "p": "treinar,",
+     "ini": 57.16,
+     "fim": 57.62,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 57.62,
+   "fim": 61.98,
+   "texto": "eu não gostava de vir treinar e hoje não, faz parte da minha rotina.",
+   "palavras": [
+    {
+     "p": "eu",
+     "ini": 57.62,
+     "fim": 57.7,
+     "prob": 0.186
+    },
+    {
+     "p": "não",
+     "ini": 57.7,
+     "fim": 57.9,
+     "prob": 0.991
+    },
+    {
+     "p": "gostava",
+     "ini": 57.9,
+     "fim": 58.6,
+     "prob": 0.998
+    },
+    {
+     "p": "de",
+     "ini": 58.6,
+     "fim": 58.74,
+     "prob": 0.996
+    },
+    {
+     "p": "vir",
+     "ini": 58.74,
+     "fim": 58.94,
+     "prob": 0.95
+    },
+    {
+     "p": "treinar",
+     "ini": 58.94,
+     "fim": 59.48,
+     "prob": 0.986
+    },
+    {
+     "p": "e",
+     "ini": 59.48,
+     "fim": 59.8,
+     "prob": 0.619
+    },
+    {
+     "p": "hoje",
+     "ini": 59.8,
+     "fim": 60.14,
+     "prob": 0.985
+    },
+    {
+     "p": "não,",
+     "ini": 60.14,
+     "fim": 60.42,
+     "prob": 0.891
+    },
+    {
+     "p": "faz",
+     "ini": 60.44,
+     "fim": 60.68,
+     "prob": 0.984
+    },
+    {
+     "p": "parte",
+     "ini": 60.68,
+     "fim": 61.08,
+     "prob": 0.999
+    },
+    {
+     "p": "da",
+     "ini": 61.08,
+     "fim": 61.28,
+     "prob": 0.986
+    },
+    {
+     "p": "minha",
+     "ini": 61.28,
+     "fim": 61.46,
+     "prob": 0.999
+    },
+    {
+     "p": "rotina.",
+     "ini": 61.46,
+     "fim": 61.98,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 62.12,
+   "fim": 66.4,
+   "texto": "Eu sei que três vezes na semana é um compromisso comigo mesma,",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 62.12,
+     "fim": 62.24,
+     "prob": 0.886
+    },
+    {
+     "p": "sei",
+     "ini": 62.24,
+     "fim": 62.56,
+     "prob": 0.999
+    },
+    {
+     "p": "que",
+     "ini": 62.56,
+     "fim": 63.44,
+     "prob": 0.997
+    },
+    {
+     "p": "três",
+     "ini": 63.44,
+     "fim": 63.66,
+     "prob": 0.645
+    },
+    {
+     "p": "vezes",
+     "ini": 63.66,
+     "fim": 63.92,
+     "prob": 0.992
+    },
+    {
+     "p": "na",
+     "ini": 63.92,
+     "fim": 64.16,
+     "prob": 0.927
+    },
+    {
+     "p": "semana",
+     "ini": 64.16,
+     "fim": 64.54,
+     "prob": 0.999
+    },
+    {
+     "p": "é",
+     "ini": 64.54,
+     "fim": 64.74,
+     "prob": 0.975
+    },
+    {
+     "p": "um",
+     "ini": 64.74,
+     "fim": 65.04,
+     "prob": 0.991
+    },
+    {
+     "p": "compromisso",
+     "ini": 65.04,
+     "fim": 65.52,
+     "prob": 0.996
+    },
+    {
+     "p": "comigo",
+     "ini": 65.52,
+     "fim": 65.94,
+     "prob": 0.975
+    },
+    {
+     "p": "mesma,",
+     "ini": 65.94,
+     "fim": 66.4,
+     "prob": 0.887
+    }
+   ]
+  },
+  {
+   "ini": 66.4,
+   "fim": 69.24,
+   "texto": "vim aqui treinar e dar o meu melhor,",
+   "palavras": [
+    {
+     "p": "vim",
+     "ini": 66.4,
+     "fim": 66.8,
+     "prob": 0.767
+    },
+    {
+     "p": "aqui",
+     "ini": 66.8,
+     "fim": 67.24,
+     "prob": 0.987
+    },
+    {
+     "p": "treinar",
+     "ini": 67.24,
+     "fim": 68.0,
+     "prob": 0.985
+    },
+    {
+     "p": "e",
+     "ini": 68.0,
+     "fim": 68.46,
+     "prob": 0.52
+    },
+    {
+     "p": "dar",
+     "ini": 68.46,
+     "fim": 68.56,
+     "prob": 0.975
+    },
+    {
+     "p": "o",
+     "ini": 68.56,
+     "fim": 68.66,
+     "prob": 0.984
+    },
+    {
+     "p": "meu",
+     "ini": 68.66,
+     "fim": 68.82,
+     "prob": 0.973
+    },
+    {
+     "p": "melhor,",
+     "ini": 68.82,
+     "fim": 69.24,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 69.34,
+   "fim": 71.72,
+   "texto": "porque eu consigo, dentro das minhas limitações,",
+   "palavras": [
+    {
+     "p": "porque",
+     "ini": 69.34,
+     "fim": 69.52,
+     "prob": 0.821
+    },
+    {
+     "p": "eu",
+     "ini": 69.52,
+     "fim": 69.88,
+     "prob": 0.968
+    },
+    {
+     "p": "consigo,",
+     "ini": 69.88,
+     "fim": 70.22,
+     "prob": 0.998
+    },
+    {
+     "p": "dentro",
+     "ini": 70.26,
+     "fim": 70.5,
+     "prob": 0.616
+    },
+    {
+     "p": "das",
+     "ini": 70.5,
+     "fim": 70.7,
+     "prob": 0.986
+    },
+    {
+     "p": "minhas",
+     "ini": 70.7,
+     "fim": 70.92,
+     "prob": 0.975
+    },
+    {
+     "p": "limitações,",
+     "ini": 70.92,
+     "fim": 71.72,
+     "prob": 1.0
+    }
+   ]
+  },
+  {
+   "ini": 71.96,
+   "fim": 73.74,
+   "texto": "coisas que eu mais gosto daqui da Doctor.",
+   "palavras": [
+    {
+     "p": "coisas",
+     "ini": 71.96,
+     "fim": 72.06,
+     "prob": 0.837
+    },
+    {
+     "p": "que",
+     "ini": 72.06,
+     "fim": 72.28,
+     "prob": 0.998
+    },
+    {
+     "p": "eu",
+     "ini": 72.28,
+     "fim": 72.42,
+     "prob": 0.963
+    },
+    {
+     "p": "mais",
+     "ini": 72.42,
+     "fim": 72.7,
+     "prob": 0.999
+    },
+    {
+     "p": "gosto",
+     "ini": 72.7,
+     "fim": 73.0,
+     "prob": 0.998
+    },
+    {
+     "p": "daqui",
+     "ini": 73.0,
+     "fim": 73.24,
+     "prob": 0.713
+    },
+    {
+     "p": "da",
+     "ini": 73.24,
+     "fim": 73.44,
+     "prob": 0.99
+    },
+    {
+     "p": "Doctor.",
+     "ini": 73.44,
+     "fim": 73.74,
+     "prob": 0.107
+    }
+   ]
+  },
+  {
+   "ini": 73.84,
+   "fim": 78.24,
+   "texto": "É a questão do atendimento personalizado e ter uma pessoa me acompanhando.",
+   "palavras": [
+    {
+     "p": "É",
+     "ini": 73.84,
+     "fim": 73.96,
+     "prob": 0.414
+    },
+    {
+     "p": "a",
+     "ini": 73.96,
+     "fim": 74.04,
+     "prob": 0.638
+    },
+    {
+     "p": "questão",
+     "ini": 74.04,
+     "fim": 74.46,
+     "prob": 0.999
+    },
+    {
+     "p": "do",
+     "ini": 74.46,
+     "fim": 74.86,
+     "prob": 0.996
+    },
+    {
+     "p": "atendimento",
+     "ini": 74.86,
+     "fim": 75.6,
+     "prob": 0.998
+    },
+    {
+     "p": "personalizado",
+     "ini": 75.6,
+     "fim": 76.42,
+     "prob": 0.799
+    },
+    {
+     "p": "e",
+     "ini": 76.42,
+     "fim": 76.56,
+     "prob": 0.928
+    },
+    {
+     "p": "ter",
+     "ini": 76.56,
+     "fim": 76.74,
+     "prob": 0.938
+    },
+    {
+     "p": "uma",
+     "ini": 76.74,
+     "fim": 77.0,
+     "prob": 0.997
+    },
+    {
+     "p": "pessoa",
+     "ini": 77.0,
+     "fim": 77.24,
+     "prob": 0.999
+    },
+    {
+     "p": "me",
+     "ini": 77.24,
+     "fim": 77.64,
+     "prob": 0.998
+    },
+    {
+     "p": "acompanhando.",
+     "ini": 77.64,
+     "fim": 78.24,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 78.48,
+   "fim": 80.76,
+   "texto": "Maria, e qual foi a primeira mudança que tu sentiu fora da Doctor?",
+   "palavras": [
+    {
+     "p": "Maria,",
+     "ini": 78.48,
+     "fim": 78.58,
+     "prob": 0.549
+    },
+    {
+     "p": "e",
+     "ini": 78.66,
+     "fim": 78.72,
+     "prob": 0.622
+    },
+    {
+     "p": "qual",
+     "ini": 78.72,
+     "fim": 78.84,
+     "prob": 0.981
+    },
+    {
+     "p": "foi",
+     "ini": 78.84,
+     "fim": 78.98,
+     "prob": 0.994
+    },
+    {
+     "p": "a",
+     "ini": 78.98,
+     "fim": 79.08,
+     "prob": 0.966
+    },
+    {
+     "p": "primeira",
+     "ini": 79.08,
+     "fim": 79.26,
+     "prob": 0.995
+    },
+    {
+     "p": "mudança",
+     "ini": 79.26,
+     "fim": 79.52,
+     "prob": 0.997
+    },
+    {
+     "p": "que",
+     "ini": 79.52,
+     "fim": 79.62,
+     "prob": 0.998
+    },
+    {
+     "p": "tu",
+     "ini": 79.62,
+     "fim": 79.78,
+     "prob": 0.53
+    },
+    {
+     "p": "sentiu",
+     "ini": 79.78,
+     "fim": 80.12,
+     "prob": 0.974
+    },
+    {
+     "p": "fora",
+     "ini": 80.12,
+     "fim": 80.36,
+     "prob": 0.994
+    },
+    {
+     "p": "da",
+     "ini": 80.36,
+     "fim": 80.56,
+     "prob": 0.563
+    },
+    {
+     "p": "Doctor?",
+     "ini": 80.56,
+     "fim": 80.76,
+     "prob": 0.907
+    }
+   ]
+  },
+  {
+   "ini": 81.14,
+   "fim": 83.38,
+   "texto": "Uma das primeiras mudanças que eu senti?",
+   "palavras": [
+    {
+     "p": "Uma",
+     "ini": 81.14,
+     "fim": 81.3,
+     "prob": 0.837
+    },
+    {
+     "p": "das",
+     "ini": 81.3,
+     "fim": 81.44,
+     "prob": 0.998
+    },
+    {
+     "p": "primeiras",
+     "ini": 81.44,
+     "fim": 81.88,
+     "prob": 0.994
+    },
+    {
+     "p": "mudanças",
+     "ini": 81.88,
+     "fim": 82.6,
+     "prob": 0.998
+    },
+    {
+     "p": "que",
+     "ini": 82.6,
+     "fim": 82.74,
+     "prob": 0.994
+    },
+    {
+     "p": "eu",
+     "ini": 82.74,
+     "fim": 82.96,
+     "prob": 0.988
+    },
+    {
+     "p": "senti?",
+     "ini": 82.96,
+     "fim": 83.38,
+     "prob": 0.996
+    }
+   ]
+  },
+  {
+   "ini": 83.96000000000001,
+   "fim": 84.44,
+   "texto": "Comprometimento.",
+   "palavras": [
+    {
+     "p": "Comprometimento.",
+     "ini": 83.96,
+     "fim": 84.44,
+     "prob": 0.924
+    }
+   ]
+  },
+  {
+   "ini": 84.64,
+   "fim": 86.7,
+   "texto": "Antes eu não era uma pessoa comprometida,",
+   "palavras": [
+    {
+     "p": "Antes",
+     "ini": 84.64,
+     "fim": 84.8,
+     "prob": 0.987
+    },
+    {
+     "p": "eu",
+     "ini": 84.8,
+     "fim": 84.98,
+     "prob": 0.915
+    },
+    {
+     "p": "não",
+     "ini": 84.98,
+     "fim": 85.22,
+     "prob": 0.996
+    },
+    {
+     "p": "era",
+     "ini": 85.22,
+     "fim": 85.36,
+     "prob": 0.997
+    },
+    {
+     "p": "uma",
+     "ini": 85.36,
+     "fim": 85.58,
+     "prob": 0.995
+    },
+    {
+     "p": "pessoa",
+     "ini": 85.58,
+     "fim": 85.78,
+     "prob": 0.999
+    },
+    {
+     "p": "comprometida,",
+     "ini": 85.78,
+     "fim": 86.7,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 87.62,
+   "fim": 92.16,
+   "texto": "eu sabia que eu tinha que treinar, mas eu não dava importância.",
+   "palavras": [
+    {
+     "p": "eu",
+     "ini": 87.62,
+     "fim": 87.84,
+     "prob": 0.291
+    },
+    {
+     "p": "sabia",
+     "ini": 87.84,
+     "fim": 88.16,
+     "prob": 0.975
+    },
+    {
+     "p": "que",
+     "ini": 88.16,
+     "fim": 88.34,
+     "prob": 0.996
+    },
+    {
+     "p": "eu",
+     "ini": 88.34,
+     "fim": 88.46,
+     "prob": 0.771
+    },
+    {
+     "p": "tinha",
+     "ini": 88.46,
+     "fim": 88.56,
+     "prob": 0.985
+    },
+    {
+     "p": "que",
+     "ini": 88.56,
+     "fim": 88.68,
+     "prob": 0.988
+    },
+    {
+     "p": "treinar,",
+     "ini": 88.68,
+     "fim": 89.16,
+     "prob": 0.996
+    },
+    {
+     "p": "mas",
+     "ini": 89.42,
+     "fim": 89.5,
+     "prob": 0.995
+    },
+    {
+     "p": "eu",
+     "ini": 89.5,
+     "fim": 89.7,
+     "prob": 0.609
+    },
+    {
+     "p": "não",
+     "ini": 89.7,
+     "fim": 90.48,
+     "prob": 0.988
+    },
+    {
+     "p": "dava",
+     "ini": 90.48,
+     "fim": 90.76,
+     "prob": 0.85
+    },
+    {
+     "p": "importância.",
+     "ini": 90.76,
+     "fim": 92.16,
+     "prob": 0.993
+    }
+   ]
+  },
+  {
+   "ini": 92.72,
+   "fim": 96.98,
+   "texto": "Então, pra mim, o primeiro sentimento,",
+   "palavras": [
+    {
+     "p": "Então,",
+     "ini": 92.72,
+     "fim": 92.72,
+     "prob": 0.916
+    },
+    {
+     "p": "pra",
+     "ini": 92.94,
+     "fim": 93.12,
+     "prob": 0.383
+    },
+    {
+     "p": "mim,",
+     "ini": 93.12,
+     "fim": 93.46,
+     "prob": 0.998
+    },
+    {
+     "p": "o",
+     "ini": 95.64,
+     "fim": 95.72,
+     "prob": 0.981
+    },
+    {
+     "p": "primeiro",
+     "ini": 95.72,
+     "fim": 96.06,
+     "prob": 0.997
+    },
+    {
+     "p": "sentimento,",
+     "ini": 96.06,
+     "fim": 96.98,
+     "prob": 0.744
+    }
+   ]
+  },
+  {
+   "ini": 97.22,
+   "fim": 101.52,
+   "texto": "a primeira coisa que eu senti treinando aqui foi essa questão do comprometimento.",
+   "palavras": [
+    {
+     "p": "a",
+     "ini": 97.22,
+     "fim": 97.32,
+     "prob": 0.798
+    },
+    {
+     "p": "primeira",
+     "ini": 97.32,
+     "fim": 97.6,
+     "prob": 0.996
+    },
+    {
+     "p": "coisa",
+     "ini": 97.6,
+     "fim": 97.92,
+     "prob": 0.998
+    },
+    {
+     "p": "que",
+     "ini": 97.92,
+     "fim": 98.16,
+     "prob": 0.994
+    },
+    {
+     "p": "eu",
+     "ini": 98.16,
+     "fim": 98.34,
+     "prob": 0.967
+    },
+    {
+     "p": "senti",
+     "ini": 98.34,
+     "fim": 98.7,
+     "prob": 0.996
+    },
+    {
+     "p": "treinando",
+     "ini": 98.7,
+     "fim": 99.1,
+     "prob": 0.986
+    },
+    {
+     "p": "aqui",
+     "ini": 99.1,
+     "fim": 99.34,
+     "prob": 0.952
+    },
+    {
+     "p": "foi",
+     "ini": 99.34,
+     "fim": 99.6,
+     "prob": 0.802
+    },
+    {
+     "p": "essa",
+     "ini": 99.6,
+     "fim": 99.78,
+     "prob": 0.97
+    },
+    {
+     "p": "questão",
+     "ini": 99.78,
+     "fim": 100.04,
+     "prob": 0.998
+    },
+    {
+     "p": "do",
+     "ini": 100.04,
+     "fim": 100.36,
+     "prob": 0.951
+    },
+    {
+     "p": "comprometimento.",
+     "ini": 100.36,
+     "fim": 101.52,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 101.98,
+   "fim": 106.42,
+   "texto": "Realmente, três vezes na semana eu tô aqui, eu tô treinando,",
+   "palavras": [
+    {
+     "p": "Realmente,",
+     "ini": 101.98,
+     "fim": 102.58,
+     "prob": 0.984
+    },
+    {
+     "p": "três",
+     "ini": 103.1,
+     "fim": 103.2,
+     "prob": 0.825
+    },
+    {
+     "p": "vezes",
+     "ini": 103.2,
+     "fim": 103.4,
+     "prob": 0.993
+    },
+    {
+     "p": "na",
+     "ini": 103.4,
+     "fim": 103.64,
+     "prob": 0.962
+    },
+    {
+     "p": "semana",
+     "ini": 103.64,
+     "fim": 104.12,
+     "prob": 1.0
+    },
+    {
+     "p": "eu",
+     "ini": 104.12,
+     "fim": 104.42,
+     "prob": 0.834
+    },
+    {
+     "p": "tô",
+     "ini": 104.42,
+     "fim": 104.58,
+     "prob": 0.766
+    },
+    {
+     "p": "aqui,",
+     "ini": 104.58,
+     "fim": 105.0,
+     "prob": 0.999
+    },
+    {
+     "p": "eu",
+     "ini": 105.12,
+     "fim": 105.24,
+     "prob": 0.88
+    },
+    {
+     "p": "tô",
+     "ini": 105.24,
+     "fim": 105.44,
+     "prob": 0.991
+    },
+    {
+     "p": "treinando,",
+     "ini": 105.44,
+     "fim": 106.42,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 106.8,
+   "fim": 111.98,
+   "texto": "então isso me ajudou a ter esse comprometimento comigo mesma,",
+   "palavras": [
+    {
+     "p": "então",
+     "ini": 106.8,
+     "fim": 107.16,
+     "prob": 0.935
+    },
+    {
+     "p": "isso",
+     "ini": 107.16,
+     "fim": 107.42,
+     "prob": 0.801
+    },
+    {
+     "p": "me",
+     "ini": 107.42,
+     "fim": 107.72,
+     "prob": 0.998
+    },
+    {
+     "p": "ajudou",
+     "ini": 107.72,
+     "fim": 108.58,
+     "prob": 0.999
+    },
+    {
+     "p": "a",
+     "ini": 108.58,
+     "fim": 108.92,
+     "prob": 0.988
+    },
+    {
+     "p": "ter",
+     "ini": 108.92,
+     "fim": 109.66,
+     "prob": 0.995
+    },
+    {
+     "p": "esse",
+     "ini": 109.66,
+     "fim": 110.26,
+     "prob": 0.975
+    },
+    {
+     "p": "comprometimento",
+     "ini": 110.26,
+     "fim": 110.94,
+     "prob": 0.999
+    },
+    {
+     "p": "comigo",
+     "ini": 110.94,
+     "fim": 111.42,
+     "prob": 0.995
+    },
+    {
+     "p": "mesma,",
+     "ini": 111.42,
+     "fim": 111.98,
+     "prob": 0.832
+    }
+   ]
+  },
+  {
+   "ini": 112.56,
+   "fim": 117.3,
+   "texto": "que juntando com a parte de acompanhamento nutricional e tudo mais,",
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 112.56,
+     "fim": 112.82,
+     "prob": 0.965
+    },
+    {
+     "p": "juntando",
+     "ini": 112.82,
+     "fim": 113.42,
+     "prob": 0.961
+    },
+    {
+     "p": "com",
+     "ini": 113.42,
+     "fim": 113.72,
+     "prob": 0.988
+    },
+    {
+     "p": "a",
+     "ini": 113.72,
+     "fim": 113.86,
+     "prob": 0.86
+    },
+    {
+     "p": "parte",
+     "ini": 113.86,
+     "fim": 114.26,
+     "prob": 0.998
+    },
+    {
+     "p": "de",
+     "ini": 114.26,
+     "fim": 114.9,
+     "prob": 0.981
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 114.9,
+     "fim": 115.52,
+     "prob": 0.997
+    },
+    {
+     "p": "nutricional",
+     "ini": 115.52,
+     "fim": 116.46,
+     "prob": 0.991
+    },
+    {
+     "p": "e",
+     "ini": 116.46,
+     "fim": 116.66,
+     "prob": 0.943
+    },
+    {
+     "p": "tudo",
+     "ini": 116.66,
+     "fim": 116.9,
+     "prob": 0.997
+    },
+    {
+     "p": "mais,",
+     "ini": 116.9,
+     "fim": 117.3,
+     "prob": 0.839
+    }
+   ]
+  },
+  {
+   "ini": 117.3,
+   "fim": 121.28,
+   "texto": "resultou aí nos quilos perdidos que eu tive ao longo desse ano.",
+   "palavras": [
+    {
+     "p": "resultou",
+     "ini": 117.3,
+     "fim": 117.98,
+     "prob": 0.513
+    },
+    {
+     "p": "aí",
+     "ini": 117.98,
+     "fim": 118.16,
+     "prob": 0.688
+    },
+    {
+     "p": "nos",
+     "ini": 118.16,
+     "fim": 118.4,
+     "prob": 0.955
+    },
+    {
+     "p": "quilos",
+     "ini": 118.4,
+     "fim": 118.68,
+     "prob": 0.977
+    },
+    {
+     "p": "perdidos",
+     "ini": 118.68,
+     "fim": 119.26,
+     "prob": 0.997
+    },
+    {
+     "p": "que",
+     "ini": 119.26,
+     "fim": 119.4,
+     "prob": 0.99
+    },
+    {
+     "p": "eu",
+     "ini": 119.4,
+     "fim": 119.66,
+     "prob": 0.991
+    },
+    {
+     "p": "tive",
+     "ini": 119.66,
+     "fim": 119.9,
+     "prob": 0.997
+    },
+    {
+     "p": "ao",
+     "ini": 119.9,
+     "fim": 120.1,
+     "prob": 0.906
+    },
+    {
+     "p": "longo",
+     "ini": 120.1,
+     "fim": 120.3,
+     "prob": 0.999
+    },
+    {
+     "p": "desse",
+     "ini": 120.3,
+     "fim": 120.68,
+     "prob": 0.963
+    },
+    {
+     "p": "ano.",
+     "ini": 120.68,
+     "fim": 121.28,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 125.12,
+   "fim": 129.82,
+   "texto": "Além do comprometimento com relação comigo mesma aqui,",
+   "palavras": [
+    {
+     "p": "Além",
+     "ini": 125.12,
+     "fim": 125.42,
+     "prob": 0.338
+    },
+    {
+     "p": "do",
+     "ini": 125.42,
+     "fim": 125.72,
+     "prob": 0.991
+    },
+    {
+     "p": "comprometimento",
+     "ini": 125.72,
+     "fim": 126.62,
+     "prob": 0.992
+    },
+    {
+     "p": "com",
+     "ini": 126.62,
+     "fim": 127.44,
+     "prob": 0.372
+    },
+    {
+     "p": "relação",
+     "ini": 127.44,
+     "fim": 128.44,
+     "prob": 0.996
+    },
+    {
+     "p": "comigo",
+     "ini": 128.44,
+     "fim": 128.92,
+     "prob": 0.978
+    },
+    {
+     "p": "mesma",
+     "ini": 128.92,
+     "fim": 129.46,
+     "prob": 0.903
+    },
+    {
+     "p": "aqui,",
+     "ini": 129.46,
+     "fim": 129.82,
+     "prob": 0.569
+    }
+   ]
+  },
+  {
+   "ini": 129.98,
+   "fim": 131.36,
+   "texto": "de treinos e tudo mais,",
+   "palavras": [
+    {
+     "p": "de",
+     "ini": 129.98,
+     "fim": 130.12,
+     "prob": 0.983
+    },
+    {
+     "p": "treinos",
+     "ini": 130.12,
+     "fim": 130.44,
+     "prob": 0.956
+    },
+    {
+     "p": "e",
+     "ini": 130.44,
+     "fim": 130.64,
+     "prob": 0.976
+    },
+    {
+     "p": "tudo",
+     "ini": 130.64,
+     "fim": 130.86,
+     "prob": 0.998
+    },
+    {
+     "p": "mais,",
+     "ini": 130.86,
+     "fim": 131.36,
+     "prob": 0.963
+    }
+   ]
+  },
+  {
+   "ini": 132.04,
+   "fim": 136.08,
+   "texto": "um outro ponto que foi muito importante pra mim aqui que a Doctor trouxe",
+   "palavras": [
+    {
+     "p": "um",
+     "ini": 132.04,
+     "fim": 132.24,
+     "prob": 0.928
+    },
+    {
+     "p": "outro",
+     "ini": 132.24,
+     "fim": 132.54,
+     "prob": 0.997
+    },
+    {
+     "p": "ponto",
+     "ini": 132.54,
+     "fim": 132.9,
+     "prob": 0.998
+    },
+    {
+     "p": "que",
+     "ini": 132.9,
+     "fim": 133.22,
+     "prob": 0.974
+    },
+    {
+     "p": "foi",
+     "ini": 133.22,
+     "fim": 133.44,
+     "prob": 0.999
+    },
+    {
+     "p": "muito",
+     "ini": 133.44,
+     "fim": 133.78,
+     "prob": 0.998
+    },
+    {
+     "p": "importante",
+     "ini": 133.78,
+     "fim": 134.26,
+     "prob": 0.999
+    },
+    {
+     "p": "pra",
+     "ini": 134.26,
+     "fim": 134.52,
+     "prob": 0.515
+    },
+    {
+     "p": "mim",
+     "ini": 134.52,
+     "fim": 134.68,
+     "prob": 0.994
+    },
+    {
+     "p": "aqui",
+     "ini": 134.68,
+     "fim": 134.94,
+     "prob": 0.801
+    },
+    {
+     "p": "que",
+     "ini": 134.94,
+     "fim": 135.04,
+     "prob": 0.801
+    },
+    {
+     "p": "a",
+     "ini": 135.04,
+     "fim": 135.18,
+     "prob": 0.994
+    },
+    {
+     "p": "Doctor",
+     "ini": 135.18,
+     "fim": 135.5,
+     "prob": 0.051
+    },
+    {
+     "p": "trouxe",
+     "ini": 135.5,
+     "fim": 136.08,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 136.08,
+   "fim": 138.3,
+   "texto": "foi a questão da saúde mental.",
+   "palavras": [
+    {
+     "p": "foi",
+     "ini": 136.08,
+     "fim": 136.52,
+     "prob": 0.878
+    },
+    {
+     "p": "a",
+     "ini": 136.52,
+     "fim": 136.7,
+     "prob": 0.993
+    },
+    {
+     "p": "questão",
+     "ini": 136.7,
+     "fim": 137.1,
+     "prob": 0.999
+    },
+    {
+     "p": "da",
+     "ini": 137.1,
+     "fim": 137.48,
+     "prob": 0.997
+    },
+    {
+     "p": "saúde",
+     "ini": 137.48,
+     "fim": 137.78,
+     "prob": 0.995
+    },
+    {
+     "p": "mental.",
+     "ini": 137.78,
+     "fim": 138.3,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 140.1,
+   "fim": 145.02,
+   "texto": "Eu tenho esse comprometimento comigo de estar aqui",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 140.1,
+     "fim": 140.2,
+     "prob": 0.968
+    },
+    {
+     "p": "tenho",
+     "ini": 140.2,
+     "fim": 140.66,
+     "prob": 0.999
+    },
+    {
+     "p": "esse",
+     "ini": 140.66,
+     "fim": 141.56,
+     "prob": 0.986
+    },
+    {
+     "p": "comprometimento",
+     "ini": 141.56,
+     "fim": 142.42,
+     "prob": 0.996
+    },
+    {
+     "p": "comigo",
+     "ini": 142.42,
+     "fim": 143.06,
+     "prob": 0.985
+    },
+    {
+     "p": "de",
+     "ini": 143.06,
+     "fim": 144.32,
+     "prob": 0.938
+    },
+    {
+     "p": "estar",
+     "ini": 144.32,
+     "fim": 144.62,
+     "prob": 0.993
+    },
+    {
+     "p": "aqui",
+     "ini": 144.62,
+     "fim": 145.02,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 145.02,
+   "fim": 148.62,
+   "texto": "pra cuidar não só do meu físico, mas também da minha cabeça.",
+   "palavras": [
+    {
+     "p": "pra",
+     "ini": 145.02,
+     "fim": 145.24,
+     "prob": 0.164
+    },
+    {
+     "p": "cuidar",
+     "ini": 145.24,
+     "fim": 145.68,
+     "prob": 0.977
+    },
+    {
+     "p": "não",
+     "ini": 145.68,
+     "fim": 145.86,
+     "prob": 0.877
+    },
+    {
+     "p": "só",
+     "ini": 145.86,
+     "fim": 146.06,
+     "prob": 0.967
+    },
+    {
+     "p": "do",
+     "ini": 146.06,
+     "fim": 146.28,
+     "prob": 0.99
+    },
+    {
+     "p": "meu",
+     "ini": 146.28,
+     "fim": 146.52,
+     "prob": 0.995
+    },
+    {
+     "p": "físico,",
+     "ini": 146.52,
+     "fim": 147.16,
+     "prob": 0.987
+    },
+    {
+     "p": "mas",
+     "ini": 147.42,
+     "fim": 147.46,
+     "prob": 0.992
+    },
+    {
+     "p": "também",
+     "ini": 147.46,
+     "fim": 147.8,
+     "prob": 0.985
+    },
+    {
+     "p": "da",
+     "ini": 147.8,
+     "fim": 148.02,
+     "prob": 0.993
+    },
+    {
+     "p": "minha",
+     "ini": 148.02,
+     "fim": 148.18,
+     "prob": 0.997
+    },
+    {
+     "p": "cabeça.",
+     "ini": 148.18,
+     "fim": 148.62,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 148.96,
+   "fim": 150.9,
+   "texto": "Estar aqui faz bem pra minha cabeça.",
+   "palavras": [
+    {
+     "p": "Estar",
+     "ini": 148.96,
+     "fim": 149.06,
+     "prob": 0.96
+    },
+    {
+     "p": "aqui",
+     "ini": 149.06,
+     "fim": 149.32,
+     "prob": 0.997
+    },
+    {
+     "p": "faz",
+     "ini": 149.32,
+     "fim": 149.7,
+     "prob": 0.984
+    },
+    {
+     "p": "bem",
+     "ini": 149.7,
+     "fim": 149.96,
+     "prob": 0.996
+    },
+    {
+     "p": "pra",
+     "ini": 149.96,
+     "fim": 150.22,
+     "prob": 0.886
+    },
+    {
+     "p": "minha",
+     "ini": 150.22,
+     "fim": 150.36,
+     "prob": 0.995
+    },
+    {
+     "p": "cabeça.",
+     "ini": 150.36,
+     "fim": 150.9,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 151.48,
+   "fim": 155.54,
+   "texto": "Então, encontrar um ambiente aonde a gente se sinta bem,",
+   "palavras": [
+    {
+     "p": "Então,",
+     "ini": 151.48,
+     "fim": 151.52,
+     "prob": 0.82
+    },
+    {
+     "p": "encontrar",
+     "ini": 152.86,
+     "fim": 152.94,
+     "prob": 0.991
+    },
+    {
+     "p": "um",
+     "ini": 152.94,
+     "fim": 153.26,
+     "prob": 0.983
+    },
+    {
+     "p": "ambiente",
+     "ini": 153.26,
+     "fim": 153.74,
+     "prob": 0.999
+    },
+    {
+     "p": "aonde",
+     "ini": 153.74,
+     "fim": 154.06,
+     "prob": 0.693
+    },
+    {
+     "p": "a",
+     "ini": 154.06,
+     "fim": 154.22,
+     "prob": 0.98
+    },
+    {
+     "p": "gente",
+     "ini": 154.22,
+     "fim": 154.38,
+     "prob": 0.999
+    },
+    {
+     "p": "se",
+     "ini": 154.38,
+     "fim": 154.68,
+     "prob": 0.997
+    },
+    {
+     "p": "sinta",
+     "ini": 154.68,
+     "fim": 155.02,
+     "prob": 0.994
+    },
+    {
+     "p": "bem,",
+     "ini": 155.02,
+     "fim": 155.54,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 155.94,
+   "fim": 159.32,
+   "texto": "a gente tem o acompanhamento e tudo mais,",
+   "palavras": [
+    {
+     "p": "a",
+     "ini": 155.94,
+     "fim": 155.98,
+     "prob": 0.475
+    },
+    {
+     "p": "gente",
+     "ini": 155.98,
+     "fim": 156.28,
+     "prob": 0.998
+    },
+    {
+     "p": "tem",
+     "ini": 156.28,
+     "fim": 156.58,
+     "prob": 0.873
+    },
+    {
+     "p": "o",
+     "ini": 156.58,
+     "fim": 156.82,
+     "prob": 0.584
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 156.82,
+     "fim": 157.86,
+     "prob": 0.999
+    },
+    {
+     "p": "e",
+     "ini": 157.86,
+     "fim": 158.12,
+     "prob": 0.925
+    },
+    {
+     "p": "tudo",
+     "ini": 158.12,
+     "fim": 158.44,
+     "prob": 0.998
+    },
+    {
+     "p": "mais,",
+     "ini": 158.44,
+     "fim": 159.32,
+     "prob": 0.917
+    }
+   ]
+  },
+  {
+   "ini": 160.1,
+   "fim": 164.6,
+   "texto": "faz muita diferença e realmente fez uma baita diferença pra mim nesse ano.",
+   "palavras": [
+    {
+     "p": "faz",
+     "ini": 160.1,
+     "fim": 160.14,
+     "prob": 0.981
+    },
+    {
+     "p": "muita",
+     "ini": 160.14,
+     "fim": 160.5,
+     "prob": 0.99
+    },
+    {
+     "p": "diferença",
+     "ini": 160.5,
+     "fim": 161.04,
+     "prob": 0.999
+    },
+    {
+     "p": "e",
+     "ini": 161.04,
+     "fim": 161.22,
+     "prob": 0.86
+    },
+    {
+     "p": "realmente",
+     "ini": 161.22,
+     "fim": 161.78,
+     "prob": 0.977
+    },
+    {
+     "p": "fez",
+     "ini": 161.78,
+     "fim": 162.34,
+     "prob": 0.977
+    },
+    {
+     "p": "uma",
+     "ini": 162.34,
+     "fim": 162.7,
+     "prob": 0.994
+    },
+    {
+     "p": "baita",
+     "ini": 162.7,
+     "fim": 163.16,
+     "prob": 0.978
+    },
+    {
+     "p": "diferença",
+     "ini": 163.16,
+     "fim": 163.52,
+     "prob": 0.998
+    },
+    {
+     "p": "pra",
+     "ini": 163.52,
+     "fim": 163.76,
+     "prob": 0.961
+    },
+    {
+     "p": "mim",
+     "ini": 163.76,
+     "fim": 163.96,
+     "prob": 0.997
+    },
+    {
+     "p": "nesse",
+     "ini": 163.96,
+     "fim": 164.28,
+     "prob": 0.912
+    },
+    {
+     "p": "ano.",
+     "ini": 164.28,
+     "fim": 164.6,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 165.04,
+   "fim": 172.16,
+   "texto": "Eu posso dizer que há muitos anos eu não finalizo um ano com essa minha meta batida,",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 165.04,
+     "fim": 165.28,
+     "prob": 0.972
+    },
+    {
+     "p": "posso",
+     "ini": 165.28,
+     "fim": 165.64,
+     "prob": 0.999
+    },
+    {
+     "p": "dizer",
+     "ini": 165.64,
+     "fim": 166.5,
+     "prob": 1.0
+    },
+    {
+     "p": "que",
+     "ini": 166.5,
+     "fim": 166.98,
+     "prob": 0.933
+    },
+    {
+     "p": "há",
+     "ini": 166.98,
+     "fim": 167.24,
+     "prob": 0.95
+    },
+    {
+     "p": "muitos",
+     "ini": 167.24,
+     "fim": 167.58,
+     "prob": 0.992
+    },
+    {
+     "p": "anos",
+     "ini": 167.58,
+     "fim": 168.18,
+     "prob": 0.999
+    },
+    {
+     "p": "eu",
+     "ini": 168.18,
+     "fim": 168.52,
+     "prob": 0.82
+    },
+    {
+     "p": "não",
+     "ini": 168.52,
+     "fim": 168.94,
+     "prob": 0.997
+    },
+    {
+     "p": "finalizo",
+     "ini": 168.94,
+     "fim": 169.44,
+     "prob": 0.989
+    },
+    {
+     "p": "um",
+     "ini": 169.44,
+     "fim": 169.68,
+     "prob": 0.892
+    },
+    {
+     "p": "ano",
+     "ini": 169.68,
+     "fim": 170.04,
+     "prob": 0.999
+    },
+    {
+     "p": "com",
+     "ini": 170.04,
+     "fim": 170.8,
+     "prob": 0.989
+    },
+    {
+     "p": "essa",
+     "ini": 170.8,
+     "fim": 171.12,
+     "prob": 0.985
+    },
+    {
+     "p": "minha",
+     "ini": 171.12,
+     "fim": 171.3,
+     "prob": 0.965
+    },
+    {
+     "p": "meta",
+     "ini": 171.3,
+     "fim": 171.58,
+     "prob": 0.997
+    },
+    {
+     "p": "batida,",
+     "ini": 171.58,
+     "fim": 172.16,
+     "prob": 0.994
+    }
+   ]
+  },
+  {
+   "ini": 172.16,
+   "fim": 176.14,
+   "texto": "que é a questão do exercício, a questão do peso, a questão da saúde.",
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 172.16,
+     "fim": 172.3,
+     "prob": 0.586
+    },
+    {
+     "p": "é",
+     "ini": 172.3,
+     "fim": 172.48,
+     "prob": 0.939
+    },
+    {
+     "p": "a",
+     "ini": 172.48,
+     "fim": 172.56,
+     "prob": 0.962
+    },
+    {
+     "p": "questão",
+     "ini": 172.56,
+     "fim": 172.8,
+     "prob": 0.998
+    },
+    {
+     "p": "do",
+     "ini": 172.8,
+     "fim": 173.06,
+     "prob": 0.994
+    },
+    {
+     "p": "exercício,",
+     "ini": 173.06,
+     "fim": 173.76,
+     "prob": 0.997
+    },
+    {
+     "p": "a",
+     "ini": 173.92,
+     "fim": 173.92,
+     "prob": 0.871
+    },
+    {
+     "p": "questão",
+     "ini": 173.92,
+     "fim": 174.2,
+     "prob": 0.999
+    },
+    {
+     "p": "do",
+     "ini": 174.2,
+     "fim": 174.52,
+     "prob": 0.993
+    },
+    {
+     "p": "peso,",
+     "ini": 174.52,
+     "fim": 174.84,
+     "prob": 0.995
+    },
+    {
+     "p": "a",
+     "ini": 174.96,
+     "fim": 175.06,
+     "prob": 0.973
+    },
+    {
+     "p": "questão",
+     "ini": 175.06,
+     "fim": 175.34,
+     "prob": 0.998
+    },
+    {
+     "p": "da",
+     "ini": 175.34,
+     "fim": 175.7,
+     "prob": 0.997
+    },
+    {
+     "p": "saúde.",
+     "ini": 175.7,
+     "fim": 176.14,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 176.76,
+   "fim": 179.9,
+   "texto": "E isso eu vou botar assim que é 50 a 50.",
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 176.76,
+     "fim": 176.86,
+     "prob": 0.905
+    },
+    {
+     "p": "isso",
+     "ini": 176.86,
+     "fim": 177.3,
+     "prob": 0.955
+    },
+    {
+     "p": "eu",
+     "ini": 177.3,
+     "fim": 177.68,
+     "prob": 0.709
+    },
+    {
+     "p": "vou",
+     "ini": 177.68,
+     "fim": 177.88,
+     "prob": 0.997
+    },
+    {
+     "p": "botar",
+     "ini": 177.88,
+     "fim": 178.2,
+     "prob": 0.982
+    },
+    {
+     "p": "assim",
+     "ini": 178.2,
+     "fim": 178.56,
+     "prob": 0.808
+    },
+    {
+     "p": "que",
+     "ini": 178.56,
+     "fim": 178.74,
+     "prob": 0.822
+    },
+    {
+     "p": "é",
+     "ini": 178.74,
+     "fim": 179.0,
+     "prob": 0.984
+    },
+    {
+     "p": "50",
+     "ini": 179.0,
+     "fim": 179.34,
+     "prob": 0.96
+    },
+    {
+     "p": "a",
+     "ini": 179.34,
+     "fim": 179.44,
+     "prob": 0.302
+    },
+    {
+     "p": "50.",
+     "ini": 179.44,
+     "fim": 179.9,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 180.12,
+   "fim": 183.84,
+   "texto": "50% a doctor e 50% eu, né, Catarina.",
+   "palavras": [
+    {
+     "p": "50",
+     "ini": 180.12,
+     "fim": 180.4,
+     "prob": 0.995
+    },
+    {
+     "p": "%",
+     "ini": 180.4,
+     "fim": 180.84,
+     "prob": 0.973
+    },
+    {
+     "p": "a",
+     "ini": 180.84,
+     "fim": 181.08,
+     "prob": 0.839
+    },
+    {
+     "p": "doctor",
+     "ini": 181.08,
+     "fim": 181.38,
+     "prob": 0.2
+    },
+    {
+     "p": "e",
+     "ini": 181.38,
+     "fim": 181.58,
+     "prob": 0.736
+    },
+    {
+     "p": "50",
+     "ini": 181.58,
+     "fim": 182.0,
+     "prob": 0.998
+    },
+    {
+     "p": "%",
+     "ini": 182.0,
+     "fim": 182.64,
+     "prob": 0.99
+    },
+    {
+     "p": "eu,",
+     "ini": 182.64,
+     "fim": 183.02,
+     "prob": 0.921
+    },
+    {
+     "p": "né,",
+     "ini": 183.34,
+     "fim": 183.42,
+     "prob": 0.852
+    },
+    {
+     "p": "Catarina.",
+     "ini": 183.42,
+     "fim": 183.84,
+     "prob": 0.872
+    }
+   ]
+  },
+  {
+   "ini": 184.32,
+   "fim": 187.0,
+   "texto": "Porque se eu não tivesse um bom acompanhamento",
+   "palavras": [
+    {
+     "p": "Porque",
+     "ini": 184.32,
+     "fim": 184.66,
+     "prob": 0.988
+    },
+    {
+     "p": "se",
+     "ini": 184.66,
+     "fim": 184.86,
+     "prob": 0.959
+    },
+    {
+     "p": "eu",
+     "ini": 184.86,
+     "fim": 184.96,
+     "prob": 0.989
+    },
+    {
+     "p": "não",
+     "ini": 184.96,
+     "fim": 185.2,
+     "prob": 0.999
+    },
+    {
+     "p": "tivesse",
+     "ini": 185.2,
+     "fim": 185.6,
+     "prob": 0.998
+    },
+    {
+     "p": "um",
+     "ini": 185.6,
+     "fim": 185.84,
+     "prob": 0.996
+    },
+    {
+     "p": "bom",
+     "ini": 185.84,
+     "fim": 186.0,
+     "prob": 1.0
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 186.0,
+     "fim": 187.0,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 187.0,
+   "fim": 189.64,
+   "texto": "e não tivesse um lugar que eu me sentisse bem,",
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 187.0,
+     "fim": 187.28,
+     "prob": 0.839
+    },
+    {
+     "p": "não",
+     "ini": 187.28,
+     "fim": 187.5,
+     "prob": 0.982
+    },
+    {
+     "p": "tivesse",
+     "ini": 187.5,
+     "fim": 187.96,
+     "prob": 0.999
+    },
+    {
+     "p": "um",
+     "ini": 187.96,
+     "fim": 188.18,
+     "prob": 0.99
+    },
+    {
+     "p": "lugar",
+     "ini": 188.18,
+     "fim": 188.5,
+     "prob": 0.999
+    },
+    {
+     "p": "que",
+     "ini": 188.5,
+     "fim": 188.68,
+     "prob": 0.95
+    },
+    {
+     "p": "eu",
+     "ini": 188.68,
+     "fim": 188.82,
+     "prob": 0.977
+    },
+    {
+     "p": "me",
+     "ini": 188.82,
+     "fim": 188.98,
+     "prob": 0.996
+    },
+    {
+     "p": "sentisse",
+     "ini": 188.98,
+     "fim": 189.3,
+     "prob": 0.995
+    },
+    {
+     "p": "bem,",
+     "ini": 189.3,
+     "fim": 189.64,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 190.2,
+   "fim": 193.84,
+   "texto": "eu não estaria atingindo esse lado da minha vida.",
+   "palavras": [
+    {
+     "p": "eu",
+     "ini": 190.2,
+     "fim": 190.36,
+     "prob": 0.987
+    },
+    {
+     "p": "não",
+     "ini": 190.36,
+     "fim": 190.7,
+     "prob": 0.999
+    },
+    {
+     "p": "estaria",
+     "ini": 190.7,
+     "fim": 191.68,
+     "prob": 0.996
+    },
+    {
+     "p": "atingindo",
+     "ini": 191.68,
+     "fim": 192.32,
+     "prob": 0.995
+    },
+    {
+     "p": "esse",
+     "ini": 192.32,
+     "fim": 192.66,
+     "prob": 0.988
+    },
+    {
+     "p": "lado",
+     "ini": 192.66,
+     "fim": 193.0,
+     "prob": 0.999
+    },
+    {
+     "p": "da",
+     "ini": 193.0,
+     "fim": 193.32,
+     "prob": 0.995
+    },
+    {
+     "p": "minha",
+     "ini": 193.32,
+     "fim": 193.56,
+     "prob": 0.999
+    },
+    {
+     "p": "vida.",
+     "ini": 193.56,
+     "fim": 193.84,
+     "prob": 1.0
+    }
+   ]
+  },
+  {
+   "ini": 194.1,
+   "fim": 196.16,
+   "texto": "Então foi bem importante aqui pra mim.",
+   "palavras": [
+    {
+     "p": "Então",
+     "ini": 194.1,
+     "fim": 194.44,
+     "prob": 0.996
+    },
+    {
+     "p": "foi",
+     "ini": 194.44,
+     "fim": 194.76,
+     "prob": 0.617
+    },
+    {
+     "p": "bem",
+     "ini": 194.76,
+     "fim": 195.0,
+     "prob": 0.994
+    },
+    {
+     "p": "importante",
+     "ini": 195.0,
+     "fim": 195.48,
+     "prob": 0.998
+    },
+    {
+     "p": "aqui",
+     "ini": 195.48,
+     "fim": 195.72,
+     "prob": 0.865
+    },
+    {
+     "p": "pra",
+     "ini": 195.72,
+     "fim": 195.94,
+     "prob": 0.689
+    },
+    {
+     "p": "mim.",
+     "ini": 195.94,
+     "fim": 196.24,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 198.22,
+   "fim": 202.18,
+   "texto": "Pelo histórico da Maria, o que a gente trabalha aqui dentro da Dr. Fit?",
+   "palavras": [
+    {
+     "p": "Pelo",
+     "ini": 198.22,
+     "fim": 198.82,
+     "prob": 0.54
+    },
+    {
+     "p": "histórico",
+     "ini": 198.82,
+     "fim": 199.22,
+     "prob": 0.978
+    },
+    {
+     "p": "da",
+     "ini": 199.22,
+     "fim": 199.42,
+     "prob": 0.984
+    },
+    {
+     "p": "Maria,",
+     "ini": 199.42,
+     "fim": 199.76,
+     "prob": 0.951
+    },
+    {
+     "p": "o",
+     "ini": 199.96,
+     "fim": 199.98,
+     "prob": 0.974
+    },
+    {
+     "p": "que",
+     "ini": 199.98,
+     "fim": 200.08,
+     "prob": 0.986
+    },
+    {
+     "p": "a",
+     "ini": 200.08,
+     "fim": 200.18,
+     "prob": 0.795
+    },
+    {
+     "p": "gente",
+     "ini": 200.18,
+     "fim": 200.36,
+     "prob": 0.999
+    },
+    {
+     "p": "trabalha",
+     "ini": 200.36,
+     "fim": 200.94,
+     "prob": 0.997
+    },
+    {
+     "p": "aqui",
+     "ini": 200.94,
+     "fim": 201.22,
+     "prob": 0.841
+    },
+    {
+     "p": "dentro",
+     "ini": 201.22,
+     "fim": 201.38,
+     "prob": 0.968
+    },
+    {
+     "p": "da",
+     "ini": 201.38,
+     "fim": 201.56,
+     "prob": 0.965
+    },
+    {
+     "p": "Dr.",
+     "ini": 201.56,
+     "fim": 201.88,
+     "prob": 0.697
+    },
+    {
+     "p": "Fit?",
+     "ini": 202.04,
+     "fim": 202.18,
+     "prob": 0.523
+    }
+   ]
+  },
+  {
+   "ini": 202.34,
+   "fim": 208.06,
+   "texto": "Sempre priorizando a mobilidade dela, sempre vendo o que ela consegue fazer,",
+   "palavras": [
+    {
+     "p": "Sempre",
+     "ini": 202.34,
+     "fim": 202.64,
+     "prob": 0.956
+    },
+    {
+     "p": "priorizando",
+     "ini": 202.64,
+     "fim": 203.4,
+     "prob": 0.994
+    },
+    {
+     "p": "a",
+     "ini": 203.4,
+     "fim": 203.6,
+     "prob": 0.994
+    },
+    {
+     "p": "mobilidade",
+     "ini": 203.6,
+     "fim": 204.26,
+     "prob": 0.994
+    },
+    {
+     "p": "dela,",
+     "ini": 204.26,
+     "fim": 204.78,
+     "prob": 0.987
+    },
+    {
+     "p": "sempre",
+     "ini": 205.42,
+     "fim": 205.8,
+     "prob": 0.992
+    },
+    {
+     "p": "vendo",
+     "ini": 205.8,
+     "fim": 206.14,
+     "prob": 0.997
+    },
+    {
+     "p": "o",
+     "ini": 206.14,
+     "fim": 206.8,
+     "prob": 0.993
+    },
+    {
+     "p": "que",
+     "ini": 206.8,
+     "fim": 206.92,
+     "prob": 0.998
+    },
+    {
+     "p": "ela",
+     "ini": 206.92,
+     "fim": 207.18,
+     "prob": 0.994
+    },
+    {
+     "p": "consegue",
+     "ini": 207.18,
+     "fim": 207.56,
+     "prob": 0.999
+    },
+    {
+     "p": "fazer,",
+     "ini": 207.56,
+     "fim": 208.06,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 208.26,
+   "fim": 210.94,
+   "texto": "porque a gente não pode entrar com um carrão de cena, né,",
+   "palavras": [
+    {
+     "p": "porque",
+     "ini": 208.26,
+     "fim": 208.6,
+     "prob": 0.954
+    },
+    {
+     "p": "a",
+     "ini": 208.6,
+     "fim": 208.72,
+     "prob": 0.978
+    },
+    {
+     "p": "gente",
+     "ini": 208.72,
+     "fim": 208.86,
+     "prob": 0.999
+    },
+    {
+     "p": "não",
+     "ini": 208.86,
+     "fim": 209.08,
+     "prob": 0.998
+    },
+    {
+     "p": "pode",
+     "ini": 209.08,
+     "fim": 209.28,
+     "prob": 0.997
+    },
+    {
+     "p": "entrar",
+     "ini": 209.28,
+     "fim": 209.52,
+     "prob": 0.995
+    },
+    {
+     "p": "com",
+     "ini": 209.52,
+     "fim": 209.8,
+     "prob": 0.805
+    },
+    {
+     "p": "um",
+     "ini": 209.8,
+     "fim": 210.0,
+     "prob": 0.609
+    },
+    {
+     "p": "carrão",
+     "ini": 210.0,
+     "fim": 210.22,
+     "prob": 0.934
+    },
+    {
+     "p": "de",
+     "ini": 210.22,
+     "fim": 210.46,
+     "prob": 0.99
+    },
+    {
+     "p": "cena,",
+     "ini": 210.46,
+     "fim": 210.64,
+     "prob": 0.967
+    },
+    {
+     "p": "né,",
+     "ini": 210.94,
+     "fim": 210.94,
+     "prob": 0.59
+    }
+   ]
+  },
+  {
+   "ini": 211.34,
+   "fim": 214.88,
+   "texto": "fazer um peso muito pesado ou um elástico muito grosso",
+   "palavras": [
+    {
+     "p": "fazer",
+     "ini": 211.34,
+     "fim": 211.74,
+     "prob": 0.96
+    },
+    {
+     "p": "um",
+     "ini": 211.74,
+     "fim": 212.1,
+     "prob": 0.985
+    },
+    {
+     "p": "peso",
+     "ini": 212.1,
+     "fim": 212.38,
+     "prob": 0.998
+    },
+    {
+     "p": "muito",
+     "ini": 212.38,
+     "fim": 212.9,
+     "prob": 0.99
+    },
+    {
+     "p": "pesado",
+     "ini": 212.9,
+     "fim": 213.5,
+     "prob": 0.997
+    },
+    {
+     "p": "ou",
+     "ini": 213.5,
+     "fim": 213.72,
+     "prob": 0.609
+    },
+    {
+     "p": "um",
+     "ini": 213.72,
+     "fim": 213.8,
+     "prob": 0.697
+    },
+    {
+     "p": "elástico",
+     "ini": 213.8,
+     "fim": 214.1,
+     "prob": 0.973
+    },
+    {
+     "p": "muito",
+     "ini": 214.1,
+     "fim": 214.56,
+     "prob": 0.994
+    },
+    {
+     "p": "grosso",
+     "ini": 214.56,
+     "fim": 214.88,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 214.88,
+   "fim": 218.66,
+   "texto": "que pode voltar a machucar o que ela busca como objetivo.",
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 214.88,
+     "fim": 215.1,
+     "prob": 0.649
+    },
+    {
+     "p": "pode",
+     "ini": 215.1,
+     "fim": 215.48,
+     "prob": 0.993
+    },
+    {
+     "p": "voltar",
+     "ini": 215.48,
+     "fim": 216.04,
+     "prob": 0.996
+    },
+    {
+     "p": "a",
+     "ini": 216.04,
+     "fim": 216.24,
+     "prob": 0.979
+    },
+    {
+     "p": "machucar",
+     "ini": 216.24,
+     "fim": 216.6,
+     "prob": 0.996
+    },
+    {
+     "p": "o",
+     "ini": 216.6,
+     "fim": 216.72,
+     "prob": 0.967
+    },
+    {
+     "p": "que",
+     "ini": 216.72,
+     "fim": 216.8,
+     "prob": 0.999
+    },
+    {
+     "p": "ela",
+     "ini": 216.8,
+     "fim": 217.5,
+     "prob": 0.998
+    },
+    {
+     "p": "busca",
+     "ini": 217.5,
+     "fim": 217.82,
+     "prob": 0.996
+    },
+    {
+     "p": "como",
+     "ini": 217.82,
+     "fim": 218.12,
+     "prob": 0.972
+    },
+    {
+     "p": "objetivo.",
+     "ini": 218.12,
+     "fim": 218.66,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 219.38,
+   "fim": 223.08,
+   "texto": "Então a gente coloca pra ela a priorização e periodização",
+   "palavras": [
+    {
+     "p": "Então",
+     "ini": 219.38,
+     "fim": 219.96,
+     "prob": 0.994
+    },
+    {
+     "p": "a",
+     "ini": 219.96,
+     "fim": 220.24,
+     "prob": 0.475
+    },
+    {
+     "p": "gente",
+     "ini": 220.24,
+     "fim": 220.48,
+     "prob": 1.0
+    },
+    {
+     "p": "coloca",
+     "ini": 220.48,
+     "fim": 220.86,
+     "prob": 0.998
+    },
+    {
+     "p": "pra",
+     "ini": 220.86,
+     "fim": 221.14,
+     "prob": 0.599
+    },
+    {
+     "p": "ela",
+     "ini": 221.14,
+     "fim": 221.32,
+     "prob": 0.998
+    },
+    {
+     "p": "a",
+     "ini": 221.32,
+     "fim": 221.62,
+     "prob": 0.963
+    },
+    {
+     "p": "priorização",
+     "ini": 221.62,
+     "fim": 222.2,
+     "prob": 0.997
+    },
+    {
+     "p": "e",
+     "ini": 222.2,
+     "fim": 222.5,
+     "prob": 0.946
+    },
+    {
+     "p": "periodização",
+     "ini": 222.5,
+     "fim": 223.08,
+     "prob": 0.905
+    }
+   ]
+  },
+  {
+   "ini": 223.08,
+   "fim": 225.78,
+   "texto": "que ela consegue fazer a execução dos exercícios.",
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 223.08,
+     "fim": 223.22,
+     "prob": 0.963
+    },
+    {
+     "p": "ela",
+     "ini": 223.22,
+     "fim": 223.4,
+     "prob": 0.994
+    },
+    {
+     "p": "consegue",
+     "ini": 223.4,
+     "fim": 223.82,
+     "prob": 0.989
+    },
+    {
+     "p": "fazer",
+     "ini": 223.82,
+     "fim": 224.62,
+     "prob": 0.995
+    },
+    {
+     "p": "a",
+     "ini": 224.62,
+     "fim": 224.7,
+     "prob": 0.874
+    },
+    {
+     "p": "execução",
+     "ini": 224.7,
+     "fim": 225.02,
+     "prob": 0.994
+    },
+    {
+     "p": "dos",
+     "ini": 225.02,
+     "fim": 225.26,
+     "prob": 0.988
+    },
+    {
+     "p": "exercícios.",
+     "ini": 225.26,
+     "fim": 225.78,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 225.78,
+   "fim": 229.96,
+   "texto": "Maria é, já com o histórico dela, dores na lombar e joelho,",
+   "palavras": [
+    {
+     "p": "Maria",
+     "ini": 225.78,
+     "fim": 226.56,
+     "prob": 0.791
+    },
+    {
+     "p": "é,",
+     "ini": 226.56,
+     "fim": 226.92,
+     "prob": 0.817
+    },
+    {
+     "p": "já",
+     "ini": 226.92,
+     "fim": 227.14,
+     "prob": 0.977
+    },
+    {
+     "p": "com",
+     "ini": 227.14,
+     "fim": 227.28,
+     "prob": 0.979
+    },
+    {
+     "p": "o",
+     "ini": 227.28,
+     "fim": 227.42,
+     "prob": 0.946
+    },
+    {
+     "p": "histórico",
+     "ini": 227.42,
+     "fim": 227.76,
+     "prob": 0.996
+    },
+    {
+     "p": "dela,",
+     "ini": 227.76,
+     "fim": 228.06,
+     "prob": 0.993
+    },
+    {
+     "p": "dores",
+     "ini": 228.16,
+     "fim": 228.48,
+     "prob": 0.835
+    },
+    {
+     "p": "na",
+     "ini": 228.48,
+     "fim": 228.9,
+     "prob": 0.961
+    },
+    {
+     "p": "lombar",
+     "ini": 228.9,
+     "fim": 229.28,
+     "prob": 0.95
+    },
+    {
+     "p": "e",
+     "ini": 229.28,
+     "fim": 229.4,
+     "prob": 0.995
+    },
+    {
+     "p": "joelho,",
+     "ini": 229.4,
+     "fim": 229.96,
+     "prob": 0.896
+    }
+   ]
+  },
+  {
+   "ini": 230.16,
+   "fim": 234.54,
+   "texto": "então a gente prioriza sempre essas mobilidades pra depois fazer exercícios",
+   "palavras": [
+    {
+     "p": "então",
+     "ini": 230.16,
+     "fim": 230.32,
+     "prob": 0.934
+    },
+    {
+     "p": "a",
+     "ini": 230.32,
+     "fim": 230.36,
+     "prob": 0.858
+    },
+    {
+     "p": "gente",
+     "ini": 230.36,
+     "fim": 230.58,
+     "prob": 0.999
+    },
+    {
+     "p": "prioriza",
+     "ini": 230.58,
+     "fim": 231.12,
+     "prob": 0.999
+    },
+    {
+     "p": "sempre",
+     "ini": 231.12,
+     "fim": 231.6,
+     "prob": 0.994
+    },
+    {
+     "p": "essas",
+     "ini": 231.6,
+     "fim": 231.94,
+     "prob": 0.946
+    },
+    {
+     "p": "mobilidades",
+     "ini": 231.94,
+     "fim": 232.82,
+     "prob": 0.977
+    },
+    {
+     "p": "pra",
+     "ini": 232.82,
+     "fim": 233.1,
+     "prob": 0.313
+    },
+    {
+     "p": "depois",
+     "ini": 233.1,
+     "fim": 233.62,
+     "prob": 0.995
+    },
+    {
+     "p": "fazer",
+     "ini": 233.62,
+     "fim": 233.96,
+     "prob": 0.989
+    },
+    {
+     "p": "exercícios",
+     "ini": 233.96,
+     "fim": 234.54,
+     "prob": 0.976
+    }
+   ]
+  },
+  {
+   "ini": 234.54,
+   "fim": 236.24,
+   "texto": "com mais carga, mais desenvolvimento.",
+   "palavras": [
+    {
+     "p": "com",
+     "ini": 234.54,
+     "fim": 234.74,
+     "prob": 0.815
+    },
+    {
+     "p": "mais",
+     "ini": 234.74,
+     "fim": 235.02,
+     "prob": 0.994
+    },
+    {
+     "p": "carga,",
+     "ini": 235.02,
+     "fim": 235.32,
+     "prob": 0.986
+    },
+    {
+     "p": "mais",
+     "ini": 235.42,
+     "fim": 235.6,
+     "prob": 0.76
+    },
+    {
+     "p": "desenvolvimento.",
+     "ini": 235.6,
+     "fim": 236.24,
+     "prob": 0.995
+    }
+   ]
+  },
+  {
+   "ini": 236.68,
+   "fim": 240.6,
+   "texto": "E como ela falou que ela queria buscar a hipertrofia muscular dela,",
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 236.68,
+     "fim": 236.76,
+     "prob": 0.977
+    },
+    {
+     "p": "como",
+     "ini": 236.76,
+     "fim": 237.0,
+     "prob": 0.905
+    },
+    {
+     "p": "ela",
+     "ini": 237.0,
+     "fim": 237.24,
+     "prob": 0.994
+    },
+    {
+     "p": "falou",
+     "ini": 237.24,
+     "fim": 237.4,
+     "prob": 0.998
+    },
+    {
+     "p": "que",
+     "ini": 237.4,
+     "fim": 237.56,
+     "prob": 0.788
+    },
+    {
+     "p": "ela",
+     "ini": 237.56,
+     "fim": 237.72,
+     "prob": 0.831
+    },
+    {
+     "p": "queria",
+     "ini": 237.72,
+     "fim": 237.94,
+     "prob": 0.989
+    },
+    {
+     "p": "buscar",
+     "ini": 237.94,
+     "fim": 238.66,
+     "prob": 0.992
+    },
+    {
+     "p": "a",
+     "ini": 238.66,
+     "fim": 239.24,
+     "prob": 0.926
+    },
+    {
+     "p": "hipertrofia",
+     "ini": 239.24,
+     "fim": 239.86,
+     "prob": 0.969
+    },
+    {
+     "p": "muscular",
+     "ini": 239.86,
+     "fim": 240.3,
+     "prob": 0.999
+    },
+    {
+     "p": "dela,",
+     "ini": 240.3,
+     "fim": 240.6,
+     "prob": 0.993
+    }
+   ]
+  },
+  {
+   "ini": 240.64,
+   "fim": 243.62,
+   "texto": "que também é muito importante que ela conseguiu ter esse desenvolvimento,",
+   "palavras": [
+    {
+     "p": "que",
+     "ini": 240.64,
+     "fim": 240.82,
+     "prob": 0.988
+    },
+    {
+     "p": "também",
+     "ini": 240.82,
+     "fim": 241.04,
+     "prob": 0.996
+    },
+    {
+     "p": "é",
+     "ini": 241.04,
+     "fim": 241.16,
+     "prob": 0.978
+    },
+    {
+     "p": "muito",
+     "ini": 241.16,
+     "fim": 241.36,
+     "prob": 0.995
+    },
+    {
+     "p": "importante",
+     "ini": 241.36,
+     "fim": 241.7,
+     "prob": 0.997
+    },
+    {
+     "p": "que",
+     "ini": 241.7,
+     "fim": 241.84,
+     "prob": 0.567
+    },
+    {
+     "p": "ela",
+     "ini": 241.84,
+     "fim": 242.04,
+     "prob": 0.994
+    },
+    {
+     "p": "conseguiu",
+     "ini": 242.04,
+     "fim": 242.44,
+     "prob": 0.988
+    },
+    {
+     "p": "ter",
+     "ini": 242.44,
+     "fim": 242.74,
+     "prob": 0.574
+    },
+    {
+     "p": "esse",
+     "ini": 242.74,
+     "fim": 243.0,
+     "prob": 0.988
+    },
+    {
+     "p": "desenvolvimento,",
+     "ini": 243.0,
+     "fim": 243.62,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 243.94,
+   "fim": 246.2,
+   "texto": "com a gente e com o acompanhamento nutricional",
+   "palavras": [
+    {
+     "p": "com",
+     "ini": 243.94,
+     "fim": 244.12,
+     "prob": 0.986
+    },
+    {
+     "p": "a",
+     "ini": 244.12,
+     "fim": 244.28,
+     "prob": 0.971
+    },
+    {
+     "p": "gente",
+     "ini": 244.28,
+     "fim": 244.52,
+     "prob": 0.999
+    },
+    {
+     "p": "e",
+     "ini": 244.52,
+     "fim": 244.76,
+     "prob": 0.429
+    },
+    {
+     "p": "com",
+     "ini": 244.76,
+     "fim": 244.92,
+     "prob": 0.985
+    },
+    {
+     "p": "o",
+     "ini": 244.92,
+     "fim": 245.0,
+     "prob": 0.826
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 245.0,
+     "fim": 245.42,
+     "prob": 0.753
+    },
+    {
+     "p": "nutricional",
+     "ini": 245.42,
+     "fim": 246.2,
+     "prob": 0.992
+    }
+   ]
+  },
+  {
+   "ini": 246.2,
+   "fim": 251.1,
+   "texto": "e que isso virou a chave na cabeça dela de ser uma pessoa mais dedicada,",
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 246.2,
+     "fim": 246.78,
+     "prob": 0.358
+    },
+    {
+     "p": "que",
+     "ini": 246.78,
+     "fim": 246.92,
+     "prob": 0.99
+    },
+    {
+     "p": "isso",
+     "ini": 246.92,
+     "fim": 247.2,
+     "prob": 0.998
+    },
+    {
+     "p": "virou",
+     "ini": 247.2,
+     "fim": 247.72,
+     "prob": 0.999
+    },
+    {
+     "p": "a",
+     "ini": 247.72,
+     "fim": 247.92,
+     "prob": 0.996
+    },
+    {
+     "p": "chave",
+     "ini": 247.92,
+     "fim": 248.08,
+     "prob": 0.997
+    },
+    {
+     "p": "na",
+     "ini": 248.08,
+     "fim": 248.24,
+     "prob": 0.796
+    },
+    {
+     "p": "cabeça",
+     "ini": 248.24,
+     "fim": 248.46,
+     "prob": 0.994
+    },
+    {
+     "p": "dela",
+     "ini": 248.46,
+     "fim": 248.72,
+     "prob": 0.984
+    },
+    {
+     "p": "de",
+     "ini": 248.72,
+     "fim": 248.98,
+     "prob": 0.525
+    },
+    {
+     "p": "ser",
+     "ini": 248.98,
+     "fim": 249.14,
+     "prob": 0.993
+    },
+    {
+     "p": "uma",
+     "ini": 249.14,
+     "fim": 249.28,
+     "prob": 0.993
+    },
+    {
+     "p": "pessoa",
+     "ini": 249.28,
+     "fim": 249.58,
+     "prob": 0.999
+    },
+    {
+     "p": "mais",
+     "ini": 249.58,
+     "fim": 250.3,
+     "prob": 0.996
+    },
+    {
+     "p": "dedicada,",
+     "ini": 250.3,
+     "fim": 251.1,
+     "prob": 0.995
+    }
+   ]
+  },
+  {
+   "ini": 251.26,
+   "fim": 253.88,
+   "texto": "mais disciplinada e que é o objetivo dela.",
+   "palavras": [
+    {
+     "p": "mais",
+     "ini": 251.26,
+     "fim": 251.4,
+     "prob": 0.995
+    },
+    {
+     "p": "disciplinada",
+     "ini": 251.4,
+     "fim": 252.04,
+     "prob": 0.997
+    },
+    {
+     "p": "e",
+     "ini": 252.04,
+     "fim": 252.2,
+     "prob": 0.646
+    },
+    {
+     "p": "que",
+     "ini": 252.2,
+     "fim": 252.38,
+     "prob": 0.998
+    },
+    {
+     "p": "é",
+     "ini": 252.38,
+     "fim": 253.0,
+     "prob": 0.995
+    },
+    {
+     "p": "o",
+     "ini": 253.0,
+     "fim": 253.22,
+     "prob": 0.99
+    },
+    {
+     "p": "objetivo",
+     "ini": 253.22,
+     "fim": 253.54,
+     "prob": 0.998
+    },
+    {
+     "p": "dela.",
+     "ini": 253.54,
+     "fim": 253.88,
+     "prob": 0.996
+    }
+   ]
+  },
+  {
+   "ini": 255.9,
+   "fim": 256.42,
+   "texto": "Arrasei?",
+   "palavras": [
+    {
+     "p": "Arrasei?",
+     "ini": 255.9,
+     "fim": 256.42,
+     "prob": 0.506
+    }
+   ]
+  },
+  {
+   "ini": 257.38,
+   "fim": 260.68,
+   "texto": "Você como aluna disciplinada, vindo às três vezes na semana,",
+   "palavras": [
+    {
+     "p": "Você",
+     "ini": 257.38,
+     "fim": 257.66,
+     "prob": 0.535
+    },
+    {
+     "p": "como",
+     "ini": 257.66,
+     "fim": 257.94,
+     "prob": 0.725
+    },
+    {
+     "p": "aluna",
+     "ini": 257.94,
+     "fim": 258.52,
+     "prob": 0.991
+    },
+    {
+     "p": "disciplinada,",
+     "ini": 258.52,
+     "fim": 259.46,
+     "prob": 0.99
+    },
+    {
+     "p": "vindo",
+     "ini": 259.5,
+     "fim": 259.7,
+     "prob": 0.763
+    },
+    {
+     "p": "às",
+     "ini": 259.7,
+     "fim": 259.82,
+     "prob": 0.449
+    },
+    {
+     "p": "três",
+     "ini": 259.82,
+     "fim": 260.0,
+     "prob": 0.634
+    },
+    {
+     "p": "vezes",
+     "ini": 260.0,
+     "fim": 260.2,
+     "prob": 0.994
+    },
+    {
+     "p": "na",
+     "ini": 260.2,
+     "fim": 260.38,
+     "prob": 0.835
+    },
+    {
+     "p": "semana,",
+     "ini": 260.38,
+     "fim": 260.68,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 260.82,
+   "fim": 263.06,
+   "texto": "o que que tu indica pra uma outra pessoa aqui dentro?",
+   "palavras": [
+    {
+     "p": "o",
+     "ini": 260.82,
+     "fim": 260.88,
+     "prob": 0.948
+    },
+    {
+     "p": "que",
+     "ini": 260.88,
+     "fim": 261.02,
+     "prob": 0.988
+    },
+    {
+     "p": "que",
+     "ini": 261.02,
+     "fim": 261.1,
+     "prob": 0.564
+    },
+    {
+     "p": "tu",
+     "ini": 261.1,
+     "fim": 261.3,
+     "prob": 0.811
+    },
+    {
+     "p": "indica",
+     "ini": 261.3,
+     "fim": 261.68,
+     "prob": 0.997
+    },
+    {
+     "p": "pra",
+     "ini": 261.68,
+     "fim": 261.88,
+     "prob": 0.6
+    },
+    {
+     "p": "uma",
+     "ini": 261.88,
+     "fim": 262.04,
+     "prob": 0.566
+    },
+    {
+     "p": "outra",
+     "ini": 262.04,
+     "fim": 262.2,
+     "prob": 0.972
+    },
+    {
+     "p": "pessoa",
+     "ini": 262.2,
+     "fim": 262.54,
+     "prob": 0.997
+    },
+    {
+     "p": "aqui",
+     "ini": 262.54,
+     "fim": 262.8,
+     "prob": 0.907
+    },
+    {
+     "p": "dentro?",
+     "ini": 262.8,
+     "fim": 263.06,
+     "prob": 0.955
+    }
+   ]
+  },
+  {
+   "ini": 263.24,
+   "fim": 264.16,
+   "texto": "E você indicaria?",
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 263.24,
+     "fim": 263.38,
+     "prob": 0.679
+    },
+    {
+     "p": "você",
+     "ini": 263.38,
+     "fim": 263.66,
+     "prob": 0.983
+    },
+    {
+     "p": "indicaria?",
+     "ini": 263.66,
+     "fim": 264.16,
+     "prob": 0.992
+    }
+   ]
+  },
+  {
+   "ini": 264.90000000000003,
+   "fim": 269.44,
+   "texto": "Sim, como uma aluna que tá aqui há quase esse um ano,",
+   "palavras": [
+    {
+     "p": "Sim,",
+     "ini": 264.9,
+     "fim": 265.42,
+     "prob": 0.935
+    },
+    {
+     "p": "como",
+     "ini": 266.54,
+     "fim": 266.8,
+     "prob": 0.788
+    },
+    {
+     "p": "uma",
+     "ini": 266.8,
+     "fim": 267.08,
+     "prob": 0.971
+    },
+    {
+     "p": "aluna",
+     "ini": 267.08,
+     "fim": 267.34,
+     "prob": 0.999
+    },
+    {
+     "p": "que",
+     "ini": 267.34,
+     "fim": 267.58,
+     "prob": 0.986
+    },
+    {
+     "p": "tá",
+     "ini": 267.58,
+     "fim": 267.74,
+     "prob": 0.721
+    },
+    {
+     "p": "aqui",
+     "ini": 267.74,
+     "fim": 268.0,
+     "prob": 0.997
+    },
+    {
+     "p": "há",
+     "ini": 268.0,
+     "fim": 268.46,
+     "prob": 0.481
+    },
+    {
+     "p": "quase",
+     "ini": 268.46,
+     "fim": 268.68,
+     "prob": 0.993
+    },
+    {
+     "p": "esse",
+     "ini": 268.68,
+     "fim": 268.96,
+     "prob": 0.822
+    },
+    {
+     "p": "um",
+     "ini": 268.96,
+     "fim": 269.16,
+     "prob": 0.91
+    },
+    {
+     "p": "ano,",
+     "ini": 269.16,
+     "fim": 269.44,
+     "prob": 0.997
+    }
+   ]
+  },
+  {
+   "ini": 269.96,
+   "fim": 273.2,
+   "texto": "eu não só indico a doctor como eu indiquei,",
+   "palavras": [
+    {
+     "p": "eu",
+     "ini": 269.96,
+     "fim": 270.32,
+     "prob": 0.96
+    },
+    {
+     "p": "não",
+     "ini": 270.32,
+     "fim": 270.6,
+     "prob": 0.999
+    },
+    {
+     "p": "só",
+     "ini": 270.6,
+     "fim": 270.9,
+     "prob": 0.984
+    },
+    {
+     "p": "indico",
+     "ini": 270.9,
+     "fim": 271.38,
+     "prob": 0.996
+    },
+    {
+     "p": "a",
+     "ini": 271.38,
+     "fim": 271.58,
+     "prob": 0.802
+    },
+    {
+     "p": "doctor",
+     "ini": 271.58,
+     "fim": 271.94,
+     "prob": 0.641
+    },
+    {
+     "p": "como",
+     "ini": 271.94,
+     "fim": 272.28,
+     "prob": 0.822
+    },
+    {
+     "p": "eu",
+     "ini": 272.28,
+     "fim": 272.6,
+     "prob": 0.977
+    },
+    {
+     "p": "indiquei,",
+     "ini": 272.6,
+     "fim": 273.2,
+     "prob": 0.996
+    }
+   ]
+  },
+  {
+   "ini": 273.3,
+   "fim": 276.16,
+   "texto": "hoje eu tenho duas colegas que treinam aqui comigo",
+   "palavras": [
+    {
+     "p": "hoje",
+     "ini": 273.3,
+     "fim": 273.48,
+     "prob": 0.989
+    },
+    {
+     "p": "eu",
+     "ini": 273.48,
+     "fim": 273.68,
+     "prob": 0.984
+    },
+    {
+     "p": "tenho",
+     "ini": 273.68,
+     "fim": 273.88,
+     "prob": 0.999
+    },
+    {
+     "p": "duas",
+     "ini": 273.88,
+     "fim": 274.2,
+     "prob": 0.979
+    },
+    {
+     "p": "colegas",
+     "ini": 274.2,
+     "fim": 274.74,
+     "prob": 0.997
+    },
+    {
+     "p": "que",
+     "ini": 274.74,
+     "fim": 275.06,
+     "prob": 0.976
+    },
+    {
+     "p": "treinam",
+     "ini": 275.06,
+     "fim": 275.42,
+     "prob": 0.992
+    },
+    {
+     "p": "aqui",
+     "ini": 275.42,
+     "fim": 275.68,
+     "prob": 0.992
+    },
+    {
+     "p": "comigo",
+     "ini": 275.68,
+     "fim": 276.16,
+     "prob": 0.996
+    }
+   ]
+  },
+  {
+   "ini": 277.08000000000004,
+   "fim": 279.76,
+   "texto": "e a dica que eu dou é, dê o primeiro passo,",
+   "palavras": [
+    {
+     "p": "e",
+     "ini": 277.08,
+     "fim": 277.6,
+     "prob": 0.296
+    },
+    {
+     "p": "a",
+     "ini": 277.6,
+     "fim": 277.82,
+     "prob": 0.984
+    },
+    {
+     "p": "dica",
+     "ini": 277.82,
+     "fim": 278.08,
+     "prob": 0.999
+    },
+    {
+     "p": "que",
+     "ini": 278.08,
+     "fim": 278.24,
+     "prob": 0.996
+    },
+    {
+     "p": "eu",
+     "ini": 278.24,
+     "fim": 278.4,
+     "prob": 0.978
+    },
+    {
+     "p": "dou",
+     "ini": 278.4,
+     "fim": 278.56,
+     "prob": 0.996
+    },
+    {
+     "p": "é,",
+     "ini": 278.56,
+     "fim": 278.78,
+     "prob": 0.958
+    },
+    {
+     "p": "dê",
+     "ini": 278.78,
+     "fim": 278.86,
+     "prob": 0.96
+    },
+    {
+     "p": "o",
+     "ini": 278.86,
+     "fim": 279.04,
+     "prob": 0.995
+    },
+    {
+     "p": "primeiro",
+     "ini": 279.04,
+     "fim": 279.34,
+     "prob": 0.996
+    },
+    {
+     "p": "passo,",
+     "ini": 279.34,
+     "fim": 279.76,
+     "prob": 0.998
+    }
+   ]
+  },
+  {
+   "ini": 279.96,
+   "fim": 283.72,
+   "texto": "não tenha vergonha, marque sua aula experimental e venha.",
+   "palavras": [
+    {
+     "p": "não",
+     "ini": 279.96,
+     "fim": 280.1,
+     "prob": 0.979
+    },
+    {
+     "p": "tenha",
+     "ini": 280.1,
+     "fim": 280.34,
+     "prob": 0.988
+    },
+    {
+     "p": "vergonha,",
+     "ini": 280.34,
+     "fim": 281.1,
+     "prob": 0.985
+    },
+    {
+     "p": "marque",
+     "ini": 281.36,
+     "fim": 281.5,
+     "prob": 0.847
+    },
+    {
+     "p": "sua",
+     "ini": 281.5,
+     "fim": 281.8,
+     "prob": 0.931
+    },
+    {
+     "p": "aula",
+     "ini": 281.8,
+     "fim": 282.1,
+     "prob": 0.999
+    },
+    {
+     "p": "experimental",
+     "ini": 282.1,
+     "fim": 282.68,
+     "prob": 0.983
+    },
+    {
+     "p": "e",
+     "ini": 282.68,
+     "fim": 283.04,
+     "prob": 0.948
+    },
+    {
+     "p": "venha.",
+     "ini": 283.04,
+     "fim": 283.72,
+     "prob": 0.999
+    }
+   ]
+  },
+  {
+   "ini": 283.72,
+   "fim": 288.86,
+   "texto": "Eu sei que a gente tem muito receio de um ambiente novo e tudo mais,",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 283.72,
+     "fim": 284.5,
+     "prob": 0.788
+    },
+    {
+     "p": "sei",
+     "ini": 284.5,
+     "fim": 284.68,
+     "prob": 0.998
+    },
+    {
+     "p": "que",
+     "ini": 284.68,
+     "fim": 284.82,
+     "prob": 0.998
+    },
+    {
+     "p": "a",
+     "ini": 284.82,
+     "fim": 284.86,
+     "prob": 0.975
+    },
+    {
+     "p": "gente",
+     "ini": 284.86,
+     "fim": 285.04,
+     "prob": 1.0
+    },
+    {
+     "p": "tem",
+     "ini": 285.04,
+     "fim": 285.24,
+     "prob": 0.996
+    },
+    {
+     "p": "muito",
+     "ini": 285.24,
+     "fim": 285.64,
+     "prob": 0.967
+    },
+    {
+     "p": "receio",
+     "ini": 285.64,
+     "fim": 286.36,
+     "prob": 0.998
+    },
+    {
+     "p": "de",
+     "ini": 286.36,
+     "fim": 286.86,
+     "prob": 0.558
+    },
+    {
+     "p": "um",
+     "ini": 286.86,
+     "fim": 287.06,
+     "prob": 0.986
+    },
+    {
+     "p": "ambiente",
+     "ini": 287.06,
+     "fim": 287.36,
+     "prob": 0.999
+    },
+    {
+     "p": "novo",
+     "ini": 287.36,
+     "fim": 288.0,
+     "prob": 0.999
+    },
+    {
+     "p": "e",
+     "ini": 288.0,
+     "fim": 288.16,
+     "prob": 0.662
+    },
+    {
+     "p": "tudo",
+     "ini": 288.16,
+     "fim": 288.4,
+     "prob": 0.996
+    },
+    {
+     "p": "mais,",
+     "ini": 288.4,
+     "fim": 288.86,
+     "prob": 0.947
+    }
+   ]
+  },
+  {
+   "ini": 289.22,
+   "fim": 292.0,
+   "texto": "mas uma das coisas que me fez ficar aqui na doctor",
+   "palavras": [
+    {
+     "p": "mas",
+     "ini": 289.22,
+     "fim": 289.4,
+     "prob": 0.973
+    },
+    {
+     "p": "uma",
+     "ini": 289.4,
+     "fim": 289.62,
+     "prob": 0.99
+    },
+    {
+     "p": "das",
+     "ini": 289.62,
+     "fim": 289.8,
+     "prob": 0.997
+    },
+    {
+     "p": "coisas",
+     "ini": 289.8,
+     "fim": 290.08,
+     "prob": 0.998
+    },
+    {
+     "p": "que",
+     "ini": 290.08,
+     "fim": 290.26,
+     "prob": 0.998
+    },
+    {
+     "p": "me",
+     "ini": 290.26,
+     "fim": 290.54,
+     "prob": 0.997
+    },
+    {
+     "p": "fez",
+     "ini": 290.54,
+     "fim": 290.8,
+     "prob": 0.988
+    },
+    {
+     "p": "ficar",
+     "ini": 290.8,
+     "fim": 291.26,
+     "prob": 0.996
+    },
+    {
+     "p": "aqui",
+     "ini": 291.26,
+     "fim": 291.48,
+     "prob": 0.973
+    },
+    {
+     "p": "na",
+     "ini": 291.48,
+     "fim": 291.66,
+     "prob": 0.937
+    },
+    {
+     "p": "doctor",
+     "ini": 291.66,
+     "fim": 292.0,
+     "prob": 0.238
+    }
+   ]
+  },
+  {
+   "ini": 292.0,
+   "fim": 293.78,
+   "texto": "foi o ambiente acolhedor.",
+   "palavras": [
+    {
+     "p": "foi",
+     "ini": 292.0,
+     "fim": 292.42,
+     "prob": 0.972
+    },
+    {
+     "p": "o",
+     "ini": 292.42,
+     "fim": 292.64,
+     "prob": 0.979
+    },
+    {
+     "p": "ambiente",
+     "ini": 292.64,
+     "fim": 293.0,
+     "prob": 0.999
+    },
+    {
+     "p": "acolhedor.",
+     "ini": 293.0,
+     "fim": 293.78,
+     "prob": 0.991
+    }
+   ]
+  },
+  {
+   "ini": 294.44,
+   "fim": 298.32,
+   "texto": "Então, dê o primeiro passo, marque sua aula experimental e venha, sabe?",
+   "palavras": [
+    {
+     "p": "Então,",
+     "ini": 294.44,
+     "fim": 294.5,
+     "prob": 0.903
+    },
+    {
+     "p": "dê",
+     "ini": 294.64,
+     "fim": 294.72,
+     "prob": 0.972
+    },
+    {
+     "p": "o",
+     "ini": 294.72,
+     "fim": 294.84,
+     "prob": 0.993
+    },
+    {
+     "p": "primeiro",
+     "ini": 294.84,
+     "fim": 295.1,
+     "prob": 0.99
+    },
+    {
+     "p": "passo,",
+     "ini": 295.1,
+     "fim": 295.64,
+     "prob": 0.999
+    },
+    {
+     "p": "marque",
+     "ini": 296.06,
+     "fim": 296.2,
+     "prob": 0.964
+    },
+    {
+     "p": "sua",
+     "ini": 296.2,
+     "fim": 296.36,
+     "prob": 0.876
+    },
+    {
+     "p": "aula",
+     "ini": 296.36,
+     "fim": 296.54,
+     "prob": 0.999
+    },
+    {
+     "p": "experimental",
+     "ini": 296.54,
+     "fim": 297.18,
+     "prob": 0.992
+    },
+    {
+     "p": "e",
+     "ini": 297.18,
+     "fim": 297.58,
+     "prob": 0.953
+    },
+    {
+     "p": "venha,",
+     "ini": 297.58,
+     "fim": 297.94,
+     "prob": 0.995
+    },
+    {
+     "p": "sabe?",
+     "ini": 298.08,
+     "fim": 298.32,
+     "prob": 0.996
+    }
+   ]
+  }
+ ]
+}

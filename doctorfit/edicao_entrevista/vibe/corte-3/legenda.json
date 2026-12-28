@@ -1,0 +1,173 @@
+{
+ "cor": "#CCF200",
+ "origem_cor": "cor da marca do criador",
+ "fonte": "Montserrat-Black.ttf",
+ "fonte_nome": "Montserrat Black",
+ "pasta_fonte": "/home/user/isabela18/doctorfit/edicao_entrevista/vibe/corte-3/fontes",
+ "grupos": [
+  {
+   "ini": 0.0,
+   "fim": 1.7,
+   "texto": "UM OUTRO PONTO",
+   "y": 1305,
+   "fs": 91,
+   "enfase": []
+  },
+  {
+   "ini": 1.7,
+   "fim": 2.52,
+   "texto": "QUE FOI MUITO",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "MUITO"
+   ]
+  },
+  {
+   "ini": 2.52,
+   "fim": 3.28,
+   "texto": "IMPORTANTE PARA",
+   "y": 1305,
+   "fs": 88,
+   "enfase": [
+    "IMPORTANTE"
+   ]
+  },
+  {
+   "ini": 3.28,
+   "fim": 3.66,
+   "texto": "MIM AQUI",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 3.66,
+   "fim": 4.515,
+   "texto": "QUE A DOCTOR",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 4.515,
+   "fim": 5.44,
+   "texto": "TROUXE FOI A",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 5.44,
+   "fim": 6.56,
+   "texto": "QUESTÃO DA SAÚDE",
+   "y": 1305,
+   "fs": 82,
+   "enfase": [
+    "SAÚDE"
+   ]
+  },
+  {
+   "ini": 6.56,
+   "fim": 7.14,
+   "texto": "MENTAL",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "MENTAL"
+   ]
+  },
+  {
+   "ini": 8.32,
+   "fim": 9.98,
+   "texto": "EU TENHO ESSE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 9.98,
+   "fim": 11.7,
+   "texto": "COMPROMETIMENTO COMIGO",
+   "y": 1305,
+   "fs": 58,
+   "enfase": []
+  },
+  {
+   "ini": 11.7,
+   "fim": 13.76,
+   "texto": "DE ESTAR AQUI",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 13.76,
+   "fim": 14.64,
+   "texto": "PARA CUIDAR NÃO",
+   "y": 1305,
+   "fs": 89,
+   "enfase": []
+  },
+  {
+   "ini": 14.64,
+   "fim": 15.22,
+   "texto": "SÓ DO MEU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 15.22,
+   "fim": 16.24,
+   "texto": "FÍSICO MAS",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "FÍSICO"
+   ]
+  },
+  {
+   "ini": 16.24,
+   "fim": 16.94,
+   "texto": "TAMBÉM DA MINHA",
+   "y": 1305,
+   "fs": 86,
+   "enfase": [
+    "MINHA"
+   ]
+  },
+  {
+   "ini": 16.94,
+   "fim": 18.1,
+   "texto": "CABEÇA ESTAR AQUI",
+   "y": 1305,
+   "fs": 81,
+   "enfase": [
+    "CABEÇA"
+   ]
+  },
+  {
+   "ini": 18.1,
+   "fim": 18.96,
+   "texto": "FAZ BEM PARA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "FAZ",
+    "BEM"
+   ]
+  },
+  {
+   "ini": 18.96,
+   "fim": 19.78,
+   "texto": "A MINHA CABEÇA",
+   "y": 1305,
+   "fs": 95,
+   "enfase": [
+    "MINHA",
+    "CABEÇA"
+   ]
+  }
+ ]
+}

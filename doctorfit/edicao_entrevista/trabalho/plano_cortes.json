@@ -1,0 +1,303 @@
+{
+ "gancho": [
+  [
+   166.88,
+   170.03,
+   "há muitos anos eu não finalizo um ano"
+  ],
+  [
+   170.43,
+   172.15,
+   "essa minha meta batida,"
+  ]
+ ],
+ "trechos": [
+  [
+   0,
+   1.77,
+   "Olá, eu sou o professor Renan",
+   "professor se apresenta e apresenta a aluna",
+   "QUEM É A MARIA"
+  ],
+  [
+   1.98,
+   5.83,
+   "e aqui hoje a gente está com uma convidada mais que especial Maria Catarina,",
+   "professor se apresenta e apresenta a aluna",
+   "QUEM É A MARIA"
+  ],
+  [
+   18.6,
+   22.38,
+   "eu sou aluna aqui da Doctor Palhoça há mais ou menos um ano.",
+   "aluna há 1 ano na Doctor Palhoça (cortado 'Oi pessoal, eu sou a Maria Catarina' = repetição do nome)",
+   "QUEM É A MARIA"
+  ],
+  [
+   23.04,
+   25.22,
+   "Eu trabalho com Trade Marketing,",
+   "contexto: trabalho sentada",
+   "QUEM É A MARIA"
+  ],
+  [
+   25.5,
+   28.63,
+   "então eu passo muitas horas do meu dia sentada",
+   "contexto: trabalho sentada",
+   "QUEM É A MARIA"
+  ],
+  [
+   29.14,
+   35.93,
+   "eu estava atrás de um lugar onde eu tivesse um atendimento personalizado pra me auxiliar",
+   "o que ela buscava (cortado 'tendo em vista essa quantidade de horas sentada' = repetição)",
+   "QUEM É A MARIA"
+  ],
+  [
+   36.24,
+   40.01,
+   "na minha mobilidade e maior qualidade de vida",
+   "o que ela buscava (cortado 'tendo em vista essa quantidade de horas sentada' = repetição)",
+   "QUEM É A MARIA"
+  ],
+  [
+   47.12,
+   52.98,
+   "eu tive bastante evolução na minha vida, foram mais ou menos 12 quilos perdidos,",
+   "resultado: 12 kg",
+   "OS RESULTADOS"
+  ],
+  [
+   57.63,
+   62.06,
+   "eu não gostava de vir treinar e hoje não, faz parte da minha rotina.",
+   "motivação: hoje treino faz parte da rotina",
+   "OS RESULTADOS"
+  ],
+  [
+   78.37,
+   80.84,
+   "Maria, e qual foi a primeira mudança que tu sentiu fora da Doctor?",
+   "pergunta do professor",
+   "OS RESULTADOS"
+  ],
+  [
+   83.4,
+   86.69,
+   "Comprometimento. Antes eu não era uma pessoa comprometida,",
+   "resposta: comprometimento",
+   "OS RESULTADOS"
+  ],
+  [
+   62.06,
+   63.03,
+   "Eu sei que",
+   "3x por semana, compromisso consigo (trazido para depois da pergunta; o trecho repetido 101-112 foi cortado)",
+   "OS RESULTADOS"
+  ],
+  [
+   63.34,
+   66.39,
+   "três vezes na semana é um compromisso comigo mesma,",
+   "3x por semana, compromisso consigo (trazido para depois da pergunta; o trecho repetido 101-112 foi cortado)",
+   "OS RESULTADOS"
+  ],
+  [
+   131.98,
+   138.27,
+   "um outro ponto que foi muito importante pra mim aqui que a Doctor trouxe foi a questão da saúde mental.",
+   "saúde mental",
+   "CORPO E CABEÇA"
+  ],
+  [
+   148.7,
+   150.98,
+   "Estar aqui faz bem pra minha cabeça.",
+   "frase-síntese da saúde mental",
+   "CORPO E CABEÇA"
+  ],
+  [
+   152.35,
+   155.62,
+   "encontrar um ambiente aonde a gente se sinta bem,",
+   "ambiente onde se sente bem",
+   "CORPO E CABEÇA"
+  ],
+  [
+   160.04,
+   164.62,
+   "faz muita diferença e realmente fez uma baita diferença pra mim nesse ano.",
+   "fez diferença no ano",
+   "CORPO E CABEÇA"
+  ],
+  [
+   180.06,
+   183.1,
+   "50 % a doctor e 50 % eu,",
+   "50% Doctor e 50% ela",
+   "CORPO E CABEÇA"
+  ],
+  [
+   198.16,
+   199.84,
+   "Pelo histórico da Maria,",
+   "professor: histórico da aluna",
+   "O TREINO DELA"
+  ],
+  [
+   228.0,
+   232.69,
+   "dores na lombar e joelho, então a gente prioriza sempre essas mobilidades",
+   "dores lombar/joelho: mobilidade primeiro, carga depois",
+   "O TREINO DELA"
+  ],
+  [
+   232.9,
+   236.32,
+   "pra depois fazer exercícios com mais carga, mais desenvolvimento.",
+   "dores lombar/joelho: mobilidade primeiro, carga depois",
+   "O TREINO DELA"
+  ],
+  [
+   236.62,
+   240.63,
+   "E como ela falou que ela queria buscar a hipertrofia muscular dela,",
+   "objetivo hipertrofia",
+   "O TREINO DELA"
+  ],
+  [
+   241.85,
+   246.19,
+   "ela conseguiu ter esse desenvolvimento, com a gente e com o acompanhamento nutricional",
+   "desenvolvimento + acompanhamento nutricional",
+   "O TREINO DELA"
+  ],
+  [
+   246.21,
+   252.03,
+   "e que isso virou a chave na cabeça dela de ser uma pessoa mais dedicada, mais disciplinada",
+   "virou a chave: dedicada e disciplinada",
+   "O TREINO DELA"
+  ],
+  [
+   263.18,
+   264.24,
+   "E você indicaria?",
+   "pergunta: indicaria?",
+   "VOCÊ INDICARIA?"
+  ],
+  [
+   264.84,
+   265.5,
+   "Sim,",
+   "resposta",
+   "VOCÊ INDICARIA?"
+  ],
+  [
+   269.9,
+   276.2,
+   "eu não só indico a doctor como eu indiquei, hoje eu tenho duas colegas que treinam aqui comigo",
+   "já indicou: 2 colegas treinam com ela",
+   "VOCÊ INDICARIA?"
+  ],
+  [
+   283.77,
+   287.99,
+   "Eu sei que a gente tem muito receio de um ambiente novo",
+   "receio de ambiente novo",
+   "VOCÊ INDICARIA?"
+  ],
+  [
+   289.16,
+   293.86,
+   "mas uma das coisas que me fez ficar aqui na doctor foi o ambiente acolhedor.",
+   "ambiente acolhedor a fez ficar",
+   "VOCÊ INDICARIA?"
+  ],
+  [
+   294.1,
+   298.02,
+   "Então, dê o primeiro passo, marque sua aula experimental e venha,",
+   "chamada final: aula experimental",
+   "VOCÊ INDICARIA?"
+  ]
+ ],
+ "ideias": {
+  "1. Professor Renan apresenta a convidada Maria Catarina": [
+   0,
+   5.88
+  ],
+  "2. Maria é aluna da DoctorFit Palhoça há cerca de 1 ano": [
+   18.74,
+   22.52
+  ],
+  "3. Trabalha com Trade Marketing e passa muitas horas sentada": [
+   23.04,
+   28.78
+  ],
+  "4. Procurava atendimento personalizado para mobilidade e qualidade de vida": [
+   28.64,
+   40.1
+  ],
+  "5. Evolução: cerca de 12 kg perdidos": [
+   47.12,
+   53.38
+  ],
+  "6. Não gostava de treinar; hoje o treino faz parte da rotina": [
+   57.56,
+   62.06
+  ],
+  "7. Primeira mudança sentida: comprometimento (antes não era comprometida)": [
+   78.42,
+   86.78
+  ],
+  "8. Treina 3x por semana como compromisso consigo mesma": [
+   62.06,
+   66.48
+  ],
+  "9. Saúde mental: estar na academia faz bem para a cabeça": [
+   131.98,
+   150.98
+  ],
+  "10. Ambiente onde se sente bem fez uma baita diferença no ano": [
+   152.8,
+   164.68
+  ],
+  "11. Há muitos anos não fechava um ano com a meta batida (exercício, peso, saúde)": [
+   166.92,
+   172.24
+  ],
+  "12. Resultado é 50% DoctorFit e 50% dela": [
+   180.06,
+   183.1
+  ],
+  "13. Professor: por dores na lombar e joelho, prioriza mobilidade antes de carga": [
+   198.16,
+   236.32
+  ],
+  "14. Objetivo de hipertrofia + acompanhamento nutricional": [
+   236.62,
+   246.28
+  ],
+  "15. Virou a chave: ficou mais dedicada e disciplinada": [
+   246.14,
+   252.12
+  ],
+  "16. Indica a DoctorFit e já trouxe 2 colegas": [
+   263.18,
+   276.24
+  ],
+  "17. Receio de ambiente novo x ambiente acolhedor que a fez ficar": [
+   283.66,
+   293.86
+  ],
+  "18. Chamada: dê o primeiro passo, marque sua aula experimental e venha": [
+   294.38,
+   298.02
+  ]
+ },
+ "duracao_final_s": 114.49,
+ "duracao_original_s": 303.74,
+ "ordem": "A ordem das listas é a ordem de montagem: gancho primeiro, depois os trechos na sequência. O trecho 62.06-66.39 entra de propósito depois da pergunta (78.37)."
+}

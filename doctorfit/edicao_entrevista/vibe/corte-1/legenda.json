@@ -1,0 +1,257 @@
+{
+ "cor": "#CCF200",
+ "origem_cor": "cor da marca do criador",
+ "fonte": "Montserrat-Black.ttf",
+ "fonte_nome": "Montserrat Black",
+ "pasta_fonte": "/home/user/isabela18/doctorfit/edicao_entrevista/vibe/corte-1/fontes",
+ "grupos": [
+  {
+   "ini": 0.0,
+   "fim": 1.56,
+   "texto": "EU POSSO DIZER",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 1.56,
+   "fim": 2.92,
+   "texto": "QUE HÁ MUITOS",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "MUITOS"
+   ]
+  },
+  {
+   "ini": 2.92,
+   "fim": 4.16,
+   "texto": "ANOS EU NÃO",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "ANOS"
+   ]
+  },
+  {
+   "ini": 4.16,
+   "fim": 5.42,
+   "texto": "FINALIZO UM ANO",
+   "y": 1305,
+   "fs": 93,
+   "enfase": []
+  },
+  {
+   "ini": 5.42,
+   "fim": 6.7,
+   "texto": "COM ESSA MINHA",
+   "y": 1305,
+   "fs": 95,
+   "enfase": []
+  },
+  {
+   "ini": 6.7,
+   "fim": 7.8,
+   "texto": "META BATIDA QUE",
+   "y": 1305,
+   "fs": 91,
+   "enfase": [
+    "META",
+    "BATIDA"
+   ]
+  },
+  {
+   "ini": 7.8,
+   "fim": 8.26,
+   "texto": "É A QUESTÃO",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 8.26,
+   "fim": 9.34,
+   "texto": "DO EXERCÍCIO",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "EXERCÍCIO"
+   ]
+  },
+  {
+   "ini": 9.34,
+   "fim": 9.82,
+   "texto": "A QUESTÃO DO",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 9.82,
+   "fim": 10.76,
+   "texto": "PESO A QUESTÃO",
+   "y": 1305,
+   "fs": 96,
+   "enfase": [
+    "PESO"
+   ]
+  },
+  {
+   "ini": 10.76,
+   "fim": 12.2,
+   "texto": "DA SAÚDE E",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "SAÚDE"
+   ]
+  },
+  {
+   "ini": 12.2,
+   "fim": 13.28,
+   "texto": "ISSO EU VOU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 13.28,
+   "fim": 14.12,
+   "texto": "BOTAR ASSIM QUE",
+   "y": 1305,
+   "fs": 91,
+   "enfase": []
+  },
+  {
+   "ini": 14.12,
+   "fim": 16.02,
+   "texto": "É 50% A",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "50%"
+   ]
+  },
+  {
+   "ini": 16.02,
+   "fim": 17.4,
+   "texto": "DOCTOR E 50",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "50"
+   ]
+  },
+  {
+   "ini": 17.4,
+   "fim": 18.52,
+   "texto": "% EU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 18.52,
+   "fim": 19.24,
+   "texto": "NÉ CATARINA?",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 19.24,
+   "fim": 20.42,
+   "texto": "PORQUE SE EU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 20.42,
+   "fim": 21.22,
+   "texto": "NÃO TIVESSE UM",
+   "y": 1305,
+   "fs": 99,
+   "enfase": []
+  },
+  {
+   "ini": 21.22,
+   "fim": 22.44,
+   "texto": "BOM ACOMPANHAMENTO",
+   "y": 1305,
+   "fs": 67,
+   "enfase": [
+    "ACOMPANHAMENTO"
+   ]
+  },
+  {
+   "ini": 22.44,
+   "fim": 23.34,
+   "texto": "E NÃO TIVESSE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 23.34,
+   "fim": 24.14,
+   "texto": "UM LUGAR QUE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 24.14,
+   "fim": 24.72,
+   "texto": "EU ME SENTISSE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "ME",
+    "SENTISSE"
+   ]
+  },
+  {
+   "ini": 24.72,
+   "fim": 25.18,
+   "texto": "BEM",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "BEM"
+   ]
+  },
+  {
+   "ini": 25.78,
+   "fim": 26.66,
+   "texto": "EU NÃO ESTARIA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 26.66,
+   "fim": 28.04,
+   "texto": "ATINGINDO ESSE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 28.04,
+   "fim": 28.9,
+   "texto": "LADO DA MINHA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 28.9,
+   "fim": 29.36,
+   "texto": "VIDA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  }
+ ]
+}

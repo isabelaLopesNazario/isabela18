@@ -1,0 +1,101 @@
+{
+ "cor_marca": "#CCF200",
+ "cortes": [
+  {
+   "titulo": "Há anos eu não batia minha meta",
+   "legenda": "Fazia muitos anos que a Maria não fechava o ano com a meta batida. Esse ano ela conseguiu, e divide o mérito: 50% a Doctor, 50% ela.",
+   "nota": 9.0,
+   "porque": "Começo de história forte e emocional, fecha com conclusão clara (acompanhamento + lugar onde se sente bem). Fim de ano dá identificação imediata.",
+   "hook_tipo": "começo de história",
+   "linha_ini": "L0015",
+   "pular_ini": 30,
+   "linha_fim": "L0017",
+   "cortar_fim": 0,
+   "correcoes": [
+    [
+     "50 -50 50 % a doutor",
+     "50% a Doctor"
+    ]
+   ],
+   "enfase": [
+    "muitos anos",
+    "meta batida",
+    "exercício",
+    "peso",
+    "saúde",
+    "50%",
+    "acompanhamento",
+    "me sentisse bem"
+   ]
+  },
+  {
+   "titulo": "Ela não gostava de treinar",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "linha_ini": "L0005",
+   "pular_ini": 4,
+   "linha_fim": "L0006",
+   "cortar_fim": 11,
+   "correcoes": [
+    [
+     "na Dota",
+     "na Doctor"
+    ]
+   ],
+   "enfase": [
+    "evolução",
+    "12 quilos",
+    "não gostava",
+    "rotina",
+    "3 vezes",
+    "compromisso",
+    "meu melhor"
+   ]
+  },
+  {
+   "titulo": "Treino também é pra cabeça",
+   "legenda": "Treinar não é só sobre o corpo. Pra Maria, a maior mudança foi na saúde mental.",
+   "nota": 8.0,
+   "porque": "Afirmação que muda a visão sobre treino (saúde mental), curta e com frase final de impacto.",
+   "hook_tipo": "afirmação ousada",
+   "linha_ini": "L0013",
+   "pular_ini": 12,
+   "linha_fim": "L0014",
+   "cortar_fim": 1,
+   "correcoes": [
+    [
+     "que a doctor trouxe",
+     "que a Doctor trouxe"
+    ]
+   ],
+   "enfase": [
+    "muito importante",
+    "saúde mental",
+    "físico",
+    "minha cabeça",
+    "faz bem"
+   ]
+  },
+  {
+   "titulo": "Medo de começar?",
+   "legenda": "Receio de entrar num ambiente novo é normal. O que fez a Maria ficar foi o acolhimento. Dá o primeiro passo!",
+   "nota": 7.5,
+   "porque": "Quebra a principal objeção de quem quer começar e termina com chamada natural na voz da aluna.",
+   "hook_tipo": "afirmação ousada",
+   "linha_ini": "L0033",
+   "pular_ini": 0,
+   "linha_fim": "L0033",
+   "cortar_fim": 1,
+   "enfase": [
+    "receio",
+    "ambiente novo",
+    "ficar",
+    "acolhedor",
+    "primeiro passo",
+    "aula experimental"
+   ]
+  }
+ ]
+}

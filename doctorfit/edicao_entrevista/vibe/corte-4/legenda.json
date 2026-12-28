@@ -1,0 +1,145 @@
+{
+ "cor": "#CCF200",
+ "origem_cor": "cor da marca do criador",
+ "fonte": "Montserrat-Black.ttf",
+ "fonte_nome": "Montserrat Black",
+ "pasta_fonte": "/home/user/isabela18/doctorfit/edicao_entrevista/vibe/corte-4/fontes",
+ "grupos": [
+  {
+   "ini": 0.12,
+   "fim": 0.94,
+   "texto": "EU SEI QUE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 0.94,
+   "fim": 1.4,
+   "texto": "A GENTE TEM",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 1.4,
+   "fim": 3.0,
+   "texto": "MUITO RECEIO DE",
+   "y": 1305,
+   "fs": 94,
+   "enfase": [
+    "RECEIO"
+   ]
+  },
+  {
+   "ini": 3.0,
+   "fim": 4.0,
+   "texto": "UM AMBIENTE NOVO",
+   "y": 1305,
+   "fs": 82,
+   "enfase": [
+    "AMBIENTE",
+    "NOVO"
+   ]
+  },
+  {
+   "ini": 4.0,
+   "fim": 5.0,
+   "texto": "E TUDO MAIS",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 5.34,
+   "fim": 5.92,
+   "texto": "MAS UMA DAS",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 5.92,
+   "fim": 6.6,
+   "texto": "COISAS QUE ME",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 6.6,
+   "fim": 7.66,
+   "texto": "FEZ FICAR AQUI",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "FICAR"
+   ]
+  },
+  {
+   "ini": 7.66,
+   "fim": 8.56,
+   "texto": "NA DOCTOR FOI",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 8.56,
+   "fim": 9.06,
+   "texto": "O AMBIENTE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 9.06,
+   "fim": 10.74,
+   "texto": "ACOLHEDOR ENTÃO",
+   "y": 1305,
+   "fs": 85,
+   "enfase": [
+    "ACOLHEDOR"
+   ]
+  },
+  {
+   "ini": 10.74,
+   "fim": 11.18,
+   "texto": "DÊ O PRIMEIRO",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "PRIMEIRO"
+   ]
+  },
+  {
+   "ini": 11.18,
+   "fim": 12.54,
+   "texto": "PASSO MARQUE SUA",
+   "y": 1305,
+   "fs": 81,
+   "enfase": [
+    "PASSO"
+   ]
+  },
+  {
+   "ini": 12.54,
+   "fim": 13.18,
+   "texto": "AULA EXPERIMENTAL",
+   "y": 1305,
+   "fs": 80,
+   "enfase": [
+    "AULA",
+    "EXPERIMENTAL"
+   ]
+  },
+  {
+   "ini": 13.18,
+   "fim": 14.14,
+   "texto": "E VENHA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  }
+ ]
+}

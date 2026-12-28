@@ -1,0 +1,244 @@
+{
+ "cor": "#CCF200",
+ "origem_cor": "cor da marca do criador",
+ "fonte": "Montserrat-Black.ttf",
+ "fonte_nome": "Montserrat Black",
+ "pasta_fonte": "/home/user/isabela18/doctorfit/edicao_entrevista/vibe/corte-2/fontes",
+ "grupos": [
+  {
+   "ini": 0.0,
+   "fim": 1.12,
+   "texto": "NESSE QUASE UM",
+   "y": 1305,
+   "fs": 96,
+   "enfase": []
+  },
+  {
+   "ini": 1.12,
+   "fim": 1.58,
+   "texto": "ANO QUE EU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 1.58,
+   "fim": 2.15,
+   "texto": "ESTOU AQUI NA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 2.15,
+   "fim": 3.18,
+   "texto": "DOCTOR EU TIVE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 3.18,
+   "fim": 4.64,
+   "texto": "BASTANTE EVOLUÇÃO",
+   "y": 1305,
+   "fs": 77,
+   "enfase": [
+    "EVOLUÇÃO"
+   ]
+  },
+  {
+   "ini": 4.64,
+   "fim": 5.58,
+   "texto": "NA MINHA VIDA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 5.58,
+   "fim": 6.52,
+   "texto": "FORAM MAIS OU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 6.52,
+   "fim": 7.84,
+   "texto": "MENOS 12 QUILOS",
+   "y": 1305,
+   "fs": 95,
+   "enfase": [
+    "12",
+    "QUILOS"
+   ]
+  },
+  {
+   "ini": 7.84,
+   "fim": 9.46,
+   "texto": "PERDIDOS MUITA",
+   "y": 1305,
+   "fs": 98,
+   "enfase": []
+  },
+  {
+   "ini": 9.46,
+   "fim": 10.76,
+   "texto": "QUALIDADE DE VIDA",
+   "y": 1305,
+   "fs": 81,
+   "enfase": []
+  },
+  {
+   "ini": 10.76,
+   "fim": 11.8,
+   "texto": "QUE NÃO TINHA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 11.8,
+   "fim": 12.68,
+   "texto": "MOTIVAÇÃO PRA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 12.68,
+   "fim": 13.48,
+   "texto": "TREINAR EU NÃO",
+   "y": 1305,
+   "fs": 98,
+   "enfase": [
+    "NÃO"
+   ]
+  },
+  {
+   "ini": 13.48,
+   "fim": 14.46,
+   "texto": "GOSTAVA DE VIR",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "GOSTAVA"
+   ]
+  },
+  {
+   "ini": 14.46,
+   "fim": 15.7,
+   "texto": "TREINAR E HOJE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 15.7,
+   "fim": 16.68,
+   "texto": "NÃO FAZ PARTE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 16.68,
+   "fim": 17.52,
+   "texto": "DA MINHA ROTINA",
+   "y": 1305,
+   "fs": 90,
+   "enfase": [
+    "ROTINA"
+   ]
+  },
+  {
+   "ini": 17.52,
+   "fim": 18.52,
+   "texto": "EU SEI QUE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 18.52,
+   "fim": 19.62,
+   "texto": "3 VEZES NA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "3",
+    "VEZES"
+   ]
+  },
+  {
+   "ini": 19.62,
+   "fim": 20.38,
+   "texto": "SEMANA É UM",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 20.38,
+   "fim": 21.4,
+   "texto": "COMPROMISSO COMIGO",
+   "y": 1305,
+   "fs": 71,
+   "enfase": [
+    "COMPROMISSO"
+   ]
+  },
+  {
+   "ini": 21.4,
+   "fim": 22.64,
+   "texto": "MESMA VIM AQUI",
+   "y": 1305,
+   "fs": 96,
+   "enfase": []
+  },
+  {
+   "ini": 22.64,
+   "fim": 24.28,
+   "texto": "TREINAR DAR O",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 24.28,
+   "fim": 24.98,
+   "texto": "MEU MELHOR",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "MEU",
+    "MELHOR"
+   ]
+  },
+  {
+   "ini": 24.98,
+   "fim": 25.26,
+   "texto": "O QUE EU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 25.26,
+   "fim": 26.26,
+   "texto": "CONSIGO ENTRE AS",
+   "y": 1305,
+   "fs": 87,
+   "enfase": []
+  },
+  {
+   "ini": 26.26,
+   "fim": 27.34,
+   "texto": "MINHAS LIMITAÇÕES",
+   "y": 1305,
+   "fs": 83,
+   "enfase": []
+  }
+ ]
+}

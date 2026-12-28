@@ -1,0 +1,1320 @@
+{
+ "cor_marca": "#CCF200",
+ "cortes": [
+  {
+   "n": 1,
+   "titulo": "Há anos eu não batia minha meta",
+   "legenda": "Fazia muitos anos que a Maria não fechava o ano com a meta batida. Esse ano ela conseguiu, e divide o mérito: 50% a Doctor, 50% ela.",
+   "nota": 9.0,
+   "porque": "Começo de história forte e emocional, fecha com conclusão clara (acompanhamento + lugar onde se sente bem). Fim de ano dá identificação imediata.",
+   "hook_tipo": "começo de história",
+   "correcoes": [
+    [
+     "50 -50 50 % a doutor",
+     "50% a Doctor"
+    ]
+   ],
+   "enfase": [
+    "muitos anos",
+    "meta batida",
+    "exercício",
+    "peso",
+    "saúde",
+    "50%",
+    "acompanhamento",
+    "me sentisse bem"
+   ],
+   "ini": 164.48,
+   "fim": 193.84,
+   "dur": 29.36,
+   "linhas": "L0015-L0017",
+   "hook": "Eu posso dizer que há muitos anos eu não finalizo um ano com essa minha",
+   "conclusao": "Porque se eu não tivesse um bom acompanhamento e não tivesse um lugar que eu me sentisse bem, eu não estaria atingindo esse lado da minha vida.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.0,
+     "fim": 0.66
+    },
+    {
+     "p": "posso",
+     "ini": 0.66,
+     "fim": 1.02
+    },
+    {
+     "p": "dizer",
+     "ini": 1.02,
+     "fim": 1.56
+    },
+    {
+     "p": "que",
+     "ini": 1.56,
+     "fim": 2.4
+    },
+    {
+     "p": "há",
+     "ini": 2.4,
+     "fim": 2.54
+    },
+    {
+     "p": "muitos",
+     "ini": 2.54,
+     "fim": 2.92
+    },
+    {
+     "p": "anos",
+     "ini": 2.92,
+     "fim": 3.46
+    },
+    {
+     "p": "eu",
+     "ini": 3.46,
+     "fim": 3.96
+    },
+    {
+     "p": "não",
+     "ini": 3.96,
+     "fim": 4.16
+    },
+    {
+     "p": "finalizo",
+     "ini": 4.16,
+     "fim": 4.88
+    },
+    {
+     "p": "um",
+     "ini": 4.88,
+     "fim": 5.06
+    },
+    {
+     "p": "ano",
+     "ini": 5.06,
+     "fim": 5.42
+    },
+    {
+     "p": "com",
+     "ini": 5.42,
+     "fim": 6.12
+    },
+    {
+     "p": "essa",
+     "ini": 6.12,
+     "fim": 6.48
+    },
+    {
+     "p": "minha",
+     "ini": 6.48,
+     "fim": 6.7
+    },
+    {
+     "p": "meta",
+     "ini": 6.7,
+     "fim": 7.0
+    },
+    {
+     "p": "batida",
+     "ini": 7.0,
+     "fim": 7.56
+    },
+    {
+     "p": "Que",
+     "ini": 7.56,
+     "fim": 7.8
+    },
+    {
+     "p": "é",
+     "ini": 7.8,
+     "fim": 7.88
+    },
+    {
+     "p": "a",
+     "ini": 7.88,
+     "fim": 7.98
+    },
+    {
+     "p": "questão",
+     "ini": 7.98,
+     "fim": 8.26
+    },
+    {
+     "p": "do",
+     "ini": 8.26,
+     "fim": 8.42
+    },
+    {
+     "p": "exercício,",
+     "ini": 8.42,
+     "fim": 9.18
+    },
+    {
+     "p": "a",
+     "ini": 9.34,
+     "fim": 9.36
+    },
+    {
+     "p": "questão",
+     "ini": 9.36,
+     "fim": 9.64
+    },
+    {
+     "p": "do",
+     "ini": 9.64,
+     "fim": 9.82
+    },
+    {
+     "p": "peso,",
+     "ini": 9.82,
+     "fim": 10.26
+    },
+    {
+     "p": "a",
+     "ini": 10.38,
+     "fim": 10.48
+    },
+    {
+     "p": "questão",
+     "ini": 10.48,
+     "fim": 10.76
+    },
+    {
+     "p": "da",
+     "ini": 10.76,
+     "fim": 11.02
+    },
+    {
+     "p": "saúde",
+     "ini": 11.02,
+     "fim": 11.54
+    },
+    {
+     "p": "E",
+     "ini": 11.54,
+     "fim": 12.2
+    },
+    {
+     "p": "isso",
+     "ini": 12.2,
+     "fim": 12.6
+    },
+    {
+     "p": "eu",
+     "ini": 12.6,
+     "fim": 13.14
+    },
+    {
+     "p": "vou",
+     "ini": 13.14,
+     "fim": 13.28
+    },
+    {
+     "p": "botar",
+     "ini": 13.28,
+     "fim": 13.62
+    },
+    {
+     "p": "assim",
+     "ini": 13.62,
+     "fim": 13.9
+    },
+    {
+     "p": "que",
+     "ini": 13.9,
+     "fim": 14.12
+    },
+    {
+     "p": "é",
+     "ini": 14.12,
+     "fim": 14.3
+    },
+    {
+     "p": "50%",
+     "ini": 14.3,
+     "fim": 15.16
+    },
+    {
+     "p": "a",
+     "ini": 15.16,
+     "fim": 16.02
+    },
+    {
+     "p": "Doctor",
+     "ini": 16.02,
+     "fim": 16.88
+    },
+    {
+     "p": "e",
+     "ini": 16.88,
+     "fim": 17.02
+    },
+    {
+     "p": "50",
+     "ini": 17.02,
+     "fim": 17.4
+    },
+    {
+     "p": "%",
+     "ini": 17.4,
+     "fim": 17.96
+    },
+    {
+     "p": "eu,",
+     "ini": 17.96,
+     "fim": 18.44
+    },
+    {
+     "p": "né,",
+     "ini": 18.52,
+     "fim": 18.62
+    },
+    {
+     "p": "Catarina?",
+     "ini": 18.82,
+     "fim": 19.24
+    },
+    {
+     "p": "Porque",
+     "ini": 19.24,
+     "fim": 20.08
+    },
+    {
+     "p": "se",
+     "ini": 20.08,
+     "fim": 20.32
+    },
+    {
+     "p": "eu",
+     "ini": 20.32,
+     "fim": 20.42
+    },
+    {
+     "p": "não",
+     "ini": 20.42,
+     "fim": 20.54
+    },
+    {
+     "p": "tivesse",
+     "ini": 20.54,
+     "fim": 21.02
+    },
+    {
+     "p": "um",
+     "ini": 21.02,
+     "fim": 21.22
+    },
+    {
+     "p": "bom",
+     "ini": 21.22,
+     "fim": 21.4
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 21.4,
+     "fim": 22.44
+    },
+    {
+     "p": "e",
+     "ini": 22.44,
+     "fim": 22.7
+    },
+    {
+     "p": "não",
+     "ini": 22.7,
+     "fim": 22.86
+    },
+    {
+     "p": "tivesse",
+     "ini": 22.86,
+     "fim": 23.34
+    },
+    {
+     "p": "um",
+     "ini": 23.34,
+     "fim": 23.56
+    },
+    {
+     "p": "lugar",
+     "ini": 23.56,
+     "fim": 23.9
+    },
+    {
+     "p": "que",
+     "ini": 23.9,
+     "fim": 24.14
+    },
+    {
+     "p": "eu",
+     "ini": 24.14,
+     "fim": 24.22
+    },
+    {
+     "p": "me",
+     "ini": 24.22,
+     "fim": 24.3
+    },
+    {
+     "p": "sentisse",
+     "ini": 24.3,
+     "fim": 24.72
+    },
+    {
+     "p": "bem,",
+     "ini": 24.72,
+     "fim": 25.0
+    },
+    {
+     "p": "eu",
+     "ini": 25.78,
+     "fim": 25.82
+    },
+    {
+     "p": "não",
+     "ini": 25.82,
+     "fim": 26.0
+    },
+    {
+     "p": "estaria",
+     "ini": 26.0,
+     "fim": 26.66
+    },
+    {
+     "p": "atingindo",
+     "ini": 26.66,
+     "fim": 27.76
+    },
+    {
+     "p": "esse",
+     "ini": 27.76,
+     "fim": 28.04
+    },
+    {
+     "p": "lado",
+     "ini": 28.04,
+     "fim": 28.42
+    },
+    {
+     "p": "da",
+     "ini": 28.42,
+     "fim": 28.68
+    },
+    {
+     "p": "minha",
+     "ini": 28.68,
+     "fim": 28.9
+    },
+    {
+     "p": "vida.",
+     "ini": 28.9,
+     "fim": 29.28
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 2,
+   "titulo": "Ela não gostava de treinar",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [
+    [
+     "na Dota",
+     "na Doctor"
+    ]
+   ],
+   "enfase": [
+    "evolução",
+    "12 quilos",
+    "não gostava",
+    "rotina",
+    "3 vezes",
+    "compromisso",
+    "meu melhor"
+   ],
+   "ini": 44.34,
+   "fim": 71.68,
+   "dur": 27.34,
+   "linhas": "L0005-L0006",
+   "hook": "Nesse quase um ano que eu estou aqui na Doctor eu tive bastante evolução na minha vida Foram mais ou menos 12 quilos perdidos Muita qualidade de vida Que não tinha motivação pra treinar Eu não gostava de vir treinar E",
+   "conclusao": "hoje não, faz parte da minha rotina Eu sei que 3 vezes na semana é um compromisso comigo mesma Vim aqui treinar Dar o meu melhor, o que eu consigo Entre as minhas limitações",
+   "palavras": [
+    {
+     "p": "Nesse",
+     "ini": 0.0,
+     "fim": 0.42
+    },
+    {
+     "p": "quase",
+     "ini": 0.42,
+     "fim": 0.86
+    },
+    {
+     "p": "um",
+     "ini": 0.86,
+     "fim": 1.12
+    },
+    {
+     "p": "ano",
+     "ini": 1.12,
+     "fim": 1.44
+    },
+    {
+     "p": "que",
+     "ini": 1.44,
+     "fim": 1.58
+    },
+    {
+     "p": "eu",
+     "ini": 1.58,
+     "fim": 1.58
+    },
+    {
+     "p": "estou",
+     "ini": 1.58,
+     "fim": 1.68
+    },
+    {
+     "p": "aqui",
+     "ini": 1.68,
+     "fim": 1.86
+    },
+    {
+     "p": "na",
+     "ini": 1.86,
+     "fim": 2.15
+    },
+    {
+     "p": "Doctor",
+     "ini": 2.15,
+     "fim": 2.44
+    },
+    {
+     "p": "eu",
+     "ini": 2.62,
+     "fim": 2.92
+    },
+    {
+     "p": "tive",
+     "ini": 2.92,
+     "fim": 3.18
+    },
+    {
+     "p": "bastante",
+     "ini": 3.18,
+     "fim": 3.8
+    },
+    {
+     "p": "evolução",
+     "ini": 3.8,
+     "fim": 4.64
+    },
+    {
+     "p": "na",
+     "ini": 4.64,
+     "fim": 5.0
+    },
+    {
+     "p": "minha",
+     "ini": 5.0,
+     "fim": 5.22
+    },
+    {
+     "p": "vida",
+     "ini": 5.22,
+     "fim": 5.58
+    },
+    {
+     "p": "Foram",
+     "ini": 5.58,
+     "fim": 6.12
+    },
+    {
+     "p": "mais",
+     "ini": 6.12,
+     "fim": 6.34
+    },
+    {
+     "p": "ou",
+     "ini": 6.34,
+     "fim": 6.52
+    },
+    {
+     "p": "menos",
+     "ini": 6.52,
+     "fim": 6.82
+    },
+    {
+     "p": "12",
+     "ini": 6.82,
+     "fim": 7.46
+    },
+    {
+     "p": "quilos",
+     "ini": 7.46,
+     "fim": 7.84
+    },
+    {
+     "p": "perdidos",
+     "ini": 7.84,
+     "fim": 8.62
+    },
+    {
+     "p": "Muita",
+     "ini": 8.62,
+     "fim": 9.46
+    },
+    {
+     "p": "qualidade",
+     "ini": 9.46,
+     "fim": 9.88
+    },
+    {
+     "p": "de",
+     "ini": 9.88,
+     "fim": 10.28
+    },
+    {
+     "p": "vida",
+     "ini": 10.28,
+     "fim": 10.76
+    },
+    {
+     "p": "Que",
+     "ini": 10.76,
+     "fim": 11.08
+    },
+    {
+     "p": "não",
+     "ini": 11.08,
+     "fim": 11.32
+    },
+    {
+     "p": "tinha",
+     "ini": 11.32,
+     "fim": 11.8
+    },
+    {
+     "p": "motivação",
+     "ini": 11.8,
+     "fim": 12.5
+    },
+    {
+     "p": "pra",
+     "ini": 12.5,
+     "fim": 12.68
+    },
+    {
+     "p": "treinar",
+     "ini": 12.68,
+     "fim": 13.1
+    },
+    {
+     "p": "Eu",
+     "ini": 13.1,
+     "fim": 13.38
+    },
+    {
+     "p": "não",
+     "ini": 13.38,
+     "fim": 13.48
+    },
+    {
+     "p": "gostava",
+     "ini": 13.48,
+     "fim": 14.12
+    },
+    {
+     "p": "de",
+     "ini": 14.12,
+     "fim": 14.3
+    },
+    {
+     "p": "vir",
+     "ini": 14.3,
+     "fim": 14.46
+    },
+    {
+     "p": "treinar",
+     "ini": 14.46,
+     "fim": 14.98
+    },
+    {
+     "p": "E",
+     "ini": 14.98,
+     "fim": 15.36
+    },
+    {
+     "p": "hoje",
+     "ini": 15.36,
+     "fim": 15.7
+    },
+    {
+     "p": "não,",
+     "ini": 15.7,
+     "fim": 15.92
+    },
+    {
+     "p": "faz",
+     "ini": 16.04,
+     "fim": 16.28
+    },
+    {
+     "p": "parte",
+     "ini": 16.28,
+     "fim": 16.68
+    },
+    {
+     "p": "da",
+     "ini": 16.68,
+     "fim": 16.82
+    },
+    {
+     "p": "minha",
+     "ini": 16.82,
+     "fim": 16.98
+    },
+    {
+     "p": "rotina",
+     "ini": 16.98,
+     "fim": 17.52
+    },
+    {
+     "p": "Eu",
+     "ini": 17.52,
+     "fim": 17.78
+    },
+    {
+     "p": "sei",
+     "ini": 17.78,
+     "fim": 18.1
+    },
+    {
+     "p": "que",
+     "ini": 18.1,
+     "fim": 18.52
+    },
+    {
+     "p": "3",
+     "ini": 18.52,
+     "fim": 19.2
+    },
+    {
+     "p": "vezes",
+     "ini": 19.2,
+     "fim": 19.48
+    },
+    {
+     "p": "na",
+     "ini": 19.48,
+     "fim": 19.62
+    },
+    {
+     "p": "semana",
+     "ini": 19.62,
+     "fim": 20.08
+    },
+    {
+     "p": "é",
+     "ini": 20.08,
+     "fim": 20.3
+    },
+    {
+     "p": "um",
+     "ini": 20.3,
+     "fim": 20.38
+    },
+    {
+     "p": "compromisso",
+     "ini": 20.38,
+     "fim": 21.04
+    },
+    {
+     "p": "comigo",
+     "ini": 21.04,
+     "fim": 21.4
+    },
+    {
+     "p": "mesma",
+     "ini": 21.4,
+     "fim": 21.94
+    },
+    {
+     "p": "Vim",
+     "ini": 21.94,
+     "fim": 22.32
+    },
+    {
+     "p": "aqui",
+     "ini": 22.32,
+     "fim": 22.64
+    },
+    {
+     "p": "treinar",
+     "ini": 22.64,
+     "fim": 23.44
+    },
+    {
+     "p": "Dar",
+     "ini": 23.44,
+     "fim": 24.1
+    },
+    {
+     "p": "o",
+     "ini": 24.1,
+     "fim": 24.28
+    },
+    {
+     "p": "meu",
+     "ini": 24.28,
+     "fim": 24.36
+    },
+    {
+     "p": "melhor,",
+     "ini": 24.36,
+     "fim": 24.82
+    },
+    {
+     "p": "o",
+     "ini": 24.98,
+     "fim": 25.08
+    },
+    {
+     "p": "que",
+     "ini": 25.08,
+     "fim": 25.14
+    },
+    {
+     "p": "eu",
+     "ini": 25.14,
+     "fim": 25.26
+    },
+    {
+     "p": "consigo",
+     "ini": 25.26,
+     "fim": 25.68
+    },
+    {
+     "p": "Entre",
+     "ini": 25.68,
+     "fim": 26.04
+    },
+    {
+     "p": "as",
+     "ini": 26.04,
+     "fim": 26.26
+    },
+    {
+     "p": "minhas",
+     "ini": 26.26,
+     "fim": 26.5
+    },
+    {
+     "p": "limitações",
+     "ini": 26.5,
+     "fim": 27.26
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 3,
+   "titulo": "Treino também é pra cabeça",
+   "legenda": "Treinar não é só sobre o corpo. Pra Maria, a maior mudança foi na saúde mental.",
+   "nota": 8.0,
+   "porque": "Afirmação que muda a visão sobre treino (saúde mental), curta e com frase final de impacto.",
+   "hook_tipo": "afirmação ousada",
+   "correcoes": [
+    [
+     "que a doctor trouxe",
+     "que a Doctor trouxe"
+    ]
+   ],
+   "enfase": [
+    "muito importante",
+    "saúde mental",
+    "físico",
+    "minha cabeça",
+    "faz bem"
+   ],
+   "ini": 131.12,
+   "fim": 150.9,
+   "dur": 19.78,
+   "linhas": "L0013-L0014",
+   "hook": "Um outro ponto que foi muito importante para mim aqui, que a Doctor trouxe foi a questão da saúde mental",
+   "conclusao": "Eu tenho esse comprometimento comigo de estar aqui para cuidar não só do meu físico, mas também da minha cabeça Estar aqui faz bem para a minha cabeça",
+   "palavras": [
+    {
+     "p": "Um",
+     "ini": 0.0,
+     "fim": 0.94
+    },
+    {
+     "p": "outro",
+     "ini": 0.94,
+     "fim": 1.24
+    },
+    {
+     "p": "ponto",
+     "ini": 1.24,
+     "fim": 1.7
+    },
+    {
+     "p": "que",
+     "ini": 1.7,
+     "fim": 1.98
+    },
+    {
+     "p": "foi",
+     "ini": 1.98,
+     "fim": 2.22
+    },
+    {
+     "p": "muito",
+     "ini": 2.22,
+     "fim": 2.52
+    },
+    {
+     "p": "importante",
+     "ini": 2.52,
+     "fim": 3.08
+    },
+    {
+     "p": "para",
+     "ini": 3.08,
+     "fim": 3.28
+    },
+    {
+     "p": "mim",
+     "ini": 3.28,
+     "fim": 3.5
+    },
+    {
+     "p": "aqui,",
+     "ini": 3.5,
+     "fim": 3.66
+    },
+    {
+     "p": "que",
+     "ini": 3.66,
+     "fim": 3.945
+    },
+    {
+     "p": "a",
+     "ini": 3.945,
+     "fim": 4.23
+    },
+    {
+     "p": "Doctor",
+     "ini": 4.23,
+     "fim": 4.515
+    },
+    {
+     "p": "trouxe",
+     "ini": 4.515,
+     "fim": 4.8
+    },
+    {
+     "p": "foi",
+     "ini": 4.8,
+     "fim": 5.26
+    },
+    {
+     "p": "a",
+     "ini": 5.26,
+     "fim": 5.44
+    },
+    {
+     "p": "questão",
+     "ini": 5.44,
+     "fim": 5.84
+    },
+    {
+     "p": "da",
+     "ini": 5.84,
+     "fim": 6.22
+    },
+    {
+     "p": "saúde",
+     "ini": 6.22,
+     "fim": 6.56
+    },
+    {
+     "p": "mental",
+     "ini": 6.56,
+     "fim": 6.96
+    },
+    {
+     "p": "Eu",
+     "ini": 8.32,
+     "fim": 8.96
+    },
+    {
+     "p": "tenho",
+     "ini": 8.96,
+     "fim": 9.3
+    },
+    {
+     "p": "esse",
+     "ini": 9.3,
+     "fim": 9.98
+    },
+    {
+     "p": "comprometimento",
+     "ini": 9.98,
+     "fim": 11.18
+    },
+    {
+     "p": "comigo",
+     "ini": 11.18,
+     "fim": 11.7
+    },
+    {
+     "p": "de",
+     "ini": 11.7,
+     "fim": 12.56
+    },
+    {
+     "p": "estar",
+     "ini": 12.56,
+     "fim": 13.38
+    },
+    {
+     "p": "aqui",
+     "ini": 13.38,
+     "fim": 13.76
+    },
+    {
+     "p": "para",
+     "ini": 13.76,
+     "fim": 14.06
+    },
+    {
+     "p": "cuidar",
+     "ini": 14.06,
+     "fim": 14.46
+    },
+    {
+     "p": "não",
+     "ini": 14.46,
+     "fim": 14.64
+    },
+    {
+     "p": "só",
+     "ini": 14.64,
+     "fim": 14.88
+    },
+    {
+     "p": "do",
+     "ini": 14.88,
+     "fim": 15.04
+    },
+    {
+     "p": "meu",
+     "ini": 15.04,
+     "fim": 15.22
+    },
+    {
+     "p": "físico,",
+     "ini": 15.22,
+     "fim": 15.9
+    },
+    {
+     "p": "mas",
+     "ini": 16.12,
+     "fim": 16.24
+    },
+    {
+     "p": "também",
+     "ini": 16.24,
+     "fim": 16.56
+    },
+    {
+     "p": "da",
+     "ini": 16.56,
+     "fim": 16.76
+    },
+    {
+     "p": "minha",
+     "ini": 16.76,
+     "fim": 16.94
+    },
+    {
+     "p": "cabeça",
+     "ini": 16.94,
+     "fim": 17.44
+    },
+    {
+     "p": "Estar",
+     "ini": 17.44,
+     "fim": 17.88
+    },
+    {
+     "p": "aqui",
+     "ini": 17.88,
+     "fim": 18.1
+    },
+    {
+     "p": "faz",
+     "ini": 18.1,
+     "fim": 18.48
+    },
+    {
+     "p": "bem",
+     "ini": 18.48,
+     "fim": 18.76
+    },
+    {
+     "p": "para",
+     "ini": 18.76,
+     "fim": 18.96
+    },
+    {
+     "p": "a",
+     "ini": 18.96,
+     "fim": 19.1
+    },
+    {
+     "p": "minha",
+     "ini": 19.1,
+     "fim": 19.16
+    },
+    {
+     "p": "cabeça",
+     "ini": 19.16,
+     "fim": 19.7
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 4,
+   "titulo": "Medo de começar?",
+   "legenda": "Receio de entrar num ambiente novo é normal. O que fez a Maria ficar foi o acolhimento. Dá o primeiro passo!",
+   "nota": 7.5,
+   "porque": "Quebra a principal objeção de quem quer começar e termina com chamada natural na voz da aluna.",
+   "hook_tipo": "afirmação ousada",
+   "enfase": [
+    "receio",
+    "ambiente novo",
+    "ficar",
+    "acolhedor",
+    "primeiro passo",
+    "aula experimental"
+   ],
+   "ini": 283.78,
+   "fim": 297.92,
+   "dur": 14.14,
+   "linhas": "L0033-L0033",
+   "hook": "Eu sei que a gente tem muito receio de um ambiente novo e tudo mais, mas uma das coisas que me fez ficar aqui na Doctor foi o ambiente acolhedor, Então, dê o primeiro passo Marque sua aula experimental e venha,",
+   "conclusao": "Eu sei que a gente tem muito receio de um ambiente novo e tudo mais, mas uma das coisas que me fez ficar aqui na Doctor foi o ambiente acolhedor, Então, dê o primeiro passo Marque sua aula experimental e venha,",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.12,
+     "fim": 0.68
+    },
+    {
+     "p": "sei",
+     "ini": 0.68,
+     "fim": 0.84
+    },
+    {
+     "p": "que",
+     "ini": 0.84,
+     "fim": 0.94
+    },
+    {
+     "p": "a",
+     "ini": 0.94,
+     "fim": 1.04
+    },
+    {
+     "p": "gente",
+     "ini": 1.04,
+     "fim": 1.18
+    },
+    {
+     "p": "tem",
+     "ini": 1.18,
+     "fim": 1.4
+    },
+    {
+     "p": "muito",
+     "ini": 1.4,
+     "fim": 1.68
+    },
+    {
+     "p": "receio",
+     "ini": 1.68,
+     "fim": 2.48
+    },
+    {
+     "p": "de",
+     "ini": 2.48,
+     "fim": 3.0
+    },
+    {
+     "p": "um",
+     "ini": 3.0,
+     "fim": 3.12
+    },
+    {
+     "p": "ambiente",
+     "ini": 3.12,
+     "fim": 3.5
+    },
+    {
+     "p": "novo",
+     "ini": 3.5,
+     "fim": 4.0
+    },
+    {
+     "p": "e",
+     "ini": 4.0,
+     "fim": 4.32
+    },
+    {
+     "p": "tudo",
+     "ini": 4.32,
+     "fim": 4.48
+    },
+    {
+     "p": "mais,",
+     "ini": 4.48,
+     "fim": 4.82
+    },
+    {
+     "p": "mas",
+     "ini": 5.34,
+     "fim": 5.56
+    },
+    {
+     "p": "uma",
+     "ini": 5.56,
+     "fim": 5.74
+    },
+    {
+     "p": "das",
+     "ini": 5.74,
+     "fim": 5.92
+    },
+    {
+     "p": "coisas",
+     "ini": 5.92,
+     "fim": 6.2
+    },
+    {
+     "p": "que",
+     "ini": 6.2,
+     "fim": 6.42
+    },
+    {
+     "p": "me",
+     "ini": 6.42,
+     "fim": 6.6
+    },
+    {
+     "p": "fez",
+     "ini": 6.6,
+     "fim": 6.92
+    },
+    {
+     "p": "ficar",
+     "ini": 6.92,
+     "fim": 7.36
+    },
+    {
+     "p": "aqui",
+     "ini": 7.36,
+     "fim": 7.66
+    },
+    {
+     "p": "na",
+     "ini": 7.66,
+     "fim": 7.78
+    },
+    {
+     "p": "Doctor",
+     "ini": 7.78,
+     "fim": 8.12
+    },
+    {
+     "p": "foi",
+     "ini": 8.12,
+     "fim": 8.56
+    },
+    {
+     "p": "o",
+     "ini": 8.56,
+     "fim": 8.72
+    },
+    {
+     "p": "ambiente",
+     "ini": 8.72,
+     "fim": 9.06
+    },
+    {
+     "p": "acolhedor,",
+     "ini": 9.06,
+     "fim": 9.8
+    },
+    {
+     "p": "Então,",
+     "ini": 9.8,
+     "fim": 10.34
+    },
+    {
+     "p": "dê",
+     "ini": 10.74,
+     "fim": 10.86
+    },
+    {
+     "p": "o",
+     "ini": 10.86,
+     "fim": 10.92
+    },
+    {
+     "p": "primeiro",
+     "ini": 10.92,
+     "fim": 11.18
+    },
+    {
+     "p": "passo",
+     "ini": 11.18,
+     "fim": 11.72
+    },
+    {
+     "p": "Marque",
+     "ini": 11.72,
+     "fim": 12.38
+    },
+    {
+     "p": "sua",
+     "ini": 12.38,
+     "fim": 12.54
+    },
+    {
+     "p": "aula",
+     "ini": 12.54,
+     "fim": 12.64
+    },
+    {
+     "p": "experimental",
+     "ini": 12.64,
+     "fim": 13.18
+    },
+    {
+     "p": "e",
+     "ini": 13.18,
+     "fim": 13.6
+    },
+    {
+     "p": "venha,",
+     "ini": 13.6,
+     "fim": 14.06
+    }
+   ],
+   "trecho_ini": 0.0
+  }
+ ]
+}

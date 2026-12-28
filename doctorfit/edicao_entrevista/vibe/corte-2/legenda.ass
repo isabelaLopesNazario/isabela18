@@ -1,0 +1,40 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Corte,Montserrat Black,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,1,0,1,7,3,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.12,Corte,,0,0,0,,{\an5\pos(540,1305)\fs96\fscx86\fscy86\t(0,90,\fscx100\fscy100)}NESSE QUASE UM
+Dialogue: 0,0:00:01.12,0:00:01.58,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}ANO QUE EU
+Dialogue: 0,0:00:01.58,0:00:02.15,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}ESTOU AQUI NA
+Dialogue: 0,0:00:02.15,0:00:03.18,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}DOCTOR EU TIVE
+Dialogue: 0,0:00:03.18,0:00:04.64,Corte,,0,0,0,,{\an5\pos(540,1305)\fs77\fscx86\fscy86\t(0,90,\fscx100\fscy100)}BASTANTE {\c&H0000F2CC&}EVOLUÇÃO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.64,0:00:05.58,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}NA MINHA VIDA
+Dialogue: 0,0:00:05.58,0:00:06.52,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}FORAM MAIS OU
+Dialogue: 0,0:00:06.52,0:00:07.84,Corte,,0,0,0,,{\an5\pos(540,1305)\fs95\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MENOS {\c&H0000F2CC&}12{\c&H00FFFFFF&} {\c&H0000F2CC&}QUILOS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.84,0:00:09.46,Corte,,0,0,0,,{\an5\pos(540,1305)\fs98\fscx86\fscy86\t(0,90,\fscx100\fscy100)}PERDIDOS MUITA
+Dialogue: 0,0:00:09.46,0:00:10.76,Corte,,0,0,0,,{\an5\pos(540,1305)\fs81\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUALIDADE DE VIDA
+Dialogue: 0,0:00:10.76,0:00:11.80,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUE NÃO TINHA
+Dialogue: 0,0:00:11.80,0:00:12.68,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MOTIVAÇÃO PRA
+Dialogue: 0,0:00:12.68,0:00:13.48,Corte,,0,0,0,,{\an5\pos(540,1305)\fs98\fscx86\fscy86\t(0,90,\fscx100\fscy100)}TREINAR EU {\c&H0000F2CC&}NÃO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.48,0:00:14.46,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}GOSTAVA{\c&H00FFFFFF&} DE VIR
+Dialogue: 0,0:00:14.46,0:00:15.70,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}TREINAR E HOJE
+Dialogue: 0,0:00:15.70,0:00:16.68,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}NÃO FAZ PARTE
+Dialogue: 0,0:00:16.68,0:00:17.52,Corte,,0,0,0,,{\an5\pos(540,1305)\fs90\fscx86\fscy86\t(0,90,\fscx100\fscy100)}DA MINHA {\c&H0000F2CC&}ROTINA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.52,0:00:18.52,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}EU SEI QUE
+Dialogue: 0,0:00:18.52,0:00:19.62,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}3{\c&H00FFFFFF&} {\c&H0000F2CC&}VEZES{\c&H00FFFFFF&} NA
+Dialogue: 0,0:00:19.62,0:00:20.38,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}SEMANA É UM
+Dialogue: 0,0:00:20.38,0:00:21.40,Corte,,0,0,0,,{\an5\pos(540,1305)\fs71\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}COMPROMISSO{\c&H00FFFFFF&} COMIGO
+Dialogue: 0,0:00:21.40,0:00:22.64,Corte,,0,0,0,,{\an5\pos(540,1305)\fs96\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MESMA VIM AQUI
+Dialogue: 0,0:00:22.64,0:00:24.28,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}TREINAR DAR O
+Dialogue: 0,0:00:24.28,0:00:24.98,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}MEU{\c&H00FFFFFF&} {\c&H0000F2CC&}MELHOR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:24.98,0:00:25.26,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}O QUE EU
+Dialogue: 0,0:00:25.26,0:00:26.26,Corte,,0,0,0,,{\an5\pos(540,1305)\fs87\fscx86\fscy86\t(0,90,\fscx100\fscy100)}CONSIGO ENTRE AS
+Dialogue: 0,0:00:26.26,0:00:27.34,Corte,,0,0,0,,{\an5\pos(540,1305)\fs83\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MINHAS LIMITAÇÕES

@@ -1,0 +1,41 @@
+{
+ "pasta_sons": "/home/user/isabela18/.claude/skills/vibeclipper/sons",
+ "sons": [
+  {
+   "t": 1.691,
+   "som": "pop.wav",
+   "ganho_db": -10.0,
+   "motivo": "destaque: MUITO"
+  },
+  {
+   "t": 3.325,
+   "som": "whoosh.wav",
+   "ganho_db": -5.0,
+   "motivo": "zoom entra"
+  },
+  {
+   "t": 6.974,
+   "som": "whoosh-2.wav",
+   "ganho_db": -5.0,
+   "motivo": "zoom sai"
+  },
+  {
+   "t": 11.225,
+   "som": "whoosh.wav",
+   "ganho_db": -5.0,
+   "motivo": "zoom entra"
+  },
+  {
+   "t": 15.914,
+   "som": "whoosh-2.wav",
+   "ganho_db": -5.0,
+   "motivo": "zoom sai"
+  },
+  {
+   "t": 16.931,
+   "som": "pop.wav",
+   "ganho_db": -10.0,
+   "motivo": "destaque: CABEÇA"
+  }
+ ]
+}
