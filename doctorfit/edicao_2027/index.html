@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -13,15 +13,14 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 .sombra-meio { position:absolute; left:0; right:0; top:700px; height:560px; background:linear-gradient(180deg, rgba(8,9,8,0), rgba(8,9,8,.55) 35%, rgba(8,9,8,.55) 65%, rgba(8,9,8,0)); }
 .frase { position:absolute; left:20px; right:20px; top:1120px; text-align:center; }
 .frase.meio { top:800px; }
-.l1 { margin-bottom:26px; }
-.l1 span { display:inline-block; background:#0c0c0c; color:#f8f8f8; font-family:Oswald, sans-serif; font-weight:700; font-size:44px; letter-spacing:.04em; text-transform:uppercase; padding:6px 18px; transform:skewX(-8deg); }
-.l2 { font-family:Anton, sans-serif; font-size:110px; line-height:1.15; text-transform:uppercase; white-space:nowrap; transform-origin:center; color:#f8f8f8; text-shadow:0 6px 26px rgba(0,0,0,.6); font-style:italic; }
-.box { position:relative; display:inline-block; padding:0 18px; margin-left:4px; }
-.box i { position:absolute; inset:-14px 0 4px 0; background:#ccf200; transform-origin:left center; transform:skewX(-8deg); }
-.box b { position:relative; font-weight:400; color:#0c0c0c; text-shadow:none; }
-.meio .box i { background:#0c0c0c; }
+.l1 { margin-bottom:2px; }
+.l1 span { font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:62px; line-height:1.05; color:#ffffff; text-shadow:0 2px 18px rgba(0,0,0,.55); }
+.l2 { font-family:'Barlow Condensed', sans-serif; font-weight:800; font-size:112px; line-height:1.0; white-space:nowrap; transform-origin:center; color:#ffffff; text-shadow:0 3px 22px rgba(0,0,0,.55); }
+.box { position:relative; display:inline-block; }
+.box i { display:none; }
+.box b { position:relative; font-weight:800; color:#ccf200; }
 .meio .box b { color:#ccf200; }
-.traco { width:170px; height:9px; background:#ccf200; margin:18px auto 0; transform-origin:center; }
+.traco { width:90px; height:6px; border-radius:3px; background:#ccf200; margin:22px auto 0; transform-origin:center; }
 .glogo { position:absolute; left:50%; top:1090px; width:300px; margin-left:-150px; filter:drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
 .preto { position:absolute; inset:0; background:#0a0b0a; }
 .fim { position:absolute; left:0; right:0; top:860px; text-align:center; }
