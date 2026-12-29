@@ -376,7 +376,7 @@ cil(pipoca, 0.26, 0.18, 0.32, "#ffffff", 0, 0, 0); for (let i = 0; i < 4; i++) c
 for (let i = 0; i < 12; i++) esf(pipoca, 0.075, "#fff3c4", Math.cos(i * 2.4) * 0.15 * (i % 2 ? 1 : 0.5), 0.2 + (i % 3) * 0.05, Math.sin(i * 2.4) * 0.15 * (i % 2 ? 1 : 0.5));
 // 2 · academia
 OBJ.academia = new THREE.Group(); scene.add(OBJ.academia);
-const cartaoPlano = placa(OBJ.academia, ["PLANO ANUAL", "3 IDAS"], 1.5, 0.85, { w: 600, h: 340, bg: "#ffd21f", fg: "#17324d", fs: 68, raio: 50, borda: "#17324d" }, -0.35, 3.7, 0.8);
+const cartaoPlano = placa(OBJ.academia, ["PLANO ANUAL", "3 IDAS"], 1.3, 0.74, { w: 600, h: 340, bg: "#ffd21f", fg: "#17324d", fs: 68, raio: 50, borda: "#17324d" }, 1.25, 0.8, -0.62);
 const balao = new THREE.Group(); balao.position.set(1.5, 4.3, -0.9); OBJ.academia.add(balao);
 placa(balao, ["QUEM É", "VOCÊ?"], 1.5, 0.95, { w: 600, h: 380, bg: "#ffffff", fg: "#17324d", fs: 120, raio: 120, borda: "#17324d" }, 0, 0, 0);
 add(balao, new THREE.ConeGeometry(0.14, 0.35, 3), "#ffffff", 0.1, -0.58, -0.01).rotation.z = Math.PI;
@@ -388,7 +388,7 @@ caixa(cel, 0.36, 0.06, 0.02, "#17324d", 0, 1.1, 0.09);
 placa(cel, ["TEMPO", "DE TELA"], 1.1, 0.5, { w: 512, h: 232, bg: "rgba(0,0,0,0)", fg: "#17324d", fs: 86 }, 0, 0.7, 0.09);
 const horas = [...Array(8)].map((_, i) => placa(cel, [`${i}h`], 1.1, 0.7, { w: 512, h: 326, bg: "rgba(0,0,0,0)", fg: i < 4 ? "#2ecc71" : "#e53935", fs: 260 }, 0, -0.1, 0.09));
 const barra = caixa(cel, 1.0, 0.12, 0.02, "#e53935", 0, -0.75, 0.09);
-const carimbo = placa(OBJ.celular, ["DENUNCIADA!"], 2.0, 0.58, { w: 820, h: 240, bg: "#e53935", fg: "#ffffff", fs: 100, raio: 30, borda: "#ffffff" }, 0.55, 3.3, 0.7);
+const carimbo = placa(OBJ.celular, ["DENUNCIADA!"], 1.6, 0.47, { w: 820, h: 240, bg: "#e53935", fg: "#ffffff", fs: 100, raio: 30, borda: "#ffffff" }, 1.0, 2.55, 0.45);
 
 const CAM = {
   ano:      { p0: [0.3, 2.9, 8.4], p1: [0.3, 2.85, 7.4], a0: [0.3, 2.35, -0.6], a1: [0.3, 2.35, -0.6] },
@@ -418,7 +418,7 @@ function atualizar() {
     case "academia": {
       REC.g.position.set(1.4, 0, -2.0); REC.g.rotation.set(0, -0.35, 0);
       aplicarPose(REC, [[0, "parado"], [2.3, "explica"]], u);
-      cartaoPlano.scale.setScalar(pop(u, 0.3)); cartaoPlano.rotation.z = 0.06;
+      cartaoPlano.scale.setScalar(pop(u, 0.3)); cartaoPlano.rotation.z = 0;
       balao.scale.setScalar(pop(u, 2.4, 0.4));
       chaves = [[0, "explica"], [2.6, "vergonha"]]; M.g.rotation.y = 0.35;
       break;

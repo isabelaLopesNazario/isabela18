@@ -70,6 +70,8 @@ Uma ideia por cena. Nada de lista de itens numa sala só.
   - A lista precisa ter `ceil(duração/2.5)` planos: o que faltar vira close no rosto e esconde o objeto.
 - `camera_suave` (motor) fica disponível se ela pedir câmera mais parada.
 
+- **Nada de letras em cima da cabeça dela** (a usuária pediu em 29/12/2026): placas, balões e carimbos ficam ao lado dela, no objeto (celular, balcão, parede) ou embaixo, nunca acima nem sobre a cabeça ou o rosto.
+
 ## Enquadramento (aprendido na marmita)
 
 - Em cena com objeto, use `"camera": {"planos": ["geral","geral"], "margem": 1.16}`, com `max_plano` 2.5.
