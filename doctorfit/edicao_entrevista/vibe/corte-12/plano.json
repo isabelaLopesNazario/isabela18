@@ -3,23 +3,23 @@
  "W": 540,
  "H": 960,
  "fps": 30,
- "dur": 10.733,
+ "dur": 10.667,
  "detector": "YuNet (OpenCV)",
  "limiar_cena": 14.0,
  "moldura_w": 540.0,
  "cenas": [
   {
    "ini": 0.0,
-   "fim": 10.733,
+   "fim": 10.667,
    "face": [
     0.7158,
     0.3264,
-    0.1383,
+    0.1381,
     0.0896
    ],
    "zmax": 1.35,
    "rostos": 2,
-   "criterio": "2 rostos, quem fala (boca 3.2x)",
+   "criterio": "2 rostos, quem fala (boca 3.3x)",
    "espalhamento": 0.0212,
    "x0": 0.0,
    "x_min": 0.0,
@@ -35,7 +35,7 @@
    "cena": 0
   },
   {
-   "t": 7.73,
+   "t": 7.67,
    "de": 1.08,
    "para": 1.0,
    "dur": 2.0,
