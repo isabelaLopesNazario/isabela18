@@ -6,40 +6,82 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 #root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#f8f8f8; }
-video { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.vid { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.quad { position:absolute; width:540px; height:960px; object-fit:cover; }
+.limao { position:absolute; inset:0; background:#ccf200; }
 .sombra { position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(180deg, rgba(8,9,8,0) 0%, rgba(8,9,8,.35) 40%, rgba(8,9,8,.7) 100%); }
-.frase { position:absolute; left:40px; right:40px; top:1130px; text-align:center; text-shadow:0 4px 22px rgba(0,0,0,.55); }
-.l1 { font-family:Oswald, sans-serif; font-weight:500; font-size:58px; line-height:1.1; }
-.l2 { font-family:Anton, sans-serif; font-size:96px; white-space:nowrap; line-height:1.05; text-transform:none; }
-.l2 em { font-style:normal; color:#ccf200; }
+.sombra-meio { position:absolute; left:0; right:0; top:700px; height:560px; background:linear-gradient(180deg, rgba(8,9,8,0), rgba(8,9,8,.55) 35%, rgba(8,9,8,.55) 65%, rgba(8,9,8,0)); }
+.frase { position:absolute; left:20px; right:20px; top:1120px; text-align:center; }
+.frase.meio { top:800px; }
+.l1 { margin-bottom:26px; }
+.l1 span { display:inline-block; background:#0c0c0c; color:#f8f8f8; font-family:Oswald, sans-serif; font-weight:700; font-size:44px; letter-spacing:.04em; text-transform:uppercase; padding:6px 18px; transform:skewX(-8deg); }
+.l2 { font-family:Anton, sans-serif; font-size:110px; line-height:1.15; text-transform:uppercase; white-space:nowrap; transform-origin:center; color:#f8f8f8; text-shadow:0 6px 26px rgba(0,0,0,.6); font-style:italic; }
+.box { position:relative; display:inline-block; padding:0 18px; margin-left:4px; }
+.box i { position:absolute; inset:-14px 0 4px 0; background:#ccf200; transform-origin:left center; transform:skewX(-8deg); }
+.box b { position:relative; font-weight:400; color:#0c0c0c; text-shadow:none; }
+.meio .box i { background:#0c0c0c; }
+.meio .box b { color:#ccf200; }
+.traco { width:170px; height:9px; background:#ccf200; margin:18px auto 0; transform-origin:center; }
+.glogo { position:absolute; left:50%; top:1090px; width:300px; margin-left:-150px; filter:drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
+.preto { position:absolute; inset:0; background:#0a0b0a; }
+.fim { position:absolute; left:0; right:0; top:860px; text-align:center; }
+.fim img { width:560px; }
+.fsub { margin-top:34px; font-family:Oswald, sans-serif; font-weight:500; font-size:34px; letter-spacing:.22em; color:#ccf200; }
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="19.3" data-width="1080" data-height="1920">
-<video id="v1" class="clip vid" src="assets/take1.mp4" data-start="0.00" data-duration="4.2" data-track-index="1" muted playsinline></video>
-<div id="tx1" class="clip" data-start="0.00" data-duration="4.2" data-track-index="3"><div class="frase"><div class="l1" id="a1">Seu corpo merece</div><div class="l2" id="b1">mais <em>atenção</em></div></div></div>
-<video id="v2" class="clip vid" src="assets/take2.mp4" data-start="4.20" data-duration="4.2" data-track-index="1" muted playsinline></video>
-<div id="tx2" class="clip" data-start="4.20" data-duration="4.2" data-track-index="3"><div class="frase"><div class="l1" id="a2">Fortaleça seus músculos</div><div class="l2" id="b2">e <em>articulações</em></div></div></div>
-<video id="v3" class="clip vid" src="assets/take3.mp4" data-start="8.40" data-duration="4.2" data-track-index="1" muted playsinline></video>
-<div id="tx3" class="clip" data-start="8.40" data-duration="4.2" data-track-index="3"><div class="frase"><div class="l1" id="a3">Treine com acompanhamento</div><div class="l2" id="b3">profissional <em>por perto</em></div></div></div>
-<video id="v4" class="clip vid" src="assets/take4.mp4" data-start="12.60" data-duration="3.6" data-track-index="1" muted playsinline></video>
-<div id="tx4" class="clip" data-start="12.60" data-duration="3.6" data-track-index="3"><div class="frase"><div class="l1" id="a4">Comece 2027 cuidando</div><div class="l2" id="b4">mais de <em>você</em></div></div></div>
-<video id="logo" class="clip" src="assets/logo_final.mp4" data-start="16.20" data-duration="3.1" data-track-index="2" muted playsinline></video>
-<div id="sb" class="clip" data-start="0" data-duration="16.20" data-track-index="2"><div class="sombra"></div></div>
+<div id="root" data-composition-id="main" data-start="0" data-duration="31.4" data-width="1080" data-height="1920">
+<div id="limao" class="clip" data-start="0" data-duration="5.0" data-track-index="0"><div class="limao"></div></div>
+<video id="q1" class="clip quad" src="assets/dor1.mp4" data-start="0" data-duration="5.0" data-track-index="1" muted playsinline style="left:0px; top:0px; transform-origin:0% 0%;"></video>
+<video id="q2" class="clip quad" src="assets/dor4.mp4" data-start="0" data-duration="5.0" data-track-index="2" muted playsinline style="left:540px; top:960px; transform-origin:100% 100%;"></video>
+<video id="q3" class="clip quad" src="assets/dor2.mp4" data-start="0" data-duration="5.0" data-track-index="3" muted playsinline style="left:540px; top:0px; transform-origin:100% 0%;"></video>
+<video id="q4" class="clip quad" src="assets/dor3.mp4" data-start="0" data-duration="5.0" data-track-index="4" muted playsinline style="left:0px; top:960px; transform-origin:0% 100%;"></video>
+<div id="gt" class="clip" data-start="0" data-duration="5.0" data-track-index="8"><div class="sombra-meio" id="gs"></div><div class="frase meio"><div class="l1" id="ga"><span>As dores marcaram</span></div><div class="l2" id="gb">seu <span class="box"><i id="kg"></i><b>2026?</b></span></div></div><img id="glogo" class="glogo" src="assets/logo.png"></div>
+<video id="v1" class="clip vid" src="assets/take1.mp4" data-start="5.00" data-duration="6.0" data-track-index="1" muted playsinline></video>
+<div id="tx1" class="clip" data-start="5.00" data-duration="6.0" data-track-index="3"><div class="frase"><div class="l1" id="a1"><span>Seu corpo pede</span></div><div class="l2" id="b1">mais <span class="box"><i id="k1"></i><b>cuidado</b></span></div><div class="traco" id="c1"></div></div></div>
+<video id="v2" class="clip vid" src="assets/take2.mp4" data-start="11.00" data-duration="6.0" data-track-index="1" muted playsinline></video>
+<div id="tx2" class="clip" data-start="11.00" data-duration="6.0" data-track-index="3"><div class="frase"><div class="l1" id="a2"><span>Músculos e articulações</span></div><div class="l2" id="b2">mais <span class="box"><i id="k2"></i><b>fortes</b></span></div><div class="traco" id="c2"></div></div></div>
+<video id="v3" class="clip vid" src="assets/take3.mp4" data-start="17.00" data-duration="6.0" data-track-index="1" muted playsinline></video>
+<div id="tx3" class="clip" data-start="17.00" data-duration="6.0" data-track-index="3"><div class="frase"><div class="l1" id="a3"><span>Professor do seu lado</span></div><div class="l2" id="b3">em cada <span class="box"><i id="k3"></i><b>treino</b></span></div><div class="traco" id="c3"></div></div></div>
+<video id="v4" class="clip vid" src="assets/take4.mp4" data-start="23.00" data-duration="5.4" data-track-index="1" muted playsinline></video>
+<div id="tx4" class="clip" data-start="23.00" data-duration="5.4" data-track-index="3"><div class="frase"><div class="l1" id="a4"><span>Em 2027, comece</span></div><div class="l2" id="b4">por <span class="box"><i id="k4"></i><b>você</b></span></div><div class="traco" id="c4"></div></div></div>
+<div id="sb" class="clip" data-start="5.0" data-duration="23.40" data-track-index="2"><div class="sombra"></div></div>
+<div id="preto" class="clip" data-start="26.80" data-duration="4.60" data-track-index="6"><div class="preto" id="pr"></div></div>
+<div id="flogo" class="clip" data-start="26.80" data-duration="4.60" data-track-index="7"><div class="fim"><img id="fl" src="assets/logo.png"><div class="fsub" id="fs">AGENDE SUA AULA EXPERIMENTAL</div></div></div>
 </div>
 <script>
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo("#v1", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 0.00);
-  tl.fromTo("#a1", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 0.25);
-  tl.fromTo("#b1", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 0.55);
-  tl.fromTo("#v2", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 4.20);
-  tl.fromTo("#a2", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 4.45);
-  tl.fromTo("#b2", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 4.75);
-  tl.fromTo("#v3", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 8.40);
-  tl.fromTo("#a3", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 8.65);
-  tl.fromTo("#b3", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 8.95);
-  tl.fromTo("#v4", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 12.60);
-  tl.fromTo("#a4", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 12.85);
-  tl.fromTo("#b4", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 13.15);
-  tl.fromTo("#logo", {opacity:0}, {opacity:1, duration:.6, ease:"sine.inOut"}, 16.20);
+  tl.fromTo("#q1", {clipPath:"inset(0% 100% 100% 0%)"}, {clipPath:"inset(0% 0% 0% 0%)", duration:.9, ease:"power3.inOut"}, 0.15);
+  tl.fromTo("#q2", {clipPath:"inset(100% 0% 0% 100%)"}, {clipPath:"inset(0% 0% 0% 0%)", duration:.9, ease:"power3.inOut"}, 0.35);
+  tl.fromTo("#q3", {clipPath:"inset(100% 0% 0% 100%)"}, {clipPath:"inset(0% 0% 0% 0%)", duration:.9, ease:"power3.inOut"}, 0.75);
+  tl.fromTo("#q4", {clipPath:"inset(0% 100% 100% 0%)"}, {clipPath:"inset(0% 0% 0% 0%)", duration:.9, ease:"power3.inOut"}, 1.05);
+  tl.fromTo("#gs", {opacity:0}, {opacity:1, duration:.8}, 0.9);
+  tl.fromTo("#ga", {opacity:0, y:-20}, {opacity:1, y:0, duration:.7, ease:"power3.out"}, 1.1);
+  tl.fromTo("#gb", {opacity:0, y:50, scale:.92, filter:"blur(12px)"}, {opacity:1, y:0, scale:1, filter:"blur(0px)", duration:.8, ease:"power3.out"}, 1.4);
+  tl.fromTo("#kg", {scaleX:0}, {scaleX:1, duration:.6, ease:"power3.inOut"}, 1.75);
+  tl.fromTo("#glogo", {opacity:0, y:14, clipPath:"inset(0% 100% 0% 0%)"}, {opacity:1, y:0, clipPath:"inset(0% 0% 0% 0%)", duration:.9, ease:"power2.out"}, 2.4);
+  tl.fromTo("#v1", {scale:1.06}, {scale:1, duration:.8, ease:"power2.out"}, 5.00);
+  tl.fromTo("#a1", {opacity:0, y:-20}, {opacity:1, y:0, duration:.8, ease:"power3.out"}, 5.30);
+  tl.fromTo("#b1", {opacity:0, y:50, scale:.92, filter:"blur(12px)"}, {opacity:1, y:0, scale:1, filter:"blur(0px)", duration:.9, ease:"power3.out"}, 5.60);
+  tl.fromTo("#k1", {scaleX:0}, {scaleX:1, duration:.7, ease:"power3.inOut"}, 5.95);
+  tl.fromTo("#c1", {scaleX:0}, {scaleX:1, duration:.8, ease:"power2.inOut"}, 6.30);
+  tl.fromTo("#v2", {scale:1.06}, {scale:1, duration:.8, ease:"power2.out"}, 11.00);
+  tl.fromTo("#a2", {opacity:0, y:-20}, {opacity:1, y:0, duration:.8, ease:"power3.out"}, 11.30);
+  tl.fromTo("#b2", {opacity:0, y:50, scale:.92, filter:"blur(12px)"}, {opacity:1, y:0, scale:1, filter:"blur(0px)", duration:.9, ease:"power3.out"}, 11.60);
+  tl.fromTo("#k2", {scaleX:0}, {scaleX:1, duration:.7, ease:"power3.inOut"}, 11.95);
+  tl.fromTo("#c2", {scaleX:0}, {scaleX:1, duration:.8, ease:"power2.inOut"}, 12.30);
+  tl.fromTo("#v3", {scale:1.06}, {scale:1, duration:.8, ease:"power2.out"}, 17.00);
+  tl.fromTo("#a3", {opacity:0, y:-20}, {opacity:1, y:0, duration:.8, ease:"power3.out"}, 17.30);
+  tl.fromTo("#b3", {opacity:0, y:50, scale:.92, filter:"blur(12px)"}, {opacity:1, y:0, scale:1, filter:"blur(0px)", duration:.9, ease:"power3.out"}, 17.60);
+  tl.fromTo("#k3", {scaleX:0}, {scaleX:1, duration:.7, ease:"power3.inOut"}, 17.95);
+  tl.fromTo("#c3", {scaleX:0}, {scaleX:1, duration:.8, ease:"power2.inOut"}, 18.30);
+  tl.fromTo("#v4", {scale:1.06}, {scale:1, duration:.8, ease:"power2.out"}, 23.00);
+  tl.fromTo("#a4", {opacity:0, y:-20}, {opacity:1, y:0, duration:.8, ease:"power3.out"}, 23.30);
+  tl.fromTo("#b4", {opacity:0, y:50, scale:.92, filter:"blur(12px)"}, {opacity:1, y:0, scale:1, filter:"blur(0px)", duration:.9, ease:"power3.out"}, 23.60);
+  tl.fromTo("#k4", {scaleX:0}, {scaleX:1, duration:.7, ease:"power3.inOut"}, 23.95);
+  tl.fromTo("#c4", {scaleX:0}, {scaleX:1, duration:.8, ease:"power2.inOut"}, 24.30);
+  tl.to("#tx4", {opacity:0, duration:.6}, 26.80);
+  tl.fromTo("#pr", {opacity:0}, {opacity:1, duration:1.6, ease:"sine.inOut"}, 26.80);
+  tl.fromTo("#fl", {opacity:0, scale:.9, clipPath:"inset(0% 100% 0% 0%)"}, {opacity:1, scale:1, clipPath:"inset(0% 0% 0% 0%)", duration:1.1, ease:"power2.out"}, 27.30);
+  tl.fromTo("#fs", {opacity:0, y:10}, {opacity:1, y:0, duration:.8, ease:"power2.out"}, 28.10);
   window.__timelines["main"] = tl;
 </script></body></html>

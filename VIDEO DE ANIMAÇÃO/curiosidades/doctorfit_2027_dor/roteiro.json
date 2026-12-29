@@ -1,0 +1,170 @@
+{
+ "titulo": "DoctorFit 2027: dores",
+ "nome_saida": "dores.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "narracao": {
+  "sem_voz": true,
+  "ritmo": 2.3,
+  "folga": 1.3,
+  "minimo": 5.4
+ },
+ "legenda": {
+  "desligada": true
+ },
+ "musica": false,
+ "qualidade": "alta",
+ "vivo": true,
+ "sem_desfoque": true,
+ "camera_estavel": true,
+ "camera_fixa": true,
+ "max_plano": 20,
+ "grama": "lisa",
+ "cenas": [
+  {
+   "fala": "x",
+   "dur_min": 5.4,
+   "cenario": "sala_casa",
+   "atores": [
+    {
+     "tipo": "vovo",
+     "pos": [
+      0,
+      0.6
+     ],
+     "rot": 0.9,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 0.6,
+       "pose": "dor_joelho"
+      }
+     ]
+    }
+   ],
+   "objetos": [],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.05,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "x",
+   "dur_min": 5.4,
+   "cenario": "escritorio_ph",
+   "atores": [
+    {
+     "tipo": "adulto",
+     "pos": [
+      0,
+      0.6
+     ],
+     "rot": -0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 0.6,
+       "pose": "dor_ombro"
+      }
+     ]
+    }
+   ],
+   "objetos": [],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.05,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "x",
+   "dur_min": 5.4,
+   "cenario": "bairro",
+   "atores": [
+    {
+     "tipo": "trabalhador",
+     "pos": [
+      0,
+      0.6
+     ],
+     "rot": 0.5,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 0.6,
+       "pose": "pega"
+      }
+     ]
+    }
+   ],
+   "objetos": [],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.05,
+    "frontal": true
+   }
+  },
+  {
+   "fala": "x",
+   "dur_min": 5.4,
+   "cenario": "sala_casa",
+   "atores": [
+    {
+     "tipo": "cliente",
+     "pos": [
+      0,
+      0.6
+     ],
+     "rot": 0.6,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "parado"
+      },
+      {
+       "em": "inicio",
+       "mais": 0.6,
+       "pose": "dor_joelho"
+      }
+     ]
+    }
+   ],
+   "objetos": [],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.35,
+    "frontal": true
+   }
+  }
+ ]
+}

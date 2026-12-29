@@ -109,6 +109,9 @@ export const POSES = {
   discursa:  { bE: [-0.8, -0.2], bD: [-0.25, 2.55], cab: [-0.08, 0], boca: "aberta", olhos: 1, salto: 0 },
   confuso:   { bE: [0, -0.15], bD: [-2.3, 0.9], cab: [0.1, 0.35], boca: "preocupado", olhos: 1.15, salto: 0, sob: 0.35 },
   esforco:   { bE: [0.08, -0.22], bD: [0.08, 0.22], cab: [0.38, 0], boca: "triste", olhos: 0.85, salto: 0, sob: 0.5, treme: 1 },
+  dor_pescoco:{ bE: [0, -0.1], bD: [-2.55, 1.15], cab: [0.15, -0.35], boca: "preocupado", olhos: 0.85, salto: 0, sob: 0.3, dor: 1, dorEm: "pescoco" }, // mão na nuca, cabeça de lado
+  dor_joelho:{ bE: [-0.85, -0.05], bD: [-0.85, 0.05], cab: [0.35, 0], boca: "preocupado", olhos: 0.85, salto: 0, sob: 0.5, curva: 0.6, dor: 1, dorEm: "joelho" }, // curvado, mãos no joelho
+  dor_ombro: { bE: [-1.2, 0.9], bD: [0.05, 0.14], cab: [0.1, -0.3], boca: "preocupado", olhos: 0.85, salto: 0, sob: 0.3, dor: 1, dorEm: "ombro" }, // mão no ombro oposto
   cansado:   { bE: [-0.5, -0.35], bD: [0.1, 0.06], cab: [0.42, 0.15], boca: "triste", olhos: 0.8, salto: 0, sob: 0.55, treme: 1 },
 };
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -178,6 +181,10 @@ export function atualizarAtor(A, t, { acoes = [], andar = [], olharPara = null, 
         const tr = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.32, 4, 8), mt); tr.position.copy(v.clone().multiplyScalar(1.05)); tr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v); gd.add(tr);
       }
       gd.position.set(0, (A.base || 2.9) + 0.45, -0.75); A.corpo.add(gd); A._dor = gd; }
+    if (A._dor && dw > 0.01) { const em = (dw === (atual.dor || 0) ? atual.dorEm : ant.dorEm) || atual.dorEm || ant.dorEm || "lombar";
+      if (A._dorEm !== em) { A._dorEm = em; const b = A.base || 2.9;
+        const P = { lombar: [[0, b + 0.45, -0.75], [0, 0, 0]], pescoco: [[0, b + 1.55, -0.35], [0, 0, 0]], ombro: [[-0.75, b + 1.3, 0.1], [0, 1.3, 0]], joelho: [[0.3, 2.0, 0.75], [0, Math.PI, 0]] }[em];
+        A._dor.position.set(...P[0]); A._dor.rotation.set(...P[1]); } }
     if (A._dor) { const pu = 0.85 + 0.25 * Math.abs(Math.sin(t * 5)); A._dor.visible = dw > 0.01; A._dor.scale.setScalar(Math.max(0.001, dw * pu)); }
   }
   { // postura: "curva" inclina o tronco para a frente a partir do quadril; "lado" inclina para o lado; "ergue" levanta uma perna
