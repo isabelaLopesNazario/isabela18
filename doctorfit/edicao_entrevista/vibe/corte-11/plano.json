@@ -3,7 +3,7 @@
  "W": 540,
  "H": 960,
  "fps": 30,
- "dur": 39.233,
+ "dur": 39.333,
  "detector": "YuNet (OpenCV)",
  "limiar_cena": 14.0,
  "moldura_w": 540.0,
@@ -61,15 +61,15 @@
   },
   {
    "ini": 37.267,
-   "fim": 39.233,
+   "fim": 39.333,
    "face": [
-    0.449,
-    0.3533,
-    0.1644,
-    0.1189
+    0.4494,
+    0.3542,
+    0.1623,
+    0.1188
    ],
    "zmax": 1.35,
-   "rostos": 1,
+   "rostos": 2,
    "criterio": "rosto principal",
    "espalhamento": 0.0044,
    "x0": 0.0,
