@@ -97,9 +97,9 @@ def renderizar(fonte, plano, saida, legenda=None, sfx=None, cru=False, ate=None)
             ms = int(round(s["t"] * 1000))
             fc.append(f"[{i + 2}:a]aresample=48000,volume={s['ganho_db']}dB,adelay={ms}|{ms}[s{i}]")
         fc.append("[voz]" + "".join(f"[s{i}]" for i in range(len(sons))) +
-                  f"amix=inputs={len(sons) + 1}:normalize=0:duration=first,alimiter=limit=0.95[a]")
+                  f"amix=inputs={len(sons) + 1}:normalize=0:duration=first,alimiter=limit=0.8:level=false,afade=t=in:d=0.03,afade=t=out:st={max(0.0, dur - 0.08):.3f}:d=0.08[a]")
     else:
-        fc = [f"{voz},alimiter=limit=0.95[a]"]
+        fc = [f"{voz},alimiter=limit=0.8:level=false,afade=t=in:d=0.03,afade=t=out:st={max(0.0, dur - 0.08):.3f}:d=0.08[a]"]
     fc.append(f"[0:v]{vf},format=yuv420p[v]")
     enc = ["ffmpeg", "-nostdin", "-v", "error", "-y", *entradas, "-filter_complex", ";".join(fc), "-map", "[v]",
            "-map", "[a]", "-t", f"{dur:.3f}", *enc_video(), "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",

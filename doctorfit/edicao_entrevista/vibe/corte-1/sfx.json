@@ -2,55 +2,61 @@
  "pasta_sons": "/home/user/isabela18/.claude/skills/vibeclipper/sons",
  "sons": [
   {
-   "t": 1.551,
+   "t": 1.391,
    "som": "pop.wav",
    "ganho_db": -10.0,
    "motivo": "destaque: MUITOS"
   },
   {
-   "t": 3.505,
+   "t": 3.705,
    "som": "whoosh.wav",
    "ganho_db": -5.0,
    "motivo": "zoom entra"
   },
   {
-   "t": 8.251,
-   "som": "pop.wav",
-   "ganho_db": -10.0,
-   "motivo": "destaque: EXERCÍCIO"
-  },
-  {
-   "t": 9.194,
+   "t": 7.934,
    "som": "whoosh-2.wav",
    "ganho_db": -5.0,
    "motivo": "zoom sai"
   },
   {
-   "t": 12.645,
+   "t": 9.311,
+   "som": "pop.wav",
+   "ganho_db": -10.0,
+   "motivo": "destaque: PESO"
+  },
+  {
+   "t": 11.085,
    "som": "whoosh.wav",
    "ganho_db": -5.0,
    "motivo": "zoom entra"
   },
   {
-   "t": 16.034,
+   "t": 14.654,
    "som": "whoosh-2.wav",
    "ganho_db": -5.0,
    "motivo": "zoom sai"
   },
   {
-   "t": 19.285,
+   "t": 16.391,
+   "som": "pop.wav",
+   "ganho_db": -10.0,
+   "motivo": "destaque: 50%"
+  },
+  {
+   "t": 18.785,
    "som": "whoosh.wav",
    "ganho_db": -5.0,
    "motivo": "zoom entra"
   },
   {
-   "t": 21.211,
+   "t": 23.711,
    "som": "pop.wav",
    "ganho_db": -10.0,
-   "motivo": "destaque: ACOMPANHAMENTO"
+   "motivo": "destaque: ME SENTISSE BEM"
   },
   {
-   "t": 25.014,
+   "t": 24.514,
    "som": "whoosh-2.wav",
    "ganho_db": -5.0,
    "motivo": "zoom sai"

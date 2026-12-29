@@ -6,24 +6,24 @@
  "pasta_fonte": "/home/user/isabela18/doctorfit/edicao_entrevista/vibe/corte-4/fontes",
  "grupos": [
   {
-   "ini": 0.12,
-   "fim": 0.94,
+   "ini": 0.1,
+   "fim": 0.92,
    "texto": "EU SEI QUE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 0.94,
-   "fim": 1.4,
+   "ini": 0.92,
+   "fim": 1.36,
    "texto": "A GENTE TEM",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 1.4,
-   "fim": 3.0,
+   "ini": 1.36,
+   "fim": 2.96,
    "texto": "MUITO RECEIO DE",
    "y": 1305,
    "fs": 94,
@@ -32,43 +32,52 @@
    ]
   },
   {
-   "ini": 3.0,
-   "fim": 4.0,
-   "texto": "UM AMBIENTE NOVO",
+   "ini": 2.96,
+   "fim": 3.48,
+   "texto": "UM AMBIENTE",
    "y": 1305,
-   "fs": 82,
+   "fs": 100,
    "enfase": [
-    "AMBIENTE",
+    "AMBIENTE"
+   ]
+  },
+  {
+   "ini": 3.48,
+   "fim": 4.46,
+   "texto": "NOVO E TUDO",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
     "NOVO"
    ]
   },
   {
-   "ini": 4.0,
-   "fim": 5.0,
-   "texto": "E TUDO MAIS",
+   "ini": 4.46,
+   "fim": 5.02,
+   "texto": "MAIS",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 5.34,
-   "fim": 5.92,
+   "ini": 5.02,
+   "fim": 5.9,
    "texto": "MAS UMA DAS",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 5.92,
-   "fim": 6.6,
+   "ini": 5.9,
+   "fim": 6.58,
    "texto": "COISAS QUE ME",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 6.6,
-   "fim": 7.66,
+   "ini": 6.58,
+   "fim": 7.62,
    "texto": "FEZ FICAR AQUI",
    "y": 1305,
    "fs": 100,
@@ -77,66 +86,74 @@
    ]
   },
   {
-   "ini": 7.66,
-   "fim": 8.56,
+   "ini": 7.62,
+   "fim": 8.54,
    "texto": "NA DOCTOR FOI",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 8.56,
-   "fim": 9.06,
+   "ini": 8.54,
+   "fim": 9.3,
    "texto": "O AMBIENTE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 9.06,
-   "fim": 10.74,
-   "texto": "ACOLHEDOR ENTÃO",
+   "ini": 9.3,
+   "fim": 9.8,
+   "texto": "ACOLHEDOR",
    "y": 1305,
-   "fs": 85,
+   "fs": 100,
    "enfase": [
     "ACOLHEDOR"
    ]
   },
   {
-   "ini": 10.74,
-   "fim": 11.18,
-   "texto": "DÊ O PRIMEIRO",
+   "ini": 9.8,
+   "fim": 10.9,
+   "texto": "ENTÃO DÊ O",
    "y": 1305,
    "fs": 100,
-   "enfase": [
-    "PRIMEIRO"
-   ]
+   "enfase": []
   },
   {
-   "ini": 11.18,
-   "fim": 12.54,
-   "texto": "PASSO MARQUE SUA",
+   "ini": 10.9,
+   "fim": 12.1,
+   "texto": "PRIMEIRO PASSO",
    "y": 1305,
-   "fs": 81,
+   "fs": 99,
    "enfase": [
+    "PRIMEIRO",
     "PASSO"
    ]
   },
   {
-   "ini": 12.54,
-   "fim": 13.18,
-   "texto": "AULA EXPERIMENTAL",
+   "ini": 12.1,
+   "fim": 12.62,
+   "texto": "MARQUE SUA AULA",
    "y": 1305,
-   "fs": 80,
+   "fs": 86,
    "enfase": [
-    "AULA",
+    "AULA"
+   ]
+  },
+  {
+   "ini": 12.62,
+   "fim": 13.58,
+   "texto": "EXPERIMENTAL E",
+   "y": 1305,
+   "fs": 99,
+   "enfase": [
     "EXPERIMENTAL"
    ]
   },
   {
-   "ini": 13.18,
-   "fim": 14.14,
-   "texto": "E VENHA",
+   "ini": 13.58,
+   "fim": 14.6,
+   "texto": "VENHA SABE?",
    "y": 1305,
    "fs": 100,
    "enfase": []

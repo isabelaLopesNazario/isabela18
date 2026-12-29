@@ -6,16 +6,16 @@
  "pasta_fonte": "/home/user/isabela18/doctorfit/edicao_entrevista/vibe/corte-3/fontes",
  "grupos": [
   {
-   "ini": 0.0,
-   "fim": 1.7,
+   "ini": 0.08,
+   "fim": 1.22,
    "texto": "UM OUTRO PONTO",
    "y": 1305,
    "fs": 91,
    "enfase": []
   },
   {
-   "ini": 1.7,
-   "fim": 2.52,
+   "ini": 1.22,
+   "fim": 2.04,
    "texto": "QUE FOI MUITO",
    "y": 1305,
    "fs": 100,
@@ -24,8 +24,8 @@
    ]
   },
   {
-   "ini": 2.52,
-   "fim": 3.28,
+   "ini": 2.04,
+   "fim": 2.8,
    "texto": "IMPORTANTE PARA",
    "y": 1305,
    "fs": 88,
@@ -34,93 +34,92 @@
    ]
   },
   {
-   "ini": 3.28,
-   "fim": 3.66,
+   "ini": 2.8,
+   "fim": 3.18,
    "texto": "MIM AQUI",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 3.66,
-   "fim": 4.515,
+   "ini": 3.18,
+   "fim": 3.76,
    "texto": "QUE A DOCTOR",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 4.515,
-   "fim": 5.44,
+   "ini": 3.76,
+   "fim": 4.96,
    "texto": "TROUXE FOI A",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 5.44,
-   "fim": 6.56,
-   "texto": "QUESTÃO DA SAÚDE",
+   "ini": 4.96,
+   "fim": 5.74,
+   "texto": "QUESTÃO DA",
    "y": 1305,
-   "fs": 82,
-   "enfase": [
-    "SAÚDE"
-   ]
+   "fs": 100,
+   "enfase": []
   },
   {
-   "ini": 6.56,
-   "fim": 7.14,
-   "texto": "MENTAL",
+   "ini": 5.74,
+   "fim": 6.66,
+   "texto": "SAÚDE MENTAL",
    "y": 1305,
    "fs": 100,
    "enfase": [
+    "SAÚDE",
     "MENTAL"
    ]
   },
   {
-   "ini": 8.32,
-   "fim": 9.98,
+   "ini": 7.98,
+   "fim": 9.66,
    "texto": "EU TENHO ESSE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 9.98,
-   "fim": 11.7,
+   "ini": 10.2,
+   "fim": 11.58,
    "texto": "COMPROMETIMENTO COMIGO",
    "y": 1305,
    "fs": 58,
    "enfase": []
   },
   {
-   "ini": 11.7,
-   "fim": 13.76,
-   "texto": "DE ESTAR AQUI",
+   "ini": 11.58,
+   "fim": 12.42,
+   "texto": "DE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 13.76,
-   "fim": 14.64,
-   "texto": "PARA CUIDAR NÃO",
+   "ini": 12.42,
+   "fim": 13.58,
+   "texto": "ESTAR AQUI PARA",
    "y": 1305,
-   "fs": 89,
+   "fs": 92,
    "enfase": []
   },
   {
-   "ini": 14.64,
-   "fim": 15.22,
-   "texto": "SÓ DO MEU",
+   "ini": 13.58,
+   "fim": 14.4,
+   "texto": "CUIDAR NÃO SÓ",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 15.22,
-   "fim": 16.24,
-   "texto": "FÍSICO MAS",
+   "ini": 14.4,
+   "fim": 15.64,
+   "texto": "DO MEU FÍSICO",
    "y": 1305,
    "fs": 100,
    "enfase": [
@@ -128,42 +127,50 @@
    ]
   },
   {
-   "ini": 16.24,
-   "fim": 16.94,
-   "texto": "TAMBÉM DA MINHA",
+   "ini": 15.64,
+   "fim": 16.28,
+   "texto": "MAS TAMBÉM DA",
    "y": 1305,
-   "fs": 86,
-   "enfase": [
-    "MINHA"
-   ]
+   "fs": 97,
+   "enfase": []
   },
   {
-   "ini": 16.94,
-   "fim": 18.1,
-   "texto": "CABEÇA ESTAR AQUI",
+   "ini": 16.28,
+   "fim": 16.96,
+   "texto": "MINHA CABEÇA",
    "y": 1305,
-   "fs": 81,
+   "fs": 100,
    "enfase": [
+    "MINHA",
     "CABEÇA"
    ]
   },
   {
-   "ini": 18.1,
-   "fim": 18.96,
-   "texto": "FAZ BEM PARA",
+   "ini": 16.96,
+   "fim": 18.0,
+   "texto": "ESTAR AQUI FAZ",
    "y": 1305,
    "fs": 100,
    "enfase": [
-    "FAZ",
+    "FAZ"
+   ]
+  },
+  {
+   "ini": 18.0,
+   "fim": 18.62,
+   "texto": "BEM PARA A",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
     "BEM"
    ]
   },
   {
-   "ini": 18.96,
-   "fim": 19.78,
-   "texto": "A MINHA CABEÇA",
+   "ini": 18.62,
+   "fim": 19.3,
+   "texto": "MINHA CABEÇA",
    "y": 1305,
-   "fs": 95,
+   "fs": 100,
    "enfase": [
     "MINHA",
     "CABEÇA"

@@ -3,41 +3,58 @@
  "W": 540,
  "H": 960,
  "fps": 30,
- "dur": 27.333,
+ "dur": 27.4,
  "detector": "YuNet (OpenCV)",
  "limiar_cena": 14.0,
  "moldura_w": 540.0,
  "cenas": [
   {
    "ini": 0.0,
-   "fim": 8.867,
+   "fim": 5.867,
    "face": [
-    0.4775,
-    0.3537,
-    0.1589,
-    0.1221
+    0.4763,
+    0.355,
+    0.1559,
+    0.1209
    ],
    "zmax": 1.35,
-   "rostos": 2,
+   "rostos": 1,
    "criterio": "rosto principal",
-   "espalhamento": 0.0194,
+   "espalhamento": 0.0172,
    "x0": 0.0,
    "x_min": 0.0,
    "x_max": 0.0
   },
   {
-   "ini": 8.867,
-   "fim": 27.333,
+   "ini": 5.867,
+   "fim": 8.9,
    "face": [
-    0.454,
-    0.3672,
-    0.1606,
-    0.1209
+    0.4922,
+    0.3507,
+    0.1634,
+    0.1236
+   ],
+   "zmax": 1.35,
+   "rostos": 2,
+   "criterio": "rosto principal",
+   "espalhamento": 0.0228,
+   "x0": 0.0,
+   "x_min": 0.0,
+   "x_max": 0.0
+  },
+  {
+   "ini": 8.9,
+   "fim": 27.4,
+   "face": [
+    0.4534,
+    0.3668,
+    0.1602,
+    0.1215
    ],
    "zmax": 1.35,
    "rostos": 8,
    "criterio": "rosto principal",
-   "espalhamento": 0.0134,
+   "espalhamento": 0.0135,
    "x0": 0.0,
    "x_min": 0.0,
    "x_max": 0.0
@@ -45,49 +62,43 @@
  ],
  "zooms": [
   {
-   "t": 4.64,
+   "t": 3.78,
    "de": 1.0,
    "para": 1.2,
    "dur": 0.45,
    "cena": 0
   },
   {
-   "t": 7.84,
-   "de": 1.2,
-   "para": 1.0,
-   "dur": 0.45,
-   "cena": 0
-  },
-  {
-   "t": 11.08,
+   "t": 7.88,
    "de": 1.0,
    "para": 1.2,
    "dur": 0.45,
    "cena": 1
   },
   {
-   "t": 15.92,
-   "de": 1.2,
-   "para": 1.0,
-   "dur": 0.45,
-   "cena": 1
-  },
-  {
-   "t": 19.2,
+   "t": 13.12,
    "de": 1.0,
    "para": 1.2,
    "dur": 0.45,
-   "cena": 1
+   "cena": 2
   },
   {
-   "t": 22.64,
+   "t": 17.56,
    "de": 1.2,
    "para": 1.0,
    "dur": 0.45,
-   "cena": 1
+   "cena": 2
+  },
+  {
+   "t": 23.46,
+   "de": 1.0,
+   "para": 1.2,
+   "dur": 0.45,
+   "cena": 2
   }
  ],
  "trocas_de_camera": [
-  8.867
+  5.867,
+  8.9
  ]
 }

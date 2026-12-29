@@ -11,18 +11,20 @@ Style: Corte,Montserrat Black,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.12,0:00:00.94,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}EU SEI QUE
-Dialogue: 0,0:00:00.94,0:00:01.40,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}A GENTE TEM
-Dialogue: 0,0:00:01.40,0:00:03.00,Corte,,0,0,0,,{\an5\pos(540,1305)\fs94\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MUITO {\c&H0000F2CC&}RECEIO{\c&H00FFFFFF&} DE
-Dialogue: 0,0:00:03.00,0:00:04.00,Corte,,0,0,0,,{\an5\pos(540,1305)\fs82\fscx86\fscy86\t(0,90,\fscx100\fscy100)}UM {\c&H0000F2CC&}AMBIENTE{\c&H00FFFFFF&} {\c&H0000F2CC&}NOVO{\c&H00FFFFFF&}
-Dialogue: 0,0:00:04.00,0:00:05.00,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}E TUDO MAIS
-Dialogue: 0,0:00:05.34,0:00:05.92,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MAS UMA DAS
-Dialogue: 0,0:00:05.92,0:00:06.60,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}COISAS QUE ME
-Dialogue: 0,0:00:06.60,0:00:07.66,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}FEZ {\c&H0000F2CC&}FICAR{\c&H00FFFFFF&} AQUI
-Dialogue: 0,0:00:07.66,0:00:08.56,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}NA DOCTOR FOI
-Dialogue: 0,0:00:08.56,0:00:09.06,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}O AMBIENTE
-Dialogue: 0,0:00:09.06,0:00:10.74,Corte,,0,0,0,,{\an5\pos(540,1305)\fs85\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}ACOLHEDOR{\c&H00FFFFFF&} ENTÃO
-Dialogue: 0,0:00:10.74,0:00:11.18,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}DÊ O {\c&H0000F2CC&}PRIMEIRO{\c&H00FFFFFF&}
-Dialogue: 0,0:00:11.18,0:00:12.54,Corte,,0,0,0,,{\an5\pos(540,1305)\fs81\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}PASSO{\c&H00FFFFFF&} MARQUE SUA
-Dialogue: 0,0:00:12.54,0:00:13.18,Corte,,0,0,0,,{\an5\pos(540,1305)\fs80\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}AULA{\c&H00FFFFFF&} {\c&H0000F2CC&}EXPERIMENTAL{\c&H00FFFFFF&}
-Dialogue: 0,0:00:13.18,0:00:14.14,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}E VENHA
+Dialogue: 0,0:00:00.10,0:00:00.92,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}EU SEI QUE
+Dialogue: 0,0:00:00.92,0:00:01.36,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}A GENTE TEM
+Dialogue: 0,0:00:01.36,0:00:02.96,Corte,,0,0,0,,{\an5\pos(540,1305)\fs94\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MUITO {\c&H0000F2CC&}RECEIO{\c&H00FFFFFF&} DE
+Dialogue: 0,0:00:02.96,0:00:03.48,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}UM {\c&H0000F2CC&}AMBIENTE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.48,0:00:04.46,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}NOVO{\c&H00FFFFFF&} E TUDO
+Dialogue: 0,0:00:04.46,0:00:05.02,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MAIS
+Dialogue: 0,0:00:05.02,0:00:05.90,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MAS UMA DAS
+Dialogue: 0,0:00:05.90,0:00:06.58,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}COISAS QUE ME
+Dialogue: 0,0:00:06.58,0:00:07.62,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}FEZ {\c&H0000F2CC&}FICAR{\c&H00FFFFFF&} AQUI
+Dialogue: 0,0:00:07.62,0:00:08.54,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}NA DOCTOR FOI
+Dialogue: 0,0:00:08.54,0:00:09.30,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}O AMBIENTE
+Dialogue: 0,0:00:09.30,0:00:09.80,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}ACOLHEDOR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.80,0:00:10.90,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}ENTÃO DÊ O
+Dialogue: 0,0:00:10.90,0:00:12.10,Corte,,0,0,0,,{\an5\pos(540,1305)\fs99\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}PRIMEIRO{\c&H00FFFFFF&} {\c&H0000F2CC&}PASSO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.10,0:00:12.62,Corte,,0,0,0,,{\an5\pos(540,1305)\fs86\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MARQUE SUA {\c&H0000F2CC&}AULA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.62,0:00:13.58,Corte,,0,0,0,,{\an5\pos(540,1305)\fs99\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}EXPERIMENTAL{\c&H00FFFFFF&} E
+Dialogue: 0,0:00:13.58,0:00:14.60,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}VENHA SABE?

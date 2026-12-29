@@ -148,7 +148,7 @@ def cor_do_video(arqs, n=24):
                    f"deles, cor média {bruto}, matiz {h * 360:.0f} graus), clareada pra legenda")
 
 
-def grupos_de(palavras, max_pal=3, max_chars=17, pausa=0.32):
+def grupos_de(palavras, max_pal=3, max_chars=15, pausa=0.32):
     gs, at = [], []
     for i, w in enumerate(palavras):
         at.append(w)

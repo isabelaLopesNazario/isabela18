@@ -2,7 +2,7 @@
  "pasta_sons": "/home/user/isabela18/.claude/skills/vibeclipper/sons",
  "sons": [
   {
-   "t": 1.391,
+   "t": 1.351,
    "som": "pop.wav",
    "ganho_db": -10.0,
    "motivo": "destaque: RECEIO"
@@ -14,16 +14,16 @@
    "motivo": "zoom entra"
   },
   {
-   "t": 9.051,
-   "som": "pop.wav",
-   "ganho_db": -10.0,
-   "motivo": "destaque: ACOLHEDOR"
-  },
-  {
-   "t": 10.354,
+   "t": 9.814,
    "som": "whoosh-2.wav",
    "ganho_db": -5.0,
    "motivo": "zoom sai"
+  },
+  {
+   "t": 10.891,
+   "som": "pop.wav",
+   "ganho_db": -10.0,
+   "motivo": "destaque: PRIMEIRO PASSO"
   }
  ]
 }

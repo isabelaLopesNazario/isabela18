@@ -11,21 +11,22 @@ Style: Corte,Montserrat Black,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:01.70,Corte,,0,0,0,,{\an5\pos(540,1305)\fs91\fscx86\fscy86\t(0,90,\fscx100\fscy100)}UM OUTRO PONTO
-Dialogue: 0,0:00:01.70,0:00:02.52,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUE FOI {\c&H0000F2CC&}MUITO{\c&H00FFFFFF&}
-Dialogue: 0,0:00:02.52,0:00:03.28,Corte,,0,0,0,,{\an5\pos(540,1305)\fs88\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}IMPORTANTE{\c&H00FFFFFF&} PARA
-Dialogue: 0,0:00:03.28,0:00:03.66,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MIM AQUI
-Dialogue: 0,0:00:03.66,0:00:04.51,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUE A DOCTOR
-Dialogue: 0,0:00:04.51,0:00:05.44,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}TROUXE FOI A
-Dialogue: 0,0:00:05.44,0:00:06.56,Corte,,0,0,0,,{\an5\pos(540,1305)\fs82\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUESTÃO DA {\c&H0000F2CC&}SAÚDE{\c&H00FFFFFF&}
-Dialogue: 0,0:00:06.56,0:00:07.14,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}MENTAL{\c&H00FFFFFF&}
-Dialogue: 0,0:00:08.32,0:00:09.98,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}EU TENHO ESSE
-Dialogue: 0,0:00:09.98,0:00:11.70,Corte,,0,0,0,,{\an5\pos(540,1305)\fs58\fscx86\fscy86\t(0,90,\fscx100\fscy100)}COMPROMETIMENTO COMIGO
-Dialogue: 0,0:00:11.70,0:00:13.76,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}DE ESTAR AQUI
-Dialogue: 0,0:00:13.76,0:00:14.64,Corte,,0,0,0,,{\an5\pos(540,1305)\fs89\fscx86\fscy86\t(0,90,\fscx100\fscy100)}PARA CUIDAR NÃO
-Dialogue: 0,0:00:14.64,0:00:15.22,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}SÓ DO MEU
-Dialogue: 0,0:00:15.22,0:00:16.24,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}FÍSICO{\c&H00FFFFFF&} MAS
-Dialogue: 0,0:00:16.24,0:00:16.94,Corte,,0,0,0,,{\an5\pos(540,1305)\fs86\fscx86\fscy86\t(0,90,\fscx100\fscy100)}TAMBÉM DA {\c&H0000F2CC&}MINHA{\c&H00FFFFFF&}
-Dialogue: 0,0:00:16.94,0:00:18.10,Corte,,0,0,0,,{\an5\pos(540,1305)\fs81\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}CABEÇA{\c&H00FFFFFF&} ESTAR AQUI
-Dialogue: 0,0:00:18.10,0:00:18.96,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}FAZ{\c&H00FFFFFF&} {\c&H0000F2CC&}BEM{\c&H00FFFFFF&} PARA
-Dialogue: 0,0:00:18.96,0:00:19.78,Corte,,0,0,0,,{\an5\pos(540,1305)\fs95\fscx86\fscy86\t(0,90,\fscx100\fscy100)}A {\c&H0000F2CC&}MINHA{\c&H00FFFFFF&} {\c&H0000F2CC&}CABEÇA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.08,0:00:01.22,Corte,,0,0,0,,{\an5\pos(540,1305)\fs91\fscx86\fscy86\t(0,90,\fscx100\fscy100)}UM OUTRO PONTO
+Dialogue: 0,0:00:01.22,0:00:02.04,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUE FOI {\c&H0000F2CC&}MUITO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.04,0:00:02.80,Corte,,0,0,0,,{\an5\pos(540,1305)\fs88\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}IMPORTANTE{\c&H00FFFFFF&} PARA
+Dialogue: 0,0:00:02.80,0:00:03.18,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MIM AQUI
+Dialogue: 0,0:00:03.18,0:00:03.76,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUE A DOCTOR
+Dialogue: 0,0:00:03.76,0:00:04.96,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}TROUXE FOI A
+Dialogue: 0,0:00:04.96,0:00:05.74,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}QUESTÃO DA
+Dialogue: 0,0:00:05.74,0:00:06.66,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}SAÚDE{\c&H00FFFFFF&} {\c&H0000F2CC&}MENTAL{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.98,0:00:09.66,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}EU TENHO ESSE
+Dialogue: 0,0:00:10.20,0:00:11.58,Corte,,0,0,0,,{\an5\pos(540,1305)\fs58\fscx86\fscy86\t(0,90,\fscx100\fscy100)}COMPROMETIMENTO COMIGO
+Dialogue: 0,0:00:11.58,0:00:12.42,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}DE
+Dialogue: 0,0:00:12.42,0:00:13.58,Corte,,0,0,0,,{\an5\pos(540,1305)\fs92\fscx86\fscy86\t(0,90,\fscx100\fscy100)}ESTAR AQUI PARA
+Dialogue: 0,0:00:13.58,0:00:14.40,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}CUIDAR NÃO SÓ
+Dialogue: 0,0:00:14.40,0:00:15.64,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}DO MEU {\c&H0000F2CC&}FÍSICO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.64,0:00:16.28,Corte,,0,0,0,,{\an5\pos(540,1305)\fs97\fscx86\fscy86\t(0,90,\fscx100\fscy100)}MAS TAMBÉM DA
+Dialogue: 0,0:00:16.28,0:00:16.96,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}MINHA{\c&H00FFFFFF&} {\c&H0000F2CC&}CABEÇA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.96,0:00:18.00,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}ESTAR AQUI {\c&H0000F2CC&}FAZ{\c&H00FFFFFF&}
+Dialogue: 0,0:00:18.00,0:00:18.62,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}BEM{\c&H00FFFFFF&} PARA A
+Dialogue: 0,0:00:18.62,0:00:19.30,Corte,,0,0,0,,{\an5\pos(540,1305)\fs100\fscx86\fscy86\t(0,90,\fscx100\fscy100)}{\c&H0000F2CC&}MINHA{\c&H00FFFFFF&} {\c&H0000F2CC&}CABEÇA{\c&H00FFFFFF&}

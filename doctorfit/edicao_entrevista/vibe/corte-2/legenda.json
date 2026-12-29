@@ -6,66 +6,74 @@
  "pasta_fonte": "/home/user/isabela18/doctorfit/edicao_entrevista/vibe/corte-2/fontes",
  "grupos": [
   {
-   "ini": 0.0,
-   "fim": 1.12,
+   "ini": 0.04,
+   "fim": 1.14,
    "texto": "NESSE QUASE UM",
    "y": 1305,
    "fs": 96,
    "enfase": []
   },
   {
-   "ini": 1.12,
-   "fim": 1.58,
+   "ini": 1.14,
+   "fim": 1.66,
    "texto": "ANO QUE EU",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 1.58,
-   "fim": 2.15,
+   "ini": 1.66,
+   "fim": 2.04,
    "texto": "ESTOU AQUI NA",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 2.15,
-   "fim": 3.18,
+   "ini": 2.04,
+   "fim": 3.22,
    "texto": "DOCTOR EU TIVE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 3.18,
-   "fim": 4.64,
-   "texto": "BASTANTE EVOLUÇÃO",
-   "y": 1305,
-   "fs": 77,
-   "enfase": [
-    "EVOLUÇÃO"
-   ]
-  },
-  {
-   "ini": 4.64,
-   "fim": 5.58,
-   "texto": "NA MINHA VIDA",
+   "ini": 3.22,
+   "fim": 4.18,
+   "texto": "BASTANTE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 5.58,
-   "fim": 6.52,
+   "ini": 4.18,
+   "fim": 5.04,
+   "texto": "EVOLUÇÃO NA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
+    "EVOLUÇÃO"
+   ]
+  },
+  {
+   "ini": 5.04,
+   "fim": 5.62,
+   "texto": "MINHA VIDA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 5.62,
+   "fim": 6.56,
    "texto": "FORAM MAIS OU",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 6.52,
-   "fim": 7.84,
+   "ini": 6.56,
+   "fim": 8.16,
    "texto": "MENOS 12 QUILOS",
    "y": 1305,
    "fs": 95,
@@ -75,40 +83,48 @@
    ]
   },
   {
-   "ini": 7.84,
-   "fim": 9.46,
-   "texto": "PERDIDOS MUITA",
+   "ini": 8.16,
+   "fim": 8.84,
+   "texto": "PERDIDOS",
    "y": 1305,
-   "fs": 98,
+   "fs": 100,
    "enfase": []
   },
   {
-   "ini": 9.46,
-   "fim": 10.76,
-   "texto": "QUALIDADE DE VIDA",
+   "ini": 9.2,
+   "fim": 9.92,
+   "texto": "MUITA QUALIDADE",
    "y": 1305,
-   "fs": 81,
+   "fs": 90,
    "enfase": []
   },
   {
-   "ini": 10.76,
-   "fim": 11.8,
+   "ini": 9.92,
+   "fim": 10.92,
+   "texto": "DE VIDA",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 10.92,
+   "fim": 12.04,
    "texto": "QUE NÃO TINHA",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 11.8,
-   "fim": 12.68,
-   "texto": "MOTIVAÇÃO PRA",
+   "ini": 12.04,
+   "fim": 12.7,
+   "texto": "MOTIVAÇÃO PARA",
    "y": 1305,
-   "fs": 100,
+   "fs": 92,
    "enfase": []
   },
   {
-   "ini": 12.68,
-   "fim": 13.48,
+   "ini": 12.7,
+   "fim": 13.66,
    "texto": "TREINAR EU NÃO",
    "y": 1305,
    "fs": 98,
@@ -117,8 +133,8 @@
    ]
   },
   {
-   "ini": 13.48,
-   "fim": 14.46,
+   "ini": 13.66,
+   "fim": 14.5,
    "texto": "GOSTAVA DE VIR",
    "y": 1305,
    "fs": 100,
@@ -127,24 +143,24 @@
    ]
   },
   {
-   "ini": 14.46,
-   "fim": 15.7,
+   "ini": 14.5,
+   "fim": 15.74,
    "texto": "TREINAR E HOJE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 15.7,
-   "fim": 16.68,
+   "ini": 15.74,
+   "fim": 16.72,
    "texto": "NÃO FAZ PARTE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 16.68,
-   "fim": 17.52,
+   "ini": 16.72,
+   "fim": 17.7,
    "texto": "DA MINHA ROTINA",
    "y": 1305,
    "fs": 90,
@@ -153,35 +169,32 @@
    ]
   },
   {
-   "ini": 17.52,
-   "fim": 18.52,
+   "ini": 17.7,
+   "fim": 18.76,
    "texto": "EU SEI QUE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 18.52,
-   "fim": 19.62,
-   "texto": "3 VEZES NA",
+   "ini": 18.76,
+   "fim": 19.68,
+   "texto": "TRÊS VEZES NA",
    "y": 1305,
    "fs": 100,
-   "enfase": [
-    "3",
-    "VEZES"
-   ]
+   "enfase": []
   },
   {
-   "ini": 19.62,
-   "fim": 20.38,
+   "ini": 19.68,
+   "fim": 20.58,
    "texto": "SEMANA É UM",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 20.38,
-   "fim": 21.4,
+   "ini": 20.58,
+   "fim": 21.46,
    "texto": "COMPROMISSO COMIGO",
    "y": 1305,
    "fs": 71,
@@ -190,54 +203,63 @@
    ]
   },
   {
-   "ini": 21.4,
-   "fim": 22.64,
-   "texto": "MESMA VIM AQUI",
+   "ini": 21.46,
+   "fim": 22.96,
+   "texto": "MESMA VIR AQUI",
    "y": 1305,
-   "fs": 96,
+   "fs": 98,
    "enfase": []
   },
   {
-   "ini": 22.64,
-   "fim": 24.28,
-   "texto": "TREINAR DAR O",
+   "ini": 22.96,
+   "fim": 23.8,
+   "texto": "TREINAR",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 24.28,
-   "fim": 24.98,
-   "texto": "MEU MELHOR",
+   "ini": 23.8,
+   "fim": 24.4,
+   "texto": "DAR O MEU",
    "y": 1305,
    "fs": 100,
    "enfase": [
-    "MEU",
+    "MEU"
+   ]
+  },
+  {
+   "ini": 24.4,
+   "fim": 25.18,
+   "texto": "MELHOR O QUE",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
     "MELHOR"
    ]
   },
   {
-   "ini": 24.98,
-   "fim": 25.26,
-   "texto": "O QUE EU",
+   "ini": 25.18,
+   "fim": 25.92,
+   "texto": "EU CONSIGO",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 25.26,
-   "fim": 26.26,
-   "texto": "CONSIGO ENTRE AS",
+   "ini": 25.92,
+   "fim": 26.8,
+   "texto": "ENTRE AS MINHAS",
    "y": 1305,
-   "fs": 87,
+   "fs": 92,
    "enfase": []
   },
   {
-   "ini": 26.26,
-   "fim": 27.34,
-   "texto": "MINHAS LIMITAÇÕES",
+   "ini": 26.8,
+   "fim": 27.4,
+   "texto": "LIMITAÇÕES",
    "y": 1305,
-   "fs": 83,
+   "fs": 100,
    "enfase": []
   }
  ]

@@ -3,24 +3,24 @@
  "W": 540,
  "H": 960,
  "fps": 30,
- "dur": 14.133,
+ "dur": 15.1,
  "detector": "YuNet (OpenCV)",
  "limiar_cena": 14.0,
  "moldura_w": 540.0,
  "cenas": [
   {
    "ini": 0.0,
-   "fim": 14.133,
+   "fim": 15.1,
    "face": [
-    0.4054,
-    0.3759,
-    0.1328,
-    0.1073
+    0.4063,
+    0.3746,
+    0.1325,
+    0.1075
    ],
    "zmax": 1.35,
-   "rostos": 4,
+   "rostos": 5,
    "criterio": "rosto principal",
-   "espalhamento": 0.0193,
+   "espalhamento": 0.0188,
    "x0": 0,
    "x_min": 0,
    "x_max": 0
@@ -35,7 +35,7 @@
    "cena": 0
   },
   {
-   "t": 10.34,
+   "t": 9.8,
    "de": 1.2,
    "para": 1.0,
    "dur": 0.45,
