@@ -1,0 +1,53 @@
+{
+ "fonte": "fonte.mp4",
+ "W": 540,
+ "H": 960,
+ "fps": 30,
+ "dur": 15.5,
+ "detector": "YuNet (OpenCV)",
+ "limiar_cena": 14.0,
+ "moldura_w": 540.0,
+ "cenas": [
+  {
+   "ini": 0.0,
+   "fim": 15.5,
+   "face": [
+    0.6549,
+    0.358,
+    0.1034,
+    0.0677
+   ],
+   "zmax": 1.35,
+   "rostos": 5,
+   "criterio": "2 rostos, quem fala (boca 1.9x)",
+   "espalhamento": 0.0162,
+   "x0": 0.0,
+   "x_min": 0.0,
+   "x_max": 0.0
+  }
+ ],
+ "zooms": [
+  {
+   "t": 4.62,
+   "de": 1.0,
+   "para": 1.2,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 8.64,
+   "de": 1.2,
+   "para": 1.0,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 12.12,
+   "de": 1.0,
+   "para": 1.2,
+   "dur": 0.45,
+   "cena": 0
+  }
+ ],
+ "trocas_de_camera": []
+}
