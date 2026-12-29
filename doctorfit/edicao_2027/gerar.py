@@ -18,8 +18,8 @@ a = lambda js: A.append("  " + js)
 
 # ---------------- gancho: mosaico
 H.append(f'<div id="limao" class="clip" data-start="0" data-duration="{GANCHO}" data-track-index="0"><div class="limao"></div></div>')
-QUAD = [(0, 0, "dor1.mp4", 0.15, "0% 0%"), (540, 960, "dor4.mp4", 0.35, "100% 100%"),
-        (540, 0, "dor2.mp4", 0.75, "100% 0%"), (0, 960, "dor3.mp4", 1.05, "0% 100%")]
+QUAD = [(0, 0, "dor1.mp4", 0.15, "0% 0%"), (540, 960, "dor2.mp4", 0.35, "100% 100%"),
+        (540, 0, "dor3.mp4", 0.75, "100% 0%"), (0, 960, "dor4.mp4", 1.05, "0% 100%")]
 for j, (x, y, src, t0, orig) in enumerate(QUAD, 1):
     H.append(f'<video id="q{j}" class="clip quad" src="assets/{src}" data-start="0" data-duration="{GANCHO}" data-track-index="{j}" muted playsinline style="left:{x}px; top:{y}px; transform-origin:{orig};"></video>')
     a(f'tl.fromTo("#q{j}", {{clipPath:"inset(0% 100% 100% 0%)"}}, {{clipPath:"inset(0% 0% 0% 0%)", duration:.9, ease:"power3.inOut"}}, {t0});'
