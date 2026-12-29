@@ -12,7 +12,7 @@ for n, ini, fim, tit in [(5, 0.0, 15.50, 'Professor Renan apresenta a Maria'), (
                          (9, 283.60, 298.90, 'Medo de começar (sem legenda)'),
                          # versão diversificada (Maria e Prof. Renan se alternando), cortes em silêncios medidos
                          (10, 164.85, 176.10, 'Gancho: meta batida'), (11, 15.96, 55.30, 'Maria se apresenta + 12 kg'),
-                         (12, 197.60, 208.35, 'Prof.: prioriza a mobilidade'), (13, 55.72, 71.70, 'Maria: treino virou rotina'),
+                         (12, 197.60, 208.35, 'Prof.: prioriza a mobilidade'), (13, 55.22, 71.70, 'Maria: treino virou rotina'),
                          (14, 225.80, 253.95, 'Prof.: lombar, joelho, hipertrofia, disciplina'),
                          (15, 176.15, 194.05, 'Maria: 50% Doctor e 50% eu')]:
     ws = [w for w in W if w['e'] > ini + 0.05 and w['e'] <= fim + 0.05]
