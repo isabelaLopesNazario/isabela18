@@ -2319,6 +2319,2662 @@
     }
    ],
    "trecho_ini": 0.0
+  },
+  {
+   "n": 7,
+   "titulo": "Meta batida (sem legenda)",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 164.85,
+   "fim": 194.05,
+   "dur": 29.2,
+   "linhas": "L0005-L0006",
+   "hook": "Eu posso dizer que há muitos anos eu não finalizo um ano",
+   "conclusao": "bem, eu não estaria atingindo esse lado da minha vida.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.25,
+     "fim": 0.31
+    },
+    {
+     "p": "posso",
+     "ini": 0.31,
+     "fim": 0.65
+    },
+    {
+     "p": "dizer",
+     "ini": 0.65,
+     "fim": 1.19
+    },
+    {
+     "p": "que",
+     "ini": 1.19,
+     "fim": 2.03
+    },
+    {
+     "p": "há",
+     "ini": 2.03,
+     "fim": 2.19
+    },
+    {
+     "p": "muitos",
+     "ini": 2.19,
+     "fim": 2.55
+    },
+    {
+     "p": "anos",
+     "ini": 2.55,
+     "fim": 3.09
+    },
+    {
+     "p": "eu",
+     "ini": 3.09,
+     "fim": 3.59
+    },
+    {
+     "p": "não",
+     "ini": 3.59,
+     "fim": 3.79
+    },
+    {
+     "p": "finalizo",
+     "ini": 3.79,
+     "fim": 4.51
+    },
+    {
+     "p": "um",
+     "ini": 4.51,
+     "fim": 4.69
+    },
+    {
+     "p": "ano",
+     "ini": 4.69,
+     "fim": 5.05
+    },
+    {
+     "p": "com",
+     "ini": 5.05,
+     "fim": 5.75
+    },
+    {
+     "p": "essa",
+     "ini": 5.75,
+     "fim": 6.11
+    },
+    {
+     "p": "minha",
+     "ini": 6.11,
+     "fim": 6.33
+    },
+    {
+     "p": "meta",
+     "ini": 6.33,
+     "fim": 6.63
+    },
+    {
+     "p": "batida,",
+     "ini": 6.63,
+     "fim": 7.19
+    },
+    {
+     "p": "que",
+     "ini": 7.37,
+     "fim": 7.43
+    },
+    {
+     "p": "é",
+     "ini": 7.43,
+     "fim": 7.51
+    },
+    {
+     "p": "a",
+     "ini": 7.51,
+     "fim": 7.61
+    },
+    {
+     "p": "questão",
+     "ini": 7.61,
+     "fim": 7.89
+    },
+    {
+     "p": "do",
+     "ini": 7.89,
+     "fim": 8.05
+    },
+    {
+     "p": "exercício,",
+     "ini": 8.05,
+     "fim": 8.81
+    },
+    {
+     "p": "a",
+     "ini": 8.97,
+     "fim": 8.99
+    },
+    {
+     "p": "questão",
+     "ini": 8.99,
+     "fim": 9.27
+    },
+    {
+     "p": "do",
+     "ini": 9.27,
+     "fim": 9.45
+    },
+    {
+     "p": "peso,",
+     "ini": 9.45,
+     "fim": 9.89
+    },
+    {
+     "p": "a",
+     "ini": 10.03,
+     "fim": 10.11
+    },
+    {
+     "p": "questão",
+     "ini": 10.11,
+     "fim": 10.39
+    },
+    {
+     "p": "da",
+     "ini": 10.39,
+     "fim": 10.65
+    },
+    {
+     "p": "saúde.",
+     "ini": 10.65,
+     "fim": 11.17
+    },
+    {
+     "p": "E",
+     "ini": 11.45,
+     "fim": 11.85
+    },
+    {
+     "p": "isso",
+     "ini": 11.85,
+     "fim": 12.23
+    },
+    {
+     "p": "eu",
+     "ini": 12.23,
+     "fim": 12.77
+    },
+    {
+     "p": "vou",
+     "ini": 12.77,
+     "fim": 12.91
+    },
+    {
+     "p": "botar",
+     "ini": 12.91,
+     "fim": 13.23
+    },
+    {
+     "p": "assim",
+     "ini": 13.23,
+     "fim": 13.53
+    },
+    {
+     "p": "que",
+     "ini": 13.53,
+     "fim": 13.75
+    },
+    {
+     "p": "é",
+     "ini": 13.75,
+     "fim": 13.93
+    },
+    {
+     "p": "50",
+     "ini": 13.93,
+     "fim": 14.39
+    },
+    {
+     "p": "-50,",
+     "ini": 14.39,
+     "fim": 14.77
+    },
+    {
+     "p": "50",
+     "ini": 15.11,
+     "fim": 15.47
+    },
+    {
+     "p": "%",
+     "ini": 15.47,
+     "fim": 15.93
+    },
+    {
+     "p": "a",
+     "ini": 15.93,
+     "fim": 16.13
+    },
+    {
+     "p": "doutora",
+     "ini": 16.13,
+     "fim": 16.53
+    },
+    {
+     "p": "e",
+     "ini": 16.53,
+     "fim": 16.65
+    },
+    {
+     "p": "50",
+     "ini": 16.65,
+     "fim": 17.05
+    },
+    {
+     "p": "%",
+     "ini": 17.05,
+     "fim": 17.57
+    },
+    {
+     "p": "eu,",
+     "ini": 17.57,
+     "fim": 18.05
+    },
+    {
+     "p": "né,",
+     "ini": 18.15,
+     "fim": 18.25
+    },
+    {
+     "p": "Catarina?",
+     "ini": 18.45,
+     "fim": 18.87
+    },
+    {
+     "p": "Porque",
+     "ini": 18.87,
+     "fim": 19.71
+    },
+    {
+     "p": "se",
+     "ini": 19.71,
+     "fim": 19.95
+    },
+    {
+     "p": "eu",
+     "ini": 19.95,
+     "fim": 20.03
+    },
+    {
+     "p": "não",
+     "ini": 20.03,
+     "fim": 20.17
+    },
+    {
+     "p": "tivesse",
+     "ini": 20.17,
+     "fim": 20.65
+    },
+    {
+     "p": "um",
+     "ini": 20.65,
+     "fim": 20.85
+    },
+    {
+     "p": "bom",
+     "ini": 20.85,
+     "fim": 21.03
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 21.03,
+     "fim": 22.07
+    },
+    {
+     "p": "e",
+     "ini": 22.07,
+     "fim": 22.33
+    },
+    {
+     "p": "não",
+     "ini": 22.33,
+     "fim": 22.49
+    },
+    {
+     "p": "tivesse",
+     "ini": 22.49,
+     "fim": 22.97
+    },
+    {
+     "p": "um",
+     "ini": 22.97,
+     "fim": 23.19
+    },
+    {
+     "p": "lugar",
+     "ini": 23.19,
+     "fim": 23.53
+    },
+    {
+     "p": "que",
+     "ini": 23.53,
+     "fim": 23.77
+    },
+    {
+     "p": "eu",
+     "ini": 23.77,
+     "fim": 23.85
+    },
+    {
+     "p": "me",
+     "ini": 23.85,
+     "fim": 23.93
+    },
+    {
+     "p": "sentisse",
+     "ini": 23.93,
+     "fim": 24.35
+    },
+    {
+     "p": "bem,",
+     "ini": 24.35,
+     "fim": 24.63
+    },
+    {
+     "p": "eu",
+     "ini": 25.41,
+     "fim": 25.45
+    },
+    {
+     "p": "não",
+     "ini": 25.45,
+     "fim": 25.63
+    },
+    {
+     "p": "estaria",
+     "ini": 25.63,
+     "fim": 26.31
+    },
+    {
+     "p": "atingindo",
+     "ini": 26.31,
+     "fim": 27.39
+    },
+    {
+     "p": "esse",
+     "ini": 27.39,
+     "fim": 27.67
+    },
+    {
+     "p": "lado",
+     "ini": 27.67,
+     "fim": 28.05
+    },
+    {
+     "p": "da",
+     "ini": 28.05,
+     "fim": 28.31
+    },
+    {
+     "p": "minha",
+     "ini": 28.31,
+     "fim": 28.51
+    },
+    {
+     "p": "vida.",
+     "ini": 28.51,
+     "fim": 28.91
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 8,
+   "titulo": "Saúde mental (sem legenda)",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 131.4,
+   "fim": 150.9,
+   "dur": 19.5,
+   "linhas": "L0005-L0006",
+   "hook": "Um outro ponto que foi muito importante para mim aqui, que a",
+   "conclusao": "minha cabeça Estar aqui faz bem para a minha cabeça",
+   "palavras": [
+    {
+     "p": "Um",
+     "ini": 0,
+     "fim": 0.66
+    },
+    {
+     "p": "outro",
+     "ini": 0.66,
+     "fim": 0.96
+    },
+    {
+     "p": "ponto",
+     "ini": 0.96,
+     "fim": 1.42
+    },
+    {
+     "p": "que",
+     "ini": 1.42,
+     "fim": 1.7
+    },
+    {
+     "p": "foi",
+     "ini": 1.7,
+     "fim": 1.94
+    },
+    {
+     "p": "muito",
+     "ini": 1.94,
+     "fim": 2.24
+    },
+    {
+     "p": "importante",
+     "ini": 2.24,
+     "fim": 2.8
+    },
+    {
+     "p": "para",
+     "ini": 2.8,
+     "fim": 3.0
+    },
+    {
+     "p": "mim",
+     "ini": 3.0,
+     "fim": 3.22
+    },
+    {
+     "p": "aqui,",
+     "ini": 3.22,
+     "fim": 3.38
+    },
+    {
+     "p": "que",
+     "ini": 3.38,
+     "fim": 3.56
+    },
+    {
+     "p": "a",
+     "ini": 3.56,
+     "fim": 3.66
+    },
+    {
+     "p": "doctor",
+     "ini": 3.66,
+     "fim": 3.96
+    },
+    {
+     "p": "trouxe,",
+     "ini": 3.96,
+     "fim": 4.52
+    },
+    {
+     "p": "foi",
+     "ini": 4.52,
+     "fim": 4.98
+    },
+    {
+     "p": "a",
+     "ini": 4.98,
+     "fim": 5.16
+    },
+    {
+     "p": "questão",
+     "ini": 5.16,
+     "fim": 5.56
+    },
+    {
+     "p": "da",
+     "ini": 5.56,
+     "fim": 5.94
+    },
+    {
+     "p": "saúde",
+     "ini": 5.94,
+     "fim": 6.28
+    },
+    {
+     "p": "mental",
+     "ini": 6.28,
+     "fim": 6.68
+    },
+    {
+     "p": "Eu",
+     "ini": 8.04,
+     "fim": 8.68
+    },
+    {
+     "p": "tenho",
+     "ini": 8.68,
+     "fim": 9.02
+    },
+    {
+     "p": "esse",
+     "ini": 9.02,
+     "fim": 9.68
+    },
+    {
+     "p": "comprometimento",
+     "ini": 9.68,
+     "fim": 10.9
+    },
+    {
+     "p": "comigo",
+     "ini": 10.9,
+     "fim": 11.42
+    },
+    {
+     "p": "de",
+     "ini": 11.42,
+     "fim": 12.28
+    },
+    {
+     "p": "estar",
+     "ini": 12.28,
+     "fim": 13.12
+    },
+    {
+     "p": "aqui",
+     "ini": 13.12,
+     "fim": 13.48
+    },
+    {
+     "p": "para",
+     "ini": 13.48,
+     "fim": 13.78
+    },
+    {
+     "p": "cuidar",
+     "ini": 13.78,
+     "fim": 14.18
+    },
+    {
+     "p": "não",
+     "ini": 14.18,
+     "fim": 14.36
+    },
+    {
+     "p": "só",
+     "ini": 14.36,
+     "fim": 14.6
+    },
+    {
+     "p": "do",
+     "ini": 14.6,
+     "fim": 14.76
+    },
+    {
+     "p": "meu",
+     "ini": 14.76,
+     "fim": 14.94
+    },
+    {
+     "p": "físico,",
+     "ini": 14.94,
+     "fim": 15.62
+    },
+    {
+     "p": "mas",
+     "ini": 15.84,
+     "fim": 15.96
+    },
+    {
+     "p": "também",
+     "ini": 15.96,
+     "fim": 16.28
+    },
+    {
+     "p": "da",
+     "ini": 16.28,
+     "fim": 16.48
+    },
+    {
+     "p": "minha",
+     "ini": 16.48,
+     "fim": 16.66
+    },
+    {
+     "p": "cabeça",
+     "ini": 16.66,
+     "fim": 17.16
+    },
+    {
+     "p": "Estar",
+     "ini": 17.16,
+     "fim": 17.6
+    },
+    {
+     "p": "aqui",
+     "ini": 17.6,
+     "fim": 17.82
+    },
+    {
+     "p": "faz",
+     "ini": 17.82,
+     "fim": 18.2
+    },
+    {
+     "p": "bem",
+     "ini": 18.2,
+     "fim": 18.48
+    },
+    {
+     "p": "para",
+     "ini": 18.48,
+     "fim": 18.68
+    },
+    {
+     "p": "a",
+     "ini": 18.68,
+     "fim": 18.82
+    },
+    {
+     "p": "minha",
+     "ini": 18.82,
+     "fim": 18.88
+    },
+    {
+     "p": "cabeça",
+     "ini": 18.88,
+     "fim": 19.42
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 9,
+   "titulo": "Medo de começar (sem legenda)",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 283.6,
+   "fim": 298.9,
+   "dur": 15.3,
+   "linhas": "L0005-L0006",
+   "hook": "Eu sei que a gente tem muito receio de um ambiente novo",
+   "conclusao": "o primeiro passo, marque sua aula experimental e venha, sabe?",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.3,
+     "fim": 0.86
+    },
+    {
+     "p": "sei",
+     "ini": 0.86,
+     "fim": 1.02
+    },
+    {
+     "p": "que",
+     "ini": 1.02,
+     "fim": 1.12
+    },
+    {
+     "p": "a",
+     "ini": 1.12,
+     "fim": 1.22
+    },
+    {
+     "p": "gente",
+     "ini": 1.22,
+     "fim": 1.36
+    },
+    {
+     "p": "tem",
+     "ini": 1.36,
+     "fim": 1.56
+    },
+    {
+     "p": "muito",
+     "ini": 1.56,
+     "fim": 1.86
+    },
+    {
+     "p": "receio",
+     "ini": 1.86,
+     "fim": 2.66
+    },
+    {
+     "p": "de",
+     "ini": 2.66,
+     "fim": 3.16
+    },
+    {
+     "p": "um",
+     "ini": 3.16,
+     "fim": 3.3
+    },
+    {
+     "p": "ambiente",
+     "ini": 3.3,
+     "fim": 3.68
+    },
+    {
+     "p": "novo",
+     "ini": 3.68,
+     "fim": 4.16
+    },
+    {
+     "p": "e",
+     "ini": 4.16,
+     "fim": 4.48
+    },
+    {
+     "p": "tudo",
+     "ini": 4.48,
+     "fim": 4.66
+    },
+    {
+     "p": "mais",
+     "ini": 4.66,
+     "fim": 5.02
+    },
+    {
+     "p": "Mas",
+     "ini": 5.02,
+     "fim": 5.72
+    },
+    {
+     "p": "uma",
+     "ini": 5.72,
+     "fim": 5.92
+    },
+    {
+     "p": "das",
+     "ini": 5.92,
+     "fim": 6.1
+    },
+    {
+     "p": "coisas",
+     "ini": 6.1,
+     "fim": 6.38
+    },
+    {
+     "p": "que",
+     "ini": 6.38,
+     "fim": 6.58
+    },
+    {
+     "p": "me",
+     "ini": 6.58,
+     "fim": 6.78
+    },
+    {
+     "p": "fez",
+     "ini": 6.78,
+     "fim": 7.1
+    },
+    {
+     "p": "ficar",
+     "ini": 7.1,
+     "fim": 7.56
+    },
+    {
+     "p": "aqui",
+     "ini": 7.56,
+     "fim": 7.82
+    },
+    {
+     "p": "na",
+     "ini": 7.82,
+     "fim": 7.96
+    },
+    {
+     "p": "Doctor",
+     "ini": 7.96,
+     "fim": 8.3
+    },
+    {
+     "p": "foi",
+     "ini": 8.3,
+     "fim": 8.74
+    },
+    {
+     "p": "o",
+     "ini": 8.74,
+     "fim": 8.88
+    },
+    {
+     "p": "ambiente",
+     "ini": 8.88,
+     "fim": 9.24
+    },
+    {
+     "p": "acolhedor",
+     "ini": 9.24,
+     "fim": 10.0
+    },
+    {
+     "p": "Então",
+     "ini": 10.0,
+     "fim": 10.5
+    },
+    {
+     "p": "dê",
+     "ini": 10.5,
+     "fim": 11.02
+    },
+    {
+     "p": "o",
+     "ini": 11.02,
+     "fim": 11.1
+    },
+    {
+     "p": "primeiro",
+     "ini": 11.1,
+     "fim": 11.36
+    },
+    {
+     "p": "passo,",
+     "ini": 11.36,
+     "fim": 11.9
+    },
+    {
+     "p": "marque",
+     "ini": 12.3,
+     "fim": 12.5
+    },
+    {
+     "p": "sua",
+     "ini": 12.5,
+     "fim": 12.68
+    },
+    {
+     "p": "aula",
+     "ini": 12.68,
+     "fim": 12.82
+    },
+    {
+     "p": "experimental",
+     "ini": 12.82,
+     "fim": 13.4
+    },
+    {
+     "p": "e",
+     "ini": 13.4,
+     "fim": 13.78
+    },
+    {
+     "p": "venha,",
+     "ini": 13.78,
+     "fim": 14.22
+    },
+    {
+     "p": "sabe?",
+     "ini": 14.3,
+     "fim": 14.62
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 10,
+   "titulo": "Gancho: meta batida",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 164.85,
+   "fim": 176.1,
+   "dur": 11.25,
+   "linhas": "L0005-L0006",
+   "hook": "Eu posso dizer que há muitos anos eu não finalizo um ano",
+   "conclusao": "do exercício, a questão do peso, a questão da saúde.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.25,
+     "fim": 0.31
+    },
+    {
+     "p": "posso",
+     "ini": 0.31,
+     "fim": 0.65
+    },
+    {
+     "p": "dizer",
+     "ini": 0.65,
+     "fim": 1.19
+    },
+    {
+     "p": "que",
+     "ini": 1.19,
+     "fim": 2.03
+    },
+    {
+     "p": "há",
+     "ini": 2.03,
+     "fim": 2.19
+    },
+    {
+     "p": "muitos",
+     "ini": 2.19,
+     "fim": 2.55
+    },
+    {
+     "p": "anos",
+     "ini": 2.55,
+     "fim": 3.09
+    },
+    {
+     "p": "eu",
+     "ini": 3.09,
+     "fim": 3.59
+    },
+    {
+     "p": "não",
+     "ini": 3.59,
+     "fim": 3.79
+    },
+    {
+     "p": "finalizo",
+     "ini": 3.79,
+     "fim": 4.51
+    },
+    {
+     "p": "um",
+     "ini": 4.51,
+     "fim": 4.69
+    },
+    {
+     "p": "ano",
+     "ini": 4.69,
+     "fim": 5.05
+    },
+    {
+     "p": "com",
+     "ini": 5.05,
+     "fim": 5.75
+    },
+    {
+     "p": "essa",
+     "ini": 5.75,
+     "fim": 6.11
+    },
+    {
+     "p": "minha",
+     "ini": 6.11,
+     "fim": 6.33
+    },
+    {
+     "p": "meta",
+     "ini": 6.33,
+     "fim": 6.63
+    },
+    {
+     "p": "batida,",
+     "ini": 6.63,
+     "fim": 7.19
+    },
+    {
+     "p": "que",
+     "ini": 7.37,
+     "fim": 7.43
+    },
+    {
+     "p": "é",
+     "ini": 7.43,
+     "fim": 7.51
+    },
+    {
+     "p": "a",
+     "ini": 7.51,
+     "fim": 7.61
+    },
+    {
+     "p": "questão",
+     "ini": 7.61,
+     "fim": 7.89
+    },
+    {
+     "p": "do",
+     "ini": 7.89,
+     "fim": 8.05
+    },
+    {
+     "p": "exercício,",
+     "ini": 8.05,
+     "fim": 8.81
+    },
+    {
+     "p": "a",
+     "ini": 8.97,
+     "fim": 8.99
+    },
+    {
+     "p": "questão",
+     "ini": 8.99,
+     "fim": 9.27
+    },
+    {
+     "p": "do",
+     "ini": 9.27,
+     "fim": 9.45
+    },
+    {
+     "p": "peso,",
+     "ini": 9.45,
+     "fim": 9.89
+    },
+    {
+     "p": "a",
+     "ini": 10.03,
+     "fim": 10.11
+    },
+    {
+     "p": "questão",
+     "ini": 10.11,
+     "fim": 10.39
+    },
+    {
+     "p": "da",
+     "ini": 10.39,
+     "fim": 10.65
+    },
+    {
+     "p": "saúde.",
+     "ini": 10.65,
+     "fim": 11.17
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 11,
+   "titulo": "Maria se apresenta + 12 kg",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 15.96,
+   "fim": 53.23,
+   "dur": 37.27,
+   "linhas": "L0005-L0006",
+   "hook": "Oi pessoal, eu sou a Maria Catarina, eu sou aluna aqui da",
+   "conclusao": "na minha vida Foram mais ou menos 12 quilos perdidos,",
+   "palavras": [
+    {
+     "p": "Oi",
+     "ini": 0.04,
+     "fim": 0.48
+    },
+    {
+     "p": "pessoal,",
+     "ini": 0.48,
+     "fim": 0.86
+    },
+    {
+     "p": "eu",
+     "ini": 0.92,
+     "fim": 1.14
+    },
+    {
+     "p": "sou",
+     "ini": 1.14,
+     "fim": 1.38
+    },
+    {
+     "p": "a",
+     "ini": 1.38,
+     "fim": 1.58
+    },
+    {
+     "p": "Maria",
+     "ini": 1.58,
+     "fim": 1.72
+    },
+    {
+     "p": "Catarina,",
+     "ini": 1.72,
+     "fim": 2.32
+    },
+    {
+     "p": "eu",
+     "ini": 2.68,
+     "fim": 2.76
+    },
+    {
+     "p": "sou",
+     "ini": 2.76,
+     "fim": 2.9
+    },
+    {
+     "p": "aluna",
+     "ini": 2.9,
+     "fim": 3.26
+    },
+    {
+     "p": "aqui",
+     "ini": 3.26,
+     "fim": 3.46
+    },
+    {
+     "p": "da",
+     "ini": 3.46,
+     "fim": 3.6
+    },
+    {
+     "p": "Doctor",
+     "ini": 3.6,
+     "fim": 3.96
+    },
+    {
+     "p": "Palhoça",
+     "ini": 3.96,
+     "fim": 4.72
+    },
+    {
+     "p": "há",
+     "ini": 4.72,
+     "fim": 4.98
+    },
+    {
+     "p": "mais",
+     "ini": 4.98,
+     "fim": 5.2
+    },
+    {
+     "p": "ou",
+     "ini": 5.2,
+     "fim": 5.36
+    },
+    {
+     "p": "menos",
+     "ini": 5.36,
+     "fim": 5.6
+    },
+    {
+     "p": "um",
+     "ini": 5.6,
+     "fim": 5.9
+    },
+    {
+     "p": "ano.",
+     "ini": 5.9,
+     "fim": 6.28
+    },
+    {
+     "p": "Eu",
+     "ini": 6.28,
+     "fim": 7.48
+    },
+    {
+     "p": "trabalho",
+     "ini": 7.48,
+     "fim": 7.84
+    },
+    {
+     "p": "com",
+     "ini": 7.84,
+     "fim": 8.08
+    },
+    {
+     "p": "trade",
+     "ini": 8.08,
+     "fim": 8.4
+    },
+    {
+     "p": "marketing,",
+     "ini": 8.4,
+     "fim": 9.06
+    },
+    {
+     "p": "então",
+     "ini": 9.36,
+     "fim": 9.9
+    },
+    {
+     "p": "eu",
+     "ini": 9.9,
+     "fim": 10.26
+    },
+    {
+     "p": "passo",
+     "ini": 10.26,
+     "fim": 10.54
+    },
+    {
+     "p": "muitas",
+     "ini": 10.54,
+     "fim": 11.02
+    },
+    {
+     "p": "horas",
+     "ini": 11.02,
+     "fim": 11.36
+    },
+    {
+     "p": "do",
+     "ini": 11.36,
+     "fim": 11.56
+    },
+    {
+     "p": "meu",
+     "ini": 11.56,
+     "fim": 11.68
+    },
+    {
+     "p": "dia",
+     "ini": 11.68,
+     "fim": 11.88
+    },
+    {
+     "p": "sentada",
+     "ini": 11.88,
+     "fim": 12.54
+    },
+    {
+     "p": "E",
+     "ini": 12.54,
+     "fim": 13.38
+    },
+    {
+     "p": "eu",
+     "ini": 13.38,
+     "fim": 13.84
+    },
+    {
+     "p": "estava",
+     "ini": 13.84,
+     "fim": 14.24
+    },
+    {
+     "p": "atrás",
+     "ini": 14.24,
+     "fim": 15.02
+    },
+    {
+     "p": "de",
+     "ini": 15.02,
+     "fim": 15.22
+    },
+    {
+     "p": "um",
+     "ini": 15.22,
+     "fim": 15.3
+    },
+    {
+     "p": "lugar",
+     "ini": 15.3,
+     "fim": 15.66
+    },
+    {
+     "p": "onde",
+     "ini": 15.66,
+     "fim": 16.28
+    },
+    {
+     "p": "eu",
+     "ini": 16.28,
+     "fim": 16.44
+    },
+    {
+     "p": "tivesse",
+     "ini": 16.44,
+     "fim": 16.82
+    },
+    {
+     "p": "um",
+     "ini": 16.82,
+     "fim": 17.04
+    },
+    {
+     "p": "atendimento",
+     "ini": 17.04,
+     "fim": 17.72
+    },
+    {
+     "p": "personalizado",
+     "ini": 17.72,
+     "fim": 18.8
+    },
+    {
+     "p": "Para",
+     "ini": 18.8,
+     "fim": 19.06
+    },
+    {
+     "p": "me",
+     "ini": 19.06,
+     "fim": 19.22
+    },
+    {
+     "p": "auxiliar",
+     "ini": 19.22,
+     "fim": 19.72
+    },
+    {
+     "p": "na",
+     "ini": 19.72,
+     "fim": 21.1
+    },
+    {
+     "p": "minha",
+     "ini": 21.1,
+     "fim": 21.34
+    },
+    {
+     "p": "mobilidade",
+     "ini": 21.34,
+     "fim": 22.24
+    },
+    {
+     "p": "e",
+     "ini": 22.24,
+     "fim": 22.48
+    },
+    {
+     "p": "maior",
+     "ini": 22.48,
+     "fim": 22.76
+    },
+    {
+     "p": "qualidade",
+     "ini": 22.76,
+     "fim": 23.16
+    },
+    {
+     "p": "de",
+     "ini": 23.16,
+     "fim": 23.58
+    },
+    {
+     "p": "vida",
+     "ini": 23.58,
+     "fim": 23.94
+    },
+    {
+     "p": "Tendo",
+     "ini": 23.94,
+     "fim": 25.2
+    },
+    {
+     "p": "em",
+     "ini": 25.2,
+     "fim": 25.36
+    },
+    {
+     "p": "vista",
+     "ini": 25.36,
+     "fim": 25.62
+    },
+    {
+     "p": "essa",
+     "ini": 25.62,
+     "fim": 25.84
+    },
+    {
+     "p": "quantidade",
+     "ini": 25.84,
+     "fim": 26.24
+    },
+    {
+     "p": "de",
+     "ini": 26.24,
+     "fim": 26.62
+    },
+    {
+     "p": "horas",
+     "ini": 26.62,
+     "fim": 26.94
+    },
+    {
+     "p": "que",
+     "ini": 26.94,
+     "fim": 27.36
+    },
+    {
+     "p": "eu",
+     "ini": 27.36,
+     "fim": 27.48
+    },
+    {
+     "p": "fico",
+     "ini": 27.48,
+     "fim": 27.74
+    },
+    {
+     "p": "sentada",
+     "ini": 27.74,
+     "fim": 28.38
+    },
+    {
+     "p": "Nesse",
+     "ini": 28.38,
+     "fim": 28.8
+    },
+    {
+     "p": "quase",
+     "ini": 28.8,
+     "fim": 29.24
+    },
+    {
+     "p": "um",
+     "ini": 29.24,
+     "fim": 29.48
+    },
+    {
+     "p": "ano",
+     "ini": 29.48,
+     "fim": 29.82
+    },
+    {
+     "p": "que",
+     "ini": 29.82,
+     "fim": 29.98
+    },
+    {
+     "p": "eu",
+     "ini": 29.98,
+     "fim": 30.0
+    },
+    {
+     "p": "estou",
+     "ini": 30.0,
+     "fim": 30.06
+    },
+    {
+     "p": "aqui",
+     "ini": 30.06,
+     "fim": 30.24
+    },
+    {
+     "p": "na",
+     "ini": 30.24,
+     "fim": 30.38
+    },
+    {
+     "p": "Doctor,",
+     "ini": 30.38,
+     "fim": 30.82
+    },
+    {
+     "p": "eu",
+     "ini": 31.0,
+     "fim": 31.3
+    },
+    {
+     "p": "tive",
+     "ini": 31.3,
+     "fim": 31.56
+    },
+    {
+     "p": "bastante",
+     "ini": 31.56,
+     "fim": 32.12
+    },
+    {
+     "p": "evolução",
+     "ini": 32.12,
+     "fim": 33.02
+    },
+    {
+     "p": "na",
+     "ini": 33.02,
+     "fim": 33.38
+    },
+    {
+     "p": "minha",
+     "ini": 33.38,
+     "fim": 33.6
+    },
+    {
+     "p": "vida",
+     "ini": 33.6,
+     "fim": 33.96
+    },
+    {
+     "p": "Foram",
+     "ini": 33.96,
+     "fim": 34.5
+    },
+    {
+     "p": "mais",
+     "ini": 34.5,
+     "fim": 34.72
+    },
+    {
+     "p": "ou",
+     "ini": 34.72,
+     "fim": 34.9
+    },
+    {
+     "p": "menos",
+     "ini": 34.9,
+     "fim": 35.2
+    },
+    {
+     "p": "12",
+     "ini": 35.2,
+     "fim": 35.84
+    },
+    {
+     "p": "quilos",
+     "ini": 35.84,
+     "fim": 36.22
+    },
+    {
+     "p": "perdidos,",
+     "ini": 36.22,
+     "fim": 37.0
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 12,
+   "titulo": "Prof.: prioriza a mobilidade",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 197.6,
+   "fim": 207.95,
+   "dur": 10.35,
+   "linhas": "L0005-L0006",
+   "hook": "Pelo histórico da Maria, o que a gente trabalha aqui dentro da",
+   "conclusao": "a mobilidade dela, sempre vendo o que ela consegue fazer,",
+   "palavras": [
+    {
+     "p": "Pelo",
+     "ini": 0.66,
+     "fim": 1.16
+    },
+    {
+     "p": "histórico",
+     "ini": 1.16,
+     "fim": 1.54
+    },
+    {
+     "p": "da",
+     "ini": 1.54,
+     "fim": 1.68
+    },
+    {
+     "p": "Maria,",
+     "ini": 1.68,
+     "fim": 1.98
+    },
+    {
+     "p": "o",
+     "ini": 2.28,
+     "fim": 2.32
+    },
+    {
+     "p": "que",
+     "ini": 2.32,
+     "fim": 2.38
+    },
+    {
+     "p": "a",
+     "ini": 2.38,
+     "fim": 2.54
+    },
+    {
+     "p": "gente",
+     "ini": 2.54,
+     "fim": 2.64
+    },
+    {
+     "p": "trabalha",
+     "ini": 2.64,
+     "fim": 3.28
+    },
+    {
+     "p": "aqui",
+     "ini": 3.28,
+     "fim": 3.46
+    },
+    {
+     "p": "dentro",
+     "ini": 3.46,
+     "fim": 3.7
+    },
+    {
+     "p": "da",
+     "ini": 3.7,
+     "fim": 3.86
+    },
+    {
+     "p": "Dr.",
+     "ini": 3.86,
+     "fim": 4.1
+    },
+    {
+     "p": "Fit?",
+     "ini": 4.28,
+     "fim": 4.46
+    },
+    {
+     "p": "Sempre",
+     "ini": 4.62,
+     "fim": 4.92
+    },
+    {
+     "p": "priorizando",
+     "ini": 4.92,
+     "fim": 5.72
+    },
+    {
+     "p": "a",
+     "ini": 5.72,
+     "fim": 5.84
+    },
+    {
+     "p": "mobilidade",
+     "ini": 5.84,
+     "fim": 6.4
+    },
+    {
+     "p": "dela,",
+     "ini": 6.4,
+     "fim": 6.92
+    },
+    {
+     "p": "sempre",
+     "ini": 7.6,
+     "fim": 7.9
+    },
+    {
+     "p": "vendo",
+     "ini": 7.9,
+     "fim": 8.44
+    },
+    {
+     "p": "o",
+     "ini": 8.44,
+     "fim": 8.88
+    },
+    {
+     "p": "que",
+     "ini": 8.88,
+     "fim": 9.24
+    },
+    {
+     "p": "ela",
+     "ini": 9.24,
+     "fim": 9.42
+    },
+    {
+     "p": "consegue",
+     "ini": 9.42,
+     "fim": 9.84
+    },
+    {
+     "p": "fazer,",
+     "ini": 9.84,
+     "fim": 10.3
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 13,
+   "titulo": "Maria: treino virou rotina",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 53.23,
+   "fim": 71.7,
+   "dur": 18.47,
+   "linhas": "L0005-L0006",
+   "hook": "muita qualidade de vida, que não tinha motivação para treinar, eu não",
+   "conclusao": "meu melhor, o que eu consigo, entre as minhas limitações,",
+   "palavras": [
+    {
+     "p": "muita",
+     "ini": 0.27,
+     "fim": 0.53
+    },
+    {
+     "p": "qualidade",
+     "ini": 0.53,
+     "fim": 0.99
+    },
+    {
+     "p": "de",
+     "ini": 0.99,
+     "fim": 1.39
+    },
+    {
+     "p": "vida,",
+     "ini": 1.39,
+     "fim": 1.87
+    },
+    {
+     "p": "que",
+     "ini": 1.99,
+     "fim": 2.19
+    },
+    {
+     "p": "não",
+     "ini": 2.19,
+     "fim": 2.43
+    },
+    {
+     "p": "tinha",
+     "ini": 2.43,
+     "fim": 2.91
+    },
+    {
+     "p": "motivação",
+     "ini": 2.91,
+     "fim": 3.61
+    },
+    {
+     "p": "para",
+     "ini": 3.61,
+     "fim": 3.77
+    },
+    {
+     "p": "treinar,",
+     "ini": 3.77,
+     "fim": 4.19
+    },
+    {
+     "p": "eu",
+     "ini": 4.41,
+     "fim": 4.51
+    },
+    {
+     "p": "não",
+     "ini": 4.51,
+     "fim": 4.59
+    },
+    {
+     "p": "gostava",
+     "ini": 4.59,
+     "fim": 5.23
+    },
+    {
+     "p": "de",
+     "ini": 5.23,
+     "fim": 5.41
+    },
+    {
+     "p": "vir",
+     "ini": 5.41,
+     "fim": 5.57
+    },
+    {
+     "p": "treinar",
+     "ini": 5.57,
+     "fim": 6.09
+    },
+    {
+     "p": "e",
+     "ini": 6.09,
+     "fim": 6.45
+    },
+    {
+     "p": "hoje",
+     "ini": 6.45,
+     "fim": 6.81
+    },
+    {
+     "p": "não,",
+     "ini": 6.81,
+     "fim": 7.03
+    },
+    {
+     "p": "faz",
+     "ini": 7.17,
+     "fim": 7.37
+    },
+    {
+     "p": "parte",
+     "ini": 7.37,
+     "fim": 7.79
+    },
+    {
+     "p": "da",
+     "ini": 7.79,
+     "fim": 7.95
+    },
+    {
+     "p": "minha",
+     "ini": 7.95,
+     "fim": 8.09
+    },
+    {
+     "p": "rotina.",
+     "ini": 8.09,
+     "fim": 8.63
+    },
+    {
+     "p": "Eu",
+     "ini": 8.77,
+     "fim": 8.89
+    },
+    {
+     "p": "sei",
+     "ini": 8.89,
+     "fim": 9.21
+    },
+    {
+     "p": "que",
+     "ini": 9.21,
+     "fim": 9.59
+    },
+    {
+     "p": "três",
+     "ini": 9.59,
+     "fim": 10.33
+    },
+    {
+     "p": "vezes",
+     "ini": 10.33,
+     "fim": 10.61
+    },
+    {
+     "p": "na",
+     "ini": 10.61,
+     "fim": 10.75
+    },
+    {
+     "p": "semana",
+     "ini": 10.75,
+     "fim": 11.19
+    },
+    {
+     "p": "é",
+     "ini": 11.19,
+     "fim": 11.41
+    },
+    {
+     "p": "um",
+     "ini": 11.41,
+     "fim": 11.49
+    },
+    {
+     "p": "compromisso",
+     "ini": 11.49,
+     "fim": 12.15
+    },
+    {
+     "p": "comigo",
+     "ini": 12.15,
+     "fim": 12.53
+    },
+    {
+     "p": "mesma,",
+     "ini": 12.53,
+     "fim": 13.05
+    },
+    {
+     "p": "vir",
+     "ini": 13.05,
+     "fim": 13.39
+    },
+    {
+     "p": "aqui",
+     "ini": 13.39,
+     "fim": 13.75
+    },
+    {
+     "p": "treinar,",
+     "ini": 13.75,
+     "fim": 14.53
+    },
+    {
+     "p": "dar",
+     "ini": 14.87,
+     "fim": 15.21
+    },
+    {
+     "p": "o",
+     "ini": 15.21,
+     "fim": 15.39
+    },
+    {
+     "p": "meu",
+     "ini": 15.39,
+     "fim": 15.47
+    },
+    {
+     "p": "melhor,",
+     "ini": 15.47,
+     "fim": 15.91
+    },
+    {
+     "p": "o",
+     "ini": 16.11,
+     "fim": 16.19
+    },
+    {
+     "p": "que",
+     "ini": 16.19,
+     "fim": 16.25
+    },
+    {
+     "p": "eu",
+     "ini": 16.25,
+     "fim": 16.37
+    },
+    {
+     "p": "consigo,",
+     "ini": 16.37,
+     "fim": 16.81
+    },
+    {
+     "p": "entre",
+     "ini": 16.99,
+     "fim": 17.15
+    },
+    {
+     "p": "as",
+     "ini": 17.15,
+     "fim": 17.35
+    },
+    {
+     "p": "minhas",
+     "ini": 17.35,
+     "fim": 17.59
+    },
+    {
+     "p": "limitações,",
+     "ini": 17.59,
+     "fim": 18.37
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 14,
+   "titulo": "Prof.: lombar, joelho, hipertrofia, disciplina",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 225.8,
+   "fim": 253.95,
+   "dur": 28.15,
+   "linhas": "L0005-L0006",
+   "hook": "maria é já com o histórico dela dores na lombar e joelho",
+   "conclusao": "mais dedicada, mais disciplinada e que é o objetivo dela",
+   "palavras": [
+    {
+     "p": "maria",
+     "ini": 0,
+     "fim": 0.7
+    },
+    {
+     "p": "é",
+     "ini": 0.7,
+     "fim": 0.94
+    },
+    {
+     "p": "já",
+     "ini": 0.94,
+     "fim": 1.2
+    },
+    {
+     "p": "com",
+     "ini": 1.2,
+     "fim": 1.4
+    },
+    {
+     "p": "o",
+     "ini": 1.4,
+     "fim": 1.52
+    },
+    {
+     "p": "histórico",
+     "ini": 1.52,
+     "fim": 1.84
+    },
+    {
+     "p": "dela",
+     "ini": 1.84,
+     "fim": 2.14
+    },
+    {
+     "p": "dores",
+     "ini": 2.14,
+     "fim": 2.6
+    },
+    {
+     "p": "na",
+     "ini": 2.6,
+     "fim": 3.0
+    },
+    {
+     "p": "lombar",
+     "ini": 3.0,
+     "fim": 3.42
+    },
+    {
+     "p": "e",
+     "ini": 3.42,
+     "fim": 3.48
+    },
+    {
+     "p": "joelho",
+     "ini": 3.48,
+     "fim": 3.96
+    },
+    {
+     "p": "então",
+     "ini": 3.96,
+     "fim": 4.44
+    },
+    {
+     "p": "a",
+     "ini": 4.44,
+     "fim": 4.56
+    },
+    {
+     "p": "gente",
+     "ini": 4.56,
+     "fim": 4.66
+    },
+    {
+     "p": "prioriza",
+     "ini": 4.66,
+     "fim": 5.2
+    },
+    {
+     "p": "sempre",
+     "ini": 5.2,
+     "fim": 5.62
+    },
+    {
+     "p": "essas",
+     "ini": 5.62,
+     "fim": 6.0
+    },
+    {
+     "p": "mobilidades",
+     "ini": 6.0,
+     "fim": 6.74
+    },
+    {
+     "p": "para",
+     "ini": 6.74,
+     "fim": 7.24
+    },
+    {
+     "p": "depois",
+     "ini": 7.24,
+     "fim": 7.6
+    },
+    {
+     "p": "fazer",
+     "ini": 7.6,
+     "fim": 8.06
+    },
+    {
+     "p": "exercícios",
+     "ini": 8.06,
+     "fim": 8.7
+    },
+    {
+     "p": "com",
+     "ini": 8.7,
+     "fim": 8.86
+    },
+    {
+     "p": "mais",
+     "ini": 8.86,
+     "fim": 9.08
+    },
+    {
+     "p": "carga",
+     "ini": 9.08,
+     "fim": 9.46
+    },
+    {
+     "p": "mais",
+     "ini": 9.46,
+     "fim": 9.72
+    },
+    {
+     "p": "desenvolvimento",
+     "ini": 9.72,
+     "fim": 10.34
+    },
+    {
+     "p": "e",
+     "ini": 10.34,
+     "fim": 10.86
+    },
+    {
+     "p": "como",
+     "ini": 10.86,
+     "fim": 11.12
+    },
+    {
+     "p": "ela",
+     "ini": 11.12,
+     "fim": 11.28
+    },
+    {
+     "p": "falou",
+     "ini": 11.28,
+     "fim": 11.56
+    },
+    {
+     "p": "que",
+     "ini": 11.56,
+     "fim": 11.7
+    },
+    {
+     "p": "ela",
+     "ini": 11.7,
+     "fim": 11.8
+    },
+    {
+     "p": "queria",
+     "ini": 11.8,
+     "fim": 12.04
+    },
+    {
+     "p": "buscar",
+     "ini": 12.04,
+     "fim": 12.7
+    },
+    {
+     "p": "a",
+     "ini": 12.7,
+     "fim": 13.38
+    },
+    {
+     "p": "hipertrofia",
+     "ini": 13.38,
+     "fim": 13.98
+    },
+    {
+     "p": "muscular",
+     "ini": 13.98,
+     "fim": 14.38
+    },
+    {
+     "p": "dela,",
+     "ini": 14.38,
+     "fim": 14.7
+    },
+    {
+     "p": "que",
+     "ini": 14.82,
+     "fim": 14.88
+    },
+    {
+     "p": "também",
+     "ini": 14.88,
+     "fim": 15.14
+    },
+    {
+     "p": "é",
+     "ini": 15.14,
+     "fim": 15.28
+    },
+    {
+     "p": "muito",
+     "ini": 15.28,
+     "fim": 15.44
+    },
+    {
+     "p": "importante",
+     "ini": 15.44,
+     "fim": 15.84
+    },
+    {
+     "p": "que",
+     "ini": 15.84,
+     "fim": 16.0
+    },
+    {
+     "p": "ela",
+     "ini": 16.0,
+     "fim": 16.1
+    },
+    {
+     "p": "conseguiu",
+     "ini": 16.1,
+     "fim": 16.56
+    },
+    {
+     "p": "ter",
+     "ini": 16.56,
+     "fim": 16.82
+    },
+    {
+     "p": "esse",
+     "ini": 16.82,
+     "fim": 17.08
+    },
+    {
+     "p": "desenvolvimento",
+     "ini": 17.08,
+     "fim": 17.7
+    },
+    {
+     "p": "com",
+     "ini": 17.7,
+     "fim": 18.22
+    },
+    {
+     "p": "a",
+     "ini": 18.22,
+     "fim": 18.38
+    },
+    {
+     "p": "gente,",
+     "ini": 18.38,
+     "fim": 18.64
+    },
+    {
+     "p": "com",
+     "ini": 18.76,
+     "fim": 18.94
+    },
+    {
+     "p": "o",
+     "ini": 18.94,
+     "fim": 19.04
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 19.04,
+     "fim": 19.46
+    },
+    {
+     "p": "nutricional",
+     "ini": 19.46,
+     "fim": 20.28
+    },
+    {
+     "p": "e",
+     "ini": 20.28,
+     "fim": 20.9
+    },
+    {
+     "p": "que",
+     "ini": 20.9,
+     "fim": 21.02
+    },
+    {
+     "p": "isso",
+     "ini": 21.02,
+     "fim": 21.24
+    },
+    {
+     "p": "virou",
+     "ini": 21.24,
+     "fim": 21.74
+    },
+    {
+     "p": "a",
+     "ini": 21.74,
+     "fim": 22.0
+    },
+    {
+     "p": "chave",
+     "ini": 22.0,
+     "fim": 22.24
+    },
+    {
+     "p": "na",
+     "ini": 22.24,
+     "fim": 22.34
+    },
+    {
+     "p": "cabeça",
+     "ini": 22.34,
+     "fim": 22.56
+    },
+    {
+     "p": "dela,",
+     "ini": 22.56,
+     "fim": 22.84
+    },
+    {
+     "p": "de",
+     "ini": 22.9,
+     "fim": 23.08
+    },
+    {
+     "p": "ser",
+     "ini": 23.08,
+     "fim": 23.28
+    },
+    {
+     "p": "uma",
+     "ini": 23.28,
+     "fim": 23.42
+    },
+    {
+     "p": "pessoa",
+     "ini": 23.42,
+     "fim": 23.68
+    },
+    {
+     "p": "mais",
+     "ini": 23.68,
+     "fim": 24.12
+    },
+    {
+     "p": "dedicada,",
+     "ini": 24.12,
+     "fim": 25.2
+    },
+    {
+     "p": "mais",
+     "ini": 25.3,
+     "fim": 25.48
+    },
+    {
+     "p": "disciplinada",
+     "ini": 25.48,
+     "fim": 26.16
+    },
+    {
+     "p": "e",
+     "ini": 26.16,
+     "fim": 26.28
+    },
+    {
+     "p": "que",
+     "ini": 26.28,
+     "fim": 26.42
+    },
+    {
+     "p": "é",
+     "ini": 26.42,
+     "fim": 26.64
+    },
+    {
+     "p": "o",
+     "ini": 26.64,
+     "fim": 27.26
+    },
+    {
+     "p": "objetivo",
+     "ini": 27.26,
+     "fim": 27.6
+    },
+    {
+     "p": "dela",
+     "ini": 27.6,
+     "fim": 27.98
+    }
+   ],
+   "trecho_ini": 0.0
+  },
+  {
+   "n": 15,
+   "titulo": "Maria: 50% Doctor e 50% eu",
+   "legenda": "Ela não tinha motivação nenhuma pra treinar. Hoje são 12 quilos a menos e 3 treinos por semana como compromisso com ela mesma.",
+   "nota": 8.5,
+   "porque": "Número surpreendente (12 kg) + virada de história que gera identificação com quem não gosta de academia.",
+   "hook_tipo": "fato surpreendente",
+   "correcoes": [],
+   "enfase": [],
+   "ini": 176.15,
+   "fim": 194.05,
+   "dur": 17.9,
+   "linhas": "L0005-L0006",
+   "hook": "E isso eu vou botar assim que é 50 -50, 50 %",
+   "conclusao": "bem, eu não estaria atingindo esse lado da minha vida.",
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 0.15,
+     "fim": 0.55
+    },
+    {
+     "p": "isso",
+     "ini": 0.55,
+     "fim": 0.93
+    },
+    {
+     "p": "eu",
+     "ini": 0.93,
+     "fim": 1.47
+    },
+    {
+     "p": "vou",
+     "ini": 1.47,
+     "fim": 1.61
+    },
+    {
+     "p": "botar",
+     "ini": 1.61,
+     "fim": 1.93
+    },
+    {
+     "p": "assim",
+     "ini": 1.93,
+     "fim": 2.23
+    },
+    {
+     "p": "que",
+     "ini": 2.23,
+     "fim": 2.45
+    },
+    {
+     "p": "é",
+     "ini": 2.45,
+     "fim": 2.63
+    },
+    {
+     "p": "50",
+     "ini": 2.63,
+     "fim": 3.09
+    },
+    {
+     "p": "-50,",
+     "ini": 3.09,
+     "fim": 3.47
+    },
+    {
+     "p": "50",
+     "ini": 3.81,
+     "fim": 4.17
+    },
+    {
+     "p": "%",
+     "ini": 4.17,
+     "fim": 4.63
+    },
+    {
+     "p": "a",
+     "ini": 4.63,
+     "fim": 4.83
+    },
+    {
+     "p": "doutora",
+     "ini": 4.83,
+     "fim": 5.23
+    },
+    {
+     "p": "e",
+     "ini": 5.23,
+     "fim": 5.35
+    },
+    {
+     "p": "50",
+     "ini": 5.35,
+     "fim": 5.75
+    },
+    {
+     "p": "%",
+     "ini": 5.75,
+     "fim": 6.27
+    },
+    {
+     "p": "eu,",
+     "ini": 6.27,
+     "fim": 6.75
+    },
+    {
+     "p": "né,",
+     "ini": 6.85,
+     "fim": 6.95
+    },
+    {
+     "p": "Catarina?",
+     "ini": 7.15,
+     "fim": 7.57
+    },
+    {
+     "p": "Porque",
+     "ini": 7.57,
+     "fim": 8.41
+    },
+    {
+     "p": "se",
+     "ini": 8.41,
+     "fim": 8.65
+    },
+    {
+     "p": "eu",
+     "ini": 8.65,
+     "fim": 8.73
+    },
+    {
+     "p": "não",
+     "ini": 8.73,
+     "fim": 8.87
+    },
+    {
+     "p": "tivesse",
+     "ini": 8.87,
+     "fim": 9.35
+    },
+    {
+     "p": "um",
+     "ini": 9.35,
+     "fim": 9.55
+    },
+    {
+     "p": "bom",
+     "ini": 9.55,
+     "fim": 9.73
+    },
+    {
+     "p": "acompanhamento",
+     "ini": 9.73,
+     "fim": 10.77
+    },
+    {
+     "p": "e",
+     "ini": 10.77,
+     "fim": 11.03
+    },
+    {
+     "p": "não",
+     "ini": 11.03,
+     "fim": 11.19
+    },
+    {
+     "p": "tivesse",
+     "ini": 11.19,
+     "fim": 11.67
+    },
+    {
+     "p": "um",
+     "ini": 11.67,
+     "fim": 11.89
+    },
+    {
+     "p": "lugar",
+     "ini": 11.89,
+     "fim": 12.23
+    },
+    {
+     "p": "que",
+     "ini": 12.23,
+     "fim": 12.47
+    },
+    {
+     "p": "eu",
+     "ini": 12.47,
+     "fim": 12.55
+    },
+    {
+     "p": "me",
+     "ini": 12.55,
+     "fim": 12.63
+    },
+    {
+     "p": "sentisse",
+     "ini": 12.63,
+     "fim": 13.05
+    },
+    {
+     "p": "bem,",
+     "ini": 13.05,
+     "fim": 13.33
+    },
+    {
+     "p": "eu",
+     "ini": 14.11,
+     "fim": 14.15
+    },
+    {
+     "p": "não",
+     "ini": 14.15,
+     "fim": 14.33
+    },
+    {
+     "p": "estaria",
+     "ini": 14.33,
+     "fim": 15.01
+    },
+    {
+     "p": "atingindo",
+     "ini": 15.01,
+     "fim": 16.09
+    },
+    {
+     "p": "esse",
+     "ini": 16.09,
+     "fim": 16.37
+    },
+    {
+     "p": "lado",
+     "ini": 16.37,
+     "fim": 16.75
+    },
+    {
+     "p": "da",
+     "ini": 16.75,
+     "fim": 17.01
+    },
+    {
+     "p": "minha",
+     "ini": 17.01,
+     "fim": 17.21
+    },
+    {
+     "p": "vida.",
+     "ini": 17.21,
+     "fim": 17.61
+    }
+   ],
+   "trecho_ini": 0.0
   }
  ]
 }
