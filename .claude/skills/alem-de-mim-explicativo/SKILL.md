@@ -27,15 +27,12 @@ A página do vídeo é determinística:
 Siga junto a skill `alem-de-mim` (identidade, cores, legenda, calendário) e o fluxo da equipe do `CLAUDE.md`
 (pesquisa → supervisor → programador → juiz → entrega).
 
-## A regra que não muda: a mesma boneca
+## Personagem: boneca do estúdio ou HTML puro
 
-- Nunca desenhar outra personagem. A boneca é a do estúdio (`"bonecos": "nossos"`, `"tipo": "menina"`).
-- Copie o bloco `cores` exatamente de `curiosidades/alem_de_mim_marmita_v2/roteiro.json`:
-  - `pele #f3cdb4`, `cabelo #5a3824`, `cabelo_estilo longo`, `cabelo_junto`, `cabeca_oval`;
-  - `delineado`, `labios_cheios`, `fino`;
-  - `camisa #e0337a`, `calca #161616`, `calcado birken`.
-- A versão em HTML puro (`curiosidades/alem_de_mim_marmita_html/marmita.html`) foi só um teste. A usuária
-  aprovou as explicações dela, mas não a boneca. Nunca entregar vídeo com a boneca simplificada do HTML.
+Em 29/12/2026 a usuária liberou: "não precisa usar a mesma boneca, pode ser feita em HTML também". Há dois caminhos:
+1. **A boneca do estúdio** (`"bonecos": "nossos"`, `"tipo": "menina"`, bloco `cores` copiado de `curiosidades/alem_de_mim_marmita_v2/roteiro.json`), renderizada pelo `gerar.py`.
+2. **Tudo num arquivo HTML** com Three.js (modelo: `curiosidades/alem_de_mim_marmita_html/marmita.html`), com personagens e cenários desenhados no próprio arquivo, `window.renderFrame(t)` e `window.DURATION`.
+   - No primeiro teste desse tipo (marmita) ela aprovou as explicações, mas achou a boneca simples demais. Nesse caminho, capriche no personagem (rosto expressivo, cabelo, roupa, proporções bonitas) e mostre uma prévia antes do vídeo inteiro.
 
 ## Como estruturar a explicação (o que a deixou "bem explicado")
 
