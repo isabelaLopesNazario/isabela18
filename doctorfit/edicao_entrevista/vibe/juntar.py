@@ -6,11 +6,20 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', '30',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-shortest', f'{E}/vibe/fim.mp4'], check=True)
 fs = [f'{C}/corte-{n}.mp4' for n in (1, 2, 3, 4)] + [f'{E}/vibe/fim.mp4']
 d = [float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout) for f in fs]
-D, off, fv, fa, pv, pa = 0.3, 0, '', '', '0:v', '0:a'
+# som: cada parte é posicionada no tempo EXATO em que o vídeo dela começa (adelay) e somada (amix),
+# com fade curto nas pontas — assim a boca nunca sai de sincronia, por menor que seja a diferença de duração do áudio.
+D, off, fv, pv = 0.3, 0, '', '0:v'
+ini = [0.0]
 for k in range(1, len(fs)):
-    off += d[k - 1] - D
+    off += d[k - 1] - D; ini.append(off)
     fv += f'[{pv}][{k}:v]xfade=transition=fadeblack:duration={D}:offset={off:.3f}[v{k}];'; pv = f'v{k}'
-    fa += f'[{pa}][{k}:a]acrossfade=d={D}[a{k}];'; pa = f'a{k}'
+fa = ''
+for k in range(len(fs)):
+    ms = int(round(ini[k] * 1000))
+    fa += (f'[{k}:a]aresample=48000,asetpts=PTS-STARTPTS,afade=t=in:d={D / 2},afade=t=out:st={d[k] - D / 2:.3f}:d={D / 2},'
+           f'adelay={ms}|{ms}[p{k}];')
+fa += ''.join(f'[p{k}]' for k in range(len(fs))) + f'amix=inputs={len(fs)}:normalize=0:duration=longest[mx];'
+pa = 'mx'
 a = ['ffmpeg', '-v', 'error', '-y']
 for f in fs: a += ['-i', f]
 a += ['-filter_complex', fv + fa + f'[{pa}]alimiter=limit=0.8:level=false[au]', '-map', f'[{pv}]', '-map', '[au]', '-c:v', 'libx264',
