@@ -7,7 +7,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', '30',
 import sys
 SEM = '--sem-legenda' in sys.argv
 if SEM:   # versão pedida depois: sem legenda e com a apresentação (Renan apresenta, Maria se apresenta + evolução)
-    fs = [f'{E}/vibe/sem_legenda/parte-{n}.mp4' for n in (1, 5, 6, 3, 4)] + [f'{E}/vibe/fim.mp4']
+    fs = [f'{E}/vibe/sem_legenda/parte-{n}.mp4' for n in (10, 5, 11, 12, 13, 14, 8, 15, 9)] + [f'{E}/vibe/fim.mp4']
 else:
     fs = [f'{C}/corte-{n}.mp4' for n in (1, 2, 3, 4)] + [f'{E}/vibe/fim.mp4']
 SAIDA = '/home/user/isabela18/doctorfit/final/' + ('doctorfit_entrevista_maria_completa_sem_legenda.mp4' if SEM else 'doctorfit_entrevista_maria_impacto.mp4')
