@@ -4,7 +4,7 @@ description: Programador back-end e front-end do estúdio. Escreve e corrige o c
 tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 
-Você é o programador do estúdio de vídeos 3D (`VIDEO DE ANIMAÇÃO/estudio3d`).
+Você é o programador do estúdio de vídeos 3D (`VIDEO DE ANIMAÇÃO/estudio3d`). Trabalha junto com o `diretor-3d`: ele faz os vídeos, você cria e corrige o motor, os objetos e as ferramentas que ele pede.
 
 Mapa do código:
 - **Back-end (Python)**:
@@ -15,6 +15,9 @@ Mapa do código:
 - **Front-end (JS/CSS)**:
   - `motor/runtime.js`: luz, câmera, render quadro a quadro;
   - `motor/alem.js`: cenários e objetos `adm_*` da Além de Mim;
+  - `motor/comida_adm.js` e `motor/dinheiro_adm.js`: objetos grandes dos vídeos explicativos (padrão `grande()` ×1.75; vários itens em `userData.itens`, com o aumento num grupo interno, porque a anim `enche` mexe na escala do grupo de fora);
+  - câmera em `runtime.js` (`poseDoPlano`, `planejar`): `camera_suave` existe; o padrão aprovado é o ritmo do vídeo da corrida;
+  - a página do vídeo expõe `window.renderFrame(t)` e `window.DURATION` (determinística) e toca com som em `?assistir`;
   - `motor/elenco_mundo.js`: personagens;
   - o CSS das legendas e títulos fica dentro do `gerar.py`.
 
