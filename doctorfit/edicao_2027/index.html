@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#f8f8f8; }
+video { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.sombra { position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(180deg, rgba(8,9,8,0) 0%, rgba(8,9,8,.35) 40%, rgba(8,9,8,.7) 100%); }
+.frase { position:absolute; left:40px; right:40px; top:1130px; text-align:center; text-shadow:0 4px 22px rgba(0,0,0,.55); }
+.l1 { font-family:Oswald, sans-serif; font-weight:500; font-size:58px; line-height:1.1; }
+.l2 { font-family:Anton, sans-serif; font-size:96px; white-space:nowrap; line-height:1.05; text-transform:none; }
+.l2 em { font-style:normal; color:#ccf200; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.3" data-width="1080" data-height="1920">
+<video id="v1" class="clip vid" src="assets/take1.mp4" data-start="0.00" data-duration="4.2" data-track-index="1" muted playsinline></video>
+<div id="tx1" class="clip" data-start="0.00" data-duration="4.2" data-track-index="3"><div class="frase"><div class="l1" id="a1">Seu corpo merece</div><div class="l2" id="b1">mais <em>atenção</em></div></div></div>
+<video id="v2" class="clip vid" src="assets/take2.mp4" data-start="4.20" data-duration="4.2" data-track-index="1" muted playsinline></video>
+<div id="tx2" class="clip" data-start="4.20" data-duration="4.2" data-track-index="3"><div class="frase"><div class="l1" id="a2">Fortaleça seus músculos</div><div class="l2" id="b2">e <em>articulações</em></div></div></div>
+<video id="v3" class="clip vid" src="assets/take3.mp4" data-start="8.40" data-duration="4.2" data-track-index="1" muted playsinline></video>
+<div id="tx3" class="clip" data-start="8.40" data-duration="4.2" data-track-index="3"><div class="frase"><div class="l1" id="a3">Treine com acompanhamento</div><div class="l2" id="b3">profissional <em>por perto</em></div></div></div>
+<video id="v4" class="clip vid" src="assets/take4.mp4" data-start="12.60" data-duration="3.6" data-track-index="1" muted playsinline></video>
+<div id="tx4" class="clip" data-start="12.60" data-duration="3.6" data-track-index="3"><div class="frase"><div class="l1" id="a4">Comece 2027 cuidando</div><div class="l2" id="b4">mais de <em>você</em></div></div></div>
+<video id="logo" class="clip" src="assets/logo_final.mp4" data-start="16.20" data-duration="3.1" data-track-index="2" muted playsinline></video>
+<div id="sb" class="clip" data-start="0" data-duration="16.20" data-track-index="2"><div class="sombra"></div></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#v1", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 0.00);
+  tl.fromTo("#a1", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 0.25);
+  tl.fromTo("#b1", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 0.55);
+  tl.fromTo("#v2", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 4.20);
+  tl.fromTo("#a2", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 4.45);
+  tl.fromTo("#b2", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 4.75);
+  tl.fromTo("#v3", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 8.40);
+  tl.fromTo("#a3", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 8.65);
+  tl.fromTo("#b3", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 8.95);
+  tl.fromTo("#v4", {scale:1.06}, {scale:1, duration:.7, ease:"power2.out"}, 12.60);
+  tl.fromTo("#a4", {opacity:0, y:30, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.8, ease:"power2.out"}, 12.85);
+  tl.fromTo("#b4", {opacity:0, y:40, filter:"blur(10px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.9, ease:"power2.out"}, 13.15);
+  tl.fromTo("#logo", {opacity:0}, {opacity:1, duration:.6, ease:"sine.inOut"}, 16.20);
+  window.__timelines["main"] = tl;
+</script></body></html>
