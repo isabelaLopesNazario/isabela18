@@ -58,6 +58,9 @@ a(f'tl.to("#tx4", {{opacity:0, duration:.6}}, {FIM_INI:.2f});')
 a(f'tl.fromTo("#pr", {{opacity:0}}, {{opacity:1, duration:1.6, ease:"sine.inOut"}}, {FIM_INI:.2f});')
 a(f'tl.fromTo("#fl", {{opacity:0, scale:.9, clipPath:"inset(0% 100% 0% 0%)"}}, {{opacity:1, scale:1, clipPath:"inset(0% 0% 0% 0%)", duration:1.1, ease:"power2.out"}}, {FIM_INI + .5:.2f});')
 a(f'tl.fromTo("#fs", {{opacity:0, y:10}}, {{opacity:1, y:0, duration:.8, ease:"power2.out"}}, {FIM_INI + 1.3:.2f});')
+H.append(f'<div id="canto" class="clip" data-start="{GANCHO}" data-duration="{FIM_INI + .6 - GANCHO:.2f}" data-track-index="9"><img id="cl" class="canto" src="assets/logo.png"></div>')
+a(f'tl.fromTo("#cl", {{opacity:0}}, {{opacity:.95, duration:.8, ease:"sine.out"}}, {GANCHO + .3});')
+a(f'tl.to("#cl", {{opacity:0, duration:.5}}, {FIM_INI:.2f});')
 TOTAL = round(t + FIM, 2)
 html = f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
@@ -88,6 +91,8 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; 
 .fsub {{ margin-top:34px; font-family:Oswald, sans-serif; font-weight:500; font-size:34px; letter-spacing:.22em; color:#ccf200; }}
 #sb {{ position:absolute; inset:0; z-index:2; }}
 [id^=tx] {{ position:absolute; inset:0; z-index:5; }}
+#canto {{ position:absolute; inset:0; z-index:6; }}
+.canto {{ position:absolute; right:56px; top:150px; width:210px; filter:drop-shadow(0 2px 10px rgba(0,0,0,.65)); }}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
 {chr(10).join(H)}
