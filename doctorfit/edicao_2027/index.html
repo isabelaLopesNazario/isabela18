@@ -6,26 +6,27 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 #root { position:relative; width:1080px; height:1920px; overflow:hidden; color:#f8f8f8; }
-.vid { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+.vid { z-index:1; position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
 .quad { position:absolute; width:540px; height:960px; object-fit:cover; }
 .limao { position:absolute; inset:0; background:#ccf200; }
-.sombra { position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(180deg, rgba(8,9,8,0) 0%, rgba(8,9,8,.35) 40%, rgba(8,9,8,.7) 100%); }
+.sombra { z-index:0; position:absolute; left:0; right:0; bottom:0; height:760px; background:linear-gradient(180deg, rgba(8,9,8,0) 0%, rgba(8,9,8,.45) 45%, rgba(8,9,8,.75) 100%); }
 .sombra-meio { position:absolute; left:0; right:0; top:700px; height:560px; background:linear-gradient(180deg, rgba(8,9,8,0), rgba(8,9,8,.55) 35%, rgba(8,9,8,.55) 65%, rgba(8,9,8,0)); }
-.frase { position:absolute; left:20px; right:20px; top:1120px; text-align:center; }
-.frase.meio { top:800px; }
-.l1 { margin-bottom:2px; }
-.l1 span { font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:62px; line-height:1.05; color:#ffffff; text-shadow:0 2px 18px rgba(0,0,0,.55); }
-.l2 { font-family:'Barlow Condensed', sans-serif; font-weight:800; font-size:112px; line-height:1.0; white-space:nowrap; transform-origin:center; color:#ffffff; text-shadow:0 3px 22px rgba(0,0,0,.55); }
+.frase { z-index:5; position:absolute; left:20px; right:20px; top:1400px; text-align:center; }
+.frase.meio { top:780px; }
+.l1 { margin-bottom:4px; }
+.l1 span { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:78px; line-height:1.05; color:#ffffff; text-shadow:0 0 22px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.7); }
+.l2 { font-family:'Barlow Condensed', sans-serif; font-weight:800; font-size:128px; line-height:1.0; white-space:nowrap; transform-origin:center; color:#ffffff; text-shadow:0 0 26px rgba(0,0,0,.85), 0 3px 8px rgba(0,0,0,.7); }
 .box { position:relative; display:inline-block; }
-.box i { display:none; }
+.box i { position:absolute; left:4px; right:4px; bottom:-8px; height:6px; border-radius:3px; background:#0c0c0c; transform-origin:left center; display:block; }
 .box b { position:relative; font-weight:800; color:#ccf200; }
-.meio .box b { color:#ccf200; }
-.traco { width:90px; height:6px; border-radius:3px; background:#ccf200; margin:22px auto 0; transform-origin:center; }
+.traco { display:none; }
 .glogo { position:absolute; left:50%; top:1090px; width:300px; margin-left:-150px; filter:drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
 .preto { position:absolute; inset:0; background:#0a0b0a; }
 .fim { position:absolute; left:0; right:0; top:860px; text-align:center; }
 .fim img { width:560px; }
 .fsub { margin-top:34px; font-family:Oswald, sans-serif; font-weight:500; font-size:34px; letter-spacing:.22em; color:#ccf200; }
+#sb { position:absolute; inset:0; z-index:2; }
+[id^=tx] { position:absolute; inset:0; z-index:5; }
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="31.4" data-width="1080" data-height="1920">
 <div id="limao" class="clip" data-start="0" data-duration="5.0" data-track-index="0"><div class="limao"></div></div>
@@ -34,6 +35,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 <video id="q3" class="clip quad" src="assets/dor3.mp4" data-start="0" data-duration="5.0" data-track-index="3" muted playsinline style="left:540px; top:0px; transform-origin:100% 0%;"></video>
 <video id="q4" class="clip quad" src="assets/dor4.mp4" data-start="0" data-duration="5.0" data-track-index="4" muted playsinline style="left:0px; top:960px; transform-origin:0% 100%;"></video>
 <div id="gt" class="clip" data-start="0" data-duration="5.0" data-track-index="8"><div class="sombra-meio" id="gs"></div><div class="frase meio"><div class="l1" id="ga"><span>As dores marcaram</span></div><div class="l2" id="gb">seu <span class="box"><i id="kg"></i><b>2026?</b></span></div></div><img id="glogo" class="glogo" src="assets/logo.png"></div>
+<div id="sb" class="clip" data-start="5.0" data-duration="23.40" data-track-index="2"><div class="sombra"></div></div>
 <video id="v1" class="clip vid" src="assets/take1.mp4" data-start="5.00" data-duration="6.0" data-track-index="1" muted playsinline></video>
 <div id="tx1" class="clip" data-start="5.00" data-duration="6.0" data-track-index="3"><div class="frase"><div class="l1" id="a1"><span>Seu corpo pede</span></div><div class="l2" id="b1">mais <span class="box"><i id="k1"></i><b>cuidado</b></span></div><div class="traco" id="c1"></div></div></div>
 <video id="v2" class="clip vid" src="assets/take2.mp4" data-start="11.00" data-duration="6.0" data-track-index="1" muted playsinline></video>
@@ -42,7 +44,6 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }
 <div id="tx3" class="clip" data-start="17.00" data-duration="6.0" data-track-index="3"><div class="frase"><div class="l1" id="a3"><span>Professor do seu lado</span></div><div class="l2" id="b3">em cada <span class="box"><i id="k3"></i><b>treino</b></span></div><div class="traco" id="c3"></div></div></div>
 <video id="v4" class="clip vid" src="assets/take4.mp4" data-start="23.00" data-duration="5.4" data-track-index="1" muted playsinline></video>
 <div id="tx4" class="clip" data-start="23.00" data-duration="5.4" data-track-index="3"><div class="frase"><div class="l1" id="a4"><span>Em 2027, comece</span></div><div class="l2" id="b4">por <span class="box"><i id="k4"></i><b>você</b></span></div><div class="traco" id="c4"></div></div></div>
-<div id="sb" class="clip" data-start="5.0" data-duration="23.40" data-track-index="2"><div class="sombra"></div></div>
 <div id="preto" class="clip" data-start="26.80" data-duration="4.60" data-track-index="6"><div class="preto" id="pr"></div></div>
 <div id="flogo" class="clip" data-start="26.80" data-duration="4.60" data-track-index="7"><div class="fim"><img id="fl" src="assets/logo.png"><div class="fsub" id="fs">AGENDE SUA AULA EXPERIMENTAL</div></div></div>
 </div>

@@ -36,6 +36,7 @@ a('tl.fromTo("#glogo", {opacity:0, y:14, clipPath:"inset(0% 100% 0% 0%)"}, {opac
 
 # ---------------- takes dos alunos
 t = GANCHO
+H.append(f'<div id="sb" class="clip" data-start="{GANCHO}" data-duration="{sum(d for _, d, _, _ in TAKES):.2f}" data-track-index="2"><div class="sombra"></div></div>')
 for i, (src, d, l1, l2) in enumerate(TAKES, 1):
     H.append(f'<video id="v{i}" class="clip vid" src="assets/{src}" data-start="{t:.2f}" data-duration="{d}" data-track-index="1" muted playsinline></video>')
     H.append(f'<div id="tx{i}" class="clip" data-start="{t:.2f}" data-duration="{d}" data-track-index="3"><div class="frase">'
@@ -47,7 +48,6 @@ for i, (src, d, l1, l2) in enumerate(TAKES, 1):
     a(f'tl.fromTo("#c{i}", {{scaleX:0}}, {{scaleX:1, duration:.8, ease:"power2.inOut"}}, {t + 1.3:.2f});')
     t += d
 ult = t - TAKES[-1][1]
-H.append(f'<div id="sb" class="clip" data-start="{GANCHO}" data-duration="{t - GANCHO:.2f}" data-track-index="2"><div class="sombra"></div></div>')
 
 # ---------------- final: escurece o último take e a logo se revela; depois fica no preto
 FIM_INI = t - 1.6
@@ -67,26 +67,27 @@ html = f"""<!doctype html>
 * {{ margin:0; padding:0; box-sizing:border-box; }}
 html, body {{ width:1080px; height:1920px; overflow:hidden; background:#0c0c0c; }}
 #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; color:#f8f8f8; }}
-.vid {{ position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }}
+.vid {{ z-index:1; position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }}
 .quad {{ position:absolute; width:540px; height:960px; object-fit:cover; }}
 .limao {{ position:absolute; inset:0; background:#ccf200; }}
-.sombra {{ position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(180deg, rgba(8,9,8,0) 0%, rgba(8,9,8,.35) 40%, rgba(8,9,8,.7) 100%); }}
+.sombra {{ z-index:0; position:absolute; left:0; right:0; bottom:0; height:760px; background:linear-gradient(180deg, rgba(8,9,8,0) 0%, rgba(8,9,8,.45) 45%, rgba(8,9,8,.75) 100%); }}
 .sombra-meio {{ position:absolute; left:0; right:0; top:700px; height:560px; background:linear-gradient(180deg, rgba(8,9,8,0), rgba(8,9,8,.55) 35%, rgba(8,9,8,.55) 65%, rgba(8,9,8,0)); }}
-.frase {{ position:absolute; left:20px; right:20px; top:1120px; text-align:center; }}
-.frase.meio {{ top:800px; }}
-.l1 {{ margin-bottom:2px; }}
-.l1 span {{ font-family:'Barlow Condensed', sans-serif; font-weight:600; font-size:62px; line-height:1.05; color:#ffffff; text-shadow:0 2px 18px rgba(0,0,0,.55); }}
-.l2 {{ font-family:'Barlow Condensed', sans-serif; font-weight:800; font-size:112px; line-height:1.0; white-space:nowrap; transform-origin:center; color:#ffffff; text-shadow:0 3px 22px rgba(0,0,0,.55); }}
+.frase {{ z-index:5; position:absolute; left:20px; right:20px; top:1400px; text-align:center; }}
+.frase.meio {{ top:780px; }}
+.l1 {{ margin-bottom:4px; }}
+.l1 span {{ font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:78px; line-height:1.05; color:#ffffff; text-shadow:0 0 22px rgba(0,0,0,.85), 0 2px 6px rgba(0,0,0,.7); }}
+.l2 {{ font-family:'Barlow Condensed', sans-serif; font-weight:800; font-size:128px; line-height:1.0; white-space:nowrap; transform-origin:center; color:#ffffff; text-shadow:0 0 26px rgba(0,0,0,.85), 0 3px 8px rgba(0,0,0,.7); }}
 .box {{ position:relative; display:inline-block; }}
-.box i {{ display:none; }}
+.box i {{ position:absolute; left:4px; right:4px; bottom:-8px; height:6px; border-radius:3px; background:#0c0c0c; transform-origin:left center; display:block; }}
 .box b {{ position:relative; font-weight:800; color:#ccf200; }}
-.meio .box b {{ color:#ccf200; }}
-.traco {{ width:90px; height:6px; border-radius:3px; background:#ccf200; margin:22px auto 0; transform-origin:center; }}
+.traco {{ display:none; }}
 .glogo {{ position:absolute; left:50%; top:1090px; width:300px; margin-left:-150px; filter:drop-shadow(0 4px 14px rgba(0,0,0,.6)); }}
 .preto {{ position:absolute; inset:0; background:#0a0b0a; }}
 .fim {{ position:absolute; left:0; right:0; top:860px; text-align:center; }}
 .fim img {{ width:560px; }}
 .fsub {{ margin-top:34px; font-family:Oswald, sans-serif; font-weight:500; font-size:34px; letter-spacing:.22em; color:#ccf200; }}
+#sb {{ position:absolute; inset:0; z-index:2; }}
+[id^=tx] {{ position:absolute; inset:0; z-index:5; }}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
 {chr(10).join(H)}
