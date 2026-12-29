@@ -3401,11 +3401,11 @@
    "correcoes": [],
    "enfase": [],
    "ini": 15.96,
-   "fim": 53.23,
-   "dur": 37.27,
+   "fim": 55.2,
+   "dur": 39.24,
    "linhas": "L0005-L0006",
    "hook": "Oi pessoal, eu sou a Maria Catarina, eu sou aluna aqui da",
-   "conclusao": "na minha vida Foram mais ou menos 12 quilos perdidos,",
+   "conclusao": "mais ou menos 12 quilos perdidos, muita qualidade de vida,",
    "palavras": [
     {
      "p": "Oi",
@@ -3871,6 +3871,26 @@
      "p": "perdidos,",
      "ini": 36.22,
      "fim": 37.0
+    },
+    {
+     "p": "muita",
+     "ini": 37.54,
+     "fim": 37.8
+    },
+    {
+     "p": "qualidade",
+     "ini": 37.8,
+     "fim": 38.26
+    },
+    {
+     "p": "de",
+     "ini": 38.26,
+     "fim": 38.66
+    },
+    {
+     "p": "vida,",
+     "ini": 38.66,
+     "fim": 39.14
     }
    ],
    "trecho_ini": 0.0
@@ -3885,8 +3905,8 @@
    "correcoes": [],
    "enfase": [],
    "ini": 197.6,
-   "fim": 207.95,
-   "dur": 10.35,
+   "fim": 208.05,
+   "dur": 10.45,
    "linhas": "L0005-L0006",
    "hook": "Pelo histórico da Maria, o que a gente trabalha aqui dentro da",
    "conclusao": "a mobilidade dela, sempre vendo o que ela consegue fazer,",
@@ -4033,267 +4053,247 @@
    "hook_tipo": "fato surpreendente",
    "correcoes": [],
    "enfase": [],
-   "ini": 53.23,
+   "ini": 55.2,
    "fim": 71.7,
-   "dur": 18.47,
+   "dur": 16.5,
    "linhas": "L0005-L0006",
-   "hook": "muita qualidade de vida, que não tinha motivação para treinar, eu não",
+   "hook": "que não tinha motivação para treinar, eu não gostava de vir treinar",
    "conclusao": "meu melhor, o que eu consigo, entre as minhas limitações,",
    "palavras": [
     {
-     "p": "muita",
-     "ini": 0.27,
-     "fim": 0.53
-    },
-    {
-     "p": "qualidade",
-     "ini": 0.53,
-     "fim": 0.99
-    },
-    {
-     "p": "de",
-     "ini": 0.99,
-     "fim": 1.39
-    },
-    {
-     "p": "vida,",
-     "ini": 1.39,
-     "fim": 1.87
-    },
-    {
      "p": "que",
-     "ini": 1.99,
-     "fim": 2.19
+     "ini": 0.02,
+     "fim": 0.22
     },
     {
      "p": "não",
-     "ini": 2.19,
-     "fim": 2.43
+     "ini": 0.22,
+     "fim": 0.46
     },
     {
      "p": "tinha",
-     "ini": 2.43,
-     "fim": 2.91
+     "ini": 0.46,
+     "fim": 0.94
     },
     {
      "p": "motivação",
-     "ini": 2.91,
-     "fim": 3.61
+     "ini": 0.94,
+     "fim": 1.64
     },
     {
      "p": "para",
-     "ini": 3.61,
-     "fim": 3.77
+     "ini": 1.64,
+     "fim": 1.8
     },
     {
      "p": "treinar,",
-     "ini": 3.77,
-     "fim": 4.19
+     "ini": 1.8,
+     "fim": 2.22
     },
     {
      "p": "eu",
-     "ini": 4.41,
-     "fim": 4.51
+     "ini": 2.44,
+     "fim": 2.54
     },
     {
      "p": "não",
-     "ini": 4.51,
-     "fim": 4.59
+     "ini": 2.54,
+     "fim": 2.62
     },
     {
      "p": "gostava",
-     "ini": 4.59,
-     "fim": 5.23
+     "ini": 2.62,
+     "fim": 3.26
     },
     {
      "p": "de",
-     "ini": 5.23,
-     "fim": 5.41
+     "ini": 3.26,
+     "fim": 3.44
     },
     {
      "p": "vir",
-     "ini": 5.41,
-     "fim": 5.57
+     "ini": 3.44,
+     "fim": 3.6
     },
     {
      "p": "treinar",
-     "ini": 5.57,
-     "fim": 6.09
+     "ini": 3.6,
+     "fim": 4.12
     },
     {
      "p": "e",
-     "ini": 6.09,
-     "fim": 6.45
+     "ini": 4.12,
+     "fim": 4.48
     },
     {
      "p": "hoje",
-     "ini": 6.45,
-     "fim": 6.81
+     "ini": 4.48,
+     "fim": 4.84
     },
     {
      "p": "não,",
-     "ini": 6.81,
-     "fim": 7.03
+     "ini": 4.84,
+     "fim": 5.06
     },
     {
      "p": "faz",
-     "ini": 7.17,
-     "fim": 7.37
+     "ini": 5.2,
+     "fim": 5.4
     },
     {
      "p": "parte",
-     "ini": 7.37,
-     "fim": 7.79
+     "ini": 5.4,
+     "fim": 5.82
     },
     {
      "p": "da",
-     "ini": 7.79,
-     "fim": 7.95
+     "ini": 5.82,
+     "fim": 5.98
     },
     {
      "p": "minha",
-     "ini": 7.95,
-     "fim": 8.09
+     "ini": 5.98,
+     "fim": 6.12
     },
     {
      "p": "rotina.",
-     "ini": 8.09,
-     "fim": 8.63
+     "ini": 6.12,
+     "fim": 6.66
     },
     {
      "p": "Eu",
-     "ini": 8.77,
-     "fim": 8.89
+     "ini": 6.8,
+     "fim": 6.92
     },
     {
      "p": "sei",
-     "ini": 8.89,
-     "fim": 9.21
+     "ini": 6.92,
+     "fim": 7.24
     },
     {
      "p": "que",
-     "ini": 9.21,
-     "fim": 9.59
+     "ini": 7.24,
+     "fim": 7.62
     },
     {
      "p": "três",
-     "ini": 9.59,
-     "fim": 10.33
+     "ini": 7.62,
+     "fim": 8.36
     },
     {
      "p": "vezes",
-     "ini": 10.33,
-     "fim": 10.61
+     "ini": 8.36,
+     "fim": 8.64
     },
     {
      "p": "na",
-     "ini": 10.61,
-     "fim": 10.75
+     "ini": 8.64,
+     "fim": 8.78
     },
     {
      "p": "semana",
-     "ini": 10.75,
-     "fim": 11.19
+     "ini": 8.78,
+     "fim": 9.22
     },
     {
      "p": "é",
-     "ini": 11.19,
-     "fim": 11.41
+     "ini": 9.22,
+     "fim": 9.44
     },
     {
      "p": "um",
-     "ini": 11.41,
-     "fim": 11.49
+     "ini": 9.44,
+     "fim": 9.52
     },
     {
      "p": "compromisso",
-     "ini": 11.49,
-     "fim": 12.15
+     "ini": 9.52,
+     "fim": 10.18
     },
     {
      "p": "comigo",
-     "ini": 12.15,
-     "fim": 12.53
+     "ini": 10.18,
+     "fim": 10.56
     },
     {
      "p": "mesma,",
-     "ini": 12.53,
-     "fim": 13.05
+     "ini": 10.56,
+     "fim": 11.08
     },
     {
      "p": "vir",
-     "ini": 13.05,
-     "fim": 13.39
+     "ini": 11.08,
+     "fim": 11.42
     },
     {
      "p": "aqui",
-     "ini": 13.39,
-     "fim": 13.75
+     "ini": 11.42,
+     "fim": 11.78
     },
     {
      "p": "treinar,",
-     "ini": 13.75,
-     "fim": 14.53
+     "ini": 11.78,
+     "fim": 12.56
     },
     {
      "p": "dar",
-     "ini": 14.87,
-     "fim": 15.21
+     "ini": 12.9,
+     "fim": 13.24
     },
     {
      "p": "o",
-     "ini": 15.21,
-     "fim": 15.39
+     "ini": 13.24,
+     "fim": 13.42
     },
     {
      "p": "meu",
-     "ini": 15.39,
-     "fim": 15.47
+     "ini": 13.42,
+     "fim": 13.5
     },
     {
      "p": "melhor,",
-     "ini": 15.47,
-     "fim": 15.91
+     "ini": 13.5,
+     "fim": 13.94
     },
     {
      "p": "o",
-     "ini": 16.11,
-     "fim": 16.19
+     "ini": 14.14,
+     "fim": 14.22
     },
     {
      "p": "que",
-     "ini": 16.19,
-     "fim": 16.25
+     "ini": 14.22,
+     "fim": 14.28
     },
     {
      "p": "eu",
-     "ini": 16.25,
-     "fim": 16.37
+     "ini": 14.28,
+     "fim": 14.4
     },
     {
      "p": "consigo,",
-     "ini": 16.37,
-     "fim": 16.81
+     "ini": 14.4,
+     "fim": 14.84
     },
     {
      "p": "entre",
-     "ini": 16.99,
-     "fim": 17.15
+     "ini": 15.02,
+     "fim": 15.18
     },
     {
      "p": "as",
-     "ini": 17.15,
-     "fim": 17.35
+     "ini": 15.18,
+     "fim": 15.38
     },
     {
      "p": "minhas",
-     "ini": 17.35,
-     "fim": 17.59
+     "ini": 15.38,
+     "fim": 15.62
     },
     {
      "p": "limitações,",
-     "ini": 17.59,
-     "fim": 18.37
+     "ini": 15.62,
+     "fim": 16.4
     }
    ],
    "trecho_ini": 0.0
