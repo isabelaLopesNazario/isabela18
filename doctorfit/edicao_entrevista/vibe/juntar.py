@@ -29,6 +29,6 @@ pa = 'mx'
 a = ['ffmpeg', '-v', 'error', '-y']
 for f in fs: a += ['-i', f]
 a += ['-filter_complex', fv + fa + f'[{pa}]alimiter=limit=0.8:level=false[au]', '-map', f'[{pv}]', '-map', '[au]', '-c:v', 'libx264',
-      '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+      '-crf', ('21' if SEM else '19'), '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
       '-movflags', '+faststart', SAIDA]
 subprocess.run(a, check=True); print('duração', round(sum(d) - D * 4, 1))

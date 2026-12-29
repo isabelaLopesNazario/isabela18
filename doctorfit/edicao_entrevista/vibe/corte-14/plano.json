@@ -1,0 +1,81 @@
+{
+ "fonte": "fonte.mp4",
+ "W": 540,
+ "H": 960,
+ "fps": 30,
+ "dur": 28.133,
+ "detector": "YuNet (OpenCV)",
+ "limiar_cena": 14.0,
+ "moldura_w": 540.0,
+ "cenas": [
+  {
+   "ini": 0.0,
+   "fim": 28.133,
+   "face": [
+    0.1854,
+    0.4006,
+    0.1274,
+    0.0962
+   ],
+   "zmax": 1.35,
+   "rostos": 12,
+   "criterio": "rosto principal",
+   "espalhamento": 0.0186,
+   "x0": 0,
+   "x_min": 0,
+   "x_max": 0
+  }
+ ],
+ "zooms": [
+  {
+   "t": 3.96,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 7.24,
+   "de": 1.1,
+   "para": 1.0,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 10.86,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 14.7,
+   "de": 1.1,
+   "para": 1.0,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 18.64,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 22.0,
+   "de": 1.1,
+   "para": 1.0,
+   "dur": 0.45,
+   "cena": 0
+  },
+  {
+   "t": 25.2,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 0
+  }
+ ],
+ "trocas_de_camera": []
+}

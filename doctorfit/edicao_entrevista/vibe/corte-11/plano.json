@@ -1,0 +1,118 @@
+{
+ "fonte": "fonte.mp4",
+ "W": 540,
+ "H": 960,
+ "fps": 30,
+ "dur": 37.267,
+ "detector": "YuNet (OpenCV)",
+ "limiar_cena": 14.0,
+ "moldura_w": 540.0,
+ "cenas": [
+  {
+   "ini": 0.0,
+   "fim": 0.9,
+   "face": [
+    0.6898,
+    0.3493,
+    0.0911,
+    0.0647
+   ],
+   "zmax": 1.35,
+   "rostos": 2,
+   "criterio": "2 rostos, quem fala (boca 1.2x)",
+   "espalhamento": 0.0099,
+   "x0": 0.0,
+   "x_min": 0.0,
+   "x_max": 0.0
+  },
+  {
+   "ini": 0.9,
+   "fim": 28.567,
+   "face": [
+    0.312,
+    0.3038,
+    0.1282,
+    0.0986
+   ],
+   "zmax": 1.35,
+   "rostos": 2,
+   "criterio": "2 rostos, quem fala (boca 1.4x)",
+   "espalhamento": 0.0185,
+   "x0": 0,
+   "x_min": 0,
+   "x_max": 0
+  },
+  {
+   "ini": 28.567,
+   "fim": 37.267,
+   "face": [
+    0.4783,
+    0.3543,
+    0.1586,
+    0.122
+   ],
+   "zmax": 1.35,
+   "rostos": 3,
+   "criterio": "rosto principal",
+   "espalhamento": 0.0191,
+   "x0": 0.0,
+   "x_min": 0.0,
+   "x_max": 0.0
+  }
+ ],
+ "zooms": [
+  {
+   "t": 6.28,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 1
+  },
+  {
+   "t": 9.9,
+   "de": 1.1,
+   "para": 1.0,
+   "dur": 0.45,
+   "cena": 1
+  },
+  {
+   "t": 14.24,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 1
+  },
+  {
+   "t": 18.8,
+   "de": 1.1,
+   "para": 1.0,
+   "dur": 0.45,
+   "cena": 1
+  },
+  {
+   "t": 22.24,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 1
+  },
+  {
+   "t": 25.62,
+   "de": 1.1,
+   "para": 1.0,
+   "dur": 0.45,
+   "cena": 1
+  },
+  {
+   "t": 30.82,
+   "de": 1.0,
+   "para": 1.1,
+   "dur": 0.45,
+   "cena": 2
+  }
+ ],
+ "trocas_de_camera": [
+  0.9,
+  28.567
+ ]
+}
