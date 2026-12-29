@@ -77,7 +77,7 @@
    ]
   },
   {
-   "ini": 7.98,
+   "ini": 7.84,
    "fim": 9.66,
    "texto": "EU TENHO ESSE",
    "y": 1305,
@@ -85,41 +85,49 @@
    "enfase": []
   },
   {
-   "ini": 10.2,
-   "fim": 11.58,
-   "texto": "COMPROMETIMENTO COMIGO",
+   "ini": 9.94,
+   "fim": 10.7,
+   "texto": "COMPROMETIMENTO",
    "y": 1305,
-   "fs": 58,
+   "fs": 83,
    "enfase": []
   },
   {
-   "ini": 11.58,
-   "fim": 12.42,
-   "texto": "DE",
-   "y": 1305,
-   "fs": 100,
-   "enfase": []
-  },
-  {
-   "ini": 12.42,
-   "fim": 13.58,
-   "texto": "ESTAR AQUI PARA",
-   "y": 1305,
-   "fs": 92,
-   "enfase": []
-  },
-  {
-   "ini": 13.58,
-   "fim": 14.4,
-   "texto": "CUIDAR NÃO SÓ",
+   "ini": 10.7,
+   "fim": 11.4,
+   "texto": "COMIGO",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 14.4,
-   "fim": 15.64,
-   "texto": "DO MEU FÍSICO",
+   "ini": 11.9,
+   "fim": 13.28,
+   "texto": "DE ESTAR AQUI",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 13.28,
+   "fim": 14.16,
+   "texto": "PARA CUIDAR NÃO",
+   "y": 1305,
+   "fs": 89,
+   "enfase": []
+  },
+  {
+   "ini": 14.16,
+   "fim": 14.74,
+   "texto": "SÓ DO MEU",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 14.74,
+   "fim": 15.76,
+   "texto": "FÍSICO MAS",
    "y": 1305,
    "fs": 100,
    "enfase": [
@@ -127,21 +135,22 @@
    ]
   },
   {
-   "ini": 15.64,
-   "fim": 16.28,
-   "texto": "MAS TAMBÉM DA",
+   "ini": 15.76,
+   "fim": 16.46,
+   "texto": "TAMBÉM DA MINHA",
    "y": 1305,
-   "fs": 97,
-   "enfase": []
+   "fs": 86,
+   "enfase": [
+    "MINHA"
+   ]
   },
   {
-   "ini": 16.28,
+   "ini": 16.46,
    "fim": 16.96,
-   "texto": "MINHA CABEÇA",
+   "texto": "CABEÇA",
    "y": 1305,
    "fs": 100,
    "enfase": [
-    "MINHA",
     "CABEÇA"
    ]
   },

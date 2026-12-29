@@ -7,14 +7,14 @@
  "grupos": [
   {
    "ini": 0.1,
-   "fim": 1.4,
+   "fim": 1.06,
    "texto": "EU POSSO DIZER",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 1.4,
+   "ini": 1.06,
    "fim": 2.42,
    "texto": "QUE HÁ MUITOS",
    "y": 1305,
@@ -25,7 +25,7 @@
   },
   {
    "ini": 2.42,
-   "fim": 3.88,
+   "fim": 3.66,
    "texto": "ANOS EU NÃO",
    "y": 1305,
    "fs": 100,
@@ -34,15 +34,15 @@
    ]
   },
   {
-   "ini": 3.88,
-   "fim": 5.12,
+   "ini": 3.66,
+   "fim": 4.92,
    "texto": "FINALIZO UM ANO",
    "y": 1305,
    "fs": 93,
    "enfase": []
   },
   {
-   "ini": 5.12,
+   "ini": 4.92,
    "fim": 6.2,
    "texto": "COM ESSA MINHA",
    "y": 1305,
@@ -70,14 +70,14 @@
   },
   {
    "ini": 7.48,
-   "fim": 8.18,
+   "fim": 7.92,
    "texto": "QUESTÃO DO",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 8.18,
+   "ini": 7.92,
    "fim": 8.86,
    "texto": "EXERCÍCIO A",
    "y": 1305,
@@ -162,14 +162,14 @@
   },
   {
    "ini": 18.02,
-   "fim": 19.08,
+   "fim": 18.74,
    "texto": "NÉ CATARINA?",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 19.08,
+   "ini": 18.74,
    "fim": 19.9,
    "texto": "PORQUE SE EU",
    "y": 1305,
@@ -186,60 +186,69 @@
   },
   {
    "ini": 20.72,
-   "fim": 21.08,
+   "fim": 21.06,
    "texto": "BOM",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 21.44,
-   "fim": 22.2,
-   "texto": "ACOMPANHAMENTO E",
+   "ini": 21.06,
+   "fim": 21.94,
+   "texto": "ACOMPANHAMENTO",
    "y": 1305,
-   "fs": 77,
+   "fs": 85,
    "enfase": [
     "ACOMPANHAMENTO"
    ]
   },
   {
-   "ini": 22.2,
-   "fim": 23.06,
-   "texto": "NÃO TIVESSE UM",
-   "y": 1305,
-   "fs": 99,
-   "enfase": []
-  },
-  {
-   "ini": 23.06,
-   "fim": 23.72,
-   "texto": "LUGAR QUE EU",
+   "ini": 21.94,
+   "fim": 22.84,
+   "texto": "E NÃO TIVESSE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 23.72,
-   "fim": 24.68,
-   "texto": "ME SENTISSE BEM",
+   "ini": 22.84,
+   "fim": 23.64,
+   "texto": "UM LUGAR QUE",
    "y": 1305,
-   "fs": 94,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 23.64,
+   "fim": 24.22,
+   "texto": "EU ME SENTISSE",
+   "y": 1305,
+   "fs": 100,
    "enfase": [
     "ME",
-    "SENTISSE",
+    "SENTISSE"
+   ]
+  },
+  {
+   "ini": 24.22,
+   "fim": 24.68,
+   "texto": "BEM",
+   "y": 1305,
+   "fs": 100,
+   "enfase": [
     "BEM"
    ]
   },
   {
    "ini": 25.28,
-   "fim": 26.36,
+   "fim": 26.18,
    "texto": "EU NÃO ESTARIA",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 26.76,
+   "ini": 26.18,
    "fim": 27.54,
    "texto": "ATINGINDO ESSE",
    "y": 1305,

@@ -39,14 +39,14 @@
   },
   {
    "ini": 3.22,
-   "fim": 4.18,
+   "fim": 3.94,
    "texto": "BASTANTE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 4.18,
+   "ini": 3.94,
    "fim": 5.04,
    "texto": "EVOLUÇÃO NA",
    "y": 1305,
@@ -73,7 +73,7 @@
   },
   {
    "ini": 6.56,
-   "fim": 8.16,
+   "fim": 7.88,
    "texto": "MENOS 12 QUILOS",
    "y": 1305,
    "fs": 95,
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "ini": 8.16,
+   "ini": 7.88,
    "fim": 8.84,
    "texto": "PERDIDOS",
    "y": 1305,
@@ -108,14 +108,14 @@
   },
   {
    "ini": 10.92,
-   "fim": 12.04,
+   "fim": 11.84,
    "texto": "QUE NÃO TINHA",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 12.04,
+   "ini": 11.84,
    "fim": 12.7,
    "texto": "MOTIVAÇÃO PARA",
    "y": 1305,
@@ -124,7 +124,7 @@
   },
   {
    "ini": 12.7,
-   "fim": 13.66,
+   "fim": 13.52,
    "texto": "TREINAR EU NÃO",
    "y": 1305,
    "fs": 98,
@@ -133,7 +133,7 @@
    ]
   },
   {
-   "ini": 13.66,
+   "ini": 13.52,
    "fim": 14.5,
    "texto": "GOSTAVA DE VIR",
    "y": 1305,
@@ -160,24 +160,32 @@
   },
   {
    "ini": 16.72,
-   "fim": 17.7,
-   "texto": "DA MINHA ROTINA",
+   "fim": 17.02,
+   "texto": "DA MINHA",
    "y": 1305,
-   "fs": 90,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 17.02,
+   "fim": 17.7,
+   "texto": "ROTINA",
+   "y": 1305,
+   "fs": 100,
    "enfase": [
     "ROTINA"
    ]
   },
   {
    "ini": 17.7,
-   "fim": 18.76,
+   "fim": 18.7,
    "texto": "EU SEI QUE",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 18.76,
+   "ini": 19.05,
    "fim": 19.68,
    "texto": "TRÊS VEZES NA",
    "y": 1305,
@@ -186,32 +194,40 @@
   },
   {
    "ini": 19.68,
-   "fim": 20.58,
+   "fim": 20.42,
    "texto": "SEMANA É UM",
    "y": 1305,
    "fs": 100,
    "enfase": []
   },
   {
-   "ini": 20.58,
-   "fim": 21.46,
-   "texto": "COMPROMISSO COMIGO",
+   "ini": 20.42,
+   "fim": 21.08,
+   "texto": "COMPROMISSO",
    "y": 1305,
-   "fs": 71,
+   "fs": 100,
    "enfase": [
     "COMPROMISSO"
    ]
   },
   {
-   "ini": 21.46,
-   "fim": 22.96,
-   "texto": "MESMA VIR AQUI",
+   "ini": 21.08,
+   "fim": 21.98,
+   "texto": "COMIGO MESMA",
    "y": 1305,
-   "fs": 98,
+   "fs": 100,
    "enfase": []
   },
   {
-   "ini": 22.96,
+   "ini": 21.98,
+   "fim": 22.68,
+   "texto": "VIR AQUI",
+   "y": 1305,
+   "fs": 100,
+   "enfase": []
+  },
+  {
+   "ini": 22.68,
    "fim": 23.8,
    "texto": "TREINAR",
    "y": 1305,
@@ -248,14 +264,14 @@
   },
   {
    "ini": 25.92,
-   "fim": 26.8,
+   "fim": 26.52,
    "texto": "ENTRE AS MINHAS",
    "y": 1305,
    "fs": 92,
    "enfase": []
   },
   {
-   "ini": 26.8,
+   "ini": 26.52,
    "fim": 27.4,
    "texto": "LIMITAÇÕES",
    "y": 1305,

@@ -1,5 +1,6 @@
 # Vídeo principal da entrevista (Prof. Renan + aluna Maria Catarina).
-# Passo 1: corta cada trecho do bruto (-ss/-t, setpts=PTS-STARTPTS, fps=30:round=near), aplica o enquadramento
+# Passo 1: corta cada trecho do bruto (-ss/-t, setpts=PTS-STARTPTS; 60 -> 30 fps escolhendo quadros únicos, ver cortar()),
+#          aplica o enquadramento
 #          (trabalho/enquadramento.json "principal", interpolado quadro a quadro) e grava trechos/tNN.mp4 + .wav.
 # Passo 2: junta por assunto (corte direto dentro do assunto, dissolve 0,35 s + acrossfade entre assuntos e no cartão
 #          final) -> trechos/base.mp4 (só vídeo) e trechos/voz.wav. Grava trabalho/linha_tempo.json.
@@ -45,21 +46,31 @@ def cortar(i, t):
     out = f'trechos/t{i:02d}.mp4'; wav = f'trechos/t{i:02d}.wav'
     if not (os.path.exists(out) and os.path.exists(wav) and '--refazer' not in sys.argv):
         W, H = 540, 960
-        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f"{t['a']:.3f}", '-t', f"{t['d'] + 0.2:.3f}", '-i', BRUTO,
-                                '-vf', 'setpts=PTS-STARTPTS,fps=30:round=near', '-an', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
-                               stdout=subprocess.PIPE)
+        # o bruto (celular, "60 fps") tem quadros quase repetidos em cadência irregular: com fps=30:round=near alguns
+        # trechos saíam com 1 de cada 3 quadros repetido (travadinha). Lê a 60 fps, descarta os quase repetidos
+        # (diferença < 45% da mediana local) e escolhe para cada quadro de 30 fps o quadro único mais próximo.
+        dec = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{t['a']:.3f}", '-t', f"{t['d'] + 0.1:.3f}", '-i', BRUTO,
+                              '-vf', 'setpts=PTS-STARTPTS', '-an', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
+                             capture_output=True, check=True).stdout
+        F = np.frombuffer(dec, np.uint8).reshape(-1, H, W, 3)
+        g = F[:, ::2, ::2].mean(3)
+        dif = np.r_[np.inf, np.abs(np.diff(g, axis=0)).mean((1, 2))]
+        ref = np.array([np.median(dif[max(1, j - 15):j + 16]) for j in range(len(dif))])
+        uni = [j for j in range(len(F)) if dif[j] >= 0.45 * ref[j]]
+        esc, prev = [], -1
+        for k in range(t['n']):
+            cand = [u for u in uni if u > prev] or [prev]
+            u = min(cand, key=lambda u: abs(u - 2 * k)); esc.append(u); prev = u
+        t['quadros_fonte'] = esc
         enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30',
                                 '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-crf', '11', '-g', '30', '-pix_fmt', 'yuv420p', out],
                                stdin=subprocess.PIPE)
-        last = None
         for k in range(t['n']):
-            buf = dec.stdout.read(W * H * 3)
-            if len(buf) == W * H * 3: last = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-            z, cx, cy = quadro(t, t['a'] + k / FPS)
+            z, cx, cy = quadro(t, t['a'] + esc[k] / 60)
             s = 2 * z  # 1080 / (540 / z)
             M = np.float32([[s, 0, 540 - s * cx * W], [0, s, 960 - s * cy * H]])
-            enc.stdin.write(cv2.warpAffine(last, M, (1080, 1920), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE).tobytes())
-        dec.stdout.close(); dec.kill(); enc.stdin.close(); enc.wait()
+            enc.stdin.write(cv2.warpAffine(F[esc[k]], M, (1080, 1920), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE).tobytes())
+        enc.stdin.close(); enc.wait(); del F
         f = 0.015
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{t['a']:.3f}", '-i', BRUTO, '-vn', '-t', f"{t['d']:.4f}",
                         '-af', f"aresample=48000,apad,atrim=0:{t['d']:.4f},afade=t=in:d={f},afade=t=out:st={t['d'] - f:.4f}:d={f}",

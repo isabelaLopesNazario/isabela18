@@ -12,13 +12,13 @@
    "ini": 0.0,
    "fim": 19.3,
    "face": [
-    0.425,
-    0.3498,
-    0.1499,
-    0.1203
+    0.4252,
+    0.35,
+    0.1496,
+    0.1204
    ],
    "zmax": 1.35,
-   "rostos": 9,
+   "rostos": 12,
    "criterio": "rosto principal",
    "espalhamento": 0.0094,
    "x0": 0,

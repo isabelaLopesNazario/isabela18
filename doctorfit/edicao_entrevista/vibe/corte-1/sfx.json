@@ -2,28 +2,28 @@
  "pasta_sons": "/home/user/isabela18/.claude/skills/vibeclipper/sons",
  "sons": [
   {
-   "t": 1.391,
+   "t": 1.051,
    "som": "pop.wav",
    "ganho_db": -10.0,
    "motivo": "destaque: MUITOS"
   },
   {
-   "t": 3.705,
+   "t": 3.505,
    "som": "whoosh.wav",
    "ganho_db": -5.0,
    "motivo": "zoom entra"
   },
   {
-   "t": 7.934,
+   "t": 7.074,
    "som": "whoosh-2.wav",
    "ganho_db": -5.0,
    "motivo": "zoom sai"
   },
   {
-   "t": 9.311,
+   "t": 7.911,
    "som": "pop.wav",
    "ganho_db": -10.0,
-   "motivo": "destaque: PESO"
+   "motivo": "destaque: EXERCÍCIO"
   },
   {
    "t": 11.085,
@@ -50,10 +50,10 @@
    "motivo": "zoom entra"
   },
   {
-   "t": 23.711,
+   "t": 23.631,
    "som": "pop.wav",
    "ganho_db": -10.0,
-   "motivo": "destaque: ME SENTISSE BEM"
+   "motivo": "destaque: ME SENTISSE"
   },
   {
    "t": 24.514,

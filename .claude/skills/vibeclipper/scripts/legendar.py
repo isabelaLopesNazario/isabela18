@@ -156,7 +156,7 @@ def grupos_de(palavras, max_pal=3, max_chars=15, pausa=0.32):
         txt = " ".join(x["p"] for x in at)
         fecha = (prox is None or len(at) >= max_pal or FIM_FRASE.search(w["p"]) or
                  (w["p"].endswith(",") and len(at) >= 2) or (prox["ini"] - w["fim"]) > pausa or
-                 (len(at) >= 2 and len(txt + " " + prox["p"]) > max_chars))
+                 (len(at) >= 1 and len(txt + " " + prox["p"]) > max_chars))
         if fecha:
             gs.append(at)
             at = []
@@ -164,7 +164,7 @@ def grupos_de(palavras, max_pal=3, max_chars=15, pausa=0.32):
     out = []
     for g in gs:
         if out and len(g) == 1 and len(out[-1]) < max_pal and g[0]["ini"] - out[-1][-1]["fim"] < 0.15 and \
-                not FIM_FRASE.search(out[-1][-1]["p"]) and len(" ".join(x["p"] for x in out[-1] + g)) <= max_chars + 3:
+                not FIM_FRASE.search(out[-1][-1]["p"]) and len(" ".join(x["p"] for x in out[-1] + g)) <= max_chars:
             out[-1] = out[-1] + g
         else:
             out.append(g)

@@ -14,16 +14,16 @@
    "motivo": "zoom entra"
   },
   {
+   "t": 9.031,
+   "som": "pop.wav",
+   "ganho_db": -10.0,
+   "motivo": "destaque: ACOLHEDOR"
+  },
+  {
    "t": 9.814,
    "som": "whoosh-2.wav",
    "ganho_db": -5.0,
    "motivo": "zoom sai"
-  },
-  {
-   "t": 10.891,
-   "som": "pop.wav",
-   "ganho_db": -10.0,
-   "motivo": "destaque: PRIMEIRO PASSO"
   }
  ]
 }
