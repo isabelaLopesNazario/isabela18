@@ -1,0 +1,337 @@
+{
+ "projeto": "DoctorFit - dia a dia (Reels 1080x1920, 30 fps)",
+ "bpm": 118,
+ "batida_s": 0.508475,
+ "duracao_total_s": 54.41,
+ "total_batidas": 107,
+ "regras": [
+  "cortes no tempo forte da trilha (todo início/fim é número inteiro de batidas)",
+  "sem efeito sonoro de zoom/whoosh",
+  "zoom discreto: no máximo 1,05 nas transições e 1,03 no push (720p não aguenta mais que 1,3)",
+  "nenhum texto em cima de rosto (posições por capítulo abaixo)",
+  "sem horário na tela: não sabemos a hora real de cada cena; se a cliente mandar (ex.: abre às 6h), pode entrar como rótulo '// 06:00'",
+  "trecho com -ss + setpts=PTS-STARTPTS,fps=30:round=near",
+  "som: só a trilha; som ambiente a 20% apenas no capítulo 04 (6732 e 6754) para dar vida, sem legenda (a fala não é clara)"
+ ],
+ "gancho": {
+  "escolhido": "A",
+  "opcoes": {
+   "A": "IMG_6801 8,10-11,15: porta abrindo + entrada, com 'O QUE ACONTECE ANTES DE *você chegar?*' (curiosidade verdadeira: o vídeo inteiro responde)",
+   "B": "IMG_6664: chegada por fora com 'UM DIA NA *DoctorFit*' (claro, mas a imagem é parada e o prédio tem a marca de outra empresa)",
+   "C": "contraste porta fechada x aula cheia: 6801 (1,5 s) + 6754 (1,5 s) com 'DA PORTA *fechada*... À AULA *cheia*' (forte, mas entrega o final e são 2 cortes secos em 3 s)"
+  },
+  "motivo": "A tem movimento real no 1o quadro, mostra a marca por dentro e cria a pergunta que só se responde assistindo; é honesto (é exatamente o que o vídeo mostra)."
+ },
+ "capitulos": {
+  "gancho": {
+   "rotulo": "// DOCTORFIT · BASTIDORES",
+   "titulo": "O QUE ACONTECE ANTES DE",
+   "destaque": "você chegar?",
+   "posicao": "alto, y 280-640 (ele está de costas, cabeça em y~600-750 no fim do take); alinhado à esquerda"
+  },
+  "01": {
+   "rotulo": "// 01",
+   "titulo": "ABRINDO A",
+   "destaque": "casa",
+   "posicao": "embaixo, y 1380-1640 (rosto dele fica no terço de cima, à esquerda)"
+  },
+  "02": {
+   "rotulo": "// 02",
+   "titulo": "SISTEMA E",
+   "destaque": "equipe",
+   "posicao": "embaixo, y 1500-1720, sobre o balcão (rosto no topo da tela)"
+  },
+  "03": {
+   "rotulo": "// 03",
+   "titulo": "CUIDANDO DE CADA",
+   "destaque": "detalhe",
+   "posicao": "alto à esquerda, y 260-560, sobre a parede/TV (rosto dele entra pela direita no meio)"
+  },
+  "04": {
+   "rotulo": "// 04",
+   "titulo": "HORA DA",
+   "destaque": "aula",
+   "posicao": "embaixo, y 1420-1700, sobre o piso verde (rostos ficam no meio da tela)"
+  }
+ },
+ "clipes": [
+  {
+   "ordem": 1,
+   "arquivo": "IMG_6801.mp4",
+   "inicio": 8.1,
+   "fim": 11.151,
+   "batidas": 6,
+   "duracao": 3.051,
+   "na_timeline": [
+    0,
+    3.051
+   ],
+   "capitulo": "gancho",
+   "motivo": "Porta de vidro se abrindo e a entrada na academia com a parede limão 'Seja mais forte...'. É a imagem que resume 'abrindo a academia'; o próprio giro da porta já é movimento nos 1os quadros. Flash-forward: o capítulo 01 volta para a chegada.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro; transição de capítulo: últimos 0,25 s 1,00->1,05 e o take seguinte entra 1,05->1,00 em 0,25 s, sem som"
+  },
+  {
+   "ordem": 2,
+   "arquivo": "IMG_6664.mp4",
+   "inicio": 0.0,
+   "fim": 2.542,
+   "batidas": 5,
+   "duracao": 2.542,
+   "na_timeline": [
+    3.051,
+    5.593
+   ],
+   "capitulo": "01",
+   "motivo": "Chegada por fora do prédio, ele olhando para a entrada. Câmera parada; corta antes de ele sair do quadro (2,6 s).",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 3,
+   "arquivo": "IMG_6665.mov",
+   "inicio": 0.9,
+   "fim": 3.442,
+   "batidas": 5,
+   "duracao": 2.542,
+   "na_timeline": [
+    5.593,
+    8.136
+   ],
+   "capitulo": "01",
+   "motivo": "Subindo a escada até a câmera, rosto visível em 2-3 s. Corta em 3,44 antes de a câmera ficar só nas pernas.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 4,
+   "arquivo": "IMG_6801.mp4",
+   "inicio": 0.0,
+   "fim": 3.559,
+   "batidas": 7,
+   "duracao": 3.559,
+   "na_timeline": [
+    8.136,
+    11.695
+   ],
+   "capitulo": "01",
+   "motivo": "Caminhando até a porta e mexendo na fechadura. Corta em 3,56 antes de o braço tatuado tomar a frente da lente (4-8 s).",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 5,
+   "arquivo": "IMG_6771.mp4",
+   "inicio": 0.3,
+   "fim": 3.351,
+   "batidas": 6,
+   "duracao": 3.051,
+   "na_timeline": [
+    11.695,
+    14.746
+   ],
+   "capitulo": "01",
+   "motivo": "Ligando a tomada, ajoelhado, imagem estável. Corta antes de ele levantar e a câmera ir para as pernas (4 s).",
+   "zoom": "push discreto 1,00->1,03 no take inteiro; transição de capítulo: últimos 0,25 s 1,00->1,05 e o take seguinte entra 1,05->1,00 em 0,25 s, sem som"
+  },
+  {
+   "ordem": 6,
+   "arquivo": "IMG_6722.mp4",
+   "inicio": 1.0,
+   "fim": 4.559,
+   "batidas": 7,
+   "duracao": 3.559,
+   "na_timeline": [
+    14.746,
+    18.305
+   ],
+   "capitulo": "02",
+   "motivo": "Conferindo o sistema no tablet da recepção, logo DOCTORFIT grande no peito; outro membro da equipe aparece ao fundo a partir de 2,5 s. Imagem estável.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 7,
+   "arquivo": "IMG_6782.mov",
+   "inicio": 0.5,
+   "fim": 2.534,
+   "batidas": 4,
+   "duracao": 2.034,
+   "na_timeline": [
+    18.305,
+    20.339
+   ],
+   "capitulo": "02",
+   "motivo": "Outro ângulo do tablet (por cima do ombro), curto para não repetir a ideia.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 8,
+   "arquivo": "IMG_6778.mov",
+   "inicio": 0.2,
+   "fim": 2.742,
+   "batidas": 5,
+   "duracao": 2.542,
+   "na_timeline": [
+    20.339,
+    22.881
+   ],
+   "capitulo": "02",
+   "motivo": "Passando pela cabine de vidro: movimento lateral que leva para o capítulo da manutenção.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro; transição de capítulo: últimos 0,25 s 1,00->1,05 e o take seguinte entra 1,05->1,00 em 0,25 s, sem som"
+  },
+  {
+   "ordem": 9,
+   "arquivo": "IMG_6790.mp4",
+   "inicio": 2.0,
+   "fim": 5.559,
+   "batidas": 7,
+   "duracao": 3.559,
+   "na_timeline": [
+    22.881,
+    26.441
+   ],
+   "capitulo": "03",
+   "motivo": "Limpando o banco, ele se inclina na máquina; trecho estável (antes de 2 s só a mão entra pela borda).",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 10,
+   "arquivo": "IMG_6773.mov",
+   "inicio": 0.0,
+   "fim": 2.542,
+   "batidas": 5,
+   "duracao": 2.542,
+   "na_timeline": [
+    26.441,
+    28.983
+   ],
+   "capitulo": "03",
+   "motivo": "Close do WD-40 sendo preparado: detalhe que pouca gente vê, muito bom para curiosidade.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 11,
+   "arquivo": "IMG_6774.mp4",
+   "inicio": 0.0,
+   "fim": 1.525,
+   "batidas": 3,
+   "duracao": 1.525,
+   "na_timeline": [
+    28.983,
+    30.508
+   ],
+   "capitulo": "03",
+   "motivo": "Spray na guia da máquina. Só o 1o segundo e meio: depois o braço cobre a lente e a câmera balança.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 12,
+   "arquivo": "IMG_6784.mp4",
+   "inicio": 0.3,
+   "fim": 3.351,
+   "batidas": 6,
+   "duracao": 3.051,
+   "na_timeline": [
+    30.508,
+    33.559
+   ],
+   "capitulo": "03",
+   "motivo": "Guardando os halteres no suporte em frente à parede 'Seja mais forte...'. Corta antes de ele sair andando.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 13,
+   "arquivo": "IMG_6785.mp4",
+   "inicio": 0.0,
+   "fim": 2.542,
+   "batidas": 5,
+   "duracao": 2.542,
+   "na_timeline": [
+    33.559,
+    36.102
+   ],
+   "capitulo": "03",
+   "motivo": "Ajeitando os halteres na fileira, plano mais fechado. Corta em 2,54 antes de a câmera virar (3 s).",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 14,
+   "arquivo": "IMG_6788.mov",
+   "inicio": 0.1,
+   "fim": 2.134,
+   "batidas": 4,
+   "duracao": 2.034,
+   "na_timeline": [
+    36.102,
+    38.136
+   ],
+   "capitulo": "03",
+   "motivo": "Pausa para a água: respiro antes da aula, fecha o capítulo de preparo com leveza.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro; transição de capítulo: últimos 0,25 s 1,00->1,05 e o take seguinte entra 1,05->1,00 em 0,25 s, sem som"
+  },
+  {
+   "ordem": 15,
+   "arquivo": "IMG_6727.mp4",
+   "inicio": 0.9,
+   "fim": 4.459,
+   "batidas": 7,
+   "duracao": 3.559,
+   "na_timeline": [
+    38.136,
+    41.695
+   ],
+   "capitulo": "04",
+   "motivo": "Professor com a aluna ao fundo e depois caminhando em direção à câmera; alguém passa com a caixa na frente em 2,5-3 s (funciona como transição natural). Corta em 4,46 antes da câmera inclinar.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 16,
+   "arquivo": "IMG_6732.mp4",
+   "inicio": 0.0,
+   "fim": 4.068,
+   "batidas": 8,
+   "duracao": 4.068,
+   "na_timeline": [
+    41.695,
+    45.763
+   ],
+   "capitulo": "04",
+   "motivo": "Aula em grupo, professor arrumando o equipamento no meio das alunas. Câmera parada até 4 s; depois ele vem para a câmera e ela acompanha (corta antes).",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  },
+  {
+   "ordem": 17,
+   "arquivo": "IMG_6754.mov",
+   "inicio": 0.0,
+   "fim": 4.576,
+   "batidas": 9,
+   "duracao": 4.576,
+   "na_timeline": [
+    45.763,
+    50.339
+   ],
+   "capitulo": "04",
+   "motivo": "Supino em primeiro plano e a aula acontecendo ao fundo; panorâmica lenta e lisa. Academia cheia = clímax e prova de vida real.",
+   "zoom": "push discreto 1,00->1,03 no take inteiro"
+  }
+ ],
+ "final": {
+  "arquivo": "/home/user/isabela18/doctorfit/edicao_entrevista/assets/fim.png",
+  "batidas": 8,
+  "duracao": 4.068,
+  "na_timeline": [
+   50.339,
+   54.407
+  ],
+  "entrada": "dissolvência suave de 2 batidas (1,02 s) sobre o fim do IMG_6754, zoom 1,00->1,02 bem lento, sem piscada preta",
+  "texto_extra": "botão limão 'AGENDE SUA AULA EXPERIMENTAL!' se o fim.png ainda não tiver",
+  "musica": "trilha desce de volume nas últimas 4 batidas e termina no tempo forte"
+ },
+ "capa": {
+  "titulo": "UM DIA NA *DoctorFit*",
+  "rotulo": "// BASTIDORES",
+  "quadro": "IMG_6727.mp4 ~4,0 s (professor vindo para a câmera, academia ao fundo); alternativa IMG_6722 ~3,0 s",
+  "layout": "recorte 3:4 central (y 240-1680); logo no alto à esquerda; título Anton itálico embaixo, 'UM DIA NA' branco + 'DoctorFit' Playfair itálico limão, traço limão; nada sobre o rosto"
+ },
+ "legenda": "Antes de você chegar, a gente já chegou. 💪\nAbrir a casa, conferir o sistema, cuidar de cada máquina e aí sim: hora da aula!\nVocê imaginava tudo isso por trás do seu treino? Conta aqui 👇\nAgende sua aula experimental pelo link do perfil!\n#DoctorFit #Palhoça #AcademiaPalhoça #Bastidores #DiaADia #Musculação",
+ "engajamento": {
+  "comentarios": "Você imaginava tudo isso por trás do seu treino?",
+  "stories": "enquete 'Você treina de manhã ou à noite?' + figurinha de pergunta 'O que você quer ver nos bastidores?'"
+ }
+}
