@@ -3,7 +3,7 @@
 // mundos estilizados e flutuantes. Nomes sempre com o prefixo "adm_".
 import * as THREE from "./lib/three.module.js";
 import { MAT } from "./elenco.js";
-import { registrarObjetos, registrarCenarios, texturaTexto } from "./objetos.js";
+import { registrarObjetos, registrarCenarios, texturaTexto, traduzir } from "./objetos.js";
 
 export const ADM = {
   magenta: "#e0337a", rosa: "#ff5fa2", rosaClaro: "#ffb3d1", coral: "#ff6b4a", laranja: "#ff9a1f",
@@ -111,9 +111,9 @@ function cartaz(g, { titulo = "", linhas = [], bg = "#ffffff", fg = "#2a1a20", d
   k.fillStyle = destaque; k.fillRect(0, 0, W, Math.round(H * 0.06));
   k.fillStyle = fg; k.textAlign = "left"; k.textBaseline = "top";
   let fy = H * 0.12; k.font = `900 ${Math.round(W * 0.12)}px Poppins, sans-serif`;
-  for (const l of [].concat(titulo)) { k.fillText(l, W * 0.08, fy, W * 0.84); fy += W * 0.135; }
+  for (const l of [].concat(titulo).map(traduzir)) { k.fillText(l, W * 0.08, fy, W * 0.84); fy += W * 0.135; }
   fy += W * 0.04; k.font = `700 ${Math.round(W * 0.068)}px Poppins, sans-serif`;
-  for (const l of linhas) { if (l.startsWith("*")) { k.fillStyle = destaque; k.fillRect(W * 0.08, fy + W * 0.025, W * 0.035, W * 0.035); k.fillStyle = fg; k.fillText(l.slice(1), W * 0.15, fy, W * 0.77); } else k.fillText(l, W * 0.08, fy, W * 0.84); fy += W * 0.095; }
+  for (const l of linhas.map(traduzir)) { if (l.startsWith("*")) { k.fillStyle = destaque; k.fillRect(W * 0.08, fy + W * 0.025, W * 0.035, W * 0.035); k.fillStyle = fg; k.fillText(l.slice(1), W * 0.15, fy, W * 0.77); } else k.fillText(l, W * 0.08, fy, W * 0.84); fy += W * 0.095; }
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.85 })); m.position.set(x, y, z); m.rotation.z = rot; g.add(m);
   if (fita) { const f = caixa(g, w * 0.3, 0.22, 0.02, "#f6e7c8", x + Math.sin(rot) * -h / 2, y + h / 2 - 0.05, z + 0.02, 0.9); f.rotation.z = rot - 0.12; }

@@ -580,7 +580,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
     (proj / ".gitignore").write_text("*.mp4\n*.wav\nmotor/\n")
     W, H = R.get("largura", 1080), R.get("altura", 1920)
     L = {**PADRAO_ESTILO.get(R.get("estilo"), {}), **R.get("legenda", {})}
-    dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas,
+    dados = {"largura": W, "altura": H, "duracao": D, "marca": R.get("marca", {}), "cenas": cenas, "traducoes": R.get("traducoes") or None,
              **{k: R[k] for k in ("estilo", "borda", "max_plano", "ceu", "contorno", "bonecos", "qualidade", "vivo", "voo", "grama", "camera_estavel", "sem_desfoque", "natal", "medio", "camera_fixa", "voo_lento", "cor_academia", "luz", "exposicao", "liso", "material", "sombra_suave", "desfoque", "giro") if k in R}}
     cls_leg = "leg cl" if L.get("clean") else "leg br" if L.get("brilho") else "leg"
     # degradê da palavra em destaque (legenda com brilho); "degrade_destaque" no roteiro troca as 5 cores (ex.: marca Além de Mim)
@@ -633,7 +633,7 @@ def escrever_projeto(R, cenas, legs, proj, D):
             divs += f'\n      <div id="ff{ci}" class="ff clip" data-start="{av["t0"]}" data-duration="{d:.3f}">▶▶</div>'
             js += f'\n      tl.fromTo("#ff{ci}", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)" }}, {av["t0"]});'
     html = f"""<!doctype html>
-<html lang="pt-BR">
+<html lang="{R.get('idioma', 'pt-BR')}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={W}, height={H}" />

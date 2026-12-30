@@ -1,0 +1,999 @@
+{
+ "titulo": "Além de Mim: from the couch to 5K (EN)",
+ "nome_saida": "alem_de_mim_5km_en.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 1,
+  "topo": 1290,
+  "tamanho": 76,
+  "clean": true,
+  "cor_destaque": "#ffd21f",
+  "cor_texto_destaque": "#1d1405",
+  "caixa": "normal",
+  "destaque_texto": true,
+  "cor_contorno": "#111111"
+ },
+ "musica": true,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 1.0,
+ "max_plano": 2.0,
+ "medio": 9.5,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.25,
+  "minimo": 2.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "If you want to run *five kilometers,* just lace up your sneakers and run as *fast* as you can!",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "aponta"
+      },
+      {
+       "em": "lace",
+       "pose": "comemora"
+      }
+     ],
+     "andar": [
+      {
+       "em": "run",
+       "de": [
+        -1.0,
+        -4.0
+       ],
+       "para": [
+        9,
+        -2.5
+       ],
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "5 KM",
+     "em": "run",
+     "dur": 1.8,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "velocidade",
+     "em": "run",
+     "dur": 1.3
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.6
+   }
+  },
+  {
+   "fala": "It works... for about *thirty seconds.* Then your lungs are *on fire* and your legs turn to *jelly!*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -7,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "esforco"
+      },
+      {
+       "em": "lungs",
+       "pose": "cansado"
+      },
+      {
+       "em": "jelly",
+       "pose": "curvado"
+      }
+     ],
+     "andar": [
+      {
+       "em": "inicio",
+       "de": [
+        -7,
+        2.5
+       ],
+       "para": [
+        1,
+        2.5
+       ],
+       "dur": 1.8
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "30 SECONDS",
+     "em": "thirty",
+     "dur": 1.6,
+     "y": 300
+    },
+    {
+     "tipo": "onoma",
+     "texto": "PHEW!",
+     "em": "jelly",
+     "dur": 1.2,
+     "x": 760,
+     "y": 560
+    },
+    {
+     "tipo": "pilula",
+     "texto": "JELLY LEGS",
+     "em": "turn",
+     "dur": 1.6,
+     "y": 1120,
+     "cor": "#1e88e5"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "So you start *slow:* one minute running, two walking. That's *interval training.*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      1,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "walking",
+       "pose": "vitoria"
+      }
+     ],
+     "andar": [
+      {
+       "em": "one",
+       "de": [
+        1,
+        2.5
+       ],
+       "para": [
+        5,
+        2.5
+       ],
+       "dur": 1.0
+      },
+      {
+       "em": "running",
+       "de": [
+        5,
+        2.5
+       ],
+       "para": [
+        7,
+        2.5
+       ],
+       "dur": 1.4,
+       "lento": true
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "1 MIN RUNNING",
+     "em": "one",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "2 MIN WALKING",
+     "em": "running",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "INTERVALS",
+     "em": "walking",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "But the next day your *shins* hurt so much you walk down the stairs *sideways!*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      3,
+      2.5
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "cansado"
+      },
+      {
+       "em": "so",
+       "pose": "curvado"
+      },
+      {
+       "em": "the",
+       "pose": "desespero"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "onoma",
+     "texto": "OUCH!",
+     "em": "so",
+     "dur": 1.1,
+     "x": 760,
+     "y": 560
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "SHIN SPLINTS",
+     "em": "hurt",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Then you look at your sneakers: they're *five years old* and the soles are smooth as soap. Running shoes have *cushioning.*",
+   "cenario": "adm_quarto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -5.5
+     ],
+     "rot": 0.4,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "pensando"
+      },
+      {
+       "em": "the",
+       "pose": "confuso"
+      },
+      {
+       "em": "sneakers",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "5 YEARS",
+     "em": "five",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#e53935"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "SMOOTH SOLE",
+     "em": "the",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "CUSHIONING",
+     "em": "cushioning",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "With new shoes, you get excited and run *every day.* But by Friday your body *locks up.*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -6,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "every",
+       "pose": "esforco"
+      },
+      {
+       "em": "up",
+       "pose": "assustado"
+      }
+     ],
+     "andar": [
+      {
+       "em": "every",
+       "de": [
+        -6,
+        2.5
+       ],
+       "para": [
+        2,
+        2.5
+       ],
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "EVERY DAY",
+     "em": "every",
+     "dur": 1.6,
+     "y": 300,
+     "cor": "#e53935"
+    },
+    {
+     "tipo": "onoma",
+     "texto": "LOCKED UP!",
+     "em": "up",
+     "dur": 1.1,
+     "x": 740,
+     "y": 520
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "That's when you learn that *rest is training too:* it's during rest that the muscle *rebuilds.*",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1.0,
+      -4.0
+     ],
+     "rot": 0.3,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "alonga"
+      },
+      {
+       "em": "the",
+       "pose": "explica"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "MON · WED · FRI",
+     "em": "that",
+     "dur": 2.2,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "RECOVERY",
+     "em": "rebuilds",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "And you drink water before, during and after, because muscles without water *cramp* fast.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "cramp",
+       "pose": "assustado"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "BEFORE · DURING · AFTER",
+     "em": "water",
+     "dur": 2.2,
+     "y": 300,
+     "cor": "#1e88e5"
+    },
+    {
+     "tipo": "onoma",
+     "texto": "GULP!",
+     "em": "drink",
+     "dur": 1.1,
+     "x": 780,
+     "y": 600
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "CRAMP",
+     "em": "cramp",
+     "dur": 1.8,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Week by week, you build up: *five* minutes running, then *ten,* then *twenty,* nonstop.",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -8,
+      2.5
+     ],
+     "rot": 1.57,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "esforco"
+      }
+     ],
+     "andar": [
+      {
+       "em": "up",
+       "de": [
+        -8,
+        2.5
+       ],
+       "para": [
+        -3,
+        2.5
+       ],
+       "dur": 1.1
+      },
+      {
+       "em": "then",
+       "de": [
+        -3,
+        2.5
+       ],
+       "para": [
+        2,
+        2.5
+       ],
+       "dur": 1.0
+      },
+      {
+       "em": "then",
+       "de": [
+        2,
+        2.5
+       ],
+       "para": [
+        8,
+        2.5
+       ],
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "5 MIN",
+     "em": "up",
+     "dur": 1.0,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "10 MIN",
+     "em": "then",
+     "dur": 1.0,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "pilula",
+     "texto": "20 MIN",
+     "em": "then",
+     "dur": 1.4,
+     "y": 300,
+     "cor": "#2f8f5b"
+    },
+    {
+     "tipo": "velocidade",
+     "em": "then",
+     "dur": 1.3
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "Until one day you look at your watch and... *five kilometers!*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      8,
+      2.5
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      },
+      {
+       "em": "five",
+       "pose": "vitoria"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "onoma",
+     "texto": "WOW!",
+     "em": "five",
+     "dur": 1.1,
+     "x": 760,
+     "y": 520
+    },
+    {
+     "tipo": "pilula",
+     "texto": "5 KM",
+     "em": "kilometers",
+     "dur": 1.8,
+     "y": 300,
+     "cor": "#2f8f5b"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  },
+  {
+   "fala": "*Congrats!* You ran *five kilometers!* Save this video and send it to the friend who'll run *with you.*",
+   "cenario": "adm_montanha",
+   "transicao": "clarao",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0.0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "Save",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "velocidade",
+     "em": "inicio",
+     "dur": 1.2
+    },
+    {
+     "tipo": "tecnico",
+     "texto": "5 KM",
+     "em": "ran",
+     "dur": 2.2,
+     "y": 300
+    },
+    {
+     "tipo": "pilula",
+     "texto": "SAVE & SEND",
+     "em": "Save",
+     "dur": 2.4,
+     "y": 300,
+     "cor": "#1e88e5"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.7
+   }
+  }
+ ],
+ "idioma": "en-US",
+ "traducoes": {
+  "SALDO": "BALANCE",
+  "R$ 0,00": "$0.00",
+  "ALUGUEL": "RENT",
+  "R$ 1.200": "$1,200",
+  "LUZ": "POWER",
+  "R$ 180": "$180",
+  "MERCADO": "GROCERIES",
+  "R$ 900": "$900",
+  "CARTÃO": "CARD",
+  "R$ 650": "$650",
+  "SALÁRIO": "PAYDAY",
+  "DIA 5": "DAY 5",
+  "GUARDA R$ 50": "SAVE $50",
+  "DIA A DIA": "EVERYDAY",
+  "RESERVA": "SAVINGS",
+  "MÊS 1": "MONTH 1",
+  "MÊS 2": "MONTH 2",
+  "MÊS 3": "MONTH 3",
+  "MÊS 4": "MONTH 4",
+  "MÊS 5": "MONTH 5",
+  "MÊS 6": "MONTH 6",
+  "SAÚDE ✓": "HEALTH ✓",
+  "EMPREGO ✓": "JOB LOSS ✓",
+  "CONSERTO ✓": "REPAIRS ✓",
+  "PROMOÇÃO ✗": "SALE ✗",
+  "R$": "$",
+  "LIBERADA!": "ALLOWED!",
+  "MIOJO": "NOODLES",
+  "SEG": "MON",
+  "TER": "TUE",
+  "QUA": "WED",
+  "QUI": "THU",
+  "SEX": "FRI",
+  "SALADA": "SALAD",
+  "PROTEÍNA": "PROTEIN",
+  "ARROZ OU": "RICE OR",
+  "BATATA": "POTATO",
+  "LIMÃO": "LEMON",
+  "PÁPRICA": "PAPRIKA",
+  "ALHO": "GARLIC",
+  "COMIDA DE": "REAL",
+  "VERDADE": "FOOD",
+  "PISTA 1 KM": "1 KM TRACK",
+  "*5 voltas = 5 km": "*5 laps = 5 km",
+  "*aqueça antes": "*warm up first",
+  "*beba água": "*drink water",
+  "DESCANSO": "REST",
+  "TREINO": "TRAINING",
+  "HIDRATE-SE": "HYDRATE",
+  "HOJE": "TODAY",
+  "METAS 2027": "2027 GOALS",
+  "TODO DIA": "EVERY DAY",
+  "É TREINO": "IS TRAINING",
+  "TAMBÉM": "TOO",
+  "CRESCIMENTO": "GROWTH",
+  "DESCONFORTO": "DISCOMFORT"
+ }
+}

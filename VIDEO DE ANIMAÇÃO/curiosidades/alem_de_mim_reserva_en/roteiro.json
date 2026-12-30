@@ -1,0 +1,732 @@
+{
+ "titulo": "Além de Mim: from zero to an emergency fund (EN)",
+ "nome_saida": "alem_de_mim_reserva_en.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 1,
+  "topo": 1290,
+  "tamanho": 76,
+  "clean": true,
+  "cor_destaque": "#ffd21f",
+  "cor_texto_destaque": "#1d1405",
+  "caixa": "normal",
+  "destaque_texto": true,
+  "cor_contorno": "#111111"
+ },
+ "musica": true,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 1.0,
+ "max_plano": 2.5,
+ "medio": 9.5,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.25,
+  "minimo": 2.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "Most people wait to have money *left over* at the end of the month to save.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "fim",
+       "pose": "pensando"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_contas",
+     "pos": [
+      1.7,
+      4.0,
+      -3.4
+     ],
+     "escala": 1.15,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "have",
+       "dur": 1.6
+      }
+     ],
+     "entra": {
+      "em": "Most",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "THE MISTAKE",
+     "em": "Most",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#e53935"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "But there's never any left. And when the fridge breaks, it all goes on the *credit card.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "desespero"
+      },
+      {
+       "em": "card",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_cartao",
+      "mao": "D",
+      "escala": 1.1,
+      "de": {
+       "em": "card"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_celular_saldo",
+     "pos": [
+      -0.9,
+      2.9,
+      -4.3
+     ],
+     "escala": 0.8,
+     "props": {
+      "texto": "R$ 0,00",
+      "cor": "#e53935"
+     },
+     "entra": {
+      "em": "any",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "DAY 30",
+     "em": "any",
+     "dur": 1.6,
+     "y": 300
+    },
+    {
+     "tipo": "onoma",
+     "texto": "CRACK!",
+     "em": "all",
+     "dur": 1.0,
+     "x": 300,
+     "y": 620
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 1: save *first,* on payday. Even if it's just *fifty bucks.*",
+   "cenario": "adm_quarto",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -0.8,
+      -4.6
+     ],
+     "rot": 0.25,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "fifty",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_moeda",
+      "mao": "D",
+      "escala": 1.2,
+      "de": {
+       "em": "fifty"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_calendario",
+     "pos": [
+      1.8,
+      4.4,
+      -4.8
+     ],
+     "escala": 0.9,
+     "props": {
+      "dia": "DIA 5",
+      "nota": "GUARDA R$ 50"
+     },
+     "entra": {
+      "em": "Even",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 1 · SAVE FIRST",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 2: keep your savings in a *separate account,* far from your card and shopping apps.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "separate",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_duas_contas",
+     "pos": [
+      1.6,
+      0,
+      -3.6
+     ],
+     "escala": 0.85,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "a",
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 2 · SEPARATE ACCOUNT",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 3: the goal is *six months* of living costs. One jar at a time.",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "at",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_potes_meses",
+     "pos": [
+      0,
+      6.3,
+      3.2
+     ],
+     "escala": 0.6,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "six",
+       "dur": 3.0
+      }
+     ],
+     "entra": {
+      "em": "Rule",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 3 · 6 MONTHS OF COSTS",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 4: savings are only for *emergencies:* health, job loss, repairs. A sale is not an emergency!",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "sale",
+       "pose": "ombros"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_emergencias",
+     "pos": [
+      -1.0,
+      4.6,
+      -5.4
+     ],
+     "escala": 0.9,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "loss",
+       "dur": 2.6
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 4 · EMERGENCIES ONLY",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 5: used it? *Refill it* before spending on anything else.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "confuso"
+      },
+      {
+       "em": "it",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_cofrinho",
+     "pos": [
+      1.5,
+      0,
+      -3.6
+     ],
+     "escala": 1.0,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "it",
+       "dur": 1.8
+      }
+     ],
+     "entra": {
+      "em": "Rule",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 5 · USED IT? REFILL IT",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "*Congrats!* You went from a zero balance to a life *without panic.* Save this and send it to the friend who says there's never anything left!",
+   "cenario": "adm_montanha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "this",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "NO PANIC",
+     "em": "Save",
+     "dur": 1.6,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.5
+   }
+  }
+ ],
+ "idioma": "en-US",
+ "traducoes": {
+  "SALDO": "BALANCE",
+  "R$ 0,00": "$0.00",
+  "ALUGUEL": "RENT",
+  "R$ 1.200": "$1,200",
+  "LUZ": "POWER",
+  "R$ 180": "$180",
+  "MERCADO": "GROCERIES",
+  "R$ 900": "$900",
+  "CARTÃO": "CARD",
+  "R$ 650": "$650",
+  "SALÁRIO": "PAYDAY",
+  "DIA 5": "DAY 5",
+  "GUARDA R$ 50": "SAVE $50",
+  "DIA A DIA": "EVERYDAY",
+  "RESERVA": "SAVINGS",
+  "MÊS 1": "MONTH 1",
+  "MÊS 2": "MONTH 2",
+  "MÊS 3": "MONTH 3",
+  "MÊS 4": "MONTH 4",
+  "MÊS 5": "MONTH 5",
+  "MÊS 6": "MONTH 6",
+  "SAÚDE ✓": "HEALTH ✓",
+  "EMPREGO ✓": "JOB LOSS ✓",
+  "CONSERTO ✓": "REPAIRS ✓",
+  "PROMOÇÃO ✗": "SALE ✗",
+  "R$": "$",
+  "LIBERADA!": "ALLOWED!",
+  "MIOJO": "NOODLES",
+  "SEG": "MON",
+  "TER": "TUE",
+  "QUA": "WED",
+  "QUI": "THU",
+  "SEX": "FRI",
+  "SALADA": "SALAD",
+  "PROTEÍNA": "PROTEIN",
+  "ARROZ OU": "RICE OR",
+  "BATATA": "POTATO",
+  "LIMÃO": "LEMON",
+  "PÁPRICA": "PAPRIKA",
+  "ALHO": "GARLIC",
+  "COMIDA DE": "REAL",
+  "VERDADE": "FOOD",
+  "PISTA 1 KM": "1 KM TRACK",
+  "*5 voltas = 5 km": "*5 laps = 5 km",
+  "*aqueça antes": "*warm up first",
+  "*beba água": "*drink water",
+  "DESCANSO": "REST",
+  "TREINO": "TRAINING",
+  "HIDRATE-SE": "HYDRATE",
+  "HOJE": "TODAY",
+  "METAS 2027": "2027 GOALS",
+  "TODO DIA": "EVERY DAY",
+  "É TREINO": "IS TRAINING",
+  "TAMBÉM": "TOO",
+  "CRESCIMENTO": "GROWTH",
+  "DESCONFORTO": "DISCOMFORT"
+ }
+}

@@ -4,6 +4,8 @@ import { MAT } from "./elenco.js";
 
 const sombra = (o) => { o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
 
+// versão em outra língua: o roteiro traz "traducoes" ({"SALDO": "BALANCE", ...}); cada linha de placa é trocada se estiver no dicionário
+export function traduzir(s) { const T = (typeof window !== "undefined" && window.__ROTEIRO && window.__ROTEIRO.traducoes) || null; if (!T || typeof s !== "string") return s; return T[s] ?? T[s.trim()] ?? s; }
 export function texturaTexto(linhas, { bg = "#ffffff", fg = "#1f2b42", w = 1024, h = 512, fs = 200, peso = 900, raio = 0, borda = null } = {}) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   const x = c.getContext("2d");
@@ -16,7 +18,7 @@ export function texturaTexto(linhas, { bg = "#ffffff", fg = "#1f2b42", w = 1024,
   x.fillStyle = fg; x.textAlign = "center"; x.textBaseline = "middle";
   L.forEach((ln, i) => {
     let f = typeof ln === "object" ? ln.fs || fs : fs;
-    const txt = typeof ln === "object" ? ln.t : ln;
+    const txt = traduzir(typeof ln === "object" ? ln.t : ln);
     x.font = `${peso} ${f}px Poppins, "Arial Black", Arial, sans-serif`;
     while (x.measureText(txt).width > w * 0.88 && f > 20) { f -= 4; x.font = `${peso} ${f}px Poppins, "Arial Black", Arial, sans-serif`; }
     if (typeof ln === "object" && ln.cor) x.fillStyle = ln.cor; else x.fillStyle = fg;

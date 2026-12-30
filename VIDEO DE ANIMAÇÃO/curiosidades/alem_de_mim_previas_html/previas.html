@@ -89,7 +89,8 @@ function texturaTexto(linhas, { w = 512, h = 256, bg = "#ffffff", fg = "#17324d"
   x.fillStyle = bg; x.beginPath(); x.roundRect(4, 4, w - 8, h - 8, raio); x.fill();
   if (borda) { x.lineWidth = 10; x.strokeStyle = borda; x.stroke(); }
   x.fillStyle = fg; x.textAlign = "center"; x.textBaseline = "middle"; x.font = `${peso} ${fs}px Montserrat, Arial Black, sans-serif`;
-  linhas.forEach((l, i) => x.fillText(l, w / 2, h / 2 + (i - (linhas.length - 1) / 2) * fs * 1.1));
+  let f = fs; while (f > 20 && Math.max(...linhas.map((l) => x.measureText(l).width)) > w * 0.86) { f -= 4; x.font = `${peso} ${f}px Montserrat, Arial Black, sans-serif`; }
+  linhas.forEach((l, i) => x.fillText(l, w / 2, h / 2 + (i - (linhas.length - 1) / 2) * f * 1.1));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const TEXTURAS = []; // refeitas quando a fonte carregar

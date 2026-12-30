@@ -1,0 +1,856 @@
+{
+ "titulo": "Além de Mim: eat well without suffering (EN)",
+ "nome_saida": "alem_de_mim_marmita_v2_en.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 1,
+  "topo": 1290,
+  "tamanho": 76,
+  "clean": true,
+  "cor_destaque": "#ffd21f",
+  "cor_texto_destaque": "#1d1405",
+  "caixa": "normal",
+  "destaque_texto": true,
+  "cor_contorno": "#111111"
+ },
+ "musica": true,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 1.0,
+ "max_plano": 2.5,
+ "medio": 9.5,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.25,
+  "minimo": 2.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "A lot of people try to eat better by cutting *everything* at once: sweets, bread and soda.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "once",
+       "pose": "ombros"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_ilha",
+     "pos": [
+      -0.9,
+      0,
+      -6.4
+     ],
+     "escala": 0.55
+    },
+    {
+     "tipo": "adm_rosquinha",
+     "pos": [
+      -1.9,
+      1.42,
+      -6.2
+     ],
+     "escala": 1.3,
+     "entra": {
+      "em": "once",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_pao",
+     "pos": [
+      -0.9,
+      1.42,
+      -6.2
+     ],
+     "escala": 1.3,
+     "entra": {
+      "em": "bread",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_lata",
+     "pos": [
+      0.1,
+      1.42,
+      -6.2
+     ],
+     "escala": 1.3,
+     "entra": {
+      "em": "soda",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_x",
+     "pos": [
+      -1.9,
+      3.0,
+      -5.9
+     ],
+     "escala": 1.1,
+     "entra": {
+      "em": "once",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_x",
+     "pos": [
+      -0.9,
+      3.0,
+      -5.9
+     ],
+     "escala": 1.1,
+     "entra": {
+      "em": "bread",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_x",
+     "pos": [
+      0.1,
+      3.0,
+      -5.9
+     ],
+     "escala": 1.1,
+     "entra": {
+      "em": "soda",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "THE MISTAKE",
+     "em": "A",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#e53935"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "They last three days... and *give up* on pizza.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "triste"
+      },
+      {
+       "em": "give",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_fatia_pizza",
+      "mao": "D",
+      "escala": 0.9,
+      "de": {
+       "em": "give"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_caixa_pizza",
+     "pos": [
+      1.0,
+      0,
+      -3.6
+     ],
+     "escala": 0.8
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "DAY 3",
+     "em": "They",
+     "dur": 1.6,
+     "y": 300
+    },
+    {
+     "tipo": "onoma",
+     "texto": "CHOMP!",
+     "em": "pizza",
+     "dur": 1.0,
+     "x": 760,
+     "y": 560
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 1: swap *one thing* a week. Soda becomes *water with lemon.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      }
+     ],
+     "segura": [
+      {
+       "tipo": "adm_lata",
+       "mao": "D",
+       "escala": 1.1,
+       "ate": {
+        "em": "water"
+       }
+      },
+      {
+       "tipo": "adm_copo_limao",
+       "mao": "D",
+       "escala": 1.1,
+       "de": {
+        "em": "water"
+       }
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 1 · ONE SWAP A WEEK",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio"
+    ],
+    "margem": 1.5
+   }
+  },
+  {
+   "fala": "The problem isn't willpower. It's getting home at eight, tired, with nothing but *instant noodles.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "cansado"
+      },
+      {
+       "em": "but",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_armario_miojo",
+     "pos": [
+      -0.9,
+      0,
+      -6.6
+     ],
+     "escala": 0.55
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "8 PM · TIRED",
+     "em": "eight",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#f39c12"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 2: on Sunday, cook for the whole week and split it into *five containers.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "split",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_marmitas",
+     "pos": [
+      -0.9,
+      0,
+      -6.4
+     ],
+     "escala": 0.62,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "split",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 2 · SUNDAY MEAL PREP",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 3: build it like this: *half salad,* a quarter *protein* and a quarter *rice or potato.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "half",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_prato_grande",
+     "pos": [
+      -1.2,
+      4.4,
+      -5.4
+     ],
+     "escala": 0.8,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "half",
+       "dur": 3.0
+      }
+     ],
+     "entra": {
+      "em": "Rule",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 3 · BUILD IT LIKE THIS",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 4: tired of chicken? Change the *seasoning,* not the food: lemon, paprika or garlic.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "confuso"
+      },
+      {
+       "em": "Change",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_potinho",
+      "mao": "D",
+      "escala": 1.1,
+      "de": {
+       "em": "Change"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_temperos",
+     "pos": [
+      -0.9,
+      0,
+      -6.4
+     ],
+     "escala": 0.62,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "lemon",
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 4 · SWAP THE SEASONING",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Rule 5: if *four out of five* meals are good, weekend pizza is *allowed.*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "allowed",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_pratos_8020",
+     "pos": [
+      0,
+      7.6,
+      2.5
+     ],
+     "escala": 0.9,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "if",
+       "dur": 2.4
+      }
+     ],
+     "entra": {
+      "em": "Rule",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "RULE 5 · 80/20",
+     "em": "Rule",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "*Congrats!* You learned to eat well *without suffering.* Save this and send it to the friend who lives on *instant noodles!*",
+   "cenario": "adm_montanha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "and",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "NO SUFFERING",
+     "em": "this",
+     "dur": 1.6,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.5
+   }
+  }
+ ],
+ "idioma": "en-US",
+ "traducoes": {
+  "SALDO": "BALANCE",
+  "R$ 0,00": "$0.00",
+  "ALUGUEL": "RENT",
+  "R$ 1.200": "$1,200",
+  "LUZ": "POWER",
+  "R$ 180": "$180",
+  "MERCADO": "GROCERIES",
+  "R$ 900": "$900",
+  "CARTÃO": "CARD",
+  "R$ 650": "$650",
+  "SALÁRIO": "PAYDAY",
+  "DIA 5": "DAY 5",
+  "GUARDA R$ 50": "SAVE $50",
+  "DIA A DIA": "EVERYDAY",
+  "RESERVA": "SAVINGS",
+  "MÊS 1": "MONTH 1",
+  "MÊS 2": "MONTH 2",
+  "MÊS 3": "MONTH 3",
+  "MÊS 4": "MONTH 4",
+  "MÊS 5": "MONTH 5",
+  "MÊS 6": "MONTH 6",
+  "SAÚDE ✓": "HEALTH ✓",
+  "EMPREGO ✓": "JOB LOSS ✓",
+  "CONSERTO ✓": "REPAIRS ✓",
+  "PROMOÇÃO ✗": "SALE ✗",
+  "R$": "$",
+  "LIBERADA!": "ALLOWED!",
+  "MIOJO": "NOODLES",
+  "SEG": "MON",
+  "TER": "TUE",
+  "QUA": "WED",
+  "QUI": "THU",
+  "SEX": "FRI",
+  "SALADA": "SALAD",
+  "PROTEÍNA": "PROTEIN",
+  "ARROZ OU": "RICE OR",
+  "BATATA": "POTATO",
+  "LIMÃO": "LEMON",
+  "PÁPRICA": "PAPRIKA",
+  "ALHO": "GARLIC",
+  "COMIDA DE": "REAL",
+  "VERDADE": "FOOD",
+  "PISTA 1 KM": "1 KM TRACK",
+  "*5 voltas = 5 km": "*5 laps = 5 km",
+  "*aqueça antes": "*warm up first",
+  "*beba água": "*drink water",
+  "DESCANSO": "REST",
+  "TREINO": "TRAINING",
+  "HIDRATE-SE": "HYDRATE",
+  "HOJE": "TODAY",
+  "METAS 2027": "2027 GOALS",
+  "TODO DIA": "EVERY DAY",
+  "É TREINO": "IS TRAINING",
+  "TAMBÉM": "TOO",
+  "CRESCIMENTO": "GROWTH",
+  "DESCONFORTO": "DISCOMFORT"
+ }
+}

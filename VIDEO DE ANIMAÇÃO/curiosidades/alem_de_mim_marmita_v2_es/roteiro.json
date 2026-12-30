@@ -1,0 +1,860 @@
+{
+ "titulo": "Além de Mim: comer bien sin sufrir (ES)",
+ "nome_saida": "alem_de_mim_marmita_v2_es.mp4",
+ "estilo": "ph",
+ "contorno": false,
+ "bonecos": "nossos",
+ "legenda": {
+  "palavras": 1,
+  "topo": 1290,
+  "tamanho": 76,
+  "clean": true,
+  "cor_destaque": "#ffd21f",
+  "cor_texto_destaque": "#1d1405",
+  "caixa": "normal",
+  "destaque_texto": true,
+  "cor_contorno": "#111111"
+ },
+ "musica": true,
+ "musica_estilo": "animada",
+ "musica_lufs": -24,
+ "volume_efeitos": 0.2,
+ "qualidade": "ultra",
+ "vivo": true,
+ "voo": true,
+ "camera_estavel": false,
+ "giro": 1.0,
+ "max_plano": 2.5,
+ "medio": 9.5,
+ "liso": true,
+ "material": "brinquedo",
+ "sombra_suave": true,
+ "desfoque": 0.4,
+ "acabamento": true,
+ "narracao": {
+  "ritmo": 2.3,
+  "folga": 0.25,
+  "minimo": 2.0,
+  "arquivo": "narracao.mp3",
+  "palavras": "palavras.json"
+ },
+ "cenas": [
+  {
+   "fala": "Mucha gente intenta comer mejor cortando *todo* de golpe: dulces, pan y refresco.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "dulces",
+       "pose": "ombros"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_ilha",
+     "pos": [
+      -0.9,
+      0,
+      -6.4
+     ],
+     "escala": 0.55
+    },
+    {
+     "tipo": "adm_rosquinha",
+     "pos": [
+      -1.9,
+      1.42,
+      -6.2
+     ],
+     "escala": 1.3,
+     "entra": {
+      "em": "dulces",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_pao",
+     "pos": [
+      -0.9,
+      1.42,
+      -6.2
+     ],
+     "escala": 1.3,
+     "entra": {
+      "em": "pan",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_lata",
+     "pos": [
+      0.1,
+      1.42,
+      -6.2
+     ],
+     "escala": 1.3,
+     "entra": {
+      "em": "refresco",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_x",
+     "pos": [
+      -1.9,
+      3.0,
+      -5.9
+     ],
+     "escala": 1.1,
+     "entra": {
+      "em": "dulces",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_x",
+     "pos": [
+      -0.9,
+      3.0,
+      -5.9
+     ],
+     "escala": 1.1,
+     "entra": {
+      "em": "pan",
+      "modo": "surge"
+     }
+    },
+    {
+     "tipo": "adm_x",
+     "pos": [
+      0.1,
+      3.0,
+      -5.9
+     ],
+     "escala": 1.1,
+     "entra": {
+      "em": "refresco",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "EL ERROR",
+     "em": "Mucha",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#e53935"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Aguanta tres días... y se *rinde* con la pizza.",
+   "cenario": "adm_sala",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -1,
+      -4
+     ],
+     "rot": 0.35,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "triste"
+      },
+      {
+       "em": "rinde",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_fatia_pizza",
+      "mao": "D",
+      "escala": 0.9,
+      "de": {
+       "em": "rinde"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_caixa_pizza",
+     "pos": [
+      1.0,
+      0,
+      -3.6
+     ],
+     "escala": 0.8
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "DÍA 3",
+     "em": "Aguanta",
+     "dur": 1.6,
+     "y": 300
+    },
+    {
+     "tipo": "onoma",
+     "texto": "¡ÑAM!",
+     "em": "pizza",
+     "dur": 1.0,
+     "x": 760,
+     "y": 560
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regla 1: cambia *una cosa* por semana. El refresco se vuelve *agua con limón.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "segura"
+      }
+     ],
+     "segura": [
+      {
+       "tipo": "adm_lata",
+       "mao": "D",
+       "escala": 1.1,
+       "ate": {
+        "em": "agua"
+       }
+      },
+      {
+       "tipo": "adm_copo_limao",
+       "mao": "D",
+       "escala": 1.1,
+       "de": {
+        "em": "agua"
+       }
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGLA 1 · UN CAMBIO POR SEMANA",
+     "em": "Regla",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.5
+   }
+  },
+  {
+   "fala": "El problema no es la fuerza de voluntad. Es llegar a las ocho, cansada, y solo tener *ramen.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "cansado"
+      },
+      {
+       "em": "solo",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_armario_miojo",
+     "pos": [
+      -0.9,
+      0,
+      -6.6
+     ],
+     "escala": 0.55
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "20H · CANSADA",
+     "em": "a",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#f39c12"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regla 2: el domingo, cocina para toda la semana y divídelo en *cinco tuppers.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "divídelo",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_marmitas",
+     "pos": [
+      -0.9,
+      0,
+      -6.4
+     ],
+     "escala": 0.62,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "divídelo",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGLA 2 · TUPPERS DEL DOMINGO",
+     "em": "Regla",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regla 3: arma el tupper así: *mitad ensalada,* un cuarto *proteína* y un cuarto *arroz o papa.*",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "mitad",
+       "pose": "aponta"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_prato_grande",
+     "pos": [
+      -1.2,
+      4.4,
+      -5.4
+     ],
+     "escala": 0.8,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "mitad",
+       "dur": 3.0
+      }
+     ],
+     "entra": {
+      "em": "Regla",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGLA 3 · ÁRMALO ASÍ",
+     "em": "Regla",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regla 4: ¿te aburriste del pollo? Cambia el *condimento,* no la comida: limón, pimentón o ajo.",
+   "cenario": "adm_cozinha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      -3.5,
+      -6.0
+     ],
+     "rot": 0.2,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "confuso"
+      },
+      {
+       "em": "pollo",
+       "pose": "segura"
+      }
+     ],
+     "segura": {
+      "tipo": "adm_potinho",
+      "mao": "D",
+      "escala": 1.1,
+      "de": {
+       "em": "pollo"
+      }
+     }
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_temperos",
+     "pos": [
+      -0.9,
+      0,
+      -6.4
+     ],
+     "escala": 0.62,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "limón",
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGLA 4 · CAMBIA EL CONDIMENTO",
+     "em": "Regla",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "Regla 5: si *cuatro de cinco* comidas son buenas, la pizza del fin de semana está *liberada.*",
+   "cenario": "adm_parque",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "explica"
+      },
+      {
+       "em": "liberada",
+       "pose": "comemora"
+      }
+     ]
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "adm_pratos_8020",
+     "pos": [
+      0,
+      7.6,
+      2.5
+     ],
+     "escala": 0.9,
+     "anim": [
+      {
+       "tipo": "enche",
+       "em": "cuatro",
+       "dur": 2.4
+      }
+     ],
+     "entra": {
+      "em": "Regla",
+      "modo": "surge"
+     }
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "pilula",
+     "texto": "REGLA 5 · 80/20",
+     "em": "Regla",
+     "dur": 3.2,
+     "y": 300,
+     "cor": "#1f5fd6"
+    }
+   ],
+   "camera": {
+    "planos": [
+     "geral",
+     "geral",
+     "geral"
+    ],
+    "margem": 1.16
+   }
+  },
+  {
+   "fala": "*¡Felicidades!* Aprendiste a comer bien *sin sufrir.* ¡Guárdalo y mándaselo a la amiga que vive de *ramen!*",
+   "cenario": "adm_montanha",
+   "atores": [
+    {
+     "tipo": "menina",
+     "cores": {
+      "pele": "#f3cdb4",
+      "cabelo": "#5a3824",
+      "cabelo_estilo": "longo",
+      "cabelo_comprimento": 1.9,
+      "iris": "#2b1810",
+      "labios_cheios": true,
+      "boca": "#c4646a",
+      "delineado": true,
+      "camisa": "#e0337a",
+      "calca": "#161616",
+      "cabelo_junto": true,
+      "calcado": "birken",
+      "fino": true,
+      "cor_calcado": "#3a2a20",
+      "cabeca_oval": true
+     },
+     "pos": [
+      0,
+      2.5
+     ],
+     "rot": 0,
+     "acoes": [
+      {
+       "em": "inicio",
+       "pose": "comemora"
+      },
+      {
+       "em": "y",
+       "pose": "acena"
+      }
+     ]
+    }
+   ],
+   "marcas": [
+    {
+     "tipo": "tecnico",
+     "texto": "SIN SUFRIR",
+     "em": "Guárdalo",
+     "dur": 1.6,
+     "y": 300
+    }
+   ],
+   "camera": {
+    "planos": [
+     "medio",
+     "medio",
+     "medio",
+     "medio"
+    ],
+    "margem": 1.5
+   }
+  }
+ ],
+ "idioma": "es-MX",
+ "traducoes": {
+  "SALDO": "SALDO",
+  "R$ 0,00": "$0,00",
+  "ALUGUEL": "ALQUILER",
+  "R$ 1.200": "$1.200",
+  "LUZ": "LUZ",
+  "R$ 180": "$180",
+  "MERCADO": "SÚPER",
+  "R$ 900": "$900",
+  "CARTÃO": "TARJETA",
+  "R$ 650": "$650",
+  "SALÁRIO": "QUINCENA",
+  "DIA 5": "DÍA 5",
+  "GUARDA R$ 50": "AHORRA $50",
+  "DIA A DIA": "DÍA A DÍA",
+  "RESERVA": "AHORRO",
+  "MÊS 1": "MES 1",
+  "MÊS 2": "MES 2",
+  "MÊS 3": "MES 3",
+  "MÊS 4": "MES 4",
+  "MÊS 5": "MES 5",
+  "MÊS 6": "MES 6",
+  "SAÚDE ✓": "SALUD ✓",
+  "EMPREGO ✓": "EMPLEO ✓",
+  "CONSERTO ✓": "REPARACIÓN ✓",
+  "PROMOÇÃO ✗": "OFERTA ✗",
+  "R$": "$",
+  "LIBERADA!": "¡LIBERADA!",
+  "MIOJO": "RAMEN",
+  "SEG": "LUN",
+  "TER": "MAR",
+  "QUA": "MIÉ",
+  "QUI": "JUE",
+  "SEX": "VIE",
+  "SALADA": "ENSALADA",
+  "PROTEÍNA": "PROTEÍNA",
+  "ARROZ OU": "ARROZ O",
+  "BATATA": "PAPA",
+  "LIMÃO": "LIMÓN",
+  "PÁPRICA": "PIMENTÓN",
+  "ALHO": "AJO",
+  "COMIDA DE": "COMIDA",
+  "VERDADE": "REAL",
+  "PISTA 1 KM": "PISTA 1 KM",
+  "*5 voltas = 5 km": "*5 vueltas = 5 km",
+  "*aqueça antes": "*calienta antes",
+  "*beba água": "*toma agua",
+  "DESCANSO": "DESCANSO",
+  "TREINO": "ENTRENO",
+  "HIDRATE-SE": "HIDRÁTATE",
+  "HOJE": "HOY",
+  "METAS 2027": "METAS 2027",
+  "TODO DIA": "TODOS LOS DÍAS",
+  "É TREINO": "ES ENTRENO",
+  "TAMBÉM": "TAMBIÉN",
+  "CRESCIMENTO": "CRECIMIENTO",
+  "DESCONFORTO": "INCOMODIDAD"
+ }
+}
