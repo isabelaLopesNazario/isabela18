@@ -252,7 +252,7 @@
      "texto": "DÍA 3",
      "em": "Aguanta",
      "dur": 1.6,
-     "y": 300
+     "y": 1540
     },
     {
      "tipo": "onoma",
@@ -260,7 +260,7 @@
      "em": "pizza",
      "dur": 1.0,
      "x": 760,
-     "y": 560
+     "y": 1710
     }
    ],
    "camera": {
@@ -784,7 +784,7 @@
      "texto": "SIN SUFRIR",
      "em": "Guárdalo",
      "dur": 1.6,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {

@@ -99,7 +99,7 @@
      "texto": "5 KM",
      "em": "run",
      "dur": 1.8,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -181,7 +181,7 @@
      "texto": "30 SECONDS",
      "em": "thirty",
      "dur": 1.6,
-     "y": 300
+     "y": 1000
     },
     {
      "tipo": "onoma",
@@ -189,7 +189,7 @@
      "em": "jelly",
      "dur": 1.2,
      "x": 760,
-     "y": 560
+     "y": 1710
     },
     {
      "tipo": "pilula",
@@ -282,7 +282,7 @@
      "texto": "1 MIN RUNNING",
      "em": "one",
      "dur": 1.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -290,7 +290,7 @@
      "texto": "2 MIN WALKING",
      "em": "running",
      "dur": 1.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     },
     {
@@ -298,7 +298,7 @@
      "texto": "INTERVALS",
      "em": "walking",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -361,14 +361,14 @@
      "em": "so",
      "dur": 1.1,
      "x": 760,
-     "y": 560
+     "y": 1710
     },
     {
      "tipo": "tecnico",
      "texto": "SHIN SPLINTS",
      "em": "hurt",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -430,7 +430,7 @@
      "texto": "5 YEARS",
      "em": "five",
      "dur": 1.6,
-     "y": 300,
+     "y": 1000,
      "cor": "#e53935"
     },
     {
@@ -438,7 +438,7 @@
      "texto": "SMOOTH SOLE",
      "em": "the",
      "dur": 1.6,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     },
     {
@@ -446,7 +446,7 @@
      "texto": "CUSHIONING",
      "em": "cushioning",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -522,7 +522,7 @@
      "texto": "EVERY DAY",
      "em": "every",
      "dur": 1.6,
-     "y": 300,
+     "y": 1000,
      "cor": "#e53935"
     },
     {
@@ -531,7 +531,7 @@
      "em": "up",
      "dur": 1.1,
      "x": 740,
-     "y": 520
+     "y": 1710
     }
    ],
    "camera": {
@@ -589,7 +589,7 @@
      "texto": "MON · WED · FRI",
      "em": "that",
      "dur": 2.2,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -597,7 +597,7 @@
      "texto": "RECOVERY",
      "em": "rebuilds",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -655,7 +655,7 @@
      "texto": "BEFORE · DURING · AFTER",
      "em": "water",
      "dur": 2.2,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     },
     {
@@ -664,14 +664,14 @@
      "em": "drink",
      "dur": 1.1,
      "x": 780,
-     "y": 600
+     "y": 1710
     },
     {
      "tipo": "tecnico",
      "texto": "CRAMP",
      "em": "cramp",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -763,7 +763,7 @@
      "texto": "5 MIN",
      "em": "up",
      "dur": 1.0,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -771,7 +771,7 @@
      "texto": "10 MIN",
      "em": "then",
      "dur": 1.0,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -779,7 +779,7 @@
      "texto": "20 MIN",
      "em": "then",
      "dur": 1.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -844,14 +844,14 @@
      "em": "five",
      "dur": 1.1,
      "x": 760,
-     "y": 520
+     "y": 1710
     },
     {
      "tipo": "pilula",
      "texto": "5 KM",
      "em": "kilometers",
      "dur": 1.8,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     }
    ],
@@ -916,14 +916,14 @@
      "texto": "5 KM",
      "em": "ran",
      "dur": 2.2,
-     "y": 300
+     "y": 1540
     },
     {
      "tipo": "pilula",
      "texto": "SAVE & SEND",
      "em": "Save",
      "dur": 2.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     }
    ],

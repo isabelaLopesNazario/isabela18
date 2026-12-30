@@ -99,7 +99,7 @@
      "texto": "5 KM",
      "em": "kilómetros",
      "dur": 1.8,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -181,7 +181,7 @@
      "texto": "30 SEGUNDOS",
      "em": "treinta",
      "dur": 1.6,
-     "y": 300
+     "y": 1000
     },
     {
      "tipo": "onoma",
@@ -189,7 +189,7 @@
      "em": "gelatina",
      "dur": 1.2,
      "x": 760,
-     "y": 560
+     "y": 1710
     },
     {
      "tipo": "pilula",
@@ -282,7 +282,7 @@
      "texto": "1 MIN CORRIENDO",
      "em": "minuto",
      "dur": 1.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -290,7 +290,7 @@
      "texto": "2 MIN CAMINANDO",
      "em": "caminando",
      "dur": 1.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     },
     {
@@ -298,7 +298,7 @@
      "texto": "INTERVALOS",
      "em": "es",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -361,14 +361,14 @@
      "em": "duelen",
      "dur": 1.1,
      "x": 760,
-     "y": 560
+     "y": 1710
     },
     {
      "tipo": "tecnico",
      "texto": "PERIOSTITIS",
      "em": "espinillas",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -430,7 +430,7 @@
      "texto": "5 AÑOS",
      "em": "y",
      "dur": 1.6,
-     "y": 300,
+     "y": 1000,
      "cor": "#e53935"
     },
     {
@@ -438,7 +438,7 @@
      "texto": "SUELA LISA",
      "em": "está",
      "dur": 1.6,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     },
     {
@@ -446,7 +446,7 @@
      "texto": "AMORTIGUACIÓN",
      "em": "amortiguación",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -522,7 +522,7 @@
      "texto": "TODOS LOS DÍAS",
      "em": "los",
      "dur": 1.6,
-     "y": 300,
+     "y": 1000,
      "cor": "#e53935"
     },
     {
@@ -531,7 +531,7 @@
      "em": "traba",
      "dur": 1.1,
      "x": 740,
-     "y": 520
+     "y": 1710
     }
    ],
    "camera": {
@@ -589,7 +589,7 @@
      "texto": "LUN · MIÉ · VIE",
      "em": "descanso",
      "dur": 2.2,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -597,7 +597,7 @@
      "texto": "RECUPERACIÓN",
      "em": "reconstruye",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -655,7 +655,7 @@
      "texto": "ANTES · DURANTE · DESPUÉS",
      "em": "antes",
      "dur": 2.2,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     },
     {
@@ -664,14 +664,14 @@
      "em": "agua",
      "dur": 1.1,
      "x": 780,
-     "y": 600
+     "y": 1710
     },
     {
      "tipo": "tecnico",
      "texto": "CALAMBRE",
      "em": "calambre",
      "dur": 1.8,
-     "y": 300
+     "y": 1540
     }
    ],
    "camera": {
@@ -763,7 +763,7 @@
      "texto": "5 MIN",
      "em": "cinco",
      "dur": 1.0,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -771,7 +771,7 @@
      "texto": "10 MIN",
      "em": "diez",
      "dur": 1.0,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -779,7 +779,7 @@
      "texto": "20 MIN",
      "em": "veinte",
      "dur": 1.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     },
     {
@@ -844,14 +844,14 @@
      "em": "cinco",
      "dur": 1.1,
      "x": 760,
-     "y": 520
+     "y": 1710
     },
     {
      "tipo": "pilula",
      "texto": "5 KM",
      "em": "kilómetros",
      "dur": 1.8,
-     "y": 300,
+     "y": 1000,
      "cor": "#2f8f5b"
     }
    ],
@@ -916,14 +916,14 @@
      "texto": "5 KM",
      "em": "cinco",
      "dur": 2.2,
-     "y": 300
+     "y": 1540
     },
     {
      "tipo": "pilula",
      "texto": "GUARDA Y COMPARTE",
      "em": "este",
      "dur": 2.4,
-     "y": 300,
+     "y": 1000,
      "cor": "#1e88e5"
     }
    ],
