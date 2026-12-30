@@ -1,10 +1,10 @@
 # DoctorFit · dia a dia (Reels 9:16) · roteiro
 
-118 bpm (1 batida = 0.508 s) · **54.4 s** (107 batidas) · 30 fps · sem whoosh · zoom discreto
+118 bpm (1 batida = 0.508 s) · **45.8 s** (90 batidas) · 30 fps · sem whoosh · zoom discreto
 
 ## Gancho (0-3 s)
 
-- **A** (escolhido): IMG_6801 8,10-11,15: porta abrindo + entrada, com 'O QUE ACONTECE ANTES DE *você chegar?*' (curiosidade verdadeira: o vídeo inteiro responde)
+- **A** (escolhido, ajustado ao enquadramento): IMG_6801 6,55-8,07 (cumprimento + porta abrindo) + 9,70-11,23 (entrando no salão vazio); o 8,1-9,6 tem desfoque/braço, com 'O QUE ACONTECE ANTES DE *você chegar?*' (curiosidade verdadeira: o vídeo inteiro responde)
 - **B**: IMG_6664: chegada por fora com 'UM DIA NA *DoctorFit*' (claro, mas a imagem é parada e o prédio tem a marca de outra empresa)
 - **C**: contraste porta fechada x aula cheia: 6801 (1,5 s) + 6754 (1,5 s) com 'DA PORTA *fechada*... À AULA *cheia*' (forte, mas entrega o final e são 2 cortes secos em 3 s)
 
@@ -22,42 +22,41 @@ Estilo: rótulo `// 0X` em Poppins limão pequeno + título Anton itálico branc
 
 Sem horário ("06:00") na tela: não sabemos a hora real de cada cena. Se a cliente informar o horário de abertura, dá para trocar o rótulo `// 01` por `// 06:00`.
 
-## Ordem final
+## Ordem final (bate com TRECHOS do montar.py)
 
 | # | cap. | arquivo | início | fim | bat. | timeline | motivo |
 |---|---|---|---|---|---|---|---|
-| 1 | gancho | IMG_6801.mp4 | 8.100 | 11.151 | 6 | 0.00-3.05 | Porta de vidro se abrindo e a entrada na academia com a parede limão 'Seja mais forte...'. É a imagem que resume 'abrindo a academia'; o próprio giro da porta já é movimento nos 1os quadros. Flash-forward: o capítulo 01 volta para a chegada. |
-| 2 | 01 | IMG_6664.mp4 | 0.000 | 2.542 | 5 | 3.05-5.59 | Chegada por fora do prédio, ele olhando para a entrada. Câmera parada; corta antes de ele sair do quadro (2,6 s). |
-| 3 | 01 | IMG_6665.mov | 0.900 | 3.442 | 5 | 5.59-8.14 | Subindo a escada até a câmera, rosto visível em 2-3 s. Corta em 3,44 antes de a câmera ficar só nas pernas. |
-| 4 | 01 | IMG_6801.mp4 | 0.000 | 3.559 | 7 | 8.14-11.70 | Caminhando até a porta e mexendo na fechadura. Corta em 3,56 antes de o braço tatuado tomar a frente da lente (4-8 s). |
-| 5 | 01 | IMG_6771.mp4 | 0.300 | 3.351 | 6 | 11.70-14.75 | Ligando a tomada, ajoelhado, imagem estável. Corta antes de ele levantar e a câmera ir para as pernas (4 s). |
-| 6 | 02 | IMG_6722.mp4 | 1.000 | 4.559 | 7 | 14.75-18.30 | Conferindo o sistema no tablet da recepção, logo DOCTORFIT grande no peito; outro membro da equipe aparece ao fundo a partir de 2,5 s. Imagem estável. |
-| 7 | 02 | IMG_6782.mov | 0.500 | 2.534 | 4 | 18.30-20.34 | Outro ângulo do tablet (por cima do ombro), curto para não repetir a ideia. |
-| 8 | 02 | IMG_6778.mov | 0.200 | 2.742 | 5 | 20.34-22.88 | Passando pela cabine de vidro: movimento lateral que leva para o capítulo da manutenção. |
-| 9 | 03 | IMG_6790.mp4 | 2.000 | 5.559 | 7 | 22.88-26.44 | Limpando o banco, ele se inclina na máquina; trecho estável (antes de 2 s só a mão entra pela borda). |
-| 10 | 03 | IMG_6773.mov | 0.000 | 2.542 | 5 | 26.44-28.98 | Close do WD-40 sendo preparado: detalhe que pouca gente vê, muito bom para curiosidade. |
-| 11 | 03 | IMG_6774.mp4 | 0.000 | 1.525 | 3 | 28.98-30.51 | Spray na guia da máquina. Só o 1o segundo e meio: depois o braço cobre a lente e a câmera balança. |
-| 12 | 03 | IMG_6784.mp4 | 0.300 | 3.351 | 6 | 30.51-33.56 | Guardando os halteres no suporte em frente à parede 'Seja mais forte...'. Corta antes de ele sair andando. |
-| 13 | 03 | IMG_6785.mp4 | 0.000 | 2.542 | 5 | 33.56-36.10 | Ajeitando os halteres na fileira, plano mais fechado. Corta em 2,54 antes de a câmera virar (3 s). |
-| 14 | 03 | IMG_6788.mov | 0.100 | 2.134 | 4 | 36.10-38.14 | Pausa para a água: respiro antes da aula, fecha o capítulo de preparo com leveza. |
-| 15 | 04 | IMG_6727.mp4 | 0.900 | 4.459 | 7 | 38.14-41.70 | Professor com a aluna ao fundo e depois caminhando em direção à câmera; alguém passa com a caixa na frente em 2,5-3 s (funciona como transição natural). Corta em 4,46 antes da câmera inclinar. |
-| 16 | 04 | IMG_6732.mp4 | 0.000 | 4.068 | 8 | 41.70-45.76 | Aula em grupo, professor arrumando o equipamento no meio das alunas. Câmera parada até 4 s; depois ele vem para a câmera e ela acompanha (corta antes). |
-| 17 | 04 | IMG_6754.mov | 0.000 | 4.576 | 9 | 45.76-50.34 | Supino em primeiro plano e a aula acontecendo ao fundo; panorâmica lenta e lisa. Academia cheia = clímax e prova de vida real. |
-| fim | - | fim.png | - | - | 8 | 50.34-54.41 | dissolvência suave de 2 batidas (1,02 s) sobre o fim do IMG_6754, zoom 1,00->1,02 bem lento, sem piscada preta; trilha desce de volume nas últimas 4 batidas e termina no tempo forte |
+| 1 | gancho | IMG_6801.mp4 | 6.547 | 8.072 | 3 | 0.00-1.53 | cumprimento da equipe e a porta de vidro se abrindo (começa 5 quadros depois de 6,38: 1o quadro mole; termina 8,07, antes do desfoque de 8,1 s) |
+| 2 | gancho | IMG_6801.mp4 | 9.700 | 11.225 | 3 | 1.53-3.07 | entrando no salão vazio com a parede 'Seja mais forte' (continua o movimento da porta) |
+| 3 | 01 | IMG_6664.mov | 0.000 | 2.034 | 4 | 3.07-5.10 | chegando por fora (corta antes de sair do quadro, 2,2 s) |
+| 4 | 01 | IMG_6665.mov | 1.000 | 2.525 | 3 | 5.10-6.60 | subindo a escada, rosto aparece (corta antes de a cabeça sair pelo topo) |
+| 5 | 01 | IMG_6801.mp4 | 0.000 | 2.034 | 4 | 6.60-8.63 | caminhando até a porta (corta antes do braço entrar) |
+| 6 | 01 | IMG_6771.mp4 | 0.900 | 3.951 | 6 | 8.63-11.70 | ligando a tomada (0,9-4,0) |
+| 7 | 02 | IMG_6782.mov | 0.300 | 3.859 | 7 | 11.70-15.27 | conferindo o sistema no tablet, por cima do ombro |
+| 8 | 02 | IMG_6722.mp4 | 3.100 | 5.642 | 5 | 15.27-17.80 | close com a logo no peito; colega chega ao fundo e ele vira para falar |
+| 9 | 02 | IMG_6778.mov | 0.100 | 1.625 | 3 | 17.80-19.33 | passando pela cabine de vidro (leva para a manutenção) |
+| 10 | 03 | IMG_6790.mp4 | 2.800 | 6.359 | 7 | 19.33-22.87 | limpando o banco (2,8-6,4: rosto inteiro) |
+| 11 | 03 | IMG_6773.mov | 0.000 | 2.034 | 4 | 22.87-24.90 | close do WD-40 sendo preparado (antes do tremido de 2,45 s) |
+| 12 | 03 | IMG_6774.mp4 | 0.000 | 1.017 | 2 | 24.90-25.93 | spray na guia da máquina (só o 1o segundo) |
+| 13 | 03 | IMG_6784.mp4 | 1.370 | 2.895 | 3 | 25.93-27.47 | guardando os halteres, abaixado (1,37-2,90: corta antes de ele levantar e a cabeça sair pelo topo) |
+| 14 | 03 | IMG_6788.mov | 0.330 | 2.364 | 4 | 27.47-29.50 | pausa para a água (depois do tranco inicial) |
+| 15 | 04 | IMG_6727.mp4 | 0.200 | 4.268 | 8 | 29.50-33.57 | professor vindo pela academia com a aluna ao fundo (até 4,3 s) |
+| 16 | 04 | IMG_6732.mp4 | 0.500 | 5.076 | 9 | 33.57-38.13 | aula em grupo, professor trazendo o banco (0,5-5,08; depois do tranco de 0-0,45) |
+| 17 | 04 | IMG_6754.mov | 1.900 | 6.476 | 9 | 38.13-42.70 | supino em 1o plano e a aula cheia ao fundo (depois do solavanco 1,45-1,8) |
+| fim | - | fim.png | - | - | 8 | 41.70-45.77 | dissolvência de 2 batidas sobre o fim do 6754, zoom 1,00->1,02; acorde final no tempo forte em 42.70 s, trilha desce nas últimas 4 batidas |
 
 Ordem pedida pela cliente: abrindo, equipe, aula, manutenção. Troquei manutenção e aula de lugar: a manutenção acontece antes de os alunos chegarem (a história fica lógica) e a aula cheia é o momento com mais gente e energia, por isso fecha o vídeo. Se ela quiser a ordem literal, basta mover o bloco 03 para depois do 04.
 
-Fora do corte: IMG_6774 de 1,5 s em diante (braço na lente, câmera balançando), IMG_6801 de 3,6 a 8,1 s (braço tatuado cobrindo a lente), finais de 6665/6771/6785/6727/6732 (câmera abaixando ou virando).
+Fora do corte: IMG_6785 inteiro (nunca mostra o rosto inteiro, só cabelo/meia cara na borda), IMG_6784 depois de 2,9 s (cabeça sai pelo topo), IMG_6774 de 1,0 s em diante (braço na lente, câmera balançando), IMG_6801 de 2,0 a 6,55 s e 8,1-9,7 s, finais de 6665/6771/6785/6727/6732 (câmera abaixando ou virando).
 
 ## Retenção
-- Push 1,00->1,03 em todo take (nada fica parado); transição de capítulo = zoom 1,05 de saída e de entrada em 0,25 s, **sem som**.
+- Push lento 1,00->1,02 (1,04 no 6773/6788/6732) em todo take (nada fica parado); transição de capítulo = zoom 1,05 de saída e de entrada em 0,25 s, **sem som**.
 - Dentro do capítulo: corte seco no tempo forte (com direção: o movimento de um take continua no outro, p.ex. 6778 andando -> 6790).
-- Barra de progresso limão fina no pé (opcional) para mostrar os 4 capítulos.
-- Som ambiente a 20% só na aula; trilha baixa 3 dB embaixo dos títulos de capítulo.
+- Som ambiente a 20% só na aula; sem efeito sonoro. Títulos todos na base (y ~1225-1505, x 80-940), sem cobrir rosto.
 
 ## Capa
 - **Título:** UM DIA NA *DoctorFit* (rótulo // BASTIDORES)
-- **Quadro:** IMG_6727 ~4,0 s (alternativa IMG_6722 ~3,0 s). Recorte 3:4 central, logo no alto à esquerda, título embaixo, nada sobre o rosto.
+- **Quadro:** IMG_6788 1,733 s (fonte 4K, de frente, olhos abertos; o 6727 720p tinha borrão no rosto). Recorte 3:4 central, logo no alto à esquerda, título embaixo, nada sobre o rosto.
 
 ## Legenda do Instagram
 ```

@@ -13,7 +13,7 @@ AQUI = Path(__file__).resolve().parent; BR = AQUI / "bruto"; AS = AQUI / "assets
 W, H, FPS, BPM = 1080, 1920, 30, 118; B = 60 / BPM
 # (arquivo, início na fonte, batidas, capítulo, âncora do zoom (x,y 0-1 que fica parada), zoom final do push, motivo)
 TRECHOS = [
-    ("IMG_6801.mp4", 6.38, 3, "gancho", (0.0, 0.25), 1.02, "cumprimento da equipe e a porta de vidro se abrindo (antes do desfoque de 8,1 s)"),
+    ("IMG_6801.mp4", 6.547, 3, "gancho", (0.0, 0.25), 1.02, "cumprimento da equipe e a porta de vidro se abrindo (começa 5 quadros depois de 6,38: 1o quadro mole; termina 8,07, antes do desfoque de 8,1 s)"),
     ("IMG_6801.mp4", 9.70, 3, "gancho", (0.3, 0.0), 1.02, "entrando no salão vazio com a parede 'Seja mais forte' (continua o movimento da porta)"),
     ("IMG_6664.mov", 0.00, 4, "01", (0.5, 0.45), 1.02, "chegando por fora (corta antes de sair do quadro, 2,2 s)"),
     ("IMG_6665.mov", 1.00, 3, "01", (0.6, 0.0), 1.02, "subindo a escada, rosto aparece (corta antes de a cabeça sair pelo topo)"),
@@ -25,18 +25,17 @@ TRECHOS = [
     ("IMG_6790.mp4", 2.80, 7, "03", (1.0, 0.35), 1.02, "limpando o banco (2,8-6,4: rosto inteiro)"),
     ("IMG_6773.mov", 0.00, 4, "03", (0.5, 0.6), 1.04, "close do WD-40 sendo preparado (antes do tremido de 2,45 s)"),
     ("IMG_6774.mp4", 0.00, 2, "03", (0.5, 0.5), 1.02, "spray na guia da máquina (só o 1o segundo)"),
-    ("IMG_6784.mp4", 1.37, 4, "03", (0.5, 0.0), 1.02, "guardando os halteres, abaixado (1,4-3,4)"),
-    ("IMG_6785.mp4", 0.88, 4, "03", (0.5, 0.0), 1.02, "ajeitando a fileira de halteres (0,9-2,9)"),
+    ("IMG_6784.mp4", 1.37, 3, "03", (0.5, 0.0), 1.02, "guardando os halteres, abaixado (1,37-2,90: corta antes de ele levantar e a cabeça sair pelo topo)"),
     ("IMG_6788.mov", 0.33, 4, "03", (0.45, 0.45), 1.04, "pausa para a água (depois do tranco inicial)"),
     ("IMG_6727.mp4", 0.20, 8, "04", (0.5, 0.25), 1.02, "professor vindo pela academia com a aluna ao fundo (até 4,3 s)"),
-    ("IMG_6732.mp4", 0.50, 8, "04", (0.55, 0.45), 1.04, "aula em grupo, professor trazendo o banco (depois do tranco de 0-0,45)"),
+    ("IMG_6732.mp4", 0.50, 9, "04", (0.55, 0.45), 1.04, "aula em grupo, professor trazendo o banco (0,5-5,08; depois do tranco de 0-0,45)"),
     ("IMG_6754.mov", 1.90, 9, "04", (1.0, 0.45), 1.015, "supino em 1o plano e a aula cheia ao fundo (depois do solavanco 1,45-1,8)"),
 ]
 FIM_BAT, FIM_DISS = 8, 2          # cartão final: 8 batidas, das quais 2 em dissolvência sobre o fim do 6754
 TRANS = 0.25; TRANS_Z = 1.03      # transição de capítulo: 0,25 s de cada lado, até 1,03 (x push 1,02 = 1,05)
 AMBIENTE = {"IMG_6727.mp4", "IMG_6732.mp4", "IMG_6754.mov"}; AMB_GANHO = 0.2
 # títulos: id -> (batida de entrada, batida em que termina o fade de saída)
-TITULOS = {"gancho": (1, 5.6), "c01": (7, 11.5), "c02": (24, 28.5), "c03": (39, 43.5), "c04": (64, 68.5)}
+TITULOS = {"gancho": (1, 5.6), "c01": (7, 11.5), "c02": (24, 28.5), "c03": (39, 43.5), "c04": (59, 63.5)}
 
 beats = [0]
 for t in TRECHOS: beats.append(beats[-1] + t[2])
@@ -187,10 +186,10 @@ def audio(dur, saida):
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mix), "-af", f"{ln},aresample=48000", "-c:a", "pcm_s24le", str(saida)], check=True)
 
-CAPA_QUADRO = ("IMG_6727.mp4", 3.25)   # professor olhando para a câmera, nítido, academia ao fundo
+CAPA_QUADRO = ("IMG_6788.mov", 1.733)   # fonte 4K: de frente, olhos abertos, boca fechada (logo depois de beber água)
 def textos_e_capa():
     arq, t = CAPA_QUADRO
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(BR / arq), "-vf", "scale=1080:1920:flags=lanczos", "-frames:v", "1",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(BR / arq), "-vf", vf(BR / arq).replace("setpts=PTS-STARTPTS,fps=30:round=near,", "").replace("format=rgb24", "format=yuv420p"), "-frames:v", "1",
                     str(AS / "capa_quadro.png")], check=True)
     subprocess.run(["node", str(AQUI / "textos.cjs")], check=True, cwd=AQUI)
     subprocess.run(["cp", str(AS / "capa.png"), str(FINAL / "doctorfit_dia_a_dia_capa.png")], check=True)
