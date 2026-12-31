@@ -26,3 +26,5 @@ doctorfit/edicao_diadia/trabalho/*.wav
 doctorfit/edicao_diadia/assets/*.mp4
 doctorfit/edicao_diadia/assets/*.wav
 ffmpeg2pass-*
+doctorfit/edicao_legenda2/bruto/
+doctorfit/edicao_legenda2/trabalho/*.wav
