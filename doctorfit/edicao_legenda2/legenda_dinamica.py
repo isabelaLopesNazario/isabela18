@@ -1,5 +1,5 @@
 # Legenda dinâmica e limpa (pedido da cliente): 2-3 palavras por vez, palavra falada em limão com leve "pulo",
-# letra branca Poppins sem caixa, com sombra suave. Vídeo na qualidade original (720x1280, 60 fps), áudio copiado.
+# letra fina (Poppins Light) branca sem caixa, com sombra suave. Vídeo na qualidade original (720x1280, 60 fps), áudio copiado.
 # Texto do Whisper oficial (turbo), com 4 correções conferidas re-transcrevendo os trechos isolados.
 import json, subprocess
 d = json.load(open('trabalho/whisper/video.json'))
@@ -51,13 +51,13 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: L,Poppins ExtraBold,112,&H00F8F8F8,&H00F8F8F8,&H100C0C0C,&H500C0C0C,0,0,0,0,100,100,0,0,1,4,4,2,30,30,290,1
+Style: L,Poppins Light,100,&H00FFFFFF,&H00FFFFFF,&H700C0C0C,&H700C0C0C,0,0,0,0,100,100,0,0,1,1.4,2,2,30,30,290,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 open('trabalho/legenda.ass', 'w').write(cab + '\n'.join(ev) + '\n')
 print(len(G), 'grupos', len(ev), 'eventos')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'bruto/video.mp4', '-vf', 'ass=trabalho/legenda.ass:fontsdir=/home/user/isabela18/mana/edicao_video1/fonts',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'bruto/video.mp4', '-vf', 'ass=trabalho/legenda.ass:fontsdir=fonts',
                 '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
                 '-color_trc', 'bt709', '-g', '60', '-c:a', 'copy', '-movflags', '+faststart', '../final/doctorfit_aprendizado_2026_legenda.mp4'], check=True)
