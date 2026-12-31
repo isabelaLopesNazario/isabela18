@@ -7,7 +7,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: L,Poppins Light,100,&H00FFFFFF,&H00FFFFFF,&H700C0C0C,&H700C0C0C,0,0,0,0,100,100,0,0,1,1.4,2,2,30,30,290,1
+Style: L,Poppins Light,100,&H00FFFFFF,&H00FFFFFF,&H700C0C0C,&H700C0C0C,0,0,0,0,100,100,0,0,1,1.4,2,2,30,30,215,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
